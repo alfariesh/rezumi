@@ -15,3 +15,4 @@ Tidak dikerjakan dalam Phase 01–06. Masing-masing butuh keputusan pemilik.
 - **Pop-up persetujuan cookie** (Consent Mode v2) bila angka analitik Eropa perlu akurat (K11).
 - **Mesin pencari lokal**: Naver (Korea), Yandex, Seznam (Ceko) bila bahasanya naik ke kelas 1. Baidu tidak disarankan (butuh izin ICP Tiongkok).
 - **Google Ads per negara** memakai halaman berawalan bahasa sebagai tujuan iklan (konversi `sign_up`/`purchase` sudah ada di GA4).
+- **Email per bahasa** (dari Phase 02, 2026-12-02): `packages/email` hanya Inggris (`<Html lang="en">`). Verifikasi akun, reset sandi, dan email tagihan bisa ikut bahasa akun (cookie/locale tersimpan) dengan katalog kecil seperti pita bahasa.

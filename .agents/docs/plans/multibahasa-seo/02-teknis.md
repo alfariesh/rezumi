@@ -212,3 +212,22 @@ WHERE lower(username) = ANY (ARRAY['af','am','ar','az','bg','bn','ca','cs','da',
 ```
 
 Hasil kosong = aman. Bila ada, CV/portfolio akun itu di `/<slug>` tertutup oleh halaman bahasa: hubungi pemiliknya untuk ganti username sebelum rilis.
+
+## 11. Hasil Phase 02 sesi 1 (2026-12-02)
+
+- **Folder `tooling/i18n/`:** `po.ts` (baca/tulis `.po` dengan `@lingui/format-po`, opsi sama dengan `lingui.config.ts`; parse → serialize identik byte per byte, jadi diff hanya di `msgstr`), `validate.ts` (§5: placeholder dan tag, ICU lewat `@messageformat/parser`, kasus plural, `#`, teks Inggris tertinggal, panjang, aksara), `glossary/` (`_shared.json` + 7 bahasa kelas 1), `engine.ts` (prompt + jalur API), `handoff.ts` (jalur sesi agent), `check.ts`, `translate.ts`, `work.ts`, `ai-translated/<locale>.json` (id → teks Inggris, belum direview). `work/` dan `reports/` di-gitignore.
+- **Perintah:** `i18n:check [--locale] [--details] [--strict]`; `i18n:export --locale X [--size 100] [--redo]` → `tooling/i18n/work/X/_brief.md` + `NNN.json`; `i18n:apply --locale X`; `i18n:translate --locale X|all [--tier 1|2] [--dry-run] [--limit] [--redo] [--model]`.
+- **Beda dari rancangan:**
+  - Pemilik memilih sesi Codex, bukan API (K4). Jalur API tetap dibuat dan dites (klien OpenAI-compatible, `I18N_TRANSLATE_*`, cadangan ke `AI_PROVIDER`/`AI_API_KEY` bila provider `openai`/`anthropic`/`openrouter` dan tanpa `AI_BASE_URL`), tapi belum pernah memanggil jaringan.
+  - Kategori plural yang tidak dipakai bahasa itu (mis. `one` di Indonesia) **tidak** dianggap rusak: Lingui tidak memilihnya. Untuk terjemahan baru, kategori yang dibutuhkan bahasa itu wajib ada (`strictPlurals`). Hasilnya 0 terjemahan lama yang rusak di 54 bahasa.
+  - "Identik dengan Inggris" ditolak hanya bila teksnya lebih dari 3 kata (label pendek seperti "Status", "Design" sering sama di bahasa lain); `en-GB` dikecualikan.
+  - Batas panjang = 2,5 × median rasio panjang terjemahan lama bahasa itu (minimal 2,5×), supaya bahasa yang memang panjang (Tamil, Malayalam) tidak ditolak terus.
+  - Istilah tetap di brief: glosarium bahasa + kata yang sudah dipakai katalog untuk "Resume", "Cover letter", "Application", dst. Glosarium menang bila bentrok (tanpa beda huruf besar).
+- **Gaya per bahasa (dari katalog lama):** `de-DE` Sie, `fr-FR` vous, `es-ES` tú, `pt-BR` você, `ms-MY` anda + "resume", `id-ID` kamu (teks Rezumi yang baru; teks lama upstream masih campur "Anda", ±780), `en-GB` ejaan UK + "CV".
+- **`id-ID`:** 125 teks kosong + 4 teks pita diisi di sesi ini (dicatat di `ai-translated/id-ID.json`). `id-ID` kini 100% dan dijaga tes.
+- **Pita tawaran bahasa:** sumber teks di `apps/web/src/features/locale-suggest/source-text.ts` (`msg`, diekstrak Lingui); `tooling/locales/suggest.ts` (dipanggil `pnpm pdf:translations`) menulis `suggest-catalog.json` untuk tiap `indexedLocales` yang kelima teksnya terisi, `{language}` diganti nama asli bahasa. `nativeLocaleName` dipindah ke `@rezumi/utils/locale` (dipakai generator dan web).
+- **Tes kelengkapan:** `locale-coverage.test.ts` kini juga memeriksa 100% untuk bahasa kelas 1 yang ada di `indexedLocales`, dan bahwa setiap `indexedLocales` punya teks pita.
+- **Judul bagian PDF, "Present", halaman web CV, portfolio:** dibuat otomatis dari `.po` oleh `pnpm pdf:translations`; ikut lengkap begitu `.po` lengkap. Tidak perlu kerja terpisah.
+- **Email (`packages/email`):** hanya Inggris (`<Html lang="en">`, tidak ada locale di template). Tidak diubah; masuk backlog.
+- **Mobile:** `apps/mobile/scripts/seed-locales.mjs` menyalin terjemahan web ke katalog app saat `pnpm --filter mobile lingui:extract`. Tidak ada kerja terpisah; jalankan setelah terjemahan web selesai.
+- **Sisa Phase 02:** terjemahan 53 bahasa lewat sesi Codex ([phase-02-codex.md](phase-02-codex.md)); lalu tambahkan bahasa lengkap ke `indexedLocales` + `pnpm pdf:translations`, cek tampilan `de-DE`/`ja-JP`/`ar-SA` (landing, daftar, onboarding), `pnpm build`.
