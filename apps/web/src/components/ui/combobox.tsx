@@ -1,5 +1,5 @@
 import type { Key } from "@heroui/react";
-import { Autocomplete, EmptyState, ListBox, SearchField, useFilter } from "@heroui/react";
+import { Autocomplete, EmptyState, ListBox, SearchField, Separator, useFilter } from "@heroui/react";
 import { t } from "@lingui/core/macro";
 import React from "react";
 import { cn } from "@rezumi/utils/style";
@@ -14,6 +14,8 @@ type ComboboxOption<TValue extends string | number = string> = {
 	/** Shown before the label, in the list and in the trigger (which repeats the chosen item): a flag, say. */
 	icon?: React.ReactNode;
 	disabled?: boolean;
+	/** Draws a line after this option, ending a group (the primary languages, say). */
+	separatorAfter?: boolean;
 };
 
 type SingleComboboxProps<TValue extends string | number = string> = {
@@ -30,6 +32,8 @@ type SingleComboboxProps<TValue extends string | number = string> = {
 	"aria-label"?: string;
 	emptyMessage?: React.ReactNode;
 	className?: string;
+	/** Classes for the open list, such as a minimum width when the field itself is narrow. */
+	popoverClassName?: string;
 	id?: string;
 	name?: string;
 	// Kept for API compatibility; the trigger is rendered by HeroUI Autocomplete.
@@ -50,6 +54,8 @@ type MultiComboboxProps<TValue extends string | number = string> = {
 	"aria-label"?: string;
 	emptyMessage?: React.ReactNode;
 	className?: string;
+	/** Classes for the open list, such as a minimum width when the field itself is narrow. */
+	popoverClassName?: string;
 	id?: string;
 	name?: string;
 	// Kept for API compatibility; the trigger is rendered by HeroUI Autocomplete.
@@ -67,6 +73,7 @@ function Combobox<TValue extends string | number = string>(props: ComboboxProps<
 		placeholder,
 		emptyMessage,
 		className,
+		popoverClassName,
 		id,
 		name,
 		variant,
@@ -132,7 +139,10 @@ function Combobox<TValue extends string | number = string>(props: ComboboxProps<
 				{showClear && hasSelectedValue && <Autocomplete.ClearButton aria-label={t`Clear selection`} />}
 				<Autocomplete.Indicator />
 			</Autocomplete.Trigger>
-			<Autocomplete.Popover aria-label={placeholder ?? t`Options`}>
+			<Autocomplete.Popover
+				aria-label={placeholder ?? t`Options`}
+				{...(popoverClassName ? { className: popoverClassName } : {})}
+			>
 				<Autocomplete.Filter filter={filter}>
 					<SearchField autoFocus aria-label={placeholder ?? t`Search...`} variant="secondary">
 						<SearchField.Group>
@@ -143,22 +153,25 @@ function Combobox<TValue extends string | number = string>(props: ComboboxProps<
 					</SearchField>
 					<ListBox renderEmptyState={() => <EmptyState>{emptyMessage ?? t`No results found.`}</EmptyState>}>
 						{options.map((item) => (
-							<ListBox.Item
-								key={String(item.value)}
-								id={String(item.value)}
-								textValue={textOf(item)}
-								isDisabled={Boolean(item.disabled)}
-							>
-								{item.icon ? (
-									<span className="flex min-w-0 items-center gap-2">
-										{item.icon}
-										{item.label}
-									</span>
-								) : (
-									item.label
-								)}
-								<ListBox.ItemIndicator />
-							</ListBox.Item>
+							<React.Fragment key={String(item.value)}>
+								<ListBox.Item
+									key={String(item.value)}
+									id={String(item.value)}
+									textValue={textOf(item)}
+									isDisabled={Boolean(item.disabled)}
+								>
+									{item.icon ? (
+										<span className="flex min-w-0 items-center gap-2">
+											{item.icon}
+											{item.label}
+										</span>
+									) : (
+										item.label
+									)}
+									<ListBox.ItemIndicator />
+								</ListBox.Item>
+								{item.separatorAfter && <Separator />}
+							</React.Fragment>
 						))}
 					</ListBox>
 				</Autocomplete.Filter>

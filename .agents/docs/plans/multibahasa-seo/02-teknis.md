@@ -1,0 +1,214 @@
+# Rancangan teknis (untuk agent)
+
+Path dari eksplorasi 2026-12-01. Cek ulang dengan graph + grep sebelum mengandalkannya.
+
+## 1. Kondisi sekarang
+
+| Bagian            | Lokasi                                                                                                                               | Catatan                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Daftar bahasa     | `packages/utils/src/locale.ts` (`localeSchema`, 55 termasuk pseudo `zu-ZA`)                                                          | `localizedUrl()` membuat `?locale=`; `getLocaleAlternates()` membuat hreflang untuk semua bahasa tanpa melihat kelengkapan.                                     |
+| Bahasa di app     | `apps/web/src/libs/locale.ts` `getLocale()`                                                                                          | Urutan: `?locale=` → cookie `locale` → `en-US`. Tidak membaca bahasa browser. `changeLocale()` set cookie + reload.                                             |
+| Katalog           | `apps/web/locales/*.po`, `apps/web/lingui.config.ts`                                                                                 | 5.159 msgid. `id-ID` kosong 136; 52 bahasa lain kosong 2.468 masing-masing; `zu-ZA` pseudo.                                                                     |
+| Prerender         | `apps/web/src/features/homepage/prerender.tsx`, `prerenderPages()` di `apps/web/vite.config.ts`                                      | Halaman `home`, `resume-templates`, `ats-checker` × semua locale → `dist-prerender/<page>/<locale>.html`. Router memory history memakai `page.path`.            |
+| Server HTML + SEO | `apps/server/src/static/web.ts` (`getPageLocale`, `createPageSeoMarkup`, `handleWebApp`)                                             | Bahasa dari `?locale=` lalu cookie; canonical = alamat polos kecuali `?locale=`; `Vary: Cookie`. JSON-LD offers selalu `USD`.                                   |
+| Sitemap/robots    | `apps/server/src/static/seo.ts` (`sitemapPaths`)                                                                                     | Tiga halaman pemasaran + hreflang semua bahasa.                                                                                                                 |
+| Judul/deskripsi   | `apps/web/src/libs/seo.ts` (`getHomepageMeta`, `getAtsCheckerMeta`, `getTemplatesMeta`)                                              | Dipakai prerender dan route.                                                                                                                                    |
+| Harga landing     | `apps/web/src/features/homepage/plans.ts` (`currencyForLocale`)                                                                      | `id` → IDR, lainnya USD.                                                                                                                                        |
+| Negara pengunjung | Header `cf-ipcountry`, dipakai di `packages/api/src/features/billing/router.ts`                                                      | Bisa dipakai lagi; jangan membuat HTML halaman publik bervariasi per negara (cache).                                                                            |
+| Mockup hero       | `apps/web/src/features/homepage/resume.tsx` (`HeroResume`, `HeroPortfolio`)                                                          | Nama "Alex Morgan", "AM", `rezumi.app/alex`, perusahaan "Lumen Labs", "Parcel & Co." tertulis langsung; kota di dalam teks Lingui "Product Designer · Jakarta". |
+| Testimoni         | `apps/web/src/features/homepage/testimonials.tsx` (`getQuotes`), `hero.tsx` (`HeroTestimonial`)                                      | Karangan; lihat K5.                                                                                                                                             |
+| Contoh template   | `tooling/templates/personas/*.ts` (`Persona`, `Text = string \| [en, id]`), output `apps/web/public/templates/{pdf,jpg,thumb}/[id/]` | `templateSample()` di `apps/web/src/dialogs/resume/template/data.ts` hanya mengenal folder `id/`. Satu set bahasa ±6,7 MB (pdf 2,5 + jpg 2 + thumb 2,2).        |
+| Judul bagian PDF  | `packages/pdf/src/section-title-catalog.json` (per locale), `pnpm pdf:translations`                                                  | Ikut diperiksa kelengkapannya di Phase 02.                                                                                                                      |
+| Blog              | `apps/blog/src/i18n/config.ts`                                                                                                       | `en` polos + `/id/`. Pola awalan yang sama dipakai di sini.                                                                                                     |
+
+## 2. Konfigurasi bahasa (Phase 01)
+
+Tambahkan di `packages/utils/src/locale.ts` (runtime-netral, dipakai server dan web):
+
+```ts
+/** URL prefix per locale: language only, region kept where one language has two catalogs. */
+export function localeSlug(locale: Locale): string; // "id-ID" → "id", "pt-BR" → "pt-br", "en-GB" → "en-gb", "en-US" → ""
+export function localeFromSlug(slug: string): Locale | null;
+/** Kelas 1 (K2), urutan tampil di pemilih bahasa. */
+export const primaryLocales: readonly Locale[];
+/** Bahasa yang didaftarkan ke Google: hanya yang teks halaman publiknya lengkap (dijaga tes Phase 02). */
+export const indexedLocales: readonly Locale[];
+```
+
+- Aturan slug: ambil kode bahasa; tambahkan wilayah bila kode bahasa dipakai lebih dari satu locale (`en`, `pt`, `zh`). `sr-SP` → `sr`. `en-US` → kosong (tanpa awalan).
+- `indexedLocales` diisi tangan (mulai: `en-US`, `id-ID`; Phase 02 menambah setelah lengkap). Tes Phase 02 gagal bila ada locale di daftar ini yang teks publiknya belum lengkap.
+- `getLocaleAlternates(path)` diubah: hanya `indexedLocales`, href berawalan slug, nilai `hreflang` = BCP 47 pendek (`id`, `de`, `pt-BR`, `en-GB`, `en` untuk `en-US`), plus `x-default` → alamat polos.
+- `localizedUrl()` dipertahankan untuk kompatibilitas, tetapi membuat alamat berawalan.
+
+## 3. Routing (Phase 01)
+
+### Server (`apps/server/src/static/web.ts`)
+
+- Kenali `/<slug>` dan `/<slug>/<page>` untuk halaman yang di-prerender (`/`, `/resume-templates`, `/ats-checker`). Kirim `dist-prerender/<page>/<locale>.html`.
+- Canonical = alamat berawalan itu sendiri. `og:locale` + `og:locale:alternate` untuk `indexedLocales`.
+- Alamat berawalan **tidak** bergantung cookie → hapus `Vary: Cookie` untuk alamat itu (lebih ramah cache). Alamat polos `/` tetap Inggris untuk tamu tanpa cookie; dengan cookie bahasa lain, server mengirim **302** ke alamat berawalan (bukan isi berbeda di alamat yang sama).
+  - Bot (tanpa cookie) selalu mendapat Inggris di `/`. Ini disengaja.
+- `?locale=xx-XX` → **301** ke alamat berawalan (parameter lain dipertahankan).
+- Locale yang tidak ada di `indexedLocales` tetap dilayani di alamat berawalan, tetapi diberi `<meta name="robots" content="noindex, follow">` dan tidak masuk hreflang/sitemap.
+- Set cookie `locale` saat melayani alamat berawalan (supaya daftar → dashboard ikut bahasa itu).
+
+**Bentrok alamat:** CV publik `/$username/$slug` dan portfolio `/<username>`. Username minimal 3 karakter dan tanpa tanda hubung untuk akun biasa (`packages/utils/src/string.ts`), jadi slug 2 huruf (`id`, `de`) aman; slug berhubung (`pt-br`, `zh-cn`, `en-gb`) **harus dicek** terhadap pola nama tamu (guest) dan daftar username terlarang. Tambahkan semua slug ke daftar username yang tidak boleh dipakai. Sebelum rilis: query produksi (seizin pemilik, lewat `.agents/docs/database-vps.md`) apakah ada username yang sama dengan slug mana pun.
+
+### Web (`apps/web`)
+
+- `getLocale()` (`apps/web/src/libs/locale.ts`): urutan baru = slug di path → `?locale=` (lama) → cookie → **bahasa browser** (`navigator.languages`, cocokkan ke `localeSchema`, K3) → `en-US`.
+- Route pemasaran di `apps/web/src/routes/_home/`: tambahkan segmen bahasa opsional. Cek dulu versi TanStack Router terpasang (`^1.170`) mendukung optional path param `{-$locale}` (baca docs paket terpasang); bila ya, pakai itu, bila tidak, route file terpisah `routes/_home/$locale/…` yang memakai komponen yang sama. Jangan edit `routeTree.gen.ts`.
+- Semua `Link`/`href` di halaman pemasaran (header, footer, CTA, kartu template, FAQ) memakai helper `localizedPath(path, locale)`; tes memastikan halaman `/de` tidak punya tautan internal tanpa `/de` ke halaman pemasaran lain.
+- Pemilih bahasa halaman publik → navigasi ke alamat berawalan; di dashboard tetap `changeLocale()`.
+- Nama bahasa di pemilih: `new Intl.DisplayNames([locale], { type: "language" }).of(locale)` (nama dalam bahasanya sendiri) + nama dalam bahasa aktif sebagai teks kedua.
+- Prerender: `renderPage()` memakai `initialEntries: [localizedPath(page.path, locale)]` supaya tautan yang dirender berawalan.
+
+### Pita tawaran bahasa (K3)
+
+- Sepenuhnya di klien setelah hydrate, **mengambang di bawah layar** (bukan mendorong header → tidak ada layout shift/CLS).
+- Muncul bila: halaman polos (tanpa slug), tidak ada cookie `locale` dan cookie `locale-suggest=dismissed`, dan `navigator.languages` cocok dengan locale di `indexedLocales` selain `en-US`.
+- Teks pita dalam bahasa tujuan: perlu katalog bahasa itu. Agar tidak memuat seluruh `.po` bahasa lain, buat berkas kecil `apps/web/src/features/locale-suggest/messages.ts` berisi 3 teks per `indexedLocale` (dihasilkan skrip Phase 02 dari `.po`).
+- Tidak memakai negara (IP) untuk HTML; boleh tidak sama sekali. `navigator.languages` sudah cukup.
+
+## 4. SEO per halaman (Phase 01 dasar, Phase 03 isi)
+
+- `createPageSeoMarkup()` (server): canonical berawalan, hreflang dari `getLocaleAlternates`, `og:locale`, `og:locale:alternate`, `og:image` per locale bila ada (`/opengraph/<slug>/banner.jpg`, fallback ke yang sekarang).
+- Sitemap (`apps/server/src/static/seo.ts`): `sitemapPaths` × `indexedLocales` sebagai `<url>` terpisah, masing-masing dengan `xhtml:link` alternates lengkap.
+- JSON-LD (`homepageStructuredData`, `atsCheckerStructuredData`): `inLanguage` sesuai locale, `priceCurrency`/`price` dari `currencyForLocale` + `PLANS` (IDR untuk `id`), `url` berawalan. FAQ (`apps/web/src/features/homepage/faq.tsx`): bila belum ada `FAQPage` JSON-LD, tambahkan per locale.
+- Judul/deskripsi (Phase 03): `apps/web/src/libs/seo.ts` tetap memakai `t`, tetapi isi Inggrisnya diberi komentar untuk penerjemah (`/* i18n: SEO title, max 60 chars; use the market's word for CV */`) dan terjemahan kelas 1 ditulis tangan per kata kunci (bukan dari skrip AI biasa). Tes panjang: judul ≤ 60 karakter, deskripsi ≤ 155 karakter untuk setiap `indexedLocale`.
+- Gambar OG per locale (Phase 03): skrip di `tooling/` membuat `apps/web/public/opengraph/<slug>/banner.jpg` (1200×630) dari templat HTML + teks terjemahan, untuk kelas 1.
+
+## 5. Mesin terjemahan (Phase 02)
+
+Paket `tooling/` (`@rezumi/tooling`), folder `tooling/i18n/`:
+
+```text
+tooling/i18n/
+  translate.ts      # isi msgstr kosong
+  check.ts          # laporan kelengkapan + validasi
+  glossary/
+    _shared.json    # tidak diterjemahkan: Rezumi, ATS, Plus, Pro AI, PDF, DOCX, Markdown, LinkedIn, QRIS, ...
+    de-DE.json      # { "resume": "Lebenslauf", "cover letter": "Anschreiben", "tone": "du|Sie", "notes": "..." }
+    ...
+```
+
+- Perintah: `pnpm --filter @rezumi/tooling i18n:translate --locale de-DE [--missing] [--model <id>] [--dry-run]`, `--locale all`, `--tier 1|2`; `pnpm --filter @rezumi/tooling i18n:check`.
+- Baca/tulis `.po` dengan parser yang sama dengan Lingui (`@lingui/format-po` / `pofile`); pertahankan urutan dan komentar. Setelah menulis, jalankan `pnpm lingui:extract` lalu pastikan diff hanya di `msgstr`.
+- Batch 40–80 teks per panggilan dengan konteks: path sumber (`#:`), komentar pengembang (`#.`), teks Inggris, glosarium bahasa itu, contoh 10 terjemahan yang sudah ada di bahasa itu (supaya gaya konsisten dengan terjemahan lama dari upstream).
+- API: OpenAI-compatible, env khusus tooling (bukan env server, tidak masuk `packages/env`): `I18N_TRANSLATE_BASE_URL`, `I18N_TRANSLATE_API_KEY`, `I18N_TRANSLATE_MODEL`, dibaca dari `.env.local` lewat dotenvx. Tambahkan contoh kosong ke `.env.example` dengan komentar.
+- Validasi wajib sebelum menulis (gagal → teks dilewati dan dilaporkan, tidak ditulis):
+  1. Placeholder sama persis: `{0}`, `{name}`, `<0>…</0>`, `#` dalam plural.
+  2. Sintaks ICU plural/select valid dan kategori plural sesuai bahasa (`Intl.PluralRules(locale).resolvedOptions().pluralCategories`).
+  3. Tidak identik dengan Inggris kecuali ada di allowlist glosarium atau hanya berisi merek/angka.
+  4. Panjang ≤ 2,5× teks Inggris (kecuali teks < 10 karakter).
+  5. Skrip tulisan sesuai (mis. `ja-JP` mengandung kana/kanji, `ar-SA` huruf Arab).
+- Tanda asal: simpan daftar msgid yang diterjemahkan AI dan belum direview di `tooling/i18n/ai-translated/<locale>.json` (Lingui bisa membuang komentar penerjemah saat extract; cek dulu, pakai berkas samping bila perlu). Review manusia menghapus entri dari daftar.
+- Tes kelengkapan: `apps/web/src/libs/locale-coverage.test.ts` membaca `.po`:
+  - setiap locale di `indexedLocales`: semua msgid yang dirujuk dari halaman publik (`src/features/homepage`, `src/features/templates`, `src/features/ats-checker`, `src/routes/_home`, `src/libs/seo.ts`, `src/features/auth`, `src/features/onboarding`, pemilih bahasa, pita tawaran) tidak kosong;
+  - setiap `primaryLocales`: 100% semua msgid.
+- Perbarui `CLAUDE.md` (bagian Development workflow, kalimat Lingui) menjadi: setelah `pnpm lingui:extract`, jalankan `i18n:translate --missing --tier 1` (dan tier 2 bila kunci tersedia); tes kelengkapan menjaga kelas 1.
+- Juga periksa: `packages/pdf/src/section-title-catalog.json` (judul bagian CV per locale) dan templat email di `packages/email/src/templates` (bahasa apa yang didukung, dari mana locale-nya). Isi yang kosong untuk kelas 1.
+- App mobile punya katalog sendiri? Cek `apps/mobile`; bila memakai katalog berbeda, catat di rencana mobile, jangan diubah di sini.
+
+## 6. Orang contoh per negara (Phase 04)
+
+Berkas baru `apps/web/src/features/homepage/sample-people.ts`:
+
+```ts
+type SamplePerson = {
+  name: string; // "Lena Hoffmann"
+  initials: string; // "LH"
+  handle: string; // "lena" → rezumi.app/lena
+  city: string; // "München" (nama lokal)
+  companies: [current: string, previous: string];
+};
+export function samplePersonFor(locale: Locale): SamplePerson; // locale → negara → wilayah → default
+```
+
+- Data, bukan terjemahan: nama/kota/perusahaan tidak lewat Lingui (penerjemah tidak boleh mengganti nama). Kalimat yang memuat kota diubah jadi teks Lingui berparameter "Product Designer · {city}".
+- Peta wilayah untuk kelas 2: Eropa Barat, Eropa Timur, Nordik, Timur Tengah, Asia Selatan, Asia Tenggara, Asia Timur, Afrika, Amerika Latin, default (internasional). Bahasa kelas 1 punya orangnya sendiri.
+- Tes: setiap locale mendapat orang; tidak ada nama kosong; inisial cocok dengan nama; `handle` huruf kecil ASCII.
+- Prerender otomatis benar karena `i18n.locale` sudah aktif saat render.
+- Testimoni sesuai K5. Bila disembunyikan: hapus bagian dari `page.tsx` dan `HeroTestimonial` di balik satu konstanta, sisakan kode supaya mudah dinyalakan saat ada testimoni nyata (`testimonials` sebagai data `{ name, role, quote, locale, consent: true }`).
+- Mockup portfolio (`apps/web/src/features/homepage/portfolio.tsx`, `theme-preview.tsx`, `apps/web/public/portfolio-themes/sample`): cek isinya; bila ada nama orang tertulis, ikutkan ke data yang sama atau catat di backlog bila isinya HTML statis besar.
+
+## 7. Contoh template per bahasa (Phase 05)
+
+- `tooling/templates/personas/persona.ts`: tipe `Text = string | [en, id]` diganti per bahasa, dan **orangnya berbeda per bahasa** (bukan terjemahan orang yang sama). Struktur usulan:
+
+  ```text
+  tooling/templates/personas/
+    persona.ts            # tipe: teks satu bahasa
+    id/<template>.ts      # orang Indonesia (isi bahasa Indonesia dari persona sekarang)
+    en/<template>.ts      # orang internasional (baru)
+    de/<template>.ts      # orang Jerman (baru)
+    ...
+    index.ts              # personasFor(lang)
+  ```
+
+  Pertahankan bidang/karier tiap template (Aksara tetap editor majalah) supaya galeri tetap beragam; ganti nama, kota, perusahaan, sekolah, telepon (format negara), tanggal, angka, mata uang di prestasi.
+
+- Generator: `pnpm --filter @rezumi/tooling templates:previews <name>` (lihat `apps/web/DESIGN.md` → Template previews) diperluas dengan `--lang <slug>`; output `apps/web/public/templates/{pdf,jpg,thumb}/<slug>/`. Inggris tetap di folder akar (alamat lama tidak berubah).
+- `templateSample(id, locale)`: pilih folder dari daftar `templateSampleLanguages` (ekspor dari data yang sama), fallback akar (Inggris).
+- Font: bahasa dengan aksara non-Latin (bila kelas 1 nanti menambah `ja`, `ar`) harus dirender dengan fallback font yang benar (`getLocaleScript`).
+- Foto: persona baru boleh tanpa foto, atau foto Unsplash dengan sumber dicatat di `.agents/docs/template-showcase-sources.json` (aturan sekarang).
+- Ukuran: ±6,7 MB per bahasa; 8 bahasa kelas 1 ≈ +40 MB di `apps/web/public`. Cek batas Cloudflare Static Assets (jumlah berkas dan 25 MB per berkas) di `wrangler.jsonc` / docs Wrangler.
+- `docs/images/templates` tetap Inggris.
+
+## 8. Uji dan rilis (Phase 06)
+
+- Tes unit: slug ↔ locale, alternates, sitemap, redirect `?locale=` 301, redirect `/` + cookie 302, `noindex` untuk locale belum lengkap, kelengkapan katalog, orang contoh.
+- `pnpm build` lalu periksa `dist-prerender/home/de-DE.html`: `lang="de-DE"`, judul Jerman, tautan internal berawalan `/de`.
+- `pnpm check:cloudflare`; `tooling/cloudflare/smoke.mjs` bila menyentuh routing Worker.
+- Playwright (`tests/e2e/specs`): buka `/de`, pindah bahasa lewat pemilih, daftar → dashboard dalam bahasa itu; pita tawaran muncul dengan `Accept-Language: id` dan hilang setelah ×.
+- Setelah deploy: setup Google dan alat lain di Phase 07 (§9).
+
+## 9. Google Analytics dan alat Google (Phase 01 kode, Phase 07 setup)
+
+Setup yang sudah ada: memori/catatan PR alfariesh/rezumi#105 (GA4 `G-MWSWTR7JB1` lewat env `GOOGLE_ANALYTICS_ID` di `wrangler.jsonc`, tag disisipkan `analyticsTag()` di `apps/server/src/static/web.ts`; blog memasang ID sendiri di `apps/blog/src/lib/site.ts` + `apps/blog/src/layouts/BaseLayout.astro`; Search Console properti domain; Bing; OpenSEO).
+
+### Masalah yang muncul karena alamat baru
+
+`analyticsLocation()` di `apps/web/src/libs/analytics.ts` mengirim **pola route** (bukan path asli) supaya id CV/username tidak bocor. Dengan segmen bahasa opsional, pola menjadi `/{-$locale}/resume-templates` → bahasa hilang dari laporan, dan semua bahasa tercampur.
+
+### Perubahan kode (Phase 01)
+
+- `analyticsLocation()`: ganti parameter bahasa di pola dengan **slug sebenarnya** (`/de/resume-templates`; Inggris tanpa awalan). Slug bahasa bukan data pribadi; parameter lain tetap disembunyikan. Tes di `analytics.test.ts`.
+- Parameter event `site_language` (locale aktif, mis. `de-DE`) di semua event: set sekali lewat `gtag("set", { site_language })` setelah locale diketahui dan setiap kali berubah, sehingga `page_view`, `sign_up`, `begin_checkout`, `purchase` membawanya. Untuk halaman prerender, server boleh menambahkannya di `config` tag (`analyticsTag(id, locale)`).
+- Blog: `site_language` = `en`/`id` dengan cara yang sama di `BaseLayout.astro`.
+- Persetujuan (consent) tetap seperti sekarang: tanpa iklan, analitik tanpa cookie di EEA/UK/CH (K11).
+- Tidak ada GA di portfolio/domain kustom (aturan lama).
+
+### Setup di luar kode (Phase 07, dikerjakan pemilik dengan panduan)
+
+- GA4: custom dimension event-scoped "Site language" (`site_language`); laporan Explore "Per bahasa"; `sign_up` key event.
+- Search Console: kirim ulang sitemap; Request indexing halaman utama tiap bahasa kelas 1; properti awalan URL per bahasa kelas 1 (opsional, K12). Laporan International Targeting sudah dihapus Google, jadi hreflang dicek lewat crawl OpenSEO.
+- Bing: kirim ulang sitemap; Crawler Hints/IndexNow di Cloudflare.
+- OpenSEO: token Google kedaluwarsa 7 hari (OAuth mode Testing) → pastikan login ulang sebelum audit/laporan.
+
+## 10. Hasil Phase 01 (2026-12-02)
+
+Yang dipakai dan bedanya dari rancangan §2–§4, §9:
+
+- **Routing web: `rewrite` router, bukan `{-$locale}`.** TanStack Router terpasang (react-router 1.170, router-core 1.171) mendukung optional path param dan `rewrite` (input/output). Dipilih `rewrite` (`localeRewrite()` di `apps/web/src/libs/locale.ts`, dipasang di `router.tsx` dan di router prerender): input membuang awalan bahasa sebelum route dicocokkan, output menambah awalan bahasa halaman ke setiap tautan/navigasi ke `/`, `/resume-templates`, `/ats-checker`. Hasilnya tidak ada route yang dipindah, `routeTree.gen.ts` tetap, dan semua `<Link to="/resume-templates">` (header, footer, CTA, FAQ, galeri) otomatis berawalan tanpa diubah satu per satu. `localizedPath()` tetap ada untuk `href` mentah (daftar bahasa di footer).
+- **Helper di `packages/utils/src/locale.ts`:** `localeSlug`, `localeFromSlug`, `localeSlugs`, `hreflangFor`, `primaryLocales`, `indexedLocales` (`en-US`, `id-ID`), `isIndexedLocale`, `localizedPagePaths`, `isLocalizedPagePath`, `localizedPath`, `splitLocalePath`, `matchLocale` (bahasa browser → locale; bahasa sama → locale kelas 1 dulu), `localizedUrl` (sekarang berawalan, membuang `?locale=`), `getLocaleAlternates` (hanya `indexedLocales`).
+- **Slug terlarang jadi username:** `localeSlugs` masuk `RESERVED_SEGMENTS` (`packages/utils/src/app-paths.ts`, diimpor lewat `@rezumi/utils/locale` karena `vite.config.ts` memuat berkas ini lewat Node tanpa bundler). Otomatis ikut `RESERVED_PROFILE_SEGMENTS`, `isAppPathUsername` (daftar/ganti username ditolak), `isPublicResumePath`/`isProfilePath`, dan proxy dev. Username akun biasa minimal 3 huruf; nama tamu `guest-<12>` tidak bisa sama dengan slug mana pun.
+- **Server (`apps/server/src/static/web.ts`):** `marketingRedirect()` → 301 untuk `?locale=` (semua halaman pemasaran, polos atau berawalan; parameter lain tetap) dan `/id/` → `/id`; 302 + `Vary: Cookie` + `no-store` dari alamat polos (ketiga halaman, bukan hanya `/`) bila cookie berisi bahasa lain. Alamat berawalan: tanpa `Vary`, canonical = alamat itu sendiri, hreflang + `og:locale:alternate` hanya untuk `indexedLocales`. Bahasa di luar `indexedLocales`: meta `noindex, follow` **dan** header `X-Robots-Tag` (skrip app menghapus meta robots saat start, `apps/web/src/main.tsx`). `/de/dashboard`, `/en`, `/zu` → 404. JSON-LD: `inLanguage`, `url` berawalan, harga dari `PLANS` + `currencyForLocale` (dipindah ke `@rezumi/schema/billing`; IDR: Plus `29000`, Pro AI `59000`, "30-day pass paid by QRIS, final price").
+- **Cookie diset di klien, bukan server.** `getLocale()` menyimpan cookie `locale` (1 tahun, `SameSite=Lax`) saat halaman berawalan dimuat. `Set-Cookie` dari server membuat Cloudflare tidak menyimpan halaman di cache, padahal alamat berawalan sengaja dibuat bebas cookie.
+- **`getLocale()`**: slug → `?locale=` → cookie → bahasa browser (kecuali di halaman pemasaran polos, yang tetap Inggris seperti yang dikirim server) → `en-US`. `changeLocale()` di halaman pemasaran pindah ke alamat berawalan; di tempat lain tetap reload.
+- **Pemilih bahasa** (`features/locale/locale-options.tsx`, dipakai header publik dan pengaturan): kelas 1 dulu, garis, lalu lainnya urut nama asli; nama asli (`Intl.DisplayNames`, dengan pengganti "English", "English (UK)", "Bahasa Indonesia", "Bahasa Melayu") + nama dalam bahasa aktif. `Combobox` mendapat `separatorAfter` dan `popoverClassName`.
+- **Pita tawaran** (`features/locale-suggest/`): dipasang di layout `_home`; dihitung saat render di klien (`useIsClient`), jadi tidak ada beda hydrate. Bahasa dipilih dengan `matchLocale(navigator.languages)` atas semua bahasa, lalu ditawarkan hanya bila locale itu ada di `indexedLocales` (pengguna yang lebih suka Inggris tidak ditawari). Teks di `messages.ts`, ditulis tangan untuk `id-ID`; Phase 02 membuat skripnya.
+- **GA:** `analyticsLocation(origin, routeId, search, pathname)` memakai awalan bahasa dari alamat asli; `gtag("set", { site_language })` sekali per muat halaman; tag server menaruh `site_language` di `config` untuk halaman prerender. Blog: `site_language` = `en`/`id` di `BaseLayout.astro`.
+- **`id-ID` di `indexedLocales`:** ternyata 10 teks publik masih kosong (galeri template, login/daftar/lupa sandi, ATS checker, footer). Diisi tangan di Phase 01. `apps/web/src/libs/locale-coverage.test.ts` sekarang memeriksa setiap locale di `indexedLocales` (Phase 02 menambah aturan 100% untuk kelas 1).
+- **Belum diubah:** tautan blog ke app masih `?locale=id-ID` (`apps/blog/src/lib/app-links.ts`, ada perubahan pemilik yang belum di-commit di berkas itu); server mengalihkannya 301 ke `/id`, ganti saat berkas itu bebas. `og:image` per locale (§4) menunggu Phase 03.
+
+### Cek username sebelum rilis (Phase 06, seizin pemilik)
+
+Jalankan lewat tunnel di `.agents/docs/database-vps.md`, hanya baca:
+
+```sql
+SELECT id, username, created_at FROM "user"
+WHERE lower(username) = ANY (ARRAY['af','am','ar','az','bg','bn','ca','cs','da','de','el','en-gb','es','fa','fi','fr','he','hi','hu','id','it','ja','km','kn','ko','lt','lv','ml','mr','ms','ne','nl','no','or','pl','pt-br','pt-pt','ro','ru','sk','sl','sq','sr','sv','ta','te','th','tr','uk','uz','vi','zh-cn','zh-tw']);
+```
+
+Hasil kosong = aman. Bila ada, CV/portfolio akun itu di `/<slug>` tertutup oleh halaman bahasa: hubungi pemiliknya untuk ganti username sebelum rilis.

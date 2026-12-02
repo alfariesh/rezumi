@@ -6,9 +6,21 @@ import { fileURLToPath } from "node:url";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { env } from "@rezumi/env/server";
 import { jsonLdScript, socialMetaTags } from "@rezumi/pdf/web-page-document";
+import { currencyForLocale, PLANS, toMajorUnits } from "@rezumi/schema/billing";
 import { templateLineup } from "@rezumi/schema/templates";
 import { isAppSectionPath, RESERVED_PROFILE_SEGMENTS, RESERVED_SEGMENTS } from "@rezumi/utils/app-paths";
-import { defaultLocale, getLocaleAlternates, isLocale, localizedUrl } from "@rezumi/utils/locale";
+import {
+	defaultLocale,
+	getLocaleAlternates,
+	hreflangFor,
+	indexedLocales,
+	isIndexedLocale,
+	isLocale,
+	isLocalizedPagePath,
+	localizedPath,
+	localizedUrl,
+	splitLocalePath,
+} from "@rezumi/utils/locale";
 import { escapeHtml } from "@rezumi/utils/string";
 import { CONTEXT7_ASK_DESCRIPTION, CONTEXT7_ASK_URL } from "./seo";
 
@@ -178,7 +190,7 @@ const CONSENT_REGIONS = [
  * (apps/web/src/libs/analytics.ts), so resume names and ids in titles and paths never reach Google. Turn off "page
  * changes based on browser history events" in the stream's enhanced measurement to match.
  */
-function analyticsTag(id: string) {
+function analyticsTag(id: string, locale?: Locale) {
 	const consent = JSON.stringify({
 		ad_storage: "denied",
 		ad_user_data: "denied",
@@ -186,24 +198,37 @@ function analyticsTag(id: string) {
 		analytics_storage: "granted",
 	});
 	const regional = JSON.stringify({ analytics_storage: "denied", region: CONSENT_REGIONS });
-	const config = JSON.stringify({ send_page_view: false, allow_google_signals: false });
+	// The page's language rides on every event (`site_language`, a custom dimension in GA); the app sets it again once it
+	// knows the language (apps/web/src/libs/analytics.ts).
+	const config = JSON.stringify({
+		send_page_view: false,
+		allow_google_signals: false,
+		...(locale ? { site_language: locale } : {}),
+	});
 	return `<script async src="${GTAG_SCRIPT_URL}?id=${id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",${consent});gtag("consent","default",${regional});gtag("js",new Date());gtag("config","${id}",${config});</script>`;
 }
 
 /** Adds the analytics tag to a page's <head> when the deployment has a measurement ID. */
-function withAnalytics(html: string, analytics: boolean) {
+function withAnalytics(html: string, analytics: boolean, locale?: Locale) {
 	const id = env.GOOGLE_ANALYTICS_ID;
 	if (!analytics || !id) return html;
-	return html.replace("<head>", () => `<head>${analyticsTag(id)}`);
+	return html.replace("<head>", () => `<head>${analyticsTag(id, locale)}`);
 }
 
 /**
  * An HTML page whose policy allows exactly the inline scripts of its template. Hashes come from the template before
  * any resume-derived markup goes in, so text that slipped past escaping could never allow itself.
  */
-function htmlResponse(html: string, headers: Record<string, string>, template = html, status = 200, analytics = false) {
-	const page = withAnalytics(html, analytics);
-	const tagged = withAnalytics(template, analytics);
+function htmlResponse(
+	html: string,
+	headers: Record<string, string>,
+	template = html,
+	status = 200,
+	analytics = false,
+	locale?: Locale,
+) {
+	const page = withAnalytics(html, analytics, locale);
+	const tagged = withAnalytics(template, analytics, locale);
 	const verification = new URL(CONTEXT7_ASK_URL).searchParams.get("siteKey") ?? "";
 	const note = `<blockquote data-context7-ask="true" aria-hidden="true" class="sr-only"><h2>Search</h2><p>Page index: https://rezumi.app/llms.txt.</p><p>${escapeHtml(CONTEXT7_ASK_DESCRIPTION)}</p></blockquote>`;
 	const body = page
@@ -247,8 +272,41 @@ function organization(origin: string): StructuredData {
 	};
 }
 
-function homepageStructuredData(origin: string): StructuredData {
-	const rootUrl = `${origin}/`;
+/** A page's address in a locale, for structured data. */
+const pageUrlIn = (origin: string, path: string, locale: Locale) => `${origin}${localizedPath(path, locale)}`;
+
+/**
+ * The hosted plans as the page in `locale` sells them (features/homepage/plans.ts and @rezumi/schema/billing): monthly
+ * card subscriptions in US dollars, before tax, or on the Indonesian pages 30-day QRIS passes in Rupiah, final price.
+ */
+function planOffers(locale: Locale): StructuredData[] {
+	const currency = currencyForLocale(locale);
+	const qris = currency === "idr";
+	const price = (plan: "plus" | "pro-ai") => String(toMajorUnits(PLANS[plan].prices.month[currency], currency));
+	const priceCurrency = currency.toUpperCase();
+	return [
+		{ "@type": "Offer", name: "Free", price: "0", priceCurrency },
+		{
+			"@type": "Offer",
+			name: "Plus",
+			price: price("plus"),
+			priceCurrency,
+			description: qris
+				? "30-day pass paid by QRIS, final price"
+				: "Monthly subscription, before tax; the first 7 days are free",
+		},
+		{
+			"@type": "Offer",
+			name: "Pro AI",
+			price: price("pro-ai"),
+			priceCurrency,
+			description: qris ? "30-day pass paid by QRIS, final price" : "Monthly subscription, before tax",
+		},
+	];
+}
+
+function homepageStructuredData(origin: string, locale: Locale): StructuredData {
+	const rootUrl = pageUrlIn(origin, "/", locale);
 	return {
 		"@context": "https://schema.org",
 		"@graph": [
@@ -257,7 +315,8 @@ function homepageStructuredData(origin: string): StructuredData {
 				"@type": "WebSite",
 				"@id": `${origin}/#website`,
 				name: "Rezumi",
-				url: rootUrl,
+				url: `${origin}/`,
+				inLanguage: indexedLocales.map(hreflangFor),
 				publisher: { "@id": `${origin}/#organization` },
 			},
 			{
@@ -268,24 +327,8 @@ function homepageStructuredData(origin: string): StructuredData {
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Web",
 				isAccessibleForFree: true,
-				// The hosted plans, monthly in US dollars (features/homepage/plans.ts and @rezumi/schema/billing).
-				offers: [
-					{ "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-					{
-						"@type": "Offer",
-						name: "Plus",
-						price: "4.99",
-						priceCurrency: "USD",
-						description: "Monthly subscription, before tax; the first 7 days are free",
-					},
-					{
-						"@type": "Offer",
-						name: "Pro AI",
-						price: "9.99",
-						priceCurrency: "USD",
-						description: "Monthly subscription, before tax",
-					},
-				],
+				inLanguage: hreflangFor(locale),
+				offers: planOffers(locale),
 				publisher: { "@id": `${origin}/#organization` },
 				featureList: [
 					"Resume editor with a live page preview",
@@ -302,7 +345,7 @@ function homepageStructuredData(origin: string): StructuredData {
 	};
 }
 
-function atsCheckerStructuredData(origin: string): StructuredData {
+function atsCheckerStructuredData(origin: string, locale: Locale): StructuredData {
 	return {
 		"@context": "https://schema.org",
 		"@graph": [
@@ -310,12 +353,13 @@ function atsCheckerStructuredData(origin: string): StructuredData {
 			{
 				"@type": "WebApplication",
 				name: "ATS Checker",
-				url: `${origin}/ats-checker`,
+				url: pageUrlIn(origin, "/ats-checker", locale),
 				description: ATS_CHECKER_DESCRIPTION,
+				inLanguage: hreflangFor(locale),
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Web",
 				isAccessibleForFree: true,
-				offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+				offers: { "@type": "Offer", price: "0", priceCurrency: currencyForLocale(locale).toUpperCase() },
 				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "Rezumi", url: `${origin}/` },
 				provider: { "@id": `${origin}/#organization` },
 			},
@@ -324,11 +368,9 @@ function atsCheckerStructuredData(origin: string): StructuredData {
 }
 
 type PageSeoOptions = {
-	/** The page's plain address: the canonical for the default locale, and the base of its hreflang alternates. */
-	canonicalUrl: string;
+	/** The page's plain address: the default locale's, and the base of every language's address. */
+	pageUrl: string;
 	locale: Locale;
-	/** A `?locale=` request is canonical for its own language. */
-	requested: boolean;
 	/** Already HTML-escaped, as the page's own <title> and description are. */
 	title: string;
 	description: string;
@@ -336,18 +378,33 @@ type PageSeoOptions = {
 	structuredData: StructuredData;
 };
 
-function createPageSeoMarkup(options: PageSeoOptions) {
-	const pageUrl = options.requested ? localizedUrl(options.canonicalUrl, options.locale) : options.canonicalUrl;
-	const alternates = getLocaleAlternates(options.canonicalUrl)
-		.map(({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}">`)
-		.join("");
+const ogLocale = (locale: Locale) => locale.replace("-", "_");
 
-	const url = escapeHtml(pageUrl);
+/**
+ * A page's canonical address (its own language's), hreflang alternates and social cards. A language not yet listed to
+ * search engines (`indexedLocales`) is still served, but marked noindex and left out of the alternates.
+ */
+function createPageSeoMarkup(options: PageSeoOptions) {
+	const url = escapeHtml(localizedUrl(options.pageUrl, options.locale));
+	const indexed = isIndexedLocale(options.locale);
+	const alternates = indexed
+		? getLocaleAlternates(options.pageUrl)
+				.map(({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}">`)
+				.join("")
+		: "";
+	const otherLocales = indexed
+		? indexedLocales
+				.filter((locale) => locale !== options.locale)
+				.map((locale) => `<meta property="og:locale:alternate" content="${ogLocale(locale)}">`)
+				.join("")
+		: "";
 
 	return `
+		${indexed ? "" : '<meta name="robots" content="noindex, follow">'}
 		<link rel="canonical" href="${url}">
 		${alternates}
-		<meta property="og:locale" content="${options.locale.replace("-", "_")}">
+		<meta property="og:locale" content="${ogLocale(options.locale)}">
+		${otherLocales}
 		${socialMetaTags({ type: "website", title: options.title, description: options.description, url, image: options.imageUrl })}
 		${jsonLdScript(options.structuredData)}
 	`;
@@ -387,7 +444,12 @@ export const serveWebDistStatic = env.CLOUDFLARE
 		});
 
 function getFallbackResponseHeaders(pathname: string) {
-	if (pathname === "/" || indexableAppPaths.has(pathname) || isDocsPath(pathname)) {
+	if (
+		pathname === "/" ||
+		indexableAppPaths.has(pathname) ||
+		isDocsPath(pathname) ||
+		splitLocalePath(pathname).locale !== null
+	) {
 		return { "Content-Type": "text/html; charset=UTF-8", ...BASE_SECURITY_HEADERS };
 	}
 	if (isAppSectionPath(pathname) || noindexPublicPaths.has(pathname.replace(/(.)\/+$/, "$1"))) {
@@ -401,16 +463,56 @@ function getFallbackResponseHeaders(pathname: string) {
 	return null;
 }
 
-/**
- * A prerendered page's language: a `?locale=` address first (its hreflang alternates), then the visitor's saved
- * choice, in the order the app reads them (apps/web/src/libs/locale.ts).
- */
-function getPageLocale(request: Request) {
-	const requested = new URL(request.url).searchParams.get("locale");
-	if (isLocale(requested)) return { locale: requested, requested: true };
+const LOCALE_COOKIE = /(?:^|;\s*)locale=([^;]*)/;
 
-	const saved = request.headers.get("cookie")?.match(/(?:^|;\s*)locale=([^;]*)/)?.[1] ?? "";
-	return { locale: isLocale(saved) ? saved : defaultLocale, requested: false };
+/** The visitor's saved language (the `locale` cookie the app and the language pickers set), when it's a real one. */
+function savedLocale(request: Request): Locale | null {
+	const saved = request.headers.get("cookie")?.match(LOCALE_COOKIE)?.[1] ?? "";
+	return isLocale(saved) ? saved : null;
+}
+
+/** A redirect that keeps the request's query, as `Location` relative to the site. */
+function redirect(url: URL, status: 301 | 302, headers: Record<string, string> = {}) {
+	return new Response(null, {
+		status,
+		// The saved-language redirect depends on the cookie, so no cache may keep it; a moved address may be kept.
+		headers: {
+			Location: `${url.pathname}${url.search}`,
+			...(status === 302 ? { "Cache-Control": "no-store" } : {}),
+			...headers,
+		},
+	});
+}
+
+/**
+ * Where a marketing page's address should go instead, if anywhere. Each language has its own address (`/de`,
+ * `/de/resume-templates`), so:
+ * - the old `?locale=xx-XX` addresses move there for good (301), keeping any other parameter;
+ * - a plain address opened with another language saved moves to that language's address (302): the plain address
+ *   itself stays English for everyone without the cookie, crawlers included;
+ * - `/de/` drops its trailing slash.
+ */
+function marketingRedirect(request: Request): Response | null {
+	const url = new URL(request.url);
+	const { locale: pathLocale, path } = splitLocalePath(url.pathname);
+	if (!isLocalizedPagePath(path)) return null;
+
+	const requested = url.searchParams.get("locale");
+	if (requested !== null && (isLocale(requested) || pathLocale)) {
+		const target = new URL(localizedUrl(url.href, isLocale(requested) ? requested : (pathLocale ?? defaultLocale)));
+		return redirect(target, 301);
+	}
+
+	if (pathLocale) {
+		const canonical = localizedPath(path, pathLocale);
+		return url.pathname === canonical ? null : redirect(new URL(canonical + url.search, url), 301);
+	}
+
+	const saved = savedLocale(request);
+	if (saved && saved !== defaultLocale) {
+		return redirect(new URL(localizedPath(path, saved) + url.search, url), 302, { Vary: "Cookie" });
+	}
+	return null;
 }
 
 /** Swaps the page's <title> and description. Function replacers keep `$&`, `$'` etc. in user text literal. */
@@ -426,7 +528,7 @@ const prerenderedPages: Record<
 		name: string;
 		meta: { title: string; description: string };
 		image: string;
-		structuredData: (origin: string) => StructuredData;
+		structuredData: (origin: string, locale: Locale) => StructuredData;
 	}
 > = {
 	"/": {
@@ -445,19 +547,20 @@ const prerenderedPages: Record<
 		name: "resume-templates",
 		meta: { title: TEMPLATES_TITLE, description: TEMPLATES_DESCRIPTION },
 		image: "/opengraph/banner.jpg",
-		structuredData: (origin) => ({
+		structuredData: (origin, locale) => ({
 			"@context": "https://schema.org",
 			"@type": "CollectionPage",
 			name: "Resume templates",
-			url: `${origin}/resume-templates`,
+			url: pageUrlIn(origin, "/resume-templates", locale),
 			description: TEMPLATES_DESCRIPTION,
+			inLanguage: hreflangFor(locale),
 			mainEntity: {
 				"@type": "ItemList",
 				itemListElement: templateLineup.map((template, index) => ({
 					"@type": "ListItem",
 					position: index + 1,
 					name: template.charAt(0).toUpperCase() + template.slice(1),
-					url: `${origin}/resume-templates#${template}`,
+					url: `${pageUrlIn(origin, "/resume-templates", locale)}#${template}`,
 				})),
 			},
 		}),
@@ -574,6 +677,9 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 			headers: { "Content-Type": "text/plain; charset=UTF-8", "X-Robots-Tag": "noindex, nofollow" },
 		});
 
+	const moved = marketingRedirect(request);
+	if (moved) return moved;
+
 	// Hono drops HEAD bodies itself; returning early skips reading the shell and a public resume's DB lookup.
 	if (request.method === "HEAD") return new Response(null, { status: 200, headers });
 
@@ -581,30 +687,38 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 
 	if (isDocsPath(pathname)) return handleDocsPage(pathname, html, headers, readFile, analytics);
 
-	const prerendered = prerenderedPages[pathname];
+	const { locale: pathLocale, path: pagePath } = splitLocalePath(pathname);
+	const prerendered = prerenderedPages[pagePath];
 	if (prerendered) {
-		const { locale, requested } = getPageLocale(request);
+		const locale = pathLocale ?? defaultLocale;
 		const origin = new URL(env.APP_URL).origin;
 		// Without a prerendered page (a build that skipped it), the app shell titled for the page renders it in the browser.
 		const page = await readFile(`${prerenderRoot}/${prerendered.name}/${locale}.html`).catch(() =>
 			withMeta(html, prerendered.meta),
 		);
 		const markup = createPageSeoMarkup({
-			canonicalUrl: new URL(pathname, env.APP_URL).toString(),
+			pageUrl: new URL(pagePath, env.APP_URL).toString(),
 			locale,
-			requested,
 			...readPageMeta(page, prerendered.meta),
 			imageUrl: `${origin}${prerendered.image}`,
-			structuredData: prerendered.structuredData(origin),
+			structuredData: prerendered.structuredData(origin, locale),
 		});
 
-		// The saved locale changes what this address shows, so caches have to key on the cookie.
+		// A language's own address always shows that language. The plain address answers a saved language with a redirect
+		// (above), so caches key it on the cookie. The app's script removes the robots meta tag, so a language not yet
+		// listed to search engines says noindex in a header too.
+		const pageHeaders: Record<string, string> = pathLocale
+			? isIndexedLocale(locale)
+				? headers
+				: { ...headers, "X-Robots-Tag": "noindex, follow" }
+			: { ...headers, Vary: "Cookie" };
 		return htmlResponse(
 			page.replace("</head>", () => `${markup}</head>`),
-			{ ...headers, Vary: "Cookie" },
+			pageHeaders,
 			page,
 			200,
 			analytics,
+			locale,
 		);
 	}
 

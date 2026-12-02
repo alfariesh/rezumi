@@ -12,12 +12,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { I18nProvider as AriaI18nProvider } from "react-aria-components";
 import { renderToString } from "react-dom/server";
-import { isRTL, localeSchema } from "@rezumi/utils/locale";
+import { isRTL, localeSchema, localizedPath } from "@rezumi/utils/locale";
 import { Homepage } from "./page";
 import { AtsCheckerPage } from "@/features/ats-checker/page";
 import { TemplateGallery } from "@/features/templates/gallery";
 import { ThemeProvider } from "@/features/theme/provider";
-import { getLocaleMessages } from "@/libs/locale";
+import { getLocaleMessages, localeRewrite } from "@/libs/locale";
 import { getAtsCheckerMeta, getHomepageMeta, getTemplatesMeta } from "@/libs/seo";
 import { Header } from "@/routes/_home/-sections/header";
 
@@ -66,10 +66,12 @@ export async function renderPage(name: PrerenderedPage, locale: Locale, options:
 	const { messages } = await getLocaleMessages(locale);
 	i18n.loadAndActivate({ locale, messages });
 
-	// Links only need a router to build their hrefs; nothing is loaded or navigated.
+	// Links only need a router to build their hrefs; nothing is loaded or navigated. The page sits at its language's
+	// address and the app's rewrite gives links to the other marketing pages the same prefix (`/de/resume-templates`).
 	const router = createRouter({
 		routeTree: createRootRoute(),
-		history: createMemoryHistory({ initialEntries: [page.path] }),
+		history: createMemoryHistory({ initialEntries: [localizedPath(page.path, locale)] }),
+		rewrite: localeRewrite(locale),
 	});
 	const dir = isRTL(locale) ? "rtl" : "ltr";
 

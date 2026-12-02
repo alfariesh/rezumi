@@ -17,6 +17,18 @@ describe("analyticsLocation", () => {
 		expect(analyticsLocation(origin, "/_home/ats-checker", "")).toBe("https://rezumi.app/ats-checker");
 	});
 
+	it("keeps a marketing page's real language prefix, and only that", () => {
+		expect(analyticsLocation(origin, "/_home/", "", "/id")).toBe("https://rezumi.app/id");
+		expect(analyticsLocation(origin, "/_home/resume-templates", "", "/de/resume-templates")).toBe(
+			"https://rezumi.app/de/resume-templates",
+		);
+		expect(analyticsLocation(origin, "/_home/ats-checker", "", "/ats-checker")).toBe("https://rezumi.app/ats-checker");
+		// A username that looks like nothing else still never reaches Google.
+		expect(analyticsLocation(origin, "/builder/$resumeId/", "", "/builder/abc")).toBe(
+			"https://rezumi.app/builder/$resumeId",
+		);
+	});
+
 	it("keeps only campaign parameters from the query", () => {
 		expect(analyticsLocation(origin, "/_home/", "?utm_source=blog&email=a%40b.c&gclid=x")).toBe(
 			"https://rezumi.app/?utm_source=blog&gclid=x",

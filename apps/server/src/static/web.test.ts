@@ -36,7 +36,7 @@ describe("web app fallback classification", () => {
 		vi.mocked(fs.readFile).mockResolvedValue("<html>app</html>");
 	});
 
-	it.each(["/", "/?locale=de-DE", "/ats-checker", "/resume-templates", "/dashboard", "/index.html"])(
+	it.each(["/", "/id", "/de/resume-templates", "/ats-checker", "/resume-templates", "/dashboard", "/index.html"])(
 		"advertises Context7 Ask in server-rendered %s and its HEAD response",
 		async (path) => {
 			vi.mocked(fs.readFile).mockResolvedValue('<html><head></head><body><div id="app"></div></body></html>');
@@ -88,27 +88,118 @@ describe("web app fallback classification", () => {
 		expect(await dashboardResponse.text()).not.toContain('rel="canonical"');
 	});
 
-	it("serves the homepage prerendered in the requested or saved locale, with hreflang alternates", async () => {
-		vi.mocked(fs.readFile).mockImplementation((path) => {
-			const locale = String(path).match(/dist-prerender\/home\/(.+)\.html$/)?.[1];
-			return Promise.resolve(`<html><head></head><body><div id="app">${locale ?? "shell"}</div></body></html>`);
+	describe("addresses per language", () => {
+		beforeEach(() => {
+			vi.mocked(fs.readFile).mockImplementation((path) => {
+				const locale = String(path).match(/dist-prerender\/home\/(.+)\.html$/)?.[1];
+				return Promise.resolve(`<html><head></head><body><div id="app">${locale ?? "shell"}</div></body></html>`);
+			});
 		});
 
-		const german = await handleWebApp(new Request("https://example.com/?locale=de-DE"));
-		const html = await german.text();
-		expect(html).toContain('<div id="app">de-DE</div>');
-		expect(html).toContain('<link rel="canonical" href="https://rezumi.app/?locale=de-DE">');
-		expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://rezumi.app/">');
-		expect(german.headers.get("Vary")).toBe("Cookie");
+		const structuredData = (html: string) =>
+			JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
 
-		const saved = new Request("https://example.com/", { headers: { cookie: "theme=dark; locale=ar-SA" } });
-		const savedHtml = await (await handleWebApp(saved)).text();
-		expect(savedHtml).toContain('<div id="app">ar-SA</div>');
-		expect(savedHtml).toContain('<link rel="canonical" href="https://rezumi.app/">');
+		it("serves a language's own address without any cookie, canonical to itself, with alternates", async () => {
+			const response = await handleWebApp(new Request("https://example.com/id"));
+			const html = await response.text();
 
-		// Only known locales name a file, so the parameter can't point anywhere else.
-		const unknown = await handleWebApp(new Request("https://example.com/?locale=../../index"));
-		expect(await unknown.text()).toContain('<div id="app">en-US</div>');
+			expect(response.status).toBe(200);
+			expect(html).toContain('<div id="app">id-ID</div>');
+			expect(html).toContain('<link rel="canonical" href="https://rezumi.app/id">');
+			expect(html).toContain('<link rel="alternate" hreflang="en" href="https://rezumi.app/">');
+			expect(html).toContain('<link rel="alternate" hreflang="id" href="https://rezumi.app/id">');
+			expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://rezumi.app/">');
+			expect(html).toContain('<meta property="og:locale" content="id_ID">');
+			expect(html).toContain('<meta property="og:locale:alternate" content="en_US">');
+			expect(html).toContain('<meta property="og:url" content="https://rezumi.app/id">');
+			expect(html).not.toContain('name="robots"');
+			// The address alone decides the language, so caches need not key on the cookie.
+			expect(response.headers.get("Vary")).toBeNull();
+			expect(response.headers.get("X-Robots-Tag")).toBeNull();
+			expect(response.headers.get("Set-Cookie")).toBeNull();
+		});
+
+		it("prices the Indonesian page's structured data in Rupiah, in its own language and address", async () => {
+			const indonesian = structuredData(await (await handleWebApp(new Request("https://rezumi.app/id"))).text());
+			const app = indonesian["@graph"][2];
+			expect(app).toMatchObject({ url: "https://rezumi.app/id", inLanguage: "id" });
+			expect(app.offers).toEqual([
+				expect.objectContaining({ name: "Free", price: "0", priceCurrency: "IDR" }),
+				expect.objectContaining({ name: "Plus", price: "29000", priceCurrency: "IDR" }),
+				expect.objectContaining({ name: "Pro AI", price: "59000", priceCurrency: "IDR" }),
+			]);
+
+			const english = structuredData(await (await handleWebApp(new Request("https://rezumi.app/"))).text());
+			expect(english["@graph"][2]).toMatchObject({ url: "https://rezumi.app/", inLanguage: "en" });
+			expect(english["@graph"][2].offers[1]).toMatchObject({ price: "4.99", priceCurrency: "USD" });
+		});
+
+		it.each([
+			["/?locale=id-ID", "/id"],
+			["/?locale=de-DE&utm_source=news", "/de?utm_source=news"],
+			["/?locale=en-US", "/"],
+			["/resume-templates?locale=pt-BR", "/pt-br/resume-templates"],
+			["/ats-checker?locale=sr-SP", "/sr/ats-checker"],
+			["/de?locale=id-ID", "/id"],
+			["/de?locale=nonsense", "/de"],
+			["/id/", "/id"],
+			["/id/resume-templates/", "/id/resume-templates"],
+		])("moves the old or untidy address %s to %s for good", async (from, to) => {
+			const response = await handleWebApp(new Request(`https://example.com${from}`));
+
+			expect(response.status).toBe(301);
+			expect(response.headers.get("Location")).toBe(to);
+		});
+
+		it("sends a plain address opened with another saved language to that language's address", async () => {
+			const response = await handleWebApp(
+				new Request("https://example.com/resume-templates?ref=x", { headers: { cookie: "theme=dark; locale=de-DE" } }),
+			);
+
+			expect(response.status).toBe(302);
+			expect(response.headers.get("Location")).toBe("/de/resume-templates?ref=x");
+			expect(response.headers.get("Vary")).toBe("Cookie");
+			expect(response.headers.get("Cache-Control")).toBe("no-store");
+		});
+
+		it("keeps the plain address English for everyone without another saved language, crawlers included", async () => {
+			for (const cookie of [undefined, "locale=en-US", "locale=nonsense"]) {
+				const response = await handleWebApp(
+					new Request("https://example.com/", cookie ? { headers: { cookie } } : undefined),
+				);
+				expect(response.status).toBe(200);
+				expect(await response.text()).toContain('<div id="app">en-US</div>');
+				expect(response.headers.get("Vary")).toBe("Cookie");
+			}
+			// Only known locales name a file, so the parameter can't point anywhere else.
+			const unknown = await handleWebApp(new Request("https://example.com/?locale=../../index"));
+			expect(await unknown.text()).toContain('<div id="app">en-US</div>');
+		});
+
+		it("serves a language not yet listed to search engines, marked noindex and without alternates", async () => {
+			const response = await handleWebApp(new Request("https://example.com/ar"));
+			const html = await response.text();
+
+			expect(html).toContain('<div id="app">ar-SA</div>');
+			expect(html).toContain('<meta name="robots" content="noindex, follow">');
+			expect(response.headers.get("X-Robots-Tag")).toBe("noindex, follow");
+			expect(html).toContain('<link rel="canonical" href="https://rezumi.app/ar">');
+			expect(html).not.toContain('hreflang="');
+		});
+
+		it.each(["/de/dashboard", "/de/docs", "/zu", "/en"])("doesn't take %s for a language's page", async (path) => {
+			const response = await handleWebApp(new Request(`https://example.com${path}`));
+			expect(response.status).toBe(404);
+		});
+
+		it("never takes a language's address for a username's page, and keeps usernames' pages theirs", () => {
+			for (const path of ["/id", "/de", "/pt-br", "/en-gb", "/zh-tw"]) expect(isProfilePath(path)).toBe(false);
+			for (const path of ["/id/resume-templates", "/pt-br/ats-checker", "/de/my-cv"])
+				expect(isPublicResumePath(path)).toBe(false);
+			expect(isProfilePath("/alice")).toBe(true);
+			expect(isPublicResumePath("/alice/my-cv")).toBe(true);
+			expect(isPublicResumePath("/guest-0123456789ab/cv")).toBe(true);
+		});
 	});
 
 	describe.each(["ats-checker", "resume-templates"])("the %s page", (path) => {
@@ -133,10 +224,10 @@ describe("web app fallback classification", () => {
 				);
 			});
 
-			const html = await (await handleWebApp(new Request(`https://example.com/${path}?locale=de-DE`))).text();
+			const html = await (await handleWebApp(new Request(`https://example.com/de/${path}`))).text();
 
 			expect(html).toContain('<div id="app">de-DE</div>');
-			expect(html).toContain(`<link rel="canonical" href="https://rezumi.app/${path}?locale=de-DE">`);
+			expect(html).toContain(`<link rel="canonical" href="https://rezumi.app/de/${path}">`);
 			expect(html).toContain('<meta property="og:title" content="ATS-Prüfung &amp; mehr">');
 			expect(html).toContain('<meta property="og:locale" content="de_DE">');
 		});
@@ -316,6 +407,12 @@ describe("Google Analytics", () => {
 		expect(policy).toContain("https://www.googletagmanager.com");
 		const inline = body.match(/<script>(window\.dataLayer[\s\S]*?)<\/script>/)?.[1] ?? "";
 		expect(policy).toContain(`'sha256-${createHash("sha256").update(inline).digest("base64")}'`);
+	});
+
+	it("names the page's language on every event", async () => {
+		Object.assign(mocks.env, { GOOGLE_ANALYTICS_ID: "G-TEST1234" });
+		const body = await (await handleWebApp(new Request("https://rezumi.app/id/ats-checker"))).text();
+		expect(body).toContain('"site_language":"id-ID"');
 	});
 
 	it("leaves other hosts and deployments without an ID untagged", async () => {

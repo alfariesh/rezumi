@@ -64,6 +64,14 @@ export function currencyForCountry(country: string | null | undefined): BillingC
 }
 
 /**
+ * The currency a public page in this language shows: Rupiah (QRIS) on the Indonesian pages, US dollars elsewhere. The
+ * pages are the same for every visitor, so the language decides, not the country; checkout still uses the country.
+ */
+export function currencyForLocale(locale: string): BillingCurrency {
+	return locale.toLowerCase().startsWith("id") ? PAYMENT_METHOD_CURRENCY.qris : PAYMENT_METHOD_CURRENCY.card;
+}
+
+/**
  * Amounts are integers in the currency's smallest unit: US cents, and for the Rupiah also two decimals (Rp29.000 is
  * 2_900_000), as Dodo Payments takes them. Sumopod takes whole Rupiah; its client divides.
  */

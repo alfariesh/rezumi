@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Outlet, useMatch } from "@tanstack/react-router";
 import { Header } from "./-sections/header";
+import { LocaleSuggestBanner } from "@/features/locale-suggest/banner";
 
 export const Route = createFileRoute("/_home")({
 	component: RouteComponent,
@@ -23,6 +24,7 @@ function RouteComponent() {
 			)}
 			{!rootMatch && <Header />}
 			<Outlet />
+			<LocaleSuggestBanner />
 		</>
 	);
 }

@@ -1,9 +1,17 @@
 import type { MessageDescriptor, Messages } from "@lingui/core";
 import type { Locale } from "@rezumi/utils/locale";
+import type { LocationRewrite } from "@tanstack/react-router";
 import { i18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import Cookies from "js-cookie";
-import { defaultLocale, isLocale } from "@rezumi/utils/locale";
+import {
+	defaultLocale,
+	isLocale,
+	isLocalizedPagePath,
+	localizedPath,
+	matchLocale,
+	splitLocalePath,
+} from "@rezumi/utils/locale";
 
 const storageKey = "locale";
 const messageLoaders = import.meta.glob<{ messages: Messages }>("../../locales/*.po");
@@ -103,18 +111,69 @@ export function formatRelativeTime(value: Date | string, locale: string) {
 		: formatter.format(0, "second");
 }
 
-export const getLocale = () => {
-	// A `?locale=` address (the homepage's hreflang alternates) picks the language and keeps it, like the switcher.
+/** Remembers a language for a year: the app reads it, and the server sends a plain marketing address there. */
+export function saveLocale(locale: Locale) {
+	Cookies.set(storageKey, locale, { expires: 365, path: "/", sameSite: "lax" });
+}
+
+/** The browser's preferred language, when Rezumi has it. */
+export function getBrowserLocale(): Locale | null {
+	const languages = typeof navigator === "undefined" ? [] : (navigator.languages ?? [navigator.language]);
+	return matchLocale(languages.filter(Boolean));
+}
+
+/**
+ * The language this page load runs in:
+ * 1. a language's own address (`/de`, `/id/resume-templates`), remembered like a pick in the language menu;
+ * 2. an old `?locale=` address (the server moves these to 1; the app still reads them where it serves the page);
+ * 3. the saved language;
+ * 4. the browser's language, except on a plain marketing page: that stays English, as the server and search engines
+ *    see it, and the language banner offers the visitor's own instead;
+ * 5. English.
+ */
+export const getLocale = (): Locale => {
+	const { locale: pathLocale, path } = splitLocalePath(window.location.pathname);
+	if (pathLocale) {
+		saveLocale(pathLocale);
+		return pathLocale;
+	}
+
 	const requested = new URLSearchParams(window.location.search).get(storageKey);
 	if (isLocale(requested)) {
-		Cookies.set(storageKey, requested);
+		saveLocale(requested);
 		return requested;
 	}
 
-	const locale = Cookies.get(storageKey);
-	if (!locale || !isLocale(locale)) return defaultLocale;
-	return locale;
+	const saved = Cookies.get(storageKey);
+	if (isLocale(saved)) return saved;
+
+	if (isLocalizedPagePath(path)) return defaultLocale;
+	return getBrowserLocale() ?? defaultLocale;
 };
+
+/**
+ * Gives the router the marketing pages' language addresses. The routes stay `/`, `/resume-templates` and `/ats-checker`:
+ * reading an address drops its language prefix, and every link and navigation to one of those pages gets the page
+ * language's prefix back (`<Link to="/resume-templates">` is `/de/resume-templates` on a German page). Other addresses
+ * pass through unchanged.
+ */
+export function localeRewrite(locale: Locale): LocationRewrite {
+	return {
+		input: ({ url }) => {
+			const { locale: pathLocale, path } = splitLocalePath(url.pathname);
+			if (!pathLocale) return undefined;
+			url.pathname = path;
+			return url;
+		},
+		output: ({ url }) => {
+			if (splitLocalePath(url.pathname).locale) return undefined;
+			const prefixed = localizedPath(url.pathname, locale);
+			if (prefixed === url.pathname) return undefined;
+			url.pathname = prefixed;
+			return url;
+		},
+	};
+}
 
 const loadMessages = async (locale: Locale) => {
 	const load = messageLoaders[`../../locales/${locale}.po`];
@@ -145,8 +204,21 @@ export const loadLocale = async (locale: string) => {
 	i18n.loadAndActivate({ locale: resolvedLocale, messages });
 };
 
+/**
+ * Switches the language and loads the page again in it. A marketing page opens at the new language's own address
+ * (`/` → `/fr`); anywhere else the saved language changes and the page reloads.
+ */
 export const changeLocale = (value: string | null) => {
 	if (!value || !isLocale(value)) return;
-	Cookies.set(storageKey, value);
-	window.location.reload();
+	saveLocale(value);
+
+	const { path } = splitLocalePath(window.location.pathname);
+	if (!isLocalizedPagePath(path)) {
+		window.location.reload();
+		return;
+	}
+	const search = new URLSearchParams(window.location.search);
+	search.delete(storageKey);
+	const query = search.toString();
+	window.location.assign(`${localizedPath(path, value)}${query ? `?${query}` : ""}${window.location.hash}`);
 };

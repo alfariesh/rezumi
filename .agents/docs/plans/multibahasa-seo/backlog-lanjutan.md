@@ -1,0 +1,17 @@
+# Ide setelah rilis
+
+Tidak dikerjakan dalam Phase 01–06. Masing-masing butuh keputusan pemilik.
+
+- **Halaman kata kunci per pasar:** halaman khusus seperti `/id/contoh-cv`, `/de/lebenslauf-vorlagen`, `/en-gb/cv-examples/<profesi>` berisi contoh nyata per profesi. Potensi trafik besar, tetapi harus berkualitas (bukan ribuan halaman tipis).
+- **Mata uang lokal:** EUR, MYR, BRL, GBP di halaman harga dan checkout (Dodo + pajak).
+- **Docs dalam bahasa lain:** `/docs` sekarang Inggris saja; mulai dari Bahasa Indonesia untuk halaman yang paling sering dibuka.
+- **Blog bahasa lain:** `apps/blog` sekarang `en` + `id`; tambah bahasa kelas 1 bila ada rencana konten.
+- **Dokumen hukum** dalam bahasa kelas 1 oleh penerjemah (bukan AI).
+- **Review penutur asli** untuk daftar `tooling/i18n/ai-translated/<locale>.json`, mulai dari teks landing.
+- **Contoh CV di dalam editor** (`@rezumi/schema/resume/sample`, data contoh saat pengguna mencoba template) per bahasa.
+- **App mobile:** pakai katalog dan orang contoh yang sama (catat di `.agents/docs/plans/mobile/README.md`).
+- **Testimoni nyata:** kumpulkan dari pengguna (dengan izin tertulis), tampilkan dalam bahasa aslinya.
+- **Pemantauan:** laporan bulanan Search Console per bahasa (klik, tayangan, posisi) lewat treg/OpenSEO.
+- **Pop-up persetujuan cookie** (Consent Mode v2) bila angka analitik Eropa perlu akurat (K11).
+- **Mesin pencari lokal**: Naver (Korea), Yandex, Seznam (Ceko) bila bahasanya naik ke kelas 1. Baidu tidak disarankan (butuh izin ICP Tiongkok).
+- **Google Ads per negara** memakai halaman berawalan bahasa sebagai tujuan iklan (konversi `sign_up`/`purchase` sudah ada di GA4).

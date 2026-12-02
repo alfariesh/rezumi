@@ -1,9 +1,14 @@
 import type { AuthSession } from "@rezumi/auth/types";
 import type { QueryClient } from "@tanstack/react-query";
 import type { AnyRouter } from "@tanstack/react-router";
+import { i18n } from "@lingui/core";
+import { localizedPath, splitLocalePath } from "@rezumi/utils/locale";
 import { sessionQueryKey } from "./root-context";
 
-type Gtag = (command: "event", name: string, params: Record<string, unknown>) => void;
+type Gtag = {
+	(command: "event", name: string, params: Record<string, unknown>): void;
+	(command: "set", params: Record<string, unknown>): void;
+};
 
 /** The tag's `gtag`, when the server put it on the page (apps/server/src/static/web.ts → `analyticsTag`). */
 function getGtag() {
@@ -45,14 +50,17 @@ const CAMPAIGN_PARAMS = /^(utm_[a-z_]+|gclid|gbraid|wbraid|ref)$/;
 
 /**
  * The address analytics records for a page: the matched route's pattern (`/builder/$resumeId`), never the resume ids,
- * usernames or slugs in the real path, plus only the campaign parameters of the query.
+ * usernames or slugs in the real path, plus only the campaign parameters of the query. A marketing page keeps the
+ * language prefix of its real address (`pathname`): `/de/resume-templates`, so reports tell the languages apart.
  */
-export function analyticsLocation(origin: string, routeId: string, search: string) {
-	const path =
+export function analyticsLocation(origin: string, routeId: string, search: string, pathname = "") {
+	const pattern =
 		routeId
 			.replace(/^\/__root__/, "")
 			.replace(/\/_[^/]+/g, "")
 			.replace(/(.)\/$/, "$1") || "/";
+	const { locale } = splitLocalePath(pathname);
+	const path = locale ? localizedPath(pattern, locale) : pattern;
 	const params = new URLSearchParams(search);
 	const kept = new URLSearchParams([...params].filter(([key]) => CAMPAIGN_PARAMS.test(key)));
 	const query = kept.toString();
@@ -67,6 +75,9 @@ export function analyticsLocation(origin: string, routeId: string, search: strin
 export function trackPageViews(router: AnyRouter) {
 	const gtag = getGtag();
 	if (!gtag) return;
+	// The page's language on every event (`site_language`, a custom dimension in GA). The language only changes with a
+	// page load, so once is enough; the server's tag already names it on prerendered pages.
+	gtag("set", { site_language: i18n.locale });
 	const queryClient = (router.options.context as { queryClient?: QueryClient }).queryClient;
 
 	let lastPath: string | undefined;
@@ -77,7 +88,12 @@ export function trackPageViews(router: AnyRouter) {
 		if (location.pathname === lastPath) return;
 		lastPath = location.pathname;
 		const routeId = matches.at(-1)?.routeId ?? location.pathname;
-		const pageLocation = analyticsLocation(window.location.origin, routeId, window.location.search);
+		const pageLocation = analyticsLocation(
+			window.location.origin,
+			routeId,
+			window.location.search,
+			window.location.pathname,
+		);
 		gtag("event", "page_view", {
 			page_location: pageLocation,
 			page_title: new URL(pageLocation).pathname,

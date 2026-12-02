@@ -2,6 +2,7 @@ import { createRouter } from "@tanstack/react-router";
 import { ErrorScreen } from "./components/layout/error-screen";
 import { LoadingScreen } from "./components/layout/loading-screen";
 import { NotFoundScreen } from "./components/layout/not-found-screen";
+import { localeRewrite } from "./libs/locale";
 import { orpc } from "./libs/orpc/client";
 import { getQueryClient } from "./libs/query/client";
 import { loadRootContext } from "./libs/root-context";
@@ -18,6 +19,8 @@ export const getRouter = async () => {
 
 	const router = createRouter({
 		routeTree,
+		// Marketing pages live at `/de`, `/id/resume-templates`…; routes and links keep the plain paths (libs/locale.ts).
+		rewrite: localeRewrite(locale),
 		scrollRestoration: true,
 		defaultStructuralSharing: true,
 		defaultViewTransition: supportsTransitionTypes && {

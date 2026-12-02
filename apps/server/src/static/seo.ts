@@ -83,16 +83,18 @@ export async function handleSitemap() {
 	);
 }
 
-/** The marketing pages in every language, then the docs pages (`docsPaths`), which are written in English only. */
+/**
+ * The marketing pages, once for each language listed to search engines (`indexedLocales`), each at its own address
+ * with the same set of alternates; then the docs pages (`docsPaths`), which are written in English only.
+ */
 export function handlePagesSitemap(docsPaths: string[] = []) {
 	const baseUrl = appUrl();
 	const urls = sitemapPaths.flatMap((path) => {
-		const pageUrl = `${baseUrl}${path}`;
-		const languages = getLocaleAlternates(pageUrl);
+		const languages = getLocaleAlternates(`${baseUrl}${path}`);
 		const alternates = languages.map(
 			({ hreflang, href }) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`,
 		);
-		// x-default shares the English URL; each canonical URL appears once with the same alternate set.
+		// x-default shares the English URL, so each address appears once.
 		return [...new Set(languages.map(({ href }) => href))].map((href) =>
 			["  <url>", `    <loc>${escapeXml(href)}</loc>`, ...alternates, "  </url>"].join("\n"),
 		);

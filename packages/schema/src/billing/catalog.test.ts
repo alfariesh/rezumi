@@ -10,6 +10,7 @@ import {
 	CREDIT_COSTS,
 	creditActionSchema,
 	currencyForCountry,
+	currencyForLocale,
 	DEFAULT_BILLING_CURRENCY,
 	FREE_PORTFOLIO_THEMES,
 	FREE_TEMPLATES,
@@ -110,6 +111,12 @@ describe("billing catalog", () => {
 		expect(currencyForCountry("SG")).toBe("usd");
 		expect(currencyForCountry(null)).toBe(DEFAULT_BILLING_CURRENCY);
 		expect(currencyForCountry("XX")).toBe("usd");
+	});
+
+	it("prices the Indonesian pages in Rupiah and every other language in US dollars", () => {
+		expect(currencyForLocale("id-ID")).toBe("idr");
+		expect(currencyForLocale("en-US")).toBe("usd");
+		expect(currencyForLocale("de-DE")).toBe("usd");
 	});
 
 	it("reads amounts in each currency's smallest unit", () => {
