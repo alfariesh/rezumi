@@ -67,28 +67,140 @@ export function isLocale(value: unknown): value is Locale {
 	return localeSchema.safeParse(value).success;
 }
 
-/**
- * A page's address in a locale: the `locale` search parameter picks the language, and the default locale's address
- * is the plain one. The server and the app both read the parameter, so each language has a URL search engines can
- * index.
- */
-export function localizedUrl(pageUrl: string, locale?: Locale) {
-	const url = new URL(pageUrl);
-	if (locale && locale !== defaultLocale) url.searchParams.set("locale", locale);
-	else url.searchParams.delete("locale");
-	return url.href;
-}
-
 // Lingui's pseudo-locale (lingui.config.ts): accented, stretched English for testing layouts, not a translation.
 export const pseudoLocale: Locale = "zu-ZA";
 
-/** hreflang alternates for a page: every real locale plus x-default. "sr-SP" isn't a valid region, so it's "sr". */
 /** The languages a page is published in: every locale but the pseudo-locale. */
 export const publishedLocales: Locale[] = localeSchema.options.filter((locale) => locale !== pseudoLocale);
 
+/**
+ * The languages Rezumi looks after fully (multibahasa-seo plan, K2): reviewed translations, market keywords, sample
+ * people and template samples. Language pickers list them first, in this order.
+ */
+export const primaryLocales: readonly Locale[] = [
+	"en-US",
+	"en-GB",
+	"id-ID",
+	"ms-MY",
+	"es-ES",
+	"pt-BR",
+	"de-DE",
+	"fr-FR",
+];
+
+/**
+ * The languages listed to search engines (hreflang and the sitemap): only those whose public pages are fully
+ * translated, so a crawler never sees a page half in English. Others still have their own address, marked noindex.
+ * apps/web/src/libs/locale-coverage.test.ts fails when one of these has an empty public string.
+ */
+export const indexedLocales: readonly Locale[] = ["en-US", "id-ID"];
+
+export function isIndexedLocale(locale: Locale) {
+	return indexedLocales.includes(locale);
+}
+
+const languageOf = (locale: Locale) => locale.split("-")[0] ?? locale;
+
+/** Whether another published locale shares this one's language (English, Portuguese, Chinese). */
+const sharesLanguage = (locale: Locale) =>
+	publishedLocales.some((other) => other !== locale && languageOf(other) === languageOf(locale));
+
+/**
+ * A locale's address prefix: the language alone ("de-DE" → "de", "sr-SP" → "sr"), with the region where two locales
+ * share a language ("pt-BR" → "pt-br", "en-GB" → "en-gb"). The default locale has none: its pages keep the plain address.
+ */
+export function localeSlug(locale: Locale): string {
+	if (locale === defaultLocale) return "";
+	return sharesLanguage(locale) ? locale.toLowerCase() : languageOf(locale);
+}
+
+const localesBySlug = new Map(
+	publishedLocales.filter((locale) => locale !== defaultLocale).map((locale) => [localeSlug(locale), locale]),
+);
+
+/** Every locale's address prefix. None can be a username: `@rezumi/utils/app-paths` reserves them all. */
+export const localeSlugs: readonly string[] = [...localesBySlug.keys()];
+
+/** The locale an address prefix names, or null ("" and the pseudo-locale name none). */
+export function localeFromSlug(slug: string): Locale | null {
+	return localesBySlug.get(slug) ?? null;
+}
+
+/** The hreflang value for a locale: "en" for the default, the language alone unless two locales share it. */
+export function hreflangFor(locale: Locale): string {
+	if (locale === defaultLocale) return languageOf(locale);
+	return sharesLanguage(locale) ? locale : languageOf(locale);
+}
+
+/**
+ * The first of a browser's languages (`navigator.languages`) Rezumi has, from `candidates`: the exact locale ("pt-PT"),
+ * else the language, preferring a primary locale ("pt" → "pt-BR", "en-AU" → "en-US"). The pseudo-locale never matches.
+ */
+export function matchLocale(languages: readonly string[], candidates: readonly Locale[] = publishedLocales) {
+	const usable = candidates.filter((locale) => locale !== pseudoLocale);
+	const ordered = [...usable].sort((a, b) => rank(a) - rank(b) || usable.indexOf(a) - usable.indexOf(b));
+	for (const language of languages) {
+		const tag = language.trim().toLowerCase();
+		if (!tag) continue;
+		const exact = usable.find((locale) => locale.toLowerCase() === tag);
+		if (exact) return exact;
+		const base = tag.split("-")[0];
+		const sameLanguage = ordered.find((locale) => languageOf(locale) === base);
+		if (sameLanguage) return sameLanguage;
+	}
+	return null;
+}
+
+const rank = (locale: Locale) => {
+	const index = primaryLocales.indexOf(locale);
+	return index === -1 ? primaryLocales.length : index;
+};
+
+/** The public marketing pages that have an address in every language (`/de`, `/de/resume-templates`). */
+export const localizedPagePaths = ["/", "/resume-templates", "/ats-checker"] as const;
+
+const withoutTrailingSlash = (path: string) => path.replace(/(.)\/+$/, "$1");
+
+export function isLocalizedPagePath(path: string) {
+	return (localizedPagePaths as readonly string[]).includes(withoutTrailingSlash(path));
+}
+
+/** A marketing page's path in a locale: "/" → "/de", "/ats-checker" → "/de/ats-checker". Other paths are unchanged. */
+export function localizedPath(path: string, locale: Locale) {
+	const plain = withoutTrailingSlash(path);
+	if (!isLocalizedPagePath(plain)) return path;
+	const slug = localeSlug(locale);
+	if (!slug) return plain;
+	return plain === "/" ? `/${slug}` : `/${slug}${plain}`;
+}
+
+/**
+ * Reads an address's language prefix: "/de/ats-checker" → German, "/ats-checker". Only a known prefix before a
+ * marketing page counts, so `/<username>/<slug>` never reads as a language.
+ */
+export function splitLocalePath(pathname: string): { locale: Locale | null; path: string } {
+	const match = /^\/([a-z]{2}(?:-[a-z]{2})?)(\/.*)?$/.exec(pathname);
+	const locale = match?.[1] ? localeFromSlug(match[1]) : null;
+	const rest = withoutTrailingSlash(match?.[2] ?? "/");
+	if (!locale || !isLocalizedPagePath(rest)) return { locale: null, path: pathname };
+	return { locale, path: rest };
+}
+
+/**
+ * A marketing page's address in a locale, with its language prefix; the default locale's address is the plain one. A
+ * leftover `?locale=` (the old way to pick a language) is dropped.
+ */
+export function localizedUrl(pageUrl: string, locale: Locale = defaultLocale) {
+	const url = new URL(pageUrl);
+	url.searchParams.delete("locale");
+	url.pathname = localizedPath(splitLocalePath(url.pathname).path, locale);
+	return url.href;
+}
+
+/** hreflang alternates for a page: every indexed locale at its own address, plus x-default at the plain one. */
 export function getLocaleAlternates(pageUrl: string) {
-	const alternates = publishedLocales.map((locale) => ({
-		hreflang: locale === "sr-SP" ? "sr" : locale,
+	const alternates = indexedLocales.map((locale) => ({
+		hreflang: hreflangFor(locale),
 		href: localizedUrl(pageUrl, locale),
 	}));
 	return [...alternates, { hreflang: "x-default", href: localizedUrl(pageUrl) }];

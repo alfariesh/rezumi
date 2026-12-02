@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
+import { indexedLocales } from "@rezumi/utils/locale";
 
 const mockEnv = vi.hoisted(() => ({ APP_URL: "https://rezumi.app/" }) as { APP_URL: string; PORTFOLIO_MODE?: string });
 vi.mock("@rezumi/env/server", () => ({ env: mockEnv }));
@@ -70,24 +71,29 @@ describe("localized sitemap", () => {
 		const locations = entries.map((entry) => entry.loc);
 
 		expect(response.headers.get("Content-Type")).toBe("application/xml; charset=UTF-8");
-		expect(entries).toHaveLength(162); // Three public pages, 54 real locales; x-default shares English's URL.
+		// Three public pages in each language listed to search engines (English and Indonesian); x-default shares English's.
+		expect(entries).toHaveLength(3 * indexedLocales.length);
 		expect(new Set(locations).size).toBe(entries.length);
-		for (const path of ["/", "/ats-checker", "/resume-templates"]) {
+		for (const [path, indonesian] of [
+			["/", "/id"],
+			["/ats-checker", "/id/ats-checker"],
+			["/resume-templates", "/id/resume-templates"],
+		] as const) {
 			const base = `https://rezumi.app${path}`;
-			expect(locations).toContain(base);
-			expect(locations).toContain(`${base}?locale=de-DE`);
-			expect(locations).toContain(`${base}?locale=ar-SA`);
-			expect(locations).toContain(`${base}?locale=en-GB`);
-			const group = entries.filter((entry) => entry.loc?.split("?")[0] === base);
-			expect(group).toHaveLength(54);
+			const group = entries.filter((entry) => entry.loc === base || entry.loc === `https://rezumi.app${indonesian}`);
+			expect(group).toHaveLength(2);
 			for (const entry of group) {
-				expect(entry.alternates).toHaveLength(55);
-				expect(entry.alternates).toEqual(group[0]?.alternates);
-				expect(entry.alternates).toContainEqual({ language: "x-default", href: base });
-				expect(entry.alternates).toContainEqual({ language: "sr", href: `${base}?locale=sr-SP` });
+				expect(entry.alternates).toEqual([
+					{ language: "en", href: base },
+					{ language: "id", href: `https://rezumi.app${indonesian}` },
+					{ language: "x-default", href: base },
+				]);
 				for (const alternate of entry.alternates) expect(locations).toContain(alternate.href);
 			}
 		}
+		// A language whose public pages aren't fully translated yet stays out.
+		expect(xml).not.toContain("/de");
+		expect(xml).not.toContain("locale=");
 		expect(xml).not.toContain("zu-ZA");
 		expect(xml).not.toContain("/dashboard");
 	});

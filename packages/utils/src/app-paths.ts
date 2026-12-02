@@ -1,3 +1,5 @@
+import { localeSlugs } from "@rezumi/utils/locale";
+
 /** The signed-in app's sections. On the alias domain (`APP_ALIAS_URL`) they move to `APP_URL`, where sign-in lives. */
 export const APP_SECTIONS = ["auth", "dashboard", "builder", "agent", "onboarding"] as const;
 
@@ -14,7 +16,9 @@ export const RESERVED_SEGMENTS = [
 	"docs",
 	// `/extension/removed`: where the browser sends someone who removes the Rezumi extension.
 	"extension",
-] as const;
+	// The marketing pages in another language: `/id`, `/de/resume-templates`, `/pt-br/ats-checker`.
+	...localeSlugs,
+];
 
 /**
  * First path segments `/<username>` can never be, because the app or its server answers them itself

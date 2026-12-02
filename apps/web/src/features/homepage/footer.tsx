@@ -4,8 +4,9 @@ import { useLingui } from "@lingui/react";
 import { Link } from "@tanstack/react-router";
 import { LEGAL_URLS } from "@rezumi/schema/billing";
 import { BrandIcon } from "@rezumi/ui/components/brand-icon";
-import { defaultLocale, publishedLocales } from "@rezumi/utils/locale";
+import { hreflangFor, localizedPath } from "@rezumi/utils/locale";
 import { Container } from "./ui";
+import { nativeLocaleName, sortedLocales } from "@/features/locale/locale-options";
 
 type FooterLink =
 	| { label: string; href: string }
@@ -50,19 +51,9 @@ const year = new Date().getFullYear();
 
 type FooterLinkItemProps = { link: FooterLink };
 
-// Marketing pages published in every language: from a page in another language, link to the same language's version,
-// so each one is reachable by a crawler through a plain link (not only the sitemap).
-const localizedPages = new Set(["/ats-checker", "/resume-templates"]);
-
+// Links to the marketing pages get the page language's prefix from the router (libs/locale.ts → `localeRewrite`), so
+// each language's pages link to each other for crawlers.
 function FooterLinkItem({ link }: FooterLinkItemProps) {
-	const { i18n } = useLingui();
-	if ("to" in link && localizedPages.has(link.to) && i18n.locale !== defaultLocale) {
-		return (
-			<a href={`${link.to}?locale=${i18n.locale}`} className={linkClass}>
-				{link.label}
-			</a>
-		);
-	}
 	if ("to" in link) {
 		return (
 			<Link to={link.to} className={linkClass}>
@@ -77,22 +68,6 @@ function FooterLinkItem({ link }: FooterLinkItemProps) {
 	);
 }
 
-const languageOf = (locale: Locale) => locale.split("-")[0] ?? locale;
-
-/**
- * A language's name in itself ("Deutsch", "日本語"), so a visitor finds their own. The region shows only where two
- * locales share a language (English, Portuguese, Chinese).
- */
-function nativeName(locale: Locale) {
-	const language = languageOf(locale);
-	const shared = publishedLocales.filter((other) => languageOf(other) === language).length > 1;
-	try {
-		return new Intl.DisplayNames([locale], { type: "language" }).of(shared ? locale : language) ?? locale;
-	} catch {
-		return locale;
-	}
-}
-
 /**
  * The home page in every language, as plain links: the language menu is a script, so without these a crawler reaches
  * the other languages only through the sitemap and hreflang tags. Folded by default to keep the footer short.
@@ -102,19 +77,19 @@ function FooterLanguages() {
 	return (
 		<details className="group">
 			<summary className="cursor-(--cursor-interactive) list-none hover:text-foreground">
-				{t`Languages`}: {nativeName(i18n.locale as Locale)}
+				{t`Languages`}: {nativeLocaleName(i18n.locale as Locale)}
 			</summary>
 			<ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-				{publishedLocales.map((locale) => (
+				{sortedLocales().map((locale) => (
 					<li key={locale}>
 						<a
-							href={locale === defaultLocale ? "/" : `/?locale=${locale}`}
-							hrefLang={locale === "sr-SP" ? "sr" : locale}
+							href={localizedPath("/", locale)}
+							hrefLang={hreflangFor(locale)}
 							lang={locale}
 							aria-current={locale === i18n.locale ? "page" : undefined}
 							className={linkClass}
 						>
-							{nativeName(locale)}
+							{nativeLocaleName(locale)}
 						</a>
 					</li>
 				))}

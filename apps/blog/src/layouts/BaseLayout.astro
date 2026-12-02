@@ -126,7 +126,7 @@ const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLo
 			import.meta.env.PROD && (
 				<>
 					<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`} />
-					<script is:inline define:vars={{ id: GOOGLE_ANALYTICS_ID }}>
+					<script is:inline define:vars={{ id: GOOGLE_ANALYTICS_ID, siteLanguage: locale }}>
 						// Same defaults as the app (apps/server/src/static/web.ts → analyticsTag): no advertising storage or
 						// signals, and cookieless pings only in the EEA, the UK and Switzerland, since the blog asks no consent.
 						window.dataLayer = window.dataLayer || [];
@@ -153,8 +153,10 @@ const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLo
 						const kept = new URLSearchParams(
 							[...params].filter(([key]) => /^(utm_[a-z_]+|gclid|gbraid|wbraid|ref)$/.test(key)),
 						).toString();
+						// The page's language rides on every event, as on the app (`site_language`, a custom dimension in GA).
 						gtag("config", id, {
 							allow_google_signals: false,
+							site_language: siteLanguage,
 							page_location: location.origin + location.pathname + (kept ? `?${kept}` : ""),
 						});
 					</script>

@@ -1,13 +1,7 @@
-import type { BillingCurrency, PlanId, PlanLimits, PlanPrices } from "@rezumi/schema/billing";
+import type { PlanId, PlanLimits, PlanPrices } from "@rezumi/schema/billing";
 import type { Template } from "@rezumi/schema/templates";
 import { plural, t } from "@lingui/core/macro";
-import {
-	DEFAULT_BILLING_CURRENCY,
-	FREE_PORTFOLIO_THEMES,
-	FREE_TEMPLATES,
-	PLANS,
-	TRIAL_CREDITS,
-} from "@rezumi/schema/billing";
+import { FREE_PORTFOLIO_THEMES, FREE_TEMPLATES, PLANS, TRIAL_CREDITS } from "@rezumi/schema/billing";
 import { templateLineup } from "@rezumi/schema/templates";
 
 /**
@@ -21,9 +15,8 @@ import { templateLineup } from "@rezumi/schema/templates";
 /** The templates on the free plan: seven one-column, ATS-safe layouts and one two-column. */
 export const freeTemplates: readonly Template[] = FREE_TEMPLATES;
 
-/** The currency a landing page in this language shows. */
-export const currencyForLocale = (locale: string): BillingCurrency =>
-	locale.toLowerCase().startsWith("id") ? "idr" : DEFAULT_BILLING_CURRENCY;
+/** The currency a landing page in this language shows (shared with the server's structured data). */
+export { currencyForLocale } from "@rezumi/schema/billing";
 
 export type Plan = {
 	id: PlanId;

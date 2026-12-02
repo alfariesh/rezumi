@@ -15,6 +15,8 @@ export function LocaleCombobox(props: Props) {
 			defaultValue={i18n.locale}
 			options={getLocaleOptions()}
 			onValueChange={changeLocale}
+			// Room for a language's own name beside its name in the current language.
+			popoverClassName="min-w-72"
 			{...props}
 		/>
 	);

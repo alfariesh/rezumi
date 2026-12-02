@@ -107,7 +107,8 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 	const fix = async (file: File) => {
 		if (signedIn) return importAndOpen(file);
 		await savePendingImport(file);
-		await navigate({ to: "/auth/register", search: { callbackURL: "/ats-checker?import=1" } });
+		// Back to this page at its own language's address (`/de/ats-checker`).
+		await navigate({ to: "/auth/register", search: { callbackURL: `${window.location.pathname}?import=1` } });
 	};
 
 	// Signed up (or in) with a file waiting: import it straight away.
