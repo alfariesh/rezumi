@@ -112,7 +112,7 @@ export function formatRelativeTime(value: Date | string, locale: string) {
 }
 
 /** Remembers a language for a year: the app reads it, and the server sends a plain marketing address there. */
-export function saveLocale(locale: Locale) {
+function saveLocale(locale: Locale) {
 	Cookies.set(storageKey, locale, { expires: 365, path: "/", sameSite: "lax" });
 }
 
