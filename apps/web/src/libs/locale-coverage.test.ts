@@ -40,6 +40,9 @@ describe("translations of the public pages", () => {
 				.map((message) => message.message);
 
 			expect(missing).toEqual([]);
+			// The sample in the sign-up form has to be a username the form accepts (packages/auth/src/config.ts).
+			const username = Object.values(catalog).find((message) => message.message === "john.doe");
+			expect(username?.translation).toMatch(/^[a-z0-9._-]+$/);
 		},
 	);
 });

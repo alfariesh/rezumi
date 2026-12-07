@@ -200,7 +200,7 @@ msgstr "{0, plural, one {Nie udało się wprowadzić # zmiany:} few {Nie udało 
 #. placeholder {0}: state?.characters ?? 0
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "{0, plural, one {# character} other {# characters}}"
-msgstr "{0, plural, one {Znak #} other {Znaki #}}"
+msgstr "{0, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}}"
 
 #. placeholder {0}: result.contactsSkipped
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -843,7 +843,7 @@ msgstr "{characters, plural, one {# znak} few {# znaki} many {# znaków} other {
 
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{column, plural, one {# column} other {# columns}}"
-msgstr "{column, plural, one {Kolumna #} other {Kolumny #}}"
+msgstr "{column, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}"
 
 #: src/features/career/knowledge/facts.tsx
 msgid "{company} only"
@@ -877,7 +877,7 @@ msgstr "{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# 
 #: src/features/resume/editor/write/add-section.tsx
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{count, plural, one {# entry} other {# entries}}"
-msgstr "{count, plural, one {Wpis #} other {Wpisy #}}"
+msgstr "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}"
 
 #: src/features/jobs/jobs-page.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
@@ -978,7 +978,7 @@ msgstr "Plan obejmuje {effects}. Portfolio, które już korzysta z innego efektu
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{entries, plural, one {# entry} other {# entries}}"
-msgstr "{entries, plural, one {Wpis #} other {Wpisy #}}"
+msgstr "{entries, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} doesn't say when. Dates place it on your timeline."
@@ -1336,7 +1336,7 @@ msgstr "{range} za godzinę"
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
-msgstr "{sections, plural, one {Sekcja #} other {Sekcje #}}"
+msgstr "{sections, plural, one {# sekcja} few {# sekcje} many {# sekcji} other {# sekcji}}"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -6573,12 +6573,12 @@ msgstr "Wyświetlane dni"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
-msgstr "Drogi {name},"
+msgstr "Dzień dobry {name},"
 
 #: src/features/homepage/features.tsx
 #: src/features/letters/compose.ts
 msgid "Dear hiring team,"
-msgstr "Drogi zespole rekrutacyjnym,"
+msgstr "Szanowni Państwo,"
 
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/saved.tsx
@@ -9294,7 +9294,7 @@ msgstr "Zatrudnię menadżera"
 #: src/features/letters/compose.ts
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Hiring team"
-msgstr "Zatrudnianie zespołu"
+msgstr "Zespół rekrutacyjny"
 
 #: src/features/billing/admin/customer.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -10359,7 +10359,7 @@ msgstr "Rodzaj wartości"
 
 #: src/features/letters/compose.ts
 msgid "Kind regards,"
-msgstr "Serdeczne pozdrowienia,"
+msgstr "Z poważaniem"
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Kinds of work"
@@ -10402,6 +10402,7 @@ msgstr "Poziomy"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/index.tsx
 #: src/features/command-palette/pages/preferences/language.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/portfolio/editor/publish-panel.tsx
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -10415,7 +10416,6 @@ msgstr "Język"
 msgid "Language options"
 msgstr "Opcje językowe"
 
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
 #: src/libs/resume/section.tsx
@@ -11172,7 +11172,7 @@ msgstr "Wyróżnij doświadczenie, wykształcenie, umiejętności i osiągnięci
 
 #: src/features/homepage/hero.tsx
 msgid "Make your<0/><1/><2/> stand out."
-msgstr "Wyróżnij swoje<0/><1/><2/>."
+msgstr "Wyróżnij swoje<0/><1/>.<2/>"
 
 #: src/features/portfolio/location/location-fields.tsx
 msgid "Making the map picture for your page…"
@@ -15781,7 +15781,7 @@ msgstr "Wyniki w liczbach, np. wzrost konwersji o 35%"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "resume"
-msgstr "wznawiać"
+msgstr "CV"
 
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/detail/sent-documents.tsx
@@ -21250,7 +21250,7 @@ msgstr "Kod weryfikacyjny…"
 
 #: src/features/auth/pages/register.tsx
 msgid "Verifying your email confirms that you own this address."
-msgstr "Weryfikacja adresu e-mail potwierdza, że ​​jesteś właścicielem tego adresu."
+msgstr "Weryfikacja adresu e-mail potwierdza, że jesteś właścicielem tego adresu."
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"

@@ -200,7 +200,7 @@ msgstr "{0, plural, one {No se pudo aplicar # cambio:} many {No se pudieron apli
 #. placeholder {0}: state?.characters ?? 0
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "{0, plural, one {# character} other {# characters}}"
-msgstr "{0, plural, one {Carácter #} other {# caracteres}}"
+msgstr "{0, plural, one {# carácter} other {# caracteres}}"
 
 #. placeholder {0}: result.contactsSkipped
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -240,7 +240,7 @@ msgstr "{0, plural, one {# campo está marcado para revisarlo rápidamente en el
 #. placeholder {0}: report.ignored.length
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "{0, plural, one {# issue is ignored.} other {# issues are ignored.}}"
-msgstr "{0, plural, one {Se ignora el problema #.} other {Se ignoran los problemas de #.}}"
+msgstr "{0, plural, one {# problema ignorado.} many {# problemas ignorados.} other {# problemas ignorados.}}"
 
 #. placeholder {0}: override.value
 #: src/features/billing/admin/customer.tsx
@@ -843,7 +843,7 @@ msgstr "{characters, plural, one {# carácter} other {# caracteres}}"
 
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{column, plural, one {# column} other {# columns}}"
-msgstr "{column, plural, one {Columna #} other {Columnas #}}"
+msgstr "{column, plural, one {# columna} many {# columnas} other {# columnas}}"
 
 #: src/features/career/knowledge/facts.tsx
 msgid "{company} only"
@@ -877,7 +877,7 @@ msgstr "{count, plural, one {# crédito} many {# créditos} other {# créditos}}
 #: src/features/resume/editor/write/add-section.tsx
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{count, plural, one {# entry} other {# entries}}"
-msgstr "{count, plural, one {Entrada #} other {Entradas #}}"
+msgstr "{count, plural, one {# entrada} other {# entradas}}"
 
 #: src/features/jobs/jobs-page.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
@@ -978,7 +978,7 @@ msgstr "Se incluyen {effects}. Si un portafolio ya usa otro efecto, lo conserva.
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{entries, plural, one {# entry} other {# entries}}"
-msgstr "{entries, plural, one {Entrada #} other {Entradas #}}"
+msgstr "{entries, plural, one {# entrada} other {# entradas}}"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} doesn't say when. Dates place it on your timeline."
@@ -1019,11 +1019,11 @@ msgstr "{freeTemplateCount} plantillas"
 
 #: src/features/ats-checker/checker.tsx
 msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {El problema # podría costarle una coincidencia.} other {Los problemas con # podrían costarle una coincidencia.}}"
+msgstr "{issues, plural, one {# problema podría restarte coincidencias.} many {# problemas podrían restarte coincidencias.} other {# problemas podrían restarte coincidencias.}}"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
-msgstr "{issues, plural, one {El cheque tiene algo # para revisar. Aún puedes descargar.} other {Check tiene cosas # para revisar. Aún puedes descargar.}}"
+msgstr "{issues, plural, one {Revisión tiene # punto por revisar. Aun así, puedes descargar.} many {Revisión tiene # puntos por revisar. Aun así, puedes descargar.} other {Revisión tiene # puntos por revisar. Aun así, puedes descargar.}}"
 
 #: src/features/homepage/plans.ts
 msgid "{jobAlerts, plural, one {{jobSearchesPerDay} job searches a day and # job alert} other {{jobSearchesPerDay} job searches a day and # job alerts}}"
@@ -1170,7 +1170,7 @@ msgstr "{name} eliminado"
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
 msgid "{name} resume template preview"
-msgstr "{name} vista previa de la plantilla de CV"
+msgstr "Vista previa de la plantilla de currículum {name}"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{name} sits in the sidebar"
@@ -1336,7 +1336,7 @@ msgstr "{range} por hora"
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
-msgstr "{sections, plural, one {Sección #} other {Secciones #}}"
+msgstr "{sections, plural, one {# sección} other {# secciones}}"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -1633,7 +1633,7 @@ msgstr "Tiene una longitud cómoda y cabe en una página."
 
 #: src/features/ats-checker/messages.ts
 msgid "A date is in the future."
-msgstr "Una fecha está en el futuro."
+msgstr "Hay una fecha futura."
 
 #: src/features/ats-checker/messages.ts
 msgid "A date range ends before it starts."
@@ -1641,7 +1641,7 @@ msgstr "Un intervalo de fechas termina antes de comenzar."
 
 #: src/features/ats-checker/messages.ts
 msgid "A date range is written in a form most software cannot read."
-msgstr "Un intervalo de fechas está escrito en un formato que la mayoría del software no puede leer."
+msgstr "Un intervalo de fechas tiene un formato que la mayoría de los programas no pueden leer."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "A date won't be read"
@@ -1702,11 +1702,11 @@ msgstr "Página formal con una línea de color en el margen izquierdo, sólida j
 
 #: src/features/ats-checker/messages.ts
 msgid "A full-height gap splits this page into two columns."
-msgstr "Un espacio de altura completa divide esta página en dos columnas."
+msgstr "Un hueco vertical de arriba abajo divide esta página en dos columnas."
 
 #: src/features/ats-checker/messages.ts
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
-msgstr "Un vacío no es un problema. Añada una explicación de una línea si lo desea; muchos currículums sólidos simplemente no la incluyen."
+msgstr "Un periodo sin actividad no es un problema. Si quieres, añade una línea que lo explique; muchos buenos currículums no lo hacen."
 
 #: src/features/extension/removed-page.tsx
 msgid "A job site wasn't read correctly"
@@ -1980,7 +1980,7 @@ msgstr "Periodo de acceso"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Access your account through the API, including reading, changing and deleting your documents and job applications."
-msgstr "Acceda a su cuenta a través del API, incluida la lectura, modificación y eliminación de sus documentos y solicitudes de empleo."
+msgstr "Acceder a tu cuenta a través de la API, lo que incluye leer, modificar y eliminar tus documentos y candidaturas."
 
 #: src/features/homepage/features.tsx
 msgid "Accessibility"
@@ -2209,7 +2209,7 @@ msgstr "Añadir una foto"
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/onboarding/questions.tsx
 msgid "Add a place, then Enter"
-msgstr "Añade un lugar y pulsa Intro"
+msgstr "Añade un lugar y pulsa Enter"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Add a question from the form"
@@ -2230,7 +2230,7 @@ msgstr "Añade otro puesto para alternar. Con una sola línea, la página la mue
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/onboarding/questions.tsx
 msgid "Add a role, then Enter"
-msgstr "Añade un puesto y pulsa Intro"
+msgstr "Añade un puesto y pulsa Enter"
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Add a role…"
@@ -2246,11 +2246,11 @@ msgstr "Añadir una sección"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add a section headed \"Education\". Many systems have a required education field."
-msgstr "Añada una sección titulada \"Education\". Muchos sistemas tienen un campo de educación obligatorio."
+msgstr "Añade una sección titulada «Formación académica» («Education» si tu currículum está en inglés). Muchos sistemas tienen un campo de formación obligatorio."
 
 #: src/features/ats-checker/messages.ts
 msgid "Add a section headed \"Experience\" or \"Work Experience\". It is the field most systems rank on."
-msgstr "Añada una sección titulada \"Experience\" o \"Work Experience\". Es el campo por el que más sistemas puntúan."
+msgstr "Añade una sección titulada «Experiencia» o «Experiencia laboral» («Experience» o «Work Experience» si tu currículum está en inglés). Es el campo por el que la mayoría de los sistemas ordenan a los candidatos."
 
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add a service"
@@ -2410,7 +2410,7 @@ msgstr "Agregar campo"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
-msgstr "Añada cifras donde las tenga: volúmenes, porcentajes, plazos, tamaños de equipo."
+msgstr "Añade cifras donde las tengas: volúmenes, porcentajes, plazos, tamaño de los equipos."
 
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add from Experience"
@@ -2454,11 +2454,11 @@ msgstr "Añade uno en Configuración para usarlo sin créditos"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add one link that shows your work."
-msgstr "Añada un enlace que muestre su trabajo."
+msgstr "Añade un enlace que muestre tu trabajo."
 
 #: src/features/ats-checker/messages.ts
 msgid "Add one with its country code; some application forms require it before you can submit."
-msgstr "Añada uno con su código de país; algunos formularios de solicitud lo exigen antes de poder enviarla."
+msgstr "Añade uno con el prefijo del país; algunos formularios de candidatura lo exigen para poder enviarlos."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Add page"
@@ -2518,7 +2518,7 @@ msgstr "Agregar habilidad"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add some whitespace between sections so a person can skim it."
-msgstr "Añada algo de espacio en blanco entre secciones para que una persona pueda hojearlo con la vista."
+msgstr "Deja algo de espacio en blanco entre las secciones para que se pueda leer de un vistazo."
 
 #: src/features/applications/components/list-view.tsx
 msgid "Add tag"
@@ -2588,7 +2588,7 @@ msgstr "Añadir a Habilidades"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add two or three lines at the top describing what you do."
-msgstr "Añada dos o tres líneas al principio que describan a qué se dedica."
+msgstr "Añade dos o tres líneas al principio que describan a qué te dedicas."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Add video"
@@ -2779,7 +2779,7 @@ msgstr "Avanzado"
 
 #: src/features/ats-checker/messages.ts
 msgid "Advice for the person reading it. None of this affects the score."
-msgstr "Consejos para la persona que lo lea. Nada de esto afecta a la puntuación."
+msgstr "Consejos pensados para la persona que lea tu currículum. Nada de esto afecta a la puntuación."
 
 #: src/libs/locale.ts
 msgid "Afrikaans"
@@ -2978,7 +2978,7 @@ msgstr "Permitir acceso"
 
 #: src/features/ats-checker/messages.ts
 msgid "Almost none of your bullets carry a number."
-msgstr "Casi ninguna de sus viñetas incluye una cifra."
+msgstr "Casi ninguna de tus viñetas incluye una cifra."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Already applied"
@@ -3304,7 +3304,7 @@ msgstr "Apple"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Los sistemas de seguimiento de candidatos convierten su PDF en texto sin formato antes de que alguien lo lea. El verificador hace lo mismo, con la biblioteca PDF.js en su navegador, luego califica qué parte de su currículum sobrevive: de 0 a 100, según la confiabilidad del texto, no según sus posibilidades de conseguir el trabajo."
+msgstr "Los sistemas de seguimiento de candidaturas convierten tu PDF en texto sin formato antes de que nadie lo lea. El comprobador hace lo mismo en tu navegador, con la biblioteca PDF.js, y después puntúa de 0 a 100 qué parte de tu currículum se conserva. La puntuación mide la fiabilidad con la que se extrae el texto, no tus posibilidades de conseguir el empleo."
 
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -3597,7 +3597,7 @@ msgstr "Media"
 
 #: src/features/ats-checker/messages.ts
 msgid "Avoid heavy letter-spacing effects, then re-export."
-msgstr "Evite efectos pronunciados de espaciado entre letras y vuelva a exportar."
+msgstr "Evita los efectos exagerados de espaciado entre letras y vuelve a exportar."
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Awarder"
@@ -3701,7 +3701,7 @@ msgstr "Imagen de fondo"
 
 #: src/features/auth/pages/verify-2fa.tsx
 msgid "Backup code"
-msgstr "código de respaldo"
+msgstr "Código de respaldo"
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Backup codes copied"
@@ -3927,7 +3927,7 @@ msgstr "Diseñador de marca"
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
-msgstr "Divida el currículum en las secciones habituales para que pueda segmentarse."
+msgstr "Divide el currículum en las secciones habituales para que el software pueda separarlas."
 
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Breakdown"
@@ -3970,7 +3970,7 @@ msgstr "Ver las {total} plantillas"
 
 #: src/features/ats-checker/page.tsx
 msgid "Browse free resume templates and sample PDFs"
-msgstr "Explore plantillas de CV gratuitas y archivos PDF de muestra"
+msgstr "Explora plantillas de currículum gratuitas y PDF de ejemplo"
 
 #: src/features/settings/ai/browser-extension.tsx
 msgid "Browser extension"
@@ -3988,7 +3988,7 @@ msgstr "Crea un currículum compatible con ATS, adáptalo a cada empleo y sigue 
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
 msgid "Build your resume"
-msgstr "Construye tu currículum"
+msgstr "Crea tu currículum"
 
 #: src/components/input/icon-picker-grid.tsx
 msgid "Buildings"
@@ -4085,7 +4085,7 @@ msgstr "¿Puedo usar mi propia clave de IA?"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Can software read your resume?"
-msgstr "¿Puede el software leer su currículum?"
+msgstr "¿Puede el software leer tu currículum?"
 
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -4406,7 +4406,7 @@ msgstr "Comprobar un PDF"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Check a sample file"
-msgstr "Verifique un archivo de muestra"
+msgstr "Comprobar un archivo de ejemplo"
 
 #: src/features/billing/payment-return.tsx
 #: src/features/career/workspace/fit.tsx
@@ -4417,7 +4417,7 @@ msgstr "Volver a comprobar"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Check another file"
-msgstr "comprobar otro archivo"
+msgstr "Comprobar otro archivo"
 
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/resume/share/dns-records-dialog.tsx
@@ -4455,7 +4455,7 @@ msgstr "Revisa los detalles"
 
 #: src/features/ats-checker/messages.ts
 msgid "Check the exported file contains everything you expect, and that all of it is selectable text."
-msgstr "Compruebe que el archivo exportado contiene todo lo esperado y que todo el texto se puede seleccionar."
+msgstr "Comprueba que el archivo exportado contiene todo lo que esperas y que todo el texto se puede seleccionar."
 
 #: src/features/career/workspace/fit.tsx
 msgid "Check this role against your evidence"
@@ -4472,7 +4472,7 @@ msgstr "Revisa lo que encontramos"
 
 #: src/libs/seo.ts
 msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "Compruebe si el software puede leer su currículum PDF. Se ejecuta completamente en su navegador, por lo que su archivo nunca se carga."
+msgstr "Comprueba si el software puede leer tu currículum en PDF. Todo se hace en tu navegador, así que tu archivo nunca se sube."
 
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
@@ -4489,11 +4489,11 @@ msgstr "Revisa tu correo electrónico"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
-msgstr "Revisa tu correo electrónico para encontrar un enlace para restablecer tu contraseña."
+msgstr "Busca en tu correo electrónico el enlace para restablecer la contraseña."
 
 #: src/features/auth/pages/register.tsx
 msgid "Check your email for a link to verify your account."
-msgstr "Revisa tu correo electrónico para encontrar un enlace para verificar tu cuenta."
+msgstr "Busca en tu correo electrónico el enlace para verificar tu cuenta."
 
 #: src/features/portfolio/page-text.ts
 msgid "Check your name, email and message, then try again."
@@ -4501,7 +4501,7 @@ msgstr "Comprueba tu nombre, correo y mensaje, e inténtalo de nuevo."
 
 #: src/features/templates/gallery.tsx
 msgid "Check your resume’s ATS readability"
-msgstr "Comprueba la legibilidad del ATS de tu CV"
+msgstr "Comprueba si un ATS puede leer tu currículum"
 
 #. placeholder {0}: getPaymentStatusLabel(result.status)
 #: src/features/billing/admin/customer.tsx
@@ -4519,7 +4519,7 @@ msgstr "Comparando con tu perfil"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Checking layout and content"
-msgstr "Comprobar el diseño y el contenido"
+msgstr "Comprobando la maquetación y el contenido"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checking the exported PDF…"
@@ -4562,7 +4562,7 @@ msgstr "Procesos de pago"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checks by category"
-msgstr "Cheques por categoría"
+msgstr "Comprobaciones por categoría"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Checks every bullet for action and result"
@@ -4993,7 +4993,7 @@ msgstr "Copia de seguridad completa de los datos. Importa nuevamente a las herra
 
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
-msgstr "Comprima o elimine las imágenes grandes para que la subida sea rápida."
+msgstr "Comprime o elimina las imágenes grandes para que el archivo se suba rápido."
 
 #: src/features/resume/share/web-page-preview.tsx
 #: src/routes/builder/portfolio/-components/portfolio-shell.tsx
@@ -5360,7 +5360,7 @@ msgstr "Copia la descripción completa del empleo desde la oferta y pégala aqu�
 
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
-msgstr "Copie el texto del archivo exportado y léalo entero; corrija lo que aparezca en el lugar equivocado."
+msgstr "Copia el texto del archivo exportado y léelo entero; corrige lo que aparezca fuera de su sitio."
 
 #: src/features/portfolio/blocks/video-block.tsx
 msgid "Copy the thumbnail"
@@ -5394,7 +5394,7 @@ msgstr "Corregir"
 
 #: src/features/ats-checker/messages.ts
 msgid "Correct the year, or write \"Present\" for ongoing work."
-msgstr "Corrija el año, o escriba \"Present\" para un trabajo en curso."
+msgstr "Corrige el año o escribe «Actualidad» si sigues en el puesto («Present» si tu currículum está en inglés)."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Correct this fact"
@@ -5682,7 +5682,7 @@ msgstr "No se pudieron cargar las denuncias. Inténtalo de nuevo."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Couldn't load the sample file. Try again."
-msgstr "No se pudo cargar el archivo de muestra. Intentar otra vez."
+msgstr "No se pudo cargar el archivo de ejemplo. Inténtalo de nuevo."
 
 #: src/features/portfolio/admin/review-page.tsx
 msgid "Couldn't load this portfolio. Try again."
@@ -6007,7 +6007,7 @@ msgstr "No se pudo cerrar sesión. Inténtalo de nuevo."
 
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in. Try again."
-msgstr "No se pudo iniciar tu sesión. Inténtalo de nuevo."
+msgstr "No se pudo iniciar sesión. Inténtalo de nuevo."
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6251,7 +6251,7 @@ msgstr "Crea una cuenta gratuita y elige en Diseño una plantilla incluida en tu
 
 #: src/features/auth/pages/register.tsx
 msgid "Create a new account"
-msgstr "Crear una nueva cuenta"
+msgstr "Crea una cuenta nueva"
 
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Create a new resume"
@@ -6275,7 +6275,7 @@ msgstr "Crear una cuenta para suscribirte"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Create and change your documents and job applications, seeing each one it changes in full, and change your profile and username."
-msgstr "Esta aplicación puede crear y editar sus documentos y solicitudes de empleo. Puede leer el contenido completo de cada documento o solicitud de empleo que edite. También puede cambiar su perfil y nombre de usuario."
+msgstr "Crear y modificar tus documentos y candidaturas, con acceso al contenido completo de los que modifique, y cambiar tu perfil y tu nombre de usuario."
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Create and open"
@@ -6573,12 +6573,12 @@ msgstr "Días mostrados"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
-msgstr "Estimado {name},"
+msgstr "Estimado/a {name}:"
 
 #: src/features/homepage/features.tsx
 #: src/features/letters/compose.ts
 msgid "Dear hiring team,"
-msgstr "Estimado equipo de contratación,"
+msgstr "Estimado equipo de selección:"
 
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/saved.tsx
@@ -6656,7 +6656,7 @@ msgstr "Eliminar entrada"
 
 #: src/features/ats-checker/messages.ts
 msgid "Delete it. Hidden keywords are treated as a deliberate attempt to game the search."
-msgstr "Elimínelo. Las palabras clave ocultas se consideran un intento deliberado de manipular la búsqueda."
+msgstr "Elimínalo. Las palabras clave ocultas se consideran un intento deliberado de manipular la búsqueda."
 
 #: src/features/portfolio/statistics/portfolio-messages.tsx
 msgid "Delete message"
@@ -6727,7 +6727,7 @@ msgstr "¿Eliminar tu cuenta?"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Delete your documents and account data."
-msgstr "Elimina tus documentos y datos de cuenta."
+msgstr "Eliminar tus documentos y los datos de tu cuenta."
 
 #: src/features/portfolio/portfolio-page.tsx
 msgid "Delete your portfolio?"
@@ -6780,7 +6780,7 @@ msgstr "Denegar acceso"
 
 #: src/features/ats-checker/messages.ts
 msgid "Describe each role with short bullets. Solid paragraphs are harder to skim and to segment."
-msgstr "Describa cada puesto con viñetas breves. Los párrafos compactos son más difíciles de hojear y de segmentar."
+msgstr "Describe cada puesto con viñetas breves. Los párrafos compactos cuestan más de leer por encima y de separar en partes."
 
 #: src/features/portfolio/images/image-field.tsx
 msgid "Describe the picture"
@@ -7128,7 +7128,7 @@ msgstr "Descargar {label}"
 
 #: src/features/templates/gallery.tsx
 msgid "Download {name} sample PDF"
-msgstr "Descargar {name} PDF de muestra"
+msgstr "Descargar el PDF de ejemplo de {name}"
 
 #: src/features/billing/plan.ts
 msgid "Download a PDF instead: it keeps your design exactly. Markdown and JSON downloads are included too."
@@ -7186,7 +7186,7 @@ msgstr "Descargar currículum en PDF"
 
 #: src/features/templates/gallery.tsx
 msgid "Download sample PDF"
-msgstr "Descargar PDF de muestra"
+msgstr "Descargar PDF de ejemplo"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
@@ -7323,7 +7323,7 @@ msgstr "Suelta las imágenes aquí"
 
 #: src/features/ats-checker/messages.ts
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
-msgstr "Elimine los pronombres y empiece por el verbo. Es la convención habitual en la mayoría de los mercados."
+msgstr "Elimina los pronombres y empieza por el verbo. Es lo habitual en la mayoría de los mercados."
 
 #: src/features/documents/documents-page.tsx
 msgid "Drop to import"
@@ -7663,7 +7663,7 @@ msgstr "Contenido incrustado"
 
 #: src/features/ats-checker/messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
-msgstr "Incruste todas las fuentes al exportar, para que los caracteres se representen como pretende."
+msgstr "Incrusta todas las fuentes al exportar para que los caracteres se interpreten correctamente."
 
 #: src/features/portfolio/blocks/embed-block.tsx
 msgid "Embed it instead"
@@ -7937,7 +7937,7 @@ msgstr "Todas las plantillas, logotipos de herramientas y descargas en Word y OD
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
-msgstr "Cada término que destaca la oferta de trabajo ya está ahí."
+msgstr "Todos los términos que destaca la oferta ya aparecen en tu currículum."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -8053,7 +8053,7 @@ msgstr "Exportar todo"
 
 #: src/features/ats-checker/messages.ts
 msgid "Export from the original document instead of scanning or screenshotting it."
-msgstr "Exporte desde el documento original en lugar de escanearlo o capturarlo en pantalla."
+msgstr "Exporta desde el documento original en lugar de escanearlo o hacerle una captura de pantalla."
 
 #: src/features/resume/import/read-file.ts
 msgid "export opened"
@@ -8065,7 +8065,7 @@ msgstr "Exportar PNG"
 
 #: src/features/ats-checker/messages.ts
 msgid "Export the resume as a text PDF rather than as an image or a scan."
-msgstr "Exporte el currículum como PDF de texto en lugar de como imagen o escaneo."
+msgstr "Exporta el currículum como PDF de texto, no como imagen ni escaneo."
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Export to CSV…"
@@ -8381,11 +8381,11 @@ msgstr "arreglar las fechas"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Fix these in a few minutes"
-msgstr "Solucionarlos en unos minutos"
+msgstr "Corrígelos en unos minutos"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Fix these in the editor"
-msgstr "Arreglar estos en el editor"
+msgstr "Corregir en el editor"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
@@ -8397,7 +8397,7 @@ msgstr "FLAG_DISABLE_JOB_SEARCH está activado. Solo se muestran resultados guar
 
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
-msgstr "Aplane el formulario para que el texto forme parte de la página."
+msgstr "Aplana el formulario para que el texto forme parte de la página."
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Fluency"
@@ -8583,7 +8583,7 @@ msgstr "¿Has olvidado tu contraseña?"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Forgot your password?"
-msgstr "¿Olvidaste tu contraseña?"
+msgstr "¿Has olvidado tu contraseña?"
 
 #: src/features/portfolio/themes.ts
 msgid "Formal and structured: a timeline, case studies and numbers in neat cards."
@@ -8645,7 +8645,7 @@ msgstr "Gratis"
 
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
-msgstr "Verificador de currículum gratuito ATS"
+msgstr "Comprobador ATS de currículums gratis"
 
 #: src/features/billing/purchase-dialog.tsx
 msgid "Free for {trialDays} days, then renews every month until you cancel."
@@ -8937,11 +8937,11 @@ msgstr "Conceder un pase"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
-msgstr "Asigne un periodo a cada puesto, como \"Jan 2020 - Present\", para que su cronología pueda reconstruirse."
+msgstr "Indica el periodo de cada puesto, por ejemplo «Ene 2020 - Actualidad» («Jan 2020 - Present» en inglés), para que se pueda reconstruir tu trayectoria."
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role and qualification a date range."
-msgstr "Asigne un intervalo de fechas a cada puesto y cualificación."
+msgstr "Indica un intervalo de fechas en cada puesto y titulación."
 
 #: src/features/portfolio/editor/password-group.tsx
 msgid "Give it only to the people who should see your portfolio."
@@ -9117,7 +9117,7 @@ msgstr "Encabezado 3"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Heading changed"
-msgstr "rumbo cambiado"
+msgstr "Título cambiado"
 
 #: src/features/portfolio/blocks/block-list.tsx
 msgid "Headings for your kind of work: design, code, marketing…"
@@ -9281,7 +9281,7 @@ msgstr "Alto"
 #: src/features/homepage/features.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Highlight"
-msgstr "Resaltar"
+msgstr "Destacado"
 
 #: src/libs/locale.ts
 msgid "Hindi"
@@ -9289,12 +9289,12 @@ msgstr "Hindi"
 
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Hiring manager"
-msgstr "Gerente de contratación"
+msgstr "Responsable de contratación"
 
 #: src/features/letters/compose.ts
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Hiring team"
-msgstr "equipo de contratación"
+msgstr "Equipo de selección"
 
 #: src/features/billing/admin/customer.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -9511,7 +9511,7 @@ msgstr "Iconos"
 
 #: src/features/ats-checker/messages.ts
 msgid "If it came from a scan, that is expected. Otherwise remove it; recruiters read it as keyword stuffing."
-msgstr "Si proviene de un escaneo, es normal. Si no, elimínelo; los reclutadores lo interpretan como relleno de palabras clave."
+msgstr "Si procede de un escaneo, es normal. Si no, elimínalo; los reclutadores lo interpretan como un abuso de palabras clave."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "If it's part of your experience, add it where it belongs."
@@ -9523,7 +9523,7 @@ msgstr "Si alguien te envió este enlace, pídele uno nuevo."
 
 #: src/routes/auth/native-callback.tsx
 msgid "If the app did not open, try again on a device where it is installed."
-msgstr "Si la aplicación no se abrió, inténtelo nuevamente en un dispositivo donde esté instalada."
+msgstr "Si la aplicación no se ha abierto, inténtalo de nuevo en un dispositivo que la tenga instalada."
 
 #: src/hooks/use-form-blocker.tsx
 msgid "If you close this dialog, your changes are lost."
@@ -9618,7 +9618,7 @@ msgstr "Importa tu currículum actual o crea uno a partir de tu perfil."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free Rezumi. Every issue is waiting for you in Check."
-msgstr "Importe este archivo a un Rezumi gratuito. Cada número te espera en Check."
+msgstr "Importa este archivo en una cuenta gratuita de Rezumi. Encontrarás todos los problemas en Revisión."
 
 #: src/features/billing/credits.ts
 msgid "Import with AI"
@@ -9643,7 +9643,7 @@ msgstr "Importador"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
-msgstr "Importándolo a su nuevo currículum..."
+msgstr "Importándolo en tu nuevo currículum…"
 
 #: src/features/profile/sources/source-fields.tsx
 msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
@@ -9691,7 +9691,7 @@ msgstr "Incluido"
 
 #: src/features/ats-checker/messages.ts
 msgid "Increase line spacing so two lines are not merged into one."
-msgstr "Aumente el interlineado para que dos líneas no se fusionen en una."
+msgstr "Aumenta el interlineado para que dos líneas no se fusionen en una."
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Indent"
@@ -10200,7 +10200,7 @@ msgstr "Juan Pérez"
 #. Example username placeholder on registration form
 #: src/features/auth/pages/register.tsx
 msgid "john.doe"
-msgstr "john.doe"
+msgstr "juan.perez"
 
 #: src/features/billing/admin/accounts.tsx
 msgid "Joined"
@@ -10230,7 +10230,7 @@ msgstr "Mantener"
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep a single address, so software does not have to guess which one to use."
-msgstr "Mantén una sola dirección, para que el software no tenga que adivinar cuál usar."
+msgstr "Deja una sola dirección para que el software no tenga que adivinar cuál usar."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Keep access when you are not using the application."
@@ -10260,7 +10260,7 @@ msgstr "Con honestidad"
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep it under 2.5 MB, usually by removing or shrinking images."
-msgstr "Manténgalo por debajo de 2,5 MB, normalmente eliminando o reduciendo imágenes."
+msgstr "Procura que no pase de 2,5 MB; normalmente basta con quitar o reducir imágenes."
 
 #: src/features/portfolio/ai/rewrite-menu.tsx
 #: src/features/resume/editor/write/improve.tsx
@@ -10281,11 +10281,11 @@ msgstr "Guarda aquí notas privadas sobre este currículum. Nadie más puede ver
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep resume content as real text rather than as pictures of text."
-msgstr "Mantenga el contenido del currículum como texto real en lugar de imágenes de texto."
+msgstr "Mantén el contenido del currículum como texto real, no como imágenes de texto."
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep running heads short, or drop them. They repeat in the extracted text too."
-msgstr "Mantenga los encabezados repetidos cortos, o elimínelos. También se repiten en el texto extraído."
+msgstr "Acorta los encabezados y pies que se repiten, o quítalos. También se repiten en el texto extraído."
 
 #: src/features/billing/subscription-actions.tsx
 msgid "Keep subscription"
@@ -10301,11 +10301,11 @@ msgstr "Guardar la grabación en este navegador para poder descargarla"
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep them to roughly two lines, so a skim-reader finishes them."
-msgstr "Manténgalas en unas dos líneas, para que quien lea por encima llegue al final."
+msgstr "Limítalas a unas dos líneas para que quien lea por encima llegue al final."
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep to two or three families. Each extra font is another chance for one to map badly."
-msgstr "Manténgase en dos o tres familias. Cada fuente adicional es otra oportunidad de que una se represente mal."
+msgstr "Limítate a dos o tres familias. Cada fuente adicional aumenta el riesgo de que alguna se interprete mal."
 
 #. Layout editor toggle that prevents a section from splitting across pages
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
@@ -10402,6 +10402,7 @@ msgstr "Horizontal"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/index.tsx
 #: src/features/command-palette/pages/preferences/language.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/portfolio/editor/publish-panel.tsx
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -10415,7 +10416,6 @@ msgstr "Idioma"
 msgid "Language options"
 msgstr "Opciones de idioma"
 
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
 #: src/libs/resume/section.tsx
@@ -10500,7 +10500,7 @@ msgstr "Derecho"
 
 #: src/features/ats-checker/messages.ts
 msgid "Lay the text out horizontally. Rotated runs are often dropped or misplaced."
-msgstr "Disponga el texto en horizontal. Los fragmentos girados suelen perderse o desordenarse."
+msgstr "Coloca el texto en horizontal. Los fragmentos girados suelen perderse o acabar fuera de su sitio."
 
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
@@ -10509,7 +10509,7 @@ msgstr "Disponga el texto en horizontal. Los fragmentos girados suelen perderse 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Layout"
-msgstr "Diseño"
+msgstr "Maquetación"
 
 #: src/features/portfolio/editor/design-panel.tsx
 msgid "Layouts"
@@ -10558,7 +10558,7 @@ msgstr "Salir e interrumpir"
 
 #: src/features/ats-checker/messages.ts
 msgid "Leave at least half an inch around the page."
-msgstr "Deje al menos media pulgada de margen alrededor de la página."
+msgstr "Deja al menos 1,3 cm de margen alrededor de la página."
 
 #: src/features/settings/ai/providers.tsx
 msgid "Leave empty to keep the saved key"
@@ -10606,7 +10606,7 @@ msgstr "Los archivos Word heredados no son compatibles. Abra el archivo en Word 
 
 #: src/features/homepage/footer.tsx
 msgid "Legal"
-msgstr "Aviso legal"
+msgstr "Legal"
 
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -10623,7 +10623,7 @@ msgstr "Duración en minutos"
 
 #: src/features/ats-checker/messages.ts
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
-msgstr "La extensión no es un defecto, y no existe una regla universal de una sola página. Conserve las páginas que se lo ganen."
+msgstr "La extensión no es un defecto y no existe una regla universal de una sola página. Conserva las páginas que de verdad aporten algo."
 
 #: src/features/settings/ai/mcp.tsx
 msgid "Let AI clients like Claude or Cursor read and edit your resumes, using an API key above."
@@ -10731,7 +10731,7 @@ msgstr "Retirada anulada"
 
 #: src/features/ats-checker/messages.ts
 msgid "Ligatures can drop letters out of words such as \"workflow\"."
-msgstr "Las ligaduras pueden hacer que se pierdan letras en palabras como \"workflow\"."
+msgstr "Las ligaduras pueden hacer que se pierdan letras en palabras como «perfil»."
 
 #: src/features/command-palette/pages/preferences/index.tsx
 #: src/features/portfolio/assistant/labels.ts
@@ -10888,7 +10888,7 @@ msgstr "Lista"
 
 #: src/features/ats-checker/messages.ts
 msgid "List the tools and technologies you use. Recruiters search skills more than any other field."
-msgstr "Enumere las herramientas y tecnologías que utiliza. Los reclutadores buscan por habilidades más que por cualquier otro campo."
+msgstr "Enumera las herramientas y tecnologías que utilizas. Los reclutadores buscan por habilidades más que por cualquier otro campo."
 
 #: src/features/career/workspace/practise.tsx
 msgid "Listening… Stop when you're done."
@@ -11156,11 +11156,11 @@ msgstr "Haz la apertura más fuerte"
 
 #: src/features/ats-checker/messages.ts
 msgid "Make the visible text and the destination match."
-msgstr "Haga coincidir el texto visible con el destino."
+msgstr "Haz que el texto visible y el destino coincidan."
 
 #: src/features/ats-checker/messages.ts
 msgid "Make them visibly larger, bolder or capitalized."
-msgstr "Hazlos visiblemente más grandes, en negrita o en mayúsculas."
+msgstr "Haz que destaquen: más grandes, en negrita o en mayúsculas."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Make this your primary resume?"
@@ -11172,7 +11172,7 @@ msgstr "Destaca tu experiencia, formación, competencias y logros."
 
 #: src/features/homepage/hero.tsx
 msgid "Make your<0/><1/><2/> stand out."
-msgstr "Haz que destaquen tus<0/><1/><2/>."
+msgstr "Haz que destaquen tus<0/><1/>.<2/>"
 
 #: src/features/portfolio/location/location-fields.tsx
 msgid "Making the map picture for your page…"
@@ -11200,7 +11200,7 @@ msgstr "Varias a la vez: un proyecto con todas las imágenes o un proyecto por i
 
 #: src/features/ats-checker/messages.ts
 msgid "Many bullets start with the same phrase."
-msgstr "Muchas viñetas empiezan con la misma frase."
+msgstr "Muchas viñetas empiezan con la misma expresión."
 
 #: src/features/jobs/search-bar.tsx
 msgid "Many postings don't list pay, especially outside the US, and few say whether they sponsor a visa."
@@ -11305,7 +11305,7 @@ msgstr "Coincidencia “{0}”"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Match against a job"
-msgstr "Partido contra un trabajo"
+msgstr "Comparar con una oferta"
 
 #: src/features/homepage/features.tsx
 msgid "Match every posting"
@@ -11528,7 +11528,7 @@ msgstr "La mañana del día"
 
 #: src/features/ats-checker/messages.ts
 msgid "Most bullets open with filler rather than something you did."
-msgstr "La mayoría de las viñetas empiezan con relleno en lugar de algo que usted hizo."
+msgstr "La mayoría de las viñetas empiezan con relleno en lugar de con algo que hayas hecho."
 
 #: src/features/ats-checker/messages.ts
 msgid "Most entries have no dates."
@@ -11553,11 +11553,11 @@ msgstr "La mayoría de los sistemas presentan candidatos por dirección de corre
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
-msgstr "Mayormente legible"
+msgstr "Legible en su mayor parte"
 
 #: src/features/ats-checker/messages.ts
 msgid "Move all content inside the page boundaries and re-export."
-msgstr "Mueva todo el contenido dentro de los límites de la página y vuelva a exportar."
+msgstr "Coloca todo el contenido dentro de los límites de la página y vuelve a exportar."
 
 #: src/features/resume/editor/write/section-row.tsx
 msgid "Move down"
@@ -11573,7 +11573,7 @@ msgstr "Muévelo a la columna principal."
 
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
-msgstr "Mueva el contenido real al cuerpo de la página; algunos programas descartan los márgenes."
+msgstr "Pasa el contenido importante al cuerpo de la página; algunos programas descartan los márgenes."
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Move role down"
@@ -11619,7 +11619,7 @@ msgstr "Subir"
 
 #: src/features/ats-checker/messages.ts
 msgid "Move your email and phone number to the top of page one."
-msgstr "Mueva su correo electrónico y su número de teléfono a la parte superior de la primera página."
+msgstr "Pon tu correo electrónico y tu número de teléfono al principio de la primera página."
 
 #. placeholder {0}: done.length
 #. placeholder {1}: documents.length
@@ -12053,7 +12053,7 @@ msgstr "Aún no hay contactos"
 
 #: src/features/ats-checker/messages.ts
 msgid "No conventional section headings were found."
-msgstr "No se encontraron encabezados de sección convencionales."
+msgstr "No se encontraron títulos de sección convencionales."
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "No conversations about this document yet."
@@ -12094,7 +12094,7 @@ msgstr "sin ediciones"
 
 #: src/features/ats-checker/messages.ts
 msgid "No education section was found."
-msgstr "No se encontró una sección de educación."
+msgstr "No se encontró una sección de formación académica."
 
 #: src/features/portfolio/themes.ts
 msgid "No effect"
@@ -12158,7 +12158,7 @@ msgstr "Aún no hay cartas"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
-msgstr "Ninguna línea parece un puesto emparejado con un empleador."
+msgstr "Ninguna línea parece combinar un puesto con una empresa."
 
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/portfolio/statistics/work-statistics.tsx
@@ -12321,7 +12321,7 @@ msgstr "Aún no hay datos de fuentes."
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "No specific terms could be pulled out of that job description, so it may be mostly boilerplate. Paste the requirements section for a more useful comparison."
-msgstr "No se pudieron extraer términos específicos de esa descripción del puesto, por lo que puede tratarse mayormente de texto genérico. Pegue la sección de requisitos para una comparación más útil."
+msgstr "No se pudieron extraer términos específicos de esa descripción del puesto; puede que sea sobre todo texto genérico. Pega la sección de requisitos para obtener una comparación más útil."
 
 #: src/features/career/knowledge/stories.tsx
 msgid "No stories yet"
@@ -12354,7 +12354,7 @@ msgstr "No se destacó ningún término en esta oferta de trabajo."
 #: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
 msgid "No text could be read from this file."
-msgstr "No se pudo leer texto en este archivo."
+msgstr "No se pudo leer ningún texto en este archivo."
 
 #: src/features/career/offers.tsx
 msgid "No time given"
@@ -12489,7 +12489,7 @@ msgstr "extraviado"
 #. placeholder {0}: report.jd.missingTerms.join(", ")
 #: src/features/ats-checker/checker.tsx
 msgid "Not found: {0}"
-msgstr "No encontrado: {0}"
+msgstr "No aparecen: {0}"
 
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
@@ -12511,7 +12511,7 @@ msgstr "Aún no está en tu perfil"
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not in your resume"
-msgstr "No está en su currículum"
+msgstr "No está en tu currículum"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Not in your resume · add only if true"
@@ -12667,7 +12667,7 @@ msgstr "Tu currículum aún no tiene datos aquí, así que la sección no se mue
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
-msgstr "Nada aquí debería costarle un partido."
+msgstr "Nada de esto debería restarte coincidencias."
 
 #: src/features/career/coach.tsx
 msgid "Nothing is titled “{query}”."
@@ -12675,7 +12675,7 @@ msgstr "No hay ningún título «{query}»."
 
 #: src/features/ats-checker/messages.ts
 msgid "Nothing marks a role as ongoing."
-msgstr "Nada indica que un puesto esté en curso."
+msgstr "Nada indica que sigas en alguno de los puestos."
 
 #. placeholder {0}: search.q.trim()
 #: src/features/documents/documents-page.tsx
@@ -12724,11 +12724,11 @@ msgstr "Nada que aplicar"
 
 #: src/features/ats-checker/report/report-view.tsx
 msgid "Nothing to fix here."
-msgstr "Nada que corregir aquí."
+msgstr "No hay nada que corregir aquí."
 
 #: src/features/ats-checker/messages.ts
 msgid "Nothing to fix. The remaining pages were simply not covered by this report."
-msgstr "Nada que corregir. Las páginas restantes simplemente no están cubiertas por este informe."
+msgstr "No hay nada que corregir. Este informe simplemente no incluye las páginas restantes."
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Nothing to review."
@@ -12736,7 +12736,7 @@ msgstr "Nada que revisar."
 
 #: src/features/ats-checker/report/report-view.tsx
 msgid "Nothing to suggest."
-msgstr "Nada que sugerir."
+msgstr "No hay sugerencias."
 
 #: src/features/billing/payment-return.tsx
 msgid "Nothing was charged for it. You can start {plan} again."
@@ -12871,7 +12871,7 @@ msgstr "Una columna despejada, el nombre en grande y una lista clara de proyecto
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column"
-msgstr "una columna"
+msgstr "Una columna"
 
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
@@ -12908,7 +12908,7 @@ msgstr "Un proyecto con todas las imágenes"
 
 #: src/features/templates/gallery.tsx
 msgid "One-column templates give hiring software a simple top-to-bottom reading order. Two-column templates put supporting details in a sidebar and leave more room for visual hierarchy. Choose for your content, then check the exported PDF."
-msgstr "Las plantillas de una columna brindan al software de contratación un orden de lectura simple de arriba a abajo. Las plantillas de dos columnas colocan detalles de apoyo en una barra lateral y dejan más espacio para la jerarquía visual. Elija su contenido y luego verifique el PDF exportado."
+msgstr "Las plantillas de una columna ofrecen al software de selección un orden de lectura sencillo, de arriba abajo. Las de dos columnas llevan los datos complementarios a una barra lateral y dejan más espacio para la jerarquía visual. Elige según tu contenido y revisa después el PDF exportado."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
@@ -12925,7 +12925,7 @@ msgstr "Solo si quieres recibir respuesta. El propietario del portafolio no ver�
 
 #: src/features/ats-checker/messages.ts
 msgid "Only one recognizable section heading was found."
-msgstr "Solo se encontró un encabezado de sección reconocible."
+msgstr "Solo se encontró un título de sección reconocible."
 
 #: src/features/resume/share/history-tab.tsx
 msgid "Only one version so far. Every editing session adds one automatically."
@@ -12955,7 +12955,7 @@ msgstr "Solo se comprobaron las primeras {0} páginas, por lo que este informe n
 #. placeholder {0}: report.document.checkedPageCount
 #: src/features/ats-checker/checker.tsx
 msgid "Only the first {0} pages were checked."
-msgstr "Sólo se comprobaron las primeras páginas {0}."
+msgstr "Solo se comprobaron las primeras {0} páginas."
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
@@ -12979,7 +12979,7 @@ msgstr "Solo tú ves estas estadísticas. Tus visitas no cuentan."
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
-msgstr "Sólo tú, hasta que lo compartas. Un currículum puede permanecer privado, publicarse en un enlace público o estar protegido con una contraseña, y usted puede cambiar eso en cualquier momento. Al eliminar su cuenta, se eliminan sus currículums con ella."
+msgstr "Solo tú, hasta que lo compartas. Un currículum puede ser privado, publicarse en un enlace público o protegerse con contraseña, y puedes cambiarlo cuando quieras. Si eliminas tu cuenta, también se eliminan tus currículums."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Onsite"
@@ -13107,7 +13107,7 @@ msgstr "Abrir historia"
 
 #: src/features/ats-checker/messages.ts
 msgid "Open the exported file and confirm you can select and copy every part of it."
-msgstr "Abra el archivo exportado y confirme que puede seleccionar y copiar todas sus partes."
+msgstr "Abre el archivo exportado y confirma que puedes seleccionar y copiar todas sus partes."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Open the link we sent to {email}. Your invoices go there too."
@@ -13123,7 +13123,7 @@ msgstr "Abrir la oferta"
 
 #: src/routes/auth/native-callback.tsx
 msgid "Open the Rezumi app"
-msgstr "Abra la aplicación Rezumi"
+msgstr "Abre la aplicación Rezumi"
 
 #: src/features/career/today.tsx
 msgid "Open the schedule"
@@ -13218,7 +13218,7 @@ msgstr "o"
 #: src/features/auth/components/social-auth.tsx
 msgctxt "Choose to authenticate with a social provider (Google, GitHub, etc.) instead of email and password"
 msgid "or continue with"
-msgstr "o continuar con"
+msgstr "o continúa con"
 
 #: src/features/assistant/conversation.tsx
 msgid "Or in your own words…"
@@ -13250,7 +13250,7 @@ msgstr "Organización"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Original page"
-msgstr "pagina original"
+msgstr "Página original"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
@@ -13292,7 +13292,7 @@ msgstr "Otros proyectos"
 
 #: src/features/ats-checker/report/score-header.tsx
 msgid "out of 100"
-msgstr "de 100"
+msgstr "sobre 100"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Out of date: the text has changed since."
@@ -13465,12 +13465,12 @@ msgstr "Pase revocado."
 #: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "Passkey"
-msgstr "Passkey"
+msgstr "Clave de acceso"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/account/security.tsx
 msgid "Passkeys"
-msgstr "Passkeys"
+msgstr "Claves de acceso"
 
 #. Authentication provider display name in account settings
 #. Label for password input on login form
@@ -13565,7 +13565,7 @@ msgstr "Pega aquí la descripción completa del empleo…"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "Pegue la oferta de trabajo para ver cuáles de sus términos ya tiene su currículum."
+msgstr "Pega la oferta para ver cuáles de sus términos ya aparecen en tu currículum."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -13837,7 +13837,7 @@ msgstr "Elige un icono"
 
 #: src/features/ats-checker/messages.ts
 msgid "Pick one format and use it everywhere."
-msgstr "Elija un formato y utilícelo en todas partes."
+msgstr "Elige un formato y úsalo en todas partes."
 
 #: src/features/portfolio/works/work-canvas.tsx
 msgid "Pick one from the list, and its story opens here."
@@ -14202,7 +14202,7 @@ msgstr "Practicando tu historia: {storyTitle}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
-msgstr "Prefiera una sola columna, o limite la columna lateral a listas breves y autocontenidas."
+msgstr "Opta por una sola columna o reserva la columna lateral para listas breves e independientes."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Preference"
@@ -14297,11 +14297,11 @@ msgstr "Vista previa"
 
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
-msgstr "Vista previa del PDF de muestra de {name}"
+msgstr "Vista previa del PDF de ejemplo de {name}"
 
 #: src/libs/seo.ts
 msgid "Preview every resume template and download sample PDFs. Free gives you 8 templates; Plus and Pro AI unlock them all, with Word and ODT."
-msgstr "Previsualiza todas las plantillas de currículum y descarga PDF de ejemplo. Free incluye 8 plantillas; Plus y Pro AI las desbloquean todas, con Word y ODT."
+msgstr "Previsualiza todas las plantillas de currículum y descarga PDF de ejemplo. El plan gratuito incluye 8; Plus y Pro AI las desbloquean todas, con Word y ODT."
 
 #: src/features/templates/gallery.tsx
 msgid "Preview every template before you sign up. The Free plan includes {freeCount} templates and PDF downloads without a watermark. Plus and Pro AI unlock every template, plus Word and ODT downloads."
@@ -14401,7 +14401,7 @@ msgstr "La impresión genera una hoja A4 con 10 tarjetas (85 × 55 mm) y guías 
 
 #: src/features/ats-checker/messages.ts
 msgid "Print or export the form to a flat PDF before sending it."
-msgstr "Imprima o exporte el formulario a un PDF plano antes de enviarlo."
+msgstr "Imprime o exporta el formulario como PDF plano antes de enviarlo."
 
 #: src/features/billing/receipt.tsx
 msgid "Print or save as PDF"
@@ -14529,7 +14529,7 @@ msgstr "Protege tu currículum con una contraseña"
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
 msgid "Prototyping"
-msgstr "Creación de prototipos"
+msgstr "Prototipado"
 
 #: src/features/jobs/admin/costs-page.tsx
 #: src/features/settings/ai/providers.tsx
@@ -14639,7 +14639,7 @@ msgstr "Morado"
 
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
-msgstr "Coloque una dirección de correo electrónico sencilla cerca de la parte superior de la primera página. Es el dato por el que la mayoría de los sistemas le clasifican."
+msgstr "Pon una dirección de correo electrónico en texto sencillo al principio de la primera página. Es el dato con el que la mayoría de los sistemas te registran."
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Put the caret in a line to improve it"
@@ -14738,27 +14738,27 @@ msgstr "Valoración (4,8/5)"
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
-msgstr "Vuelva a exportar desde un diseño de una sola columna y luego copie el texto y compruebe que se lee de arriba abajo."
+msgstr "Vuelve a exportar con una maquetación de una sola columna; después, copia el texto y comprueba que se lee de arriba abajo."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from the original document rather than converting from another format."
-msgstr "Vuelva a exportar desde el documento original en lugar de convertirlo desde otro formato."
+msgstr "Vuelve a exportar desde el documento original en lugar de convertirlo desde otro formato."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from the original document with fonts embedded properly."
-msgstr "Vuelva a exportar desde el documento original con las fuentes correctamente incrustadas."
+msgstr "Vuelve a exportar desde el documento original con las fuentes bien incrustadas."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export using an ordinary TrueType or OpenType font."
-msgstr "Vuelva a exportar utilizando una fuente TrueType u OpenType normal."
+msgstr "Vuelve a exportar con una fuente TrueType u OpenType normal."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export with fonts embedded, and check the text copies out cleanly."
-msgstr "Vuelva a exportar con las fuentes incrustadas y compruebe que el texto se copia correctamente."
+msgstr "Vuelve a exportar con las fuentes incrustadas y comprueba que el texto se copia correctamente."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export with fonts embedded, then open the file and check that the text copies out cleanly."
-msgstr "Vuelva a exportar con las fuentes incrustadas, luego abra el archivo y compruebe que el texto se copia correctamente."
+msgstr "Vuelve a exportar con las fuentes incrustadas; después, abre el archivo y comprueba que el texto se copia correctamente."
 
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Reach, sign-ups, sales: what moved? Put the numbers below."
@@ -14857,7 +14857,7 @@ msgstr "Leer la información de tu perfil."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Read your whole account, including a full data export: your profile and email, documents, job applications, career data and coaching conversations."
-msgstr "Lea todos los datos de su cuenta, incluida una exportación de datos completa: su perfil y dirección de correo electrónico, documentos, solicitudes de empleo, datos profesionales y conversaciones de coaching."
+msgstr "Leer toda tu cuenta, incluida una exportación completa de datos: tu perfil y correo electrónico, documentos, candidaturas, datos profesionales y conversaciones de coaching."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Read, write and delete"
@@ -14870,7 +14870,7 @@ msgstr "Legibilidad"
 
 #: src/features/templates/gallery.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
-msgstr "La legibilidad no garantiza una entrevista o un resultado ATS particular."
+msgstr "La legibilidad no garantiza una entrevista ni un resultado concreto en un ATS."
 
 #. placeholder {0}: report.score
 #: src/features/ats-checker/checker.tsx
@@ -14932,7 +14932,7 @@ msgstr "Leyendo la pregunta"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Reading the text"
-msgstr "leyendo el texto"
+msgstr "Leyendo el texto"
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Reading the video…"
@@ -14988,7 +14988,7 @@ msgstr "Leyendo…"
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
-msgstr "Lee limpiamente"
+msgstr "Se lee sin problemas"
 
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Reads, shares, feedback or awards."
@@ -15609,7 +15609,7 @@ msgstr "Se reordenaron las secciones"
 #. placeholder {0}: jd.stuffedTerms.join(", ")
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Repeated far more often than the posting itself uses them: {0}. Recruiters notice."
-msgstr "Repetidos con mucha más frecuencia de la que los usa la propia oferta: {0}. Los reclutadores se dan cuenta."
+msgstr "Se repiten mucho más que en la propia oferta: {0}. Los reclutadores se dan cuenta."
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "Replace"
@@ -15621,7 +15621,7 @@ msgstr "Sustituir de todos modos"
 
 #: src/features/ats-checker/messages.ts
 msgid "Replace icon fonts with plain text, then re-export."
-msgstr "Sustituya las fuentes de iconos por texto sencillo y vuelva a exportar."
+msgstr "Sustituye las fuentes de iconos por texto normal y vuelve a exportar."
 
 #: src/features/portfolio/images/image-field.tsx
 msgid "Replace picture"
@@ -15629,7 +15629,7 @@ msgstr "Sustituir imagen"
 
 #: src/features/ats-checker/messages.ts
 msgid "Replace tables with plain paragraphs and lists. Cells extract in storage order, not reading order."
-msgstr "Sustituya las tablas por párrafos y listas sencillas. Las celdas se extraen en el orden de almacenamiento, no en el orden de lectura."
+msgstr "Sustituye las tablas por párrafos y listas sencillas. Las celdas se extraen en el orden en que están guardadas, no en el de lectura."
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Replace the PDF"
@@ -15718,7 +15718,7 @@ msgstr "Reenviar el enlace"
 
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
-msgstr "Reserve las mayúsculas para encabezados cortos. Ralentizan la lectura y pueden interferir con búsquedas sensibles a mayúsculas y minúsculas."
+msgstr "Reserva las mayúsculas para los títulos cortos. Ralentizan la lectura y pueden hacer fallar las búsquedas que distinguen entre mayúsculas y minúsculas."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Reset design defaults"
@@ -15731,7 +15731,7 @@ msgstr "Restablecer contraseña"
 
 #: src/features/auth/pages/reset-password.tsx
 msgid "Reset your password"
-msgstr "Restablecer tu contraseña"
+msgstr "Restablece tu contraseña"
 
 #: src/features/auth/pages/reset-password.tsx
 msgid "Resetting your password..."
@@ -15781,7 +15781,7 @@ msgstr "Resultados en cifras, como +35 % de conversión"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "resume"
-msgstr "reanudar"
+msgstr "currículum"
 
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/detail/sent-documents.tsx
@@ -15810,7 +15810,7 @@ msgstr "currículum + carta"
 
 #: src/libs/seo.ts
 msgid "Resume builder with ATS check and AI tailoring"
-msgstr "Creador de currículums con ATS y adaptación con IA"
+msgstr "Creador de currículums con revisión ATS e IA"
 
 #: src/features/resume/preview/preview.browser.tsx
 msgid "Resume content"
@@ -15872,7 +15872,7 @@ msgstr "Los currículums siempre se presentan en papel blanco, sea cual sea el t
 
 #: src/features/homepage/testimonials.tsx
 msgid "Resumes created"
-msgstr "currículums creados"
+msgstr "Currículums creados"
 
 #: src/features/profile/details-page.tsx
 msgid "Resumes that still use a part follow your changes."
@@ -16272,7 +16272,7 @@ msgstr "guardar un trabajo"
 
 #: src/features/ats-checker/messages.ts
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
-msgstr "Guarde una copia sin protección, sin contraseña ni restricciones de permisos."
+msgstr "Guarda una copia sin protección, sin contraseña ni restricciones de permisos."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Save and link"
@@ -16348,7 +16348,7 @@ msgstr "Guardar etiquetas"
 
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
-msgstr "Guarde el archivo con todas las páginas en posición vertical."
+msgstr "Guarda el archivo con todas las páginas derechas."
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
@@ -16876,7 +16876,7 @@ msgstr "Enviar enlace de restablecimiento"
 
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
-msgstr "Envíe el currículum en sí, no un envoltorio de portafolio."
+msgstr "Envía el currículum en sí, no una cartera PDF que lo contenga."
 
 #: src/features/homepage/testimonials.tsx
 msgid "Sending a link instead of a PDF means recruiters always see the latest version."
@@ -16884,7 +16884,7 @@ msgstr "Al enviar un enlace, los reclutadores ven siempre la última versión de
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
-msgstr "Enviando correo para restablecer contraseña..."
+msgstr "Enviando el correo para restablecer la contraseña..."
 
 #: src/features/portfolio/page-text.ts
 msgid "Sending your message…"
@@ -17032,7 +17032,7 @@ msgstr "Establecer contraseña"
 
 #: src/features/ats-checker/messages.ts
 msgid "Set the document language when exporting."
-msgstr "Configure el idioma del documento al exportar."
+msgstr "Configura el idioma del documento al exportar."
 
 #: src/features/billing/admin/labels.ts
 msgid "Set to end at the period end"
@@ -17425,7 +17425,7 @@ msgstr "Iniciar sesión"
 #. Title on the login page
 #: src/features/auth/pages/login.tsx
 msgid "Sign in to your account"
-msgstr "Inicia sesión a tu cuenta"
+msgstr "Inicia sesión en tu cuenta"
 
 #: src/features/settings/account/security.tsx
 msgid "Sign in with your fingerprint, face or device PIN"
@@ -17473,7 +17473,7 @@ msgstr "Cerrando sesión..."
 
 #: src/features/auth/pages/register.tsx
 msgid "Signing up..."
-msgstr "Registrándose..."
+msgstr "Creando tu cuenta..."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "since last view"
@@ -17617,7 +17617,7 @@ msgstr "No se pudieron leer algunos detalles del empleo. Rellena el puesto y la 
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
-msgstr "Algunas líneas se almacenan fuera del orden de lectura."
+msgstr "Algunas líneas no están guardadas en el orden de lectura."
 
 #: src/features/profile/sources/messages.ts
 msgid "Some pages about your work couldn't be read. The others came in."
@@ -17637,7 +17637,7 @@ msgstr "Algunos sistemas solo reconocen enlaces que empiezan por https://. Este 
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
-msgstr "Parte del texto cae fuera de la página."
+msgstr "Parte del texto queda fuera de la página."
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text is rotated."
@@ -17730,7 +17730,7 @@ msgstr "La velocidad se calcula con las llamadas que llegaron al proveedor. El 9
 
 #: src/features/ats-checker/messages.ts
 msgid "Spell the month, as in \"Mar 2022\"."
-msgstr "Escriba el mes con letras, como en \"Mar 2022\"."
+msgstr "Escribe el mes con letras, como en «Mar 2022»."
 
 #: src/features/jobs/admin/budget-card.tsx
 #: src/features/jobs/admin/costs-page.tsx
@@ -17815,7 +17815,7 @@ msgstr "La fecha de inicio debe ser anterior o igual a la fecha de fin."
 
 #: src/features/ats-checker/messages.ts
 msgid "Start each one with a concrete verb: built, led, reduced, migrated."
-msgstr "Empiece cada una con un verbo concreto: creó, dirigió, redujo, migró."
+msgstr "Empieza cada una con un verbo concreto: creé, dirigí, reduje, migré."
 
 #: src/features/resume/editor/write/add-section.tsx
 msgid "Start empty"
@@ -17877,7 +17877,7 @@ msgstr "Comenzar en una página nueva"
 
 #: src/features/ats-checker/messages.ts
 msgid "Start the resume with your name on its own line."
-msgstr "Empiece el currículum con su nombre en su propia línea."
+msgstr "Empieza el currículum con tu nombre en una línea propia."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your Profile."
@@ -18357,7 +18357,7 @@ msgstr "Las etiquetas pueden utilizarse para clasificar tu currículum por palab
 
 #: src/features/ats-checker/messages.ts
 msgid "Tags give software an explicit reading order. Enable them when exporting, if your tool offers it."
-msgstr "Las etiquetas dan al software un orden de lectura explícito. Actívelas al exportar, si su herramienta lo permite."
+msgstr "Las etiquetas dan al software un orden de lectura explícito. Actívalas al exportar si tu herramienta lo permite."
 
 #: src/features/documents/document-actions.tsx
 msgid "Tags group documents in the library; pick one above the grid to filter by it."
@@ -18373,7 +18373,7 @@ msgstr "Etiquetas…"
 
 #: src/features/homepage/features.tsx
 msgid "Tailor"
-msgstr "Adaptarse a la descripción del puesto."
+msgstr "Adaptar"
 
 #: src/features/homepage/plans.ts
 msgid "Tailor applications and prepare for interviews with AI."
@@ -18533,7 +18533,7 @@ msgstr "Plantillas por ámbito profesional"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Terms from the posting"
-msgstr "Términos de la oferta de trabajo"
+msgstr "Términos de la oferta"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/help/help-page.tsx
@@ -18618,7 +18618,7 @@ msgstr "El texto que usa esta fuente pasa a la predeterminada. Puedes volver a s
 
 #: src/features/ats-checker/messages.ts
 msgid "Text sits in the header or footer area."
-msgstr "El texto se encuentra en el área de encabezado o pie de página."
+msgstr "Hay texto en la zona del encabezado o del pie de página."
 
 #: src/features/resume/editor/design/style-groups.tsx
 msgid "Text size"
@@ -18672,7 +18672,7 @@ msgstr "Ese archivo no se pudo leer como PDF. Elige un archivo PDF e inténtalo 
 
 #: src/features/ats-checker/checker.tsx
 msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "Ese archivo es demasiado grande para comprobarlo. PDFs hasta 25 MB funcionan."
+msgstr "Ese archivo es demasiado grande para comprobarlo. Se admiten PDF de hasta 25 MB."
 
 #: src/features/portfolio/blocks/video-block.tsx
 msgid "That isn't a YouTube or Vimeo video link."
@@ -18823,7 +18823,7 @@ msgstr "No se pudo abrir el proceso de pago. Inténtalo de nuevo en un momento."
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "The checks are mechanical. This asks a language model how a reader might react to your bullets and suggests rewrites. It isn't part of the score."
-msgstr "Los controles son mecánicos. Esto le pregunta a un modelo de lenguaje cómo podría reaccionar un lector a las entradas de su lista y sugiere reescrituras. No es parte de la partitura."
+msgstr "Las comprobaciones son mecánicas. Esto pregunta a un modelo de lenguaje cómo podría reaccionar un lector a los puntos de tus listas y sugiere otra redacción. No cuenta para la puntuación."
 
 #: src/features/applications/save-job-error.ts
 msgid "The chosen resume or letter is no longer available. Choose another one, or None."
@@ -19026,7 +19026,7 @@ msgstr "Las ofertas que elegiste comparar, con sus condiciones"
 
 #: src/features/ats-checker/messages.ts
 msgid "The order the text is stored in disagrees badly with the order it reads in."
-msgstr "El orden en que se almacena el texto difiere considerablemente del orden en que se lee."
+msgstr "El orden en que está guardado el texto difiere mucho del orden en que se lee."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "The original link stays with this job."
@@ -19289,7 +19289,7 @@ msgstr "La puntuación cuenta la fiabilidad con la que el software lee su currí
 #. placeholder {0}: getPdfFindingMessage(cap).title
 #: src/features/ats-checker/report/score-header.tsx
 msgid "The score is capped because of a blocking problem: {0}"
-msgstr "La puntuación está limitada debido a un problema bloqueante: {0}"
+msgstr "La puntuación está limitada por un problema bloqueante: {0}"
 
 #: src/features/ats-checker/checker.tsx
 msgid "The score reflects how reliably text is extracted, not your chances."
@@ -19343,7 +19343,7 @@ msgstr "Ha caducado el plazo de pago"
 
 #: src/features/ats-checker/messages.ts
 msgid "The top of the first page does not look like a name."
-msgstr "La parte superior de la primera página no parece un nombre."
+msgstr "Lo que aparece al principio de la primera página no parece un nombre."
 
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "The trade-offs you made, and why."
@@ -19396,7 +19396,7 @@ msgstr "Después introduce el código de 6 dígitos de la aplicación."
 
 #: src/features/ats-checker/messages.ts
 msgid "There is a gap between two dated roles."
-msgstr "Hay un vacío entre dos puestos con fechas."
+msgstr "Hay un periodo sin actividad entre dos puestos con fechas."
 
 #: src/features/ats-checker/messages.ts
 msgid "There is no link to a profile, portfolio or repository."
@@ -19546,19 +19546,19 @@ msgstr "Este archivo contiene campos de formulario."
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "This file contains text a reader cannot see, so some of these matches may be against it."
-msgstr "Este archivo contiene texto que un lector no puede ver, por lo que algunas de estas coincidencias podrían corresponder a él."
+msgstr "Este archivo contiene texto que un lector no puede ver, así que algunas de estas coincidencias podrían deberse a ese texto."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file contains text drawn invisibly."
-msgstr "Este archivo contiene texto dibujado de forma invisible."
+msgstr "Este archivo contiene texto invisible."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file contains white-on-white text."
-msgstr "Este archivo contiene texto en blanco sobre blanco."
+msgstr "Este archivo contiene texto blanco sobre fondo blanco."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file declares no language."
-msgstr "Este archivo no declara ningún idioma."
+msgstr "Este archivo no indica su idioma."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file has no accessibility tags."
@@ -19574,7 +19574,7 @@ msgstr "Este archivo es grande para un currículum."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file is larger than many application forms accept."
-msgstr "Este archivo es más grande de lo que aceptan muchos formularios de solicitud."
+msgstr "Este archivo supera el tamaño que aceptan muchos formularios de candidatura."
 
 #: src/features/portfolio/errors.ts
 msgid "This file is too large to upload."
@@ -19643,7 +19643,7 @@ msgstr "Este archivo es una carta de presentación. Añade un currículum o una 
 
 #: src/features/ats-checker/messages.ts
 msgid "This is a PDF Portfolio: the visible page is only a cover."
-msgstr "Esto es un PDF Portfolio: la página visible es solo una portada."
+msgstr "Esto es una cartera PDF: la página visible es solo una portada."
 
 #: src/features/portfolio/blocks/link-block.tsx
 msgid "This is a video. Add it as a Video block to play it on the page."
@@ -19651,7 +19651,7 @@ msgstr "Esto es un vídeo. Añádelo como bloque de vídeo para reproducirlo en 
 
 #: src/features/ats-checker/messages.ts
 msgid "This is an XFA form, so most software reads only the empty shell."
-msgstr "Esto es un formulario XFA, por lo que la mayoría del software solo lee el contenedor vacío."
+msgstr "Esto es un formulario XFA, así que la mayoría de los programas solo leen el contenedor vacío."
 
 #: src/features/profile/sources/source-fields.tsx
 msgid "This is my own profile"
@@ -19748,11 +19748,11 @@ msgstr "Esta página está recortada o incompleta. Verifique el original antes d
 
 #: src/features/ats-checker/messages.ts
 msgid "This page is in columns, and the text extracts out of order."
-msgstr "Esta página está en columnas, y el texto se extrae fuera de orden."
+msgstr "Esta página tiene columnas y el texto se extrae desordenado."
 
 #: src/features/ats-checker/messages.ts
 msgid "This page is very densely packed."
-msgstr "Esta página está muy densamente cargada."
+msgstr "Esta página está muy cargada."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "This page isn't shared right now."
@@ -19801,7 +19801,7 @@ msgstr "Este PDF supera {limit}. Reduce su tamaño e inténtalo de nuevo."
 
 #: src/features/ats-checker/checker.tsx
 msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "Este PDF está protegido con contraseña. Guarde una copia sin protección e inténtelo de nuevo."
+msgstr "Este PDF está protegido con contraseña. Guarda una copia sin protección e inténtalo de nuevo."
 
 #: src/features/portfolio/media/pdf.ts
 msgid "This PDF is protected by a password. Save a copy without one, then upload that."
@@ -20425,7 +20425,7 @@ msgstr "Prueba con otra palabra o tipo."
 
 #: src/routes/auth/native-callback.tsx
 msgid "Try opening the app again"
-msgstr "Intenta abrir la aplicación nuevamente."
+msgstr "Intenta abrir la aplicación de nuevo"
 
 #: src/features/homepage/plans.ts
 msgid "Try Plus free"
@@ -20433,7 +20433,7 @@ msgstr "Probar Plus gratis"
 
 #: src/features/homepage/faq.tsx
 msgid "Try the ATS checker"
-msgstr "Pruebe el verificador ATS"
+msgstr "Prueba el comprobador ATS"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Try this opening"
@@ -20453,7 +20453,7 @@ msgstr "Convierte los proyectos de mi currículum en proyectos de portafolio"
 
 #: src/features/ats-checker/messages.ts
 msgid "Turn off discretionary ligatures when exporting."
-msgstr "Desactive las ligaduras discrecionales al exportar."
+msgstr "Desactiva las ligaduras discrecionales al exportar."
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -20500,7 +20500,7 @@ msgstr "Dos puntos ocupan dos líneas"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 msgid "Two columns"
-msgstr "dos columnas"
+msgstr "Dos columnas"
 
 #: src/features/onboarding/onboarding-page.tsx
 msgid "Two quick questions"
@@ -20781,7 +20781,7 @@ msgstr "Hasta 2 minutos. Tus palabras aparecen mientras hablas."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "Hasta 25 MB · comprobados en su navegador, nunca cargados"
+msgstr "Hasta 25 MB · se comprueba en tu navegador, nunca se sube"
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Up to 5, such as Product Designer."
@@ -20859,7 +20859,7 @@ msgstr "Subir .csv"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "Cargue un PDF y vea el texto que extrae un sistema de seguimiento de candidatos: qué falta, qué no funciona y cómo solucionarlo. Gratis, no se necesita cuenta."
+msgstr "Sube un PDF y mira el texto que extrae un sistema de seguimiento de candidaturas: qué falta, qué está desordenado y cómo corregirlo. Gratis y sin cuenta."
 
 #: src/features/resume/editor/design/uploaded-fonts.tsx
 msgid "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
@@ -20948,19 +20948,19 @@ msgstr "Usa un tono más oscuro"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use a plain international form, such as +1 555 010 1234."
-msgstr "Utilice un formato internacional sencillo, como +1 555 010 1234."
+msgstr "Usa un formato internacional sencillo, como +1 555 010 1234."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use a recognized form such as \"Jan 2020 - Mar 2022\" or \"2020 - 2022\"."
-msgstr "Usa un formato reconocible, como \"Ene 2020 - Mar 2022\" o \"2020 - 2022\"."
+msgstr "Usa un formato reconocible, como «Ene 2020 - Mar 2022» o «2020 - 2022»."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use a single column for anything that has to be read in sequence."
-msgstr "Utilice una sola columna para todo lo que deba leerse en secuencia."
+msgstr "Usa una sola columna para todo lo que deba leerse en orden."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use A4 or US Letter so the layout survives being re-rendered."
-msgstr "Utilice A4 o Carta US para que el diseño se mantenga al volver a renderizarse."
+msgstr "Usa A4 o Carta para que la maquetación se conserve cuando otro programa procese el archivo."
 
 #: src/features/career/knowledge/stories.tsx
 msgid "Use Add a story to write your first."
@@ -20982,7 +20982,7 @@ msgstr "Usa al menos 8 caracteres."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use at least 9pt."
-msgstr "Utilice al menos 9 pt."
+msgstr "Usa al menos 9 pt."
 
 #: src/features/resume/share/address-field.tsx
 #: src/libs/error-message.ts
@@ -21037,7 +21037,7 @@ msgstr "Usa solo letras minúsculas, números, puntos, guiones y guiones bajos."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
-msgstr "Utilice encabezados sencillos como \"Experience\", \"Education\" y \"Skills\"."
+msgstr "Usa títulos sencillos como «Experiencia», «Formación académica» y «Habilidades» («Experience», «Education» y «Skills» si tu currículum está en inglés)."
 
 #: src/features/resume/editor/write/profile-link.tsx
 msgid "Use Profile's"
@@ -21098,7 +21098,7 @@ msgstr "Usar www.{0}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
-msgstr "Utilice la lista de viñetas normal de su editor, para que no aparezcan glifos sueltos en mitad de una frase."
+msgstr "Usa la lista con viñetas normal de tu editor para que no aparezcan símbolos sueltos en mitad de una frase."
 
 #: src/features/career/coach-chat.tsx
 msgid "Used"
@@ -21137,7 +21137,7 @@ msgstr "Investigación de usuarios"
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Username"
-msgstr "Usuario"
+msgstr "Nombre de usuario"
 
 #: src/features/portfolio/admin/reports-page.tsx
 msgid "Username or email"
@@ -21187,7 +21187,7 @@ msgstr "Valor incierto"
 
 #: src/features/ats-checker/messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
-msgstr "Varíe los inicios para que la sección no se lea como texto genérico."
+msgstr "Varía los comienzos para que la sección no parezca texto genérico."
 
 #: src/features/portfolio/themes.ts
 msgid "Vector outline"
@@ -21250,7 +21250,7 @@ msgstr "Código de verificación…"
 
 #: src/features/auth/pages/register.tsx
 msgid "Verifying your email confirms that you own this address."
-msgstr "Verificar tu correo electrónico confirma que eres el propietario de esta dirección."
+msgstr "Al verificar tu correo electrónico, confirmas que esta dirección es tuya."
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"
@@ -21726,7 +21726,7 @@ msgstr "lo que pide"
 
 #: src/features/ats-checker/checker.tsx
 msgid "What it checks"
-msgstr "lo que comprueba"
+msgstr "Qué comprueba"
 
 #: src/features/portfolio/images/image-field.tsx
 msgid "What it shows, for people who can't see it"
@@ -21942,23 +21942,23 @@ msgstr "A dónde fueron tus candidaturas"
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether a recruiter can reach you."
-msgstr "Si un reclutador puede contactarle."
+msgstr "Si un reclutador puede ponerse en contacto contigo."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether software can recover the words at all."
-msgstr "Si el software puede recuperar las palabras."
+msgstr "Si el software es capaz de recuperar las palabras."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether the page geometry preserves reading order."
-msgstr "Si la geometría de la página conserva el orden de lectura."
+msgstr "Si la disposición de la página conserva el orden de lectura."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether the resume is segmented the way software expects."
-msgstr "Si el currículum está segmentado como espera el software."
+msgstr "Si el currículum está dividido en secciones como espera el software."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether your timeline can be reconstructed."
-msgstr "Si su trayectoria se puede reconstruir."
+msgstr "Si se puede reconstruir tu trayectoria."
 
 #: src/features/career/coach.tsx
 msgid "Which opportunities best match my priorities?"
@@ -22011,7 +22011,7 @@ msgstr "Ancho"
 
 #: src/features/homepage/faq.tsx
 msgid "Will my resume get past applicant tracking systems?"
-msgstr "¿Mi currículum superará los sistemas de seguimiento de candidatos?"
+msgstr "¿Superará mi currículum los sistemas de seguimiento de candidaturas?"
 
 #: src/features/homepage/faq.tsx
 msgid "With a debit or credit card, Apple Pay or Google Pay, on a secure checkout by Dodo Payments, our merchant of record. Dodo Payments handles payment, invoices and sales tax. Visitors from Indonesia pay in Rupiah; everyone else in US dollars. Prices are before tax: the checkout adds the tax for where you live."
@@ -22146,7 +22146,7 @@ msgstr "Escribir"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write \"Present\" as the end date of your current role."
-msgstr "Escriba \"Present\" como fecha de fin de su puesto actual."
+msgstr "Escribe «Actualidad» como fecha de fin de tu puesto actual («Present» si tu currículum está en inglés)."
 
 #: src/features/portfolio/ai/draft-dialog.tsx
 msgid "Write a draft with AI"
@@ -22171,7 +22171,7 @@ msgstr "Escribir borrador"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
-msgstr "Escriba cada puesto como una línea clara de cargo y empresa, con las fechas junto a ella."
+msgstr "Escribe cada puesto en una línea clara con el cargo y la empresa, y las fechas al lado."
 
 #: src/features/portfolio/blocks/block-list.tsx
 msgid "Write here. Type “/” to add a block after this one."
@@ -22179,7 +22179,7 @@ msgstr "Escribe aquí. Escribe «/» para añadir un bloque después de este."
 
 #: src/features/ats-checker/messages.ts
 msgid "Write it as one uninterrupted piece, with no special spacing."
-msgstr "Escríbalo como un bloque continuo, sin espaciado especial."
+msgstr "Escríbela de forma continua, sin espaciado especial."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "Write it down while it's fresh"
@@ -22532,7 +22532,7 @@ msgstr "Tus intentos"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your body text is very small."
-msgstr "El texto del cuerpo es muy pequeño."
+msgstr "El texto principal es muy pequeño."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Your briefing"
@@ -22568,7 +22568,7 @@ msgstr "El dictado del navegador se detuvo. Vuelve a intentarlo o escribe tu res
 
 #: src/features/ats-checker/messages.ts
 msgid "Your bullets are drawn with unusual characters."
-msgstr "Sus viñetas están dibujadas con caracteres inusuales."
+msgstr "Tus viñetas usan caracteres poco habituales."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Your career as a path: experience and education hang from a fine line with an accent dot at each step, beside a left sidebar."
@@ -22586,7 +22586,7 @@ msgstr "Tus cambios no se han guardado"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your contact details are not on the first page."
-msgstr "Sus datos de contacto no están en la primera página."
+msgstr "Tus datos de contacto no están en la primera página."
 
 #: src/features/career/coach.tsx
 msgid "Your conversations appear here."
@@ -22606,7 +22606,7 @@ msgstr "Tus datos"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your dates are written several different ways."
-msgstr "Sus fechas están escritas de varias formas distintas."
+msgstr "Tus fechas están escritas de varias formas distintas."
 
 #: src/features/onboarding/onboarding-page.tsx
 #: src/features/profile/sources/source-review.tsx
@@ -22682,7 +22682,7 @@ msgstr "Su dirección de correo electrónico cambió en el currículum. La carta
 
 #: src/features/ats-checker/messages.ts
 msgid "Your email address is broken across pieces of text."
-msgstr "Su dirección de correo electrónico está fragmentada en varias partes de texto."
+msgstr "Tu dirección de correo electrónico está partida en varios fragmentos de texto."
 
 #: src/features/auth/pages/error.tsx
 msgid "Your email address isn't verified with the provider. Verify it there, then try again."
@@ -22698,7 +22698,7 @@ msgstr "Tus datos"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Your file"
-msgstr "tu archivo"
+msgstr "Tu archivo"
 
 #: src/features/portfolio/works/add-work/from-site.tsx
 #: src/features/profile/sources/source-progress.tsx
@@ -22739,7 +22739,7 @@ msgstr "Tu prueba gratuita ha empezado"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your headings look the same as your body text."
-msgstr "Sus encabezados se ven igual que el texto del cuerpo."
+msgstr "Tus títulos se ven igual que el texto principal."
 
 #: src/features/portfolio/editor/intro-effect.tsx
 msgid "Your headline"
@@ -22779,7 +22779,7 @@ msgstr "Tus últimos cambios aquí no se han guardado."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
-msgstr "Tus líneas están muy apretadas."
+msgstr "Las líneas están muy juntas."
 
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your location changed on the resume. The letter updated too."
@@ -22787,7 +22787,7 @@ msgstr "Su ubicación cambió en el currículum. La carta también se actualizó
 
 #: src/features/ats-checker/messages.ts
 msgid "Your margins are very narrow."
-msgstr "Sus márgenes son muy estrechos."
+msgstr "Los márgenes son muy estrechos."
 
 #: src/features/portfolio/page-text.ts
 msgid "Your message"
@@ -22930,7 +22930,7 @@ msgstr "Su número de teléfono cambió en el currículum. La carta también se 
 
 #: src/features/ats-checker/messages.ts
 msgid "Your phone number is written in an unusual shape."
-msgstr "Su número de teléfono está escrito de forma poco habitual."
+msgstr "Tu número de teléfono está escrito de forma poco habitual."
 
 #: src/features/billing/plan-page.tsx
 #: src/features/billing/purchase.ts
@@ -23165,7 +23165,7 @@ msgstr "Tu currículum aún no tiene proyectos. Añádelos en el editor de curr�
 
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
-msgstr "Su currículum utiliza \"I\" y \"my\"."
+msgstr "Tu currículum usa la primera persona («I» y «my»)."
 
 #: src/features/homepage/portfolio.tsx
 msgid "Your resume, published as a website"

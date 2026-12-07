@@ -31,7 +31,7 @@ export function Homepage({ billingEnabled = false, portfolioEnabled = false }: H
 				>
 					{t`Skip to content`}
 				</a>
-				<main id="main">
+				<main id="main" className="wrap-break-word">
 					<Hero portfolioEnabled={portfolioEnabled} />
 					<Introduction portfolioEnabled={portfolioEnabled} />
 					<SectionNav />

@@ -71,28 +71,31 @@ describe("localized sitemap", () => {
 		const locations = entries.map((entry) => entry.loc);
 
 		expect(response.headers.get("Content-Type")).toBe("application/xml; charset=UTF-8");
-		// Three public pages in each language listed to search engines (English and Indonesian); x-default shares English's.
+		// Three public pages in each language listed to search engines; x-default shares English's.
 		expect(entries).toHaveLength(3 * indexedLocales.length);
 		expect(new Set(locations).size).toBe(entries.length);
-		for (const [path, indonesian] of [
-			["/", "/id"],
-			["/ats-checker", "/id/ats-checker"],
-			["/resume-templates", "/id/resume-templates"],
+		for (const [path, indonesian, brazilian] of [
+			["/", "/id", "/pt-br"],
+			["/ats-checker", "/id/ats-checker", "/pt-br/ats-checker"],
+			["/resume-templates", "/id/resume-templates", "/pt-br/resume-templates"],
 		] as const) {
 			const base = `https://rezumi.app${path}`;
-			const group = entries.filter((entry) => entry.loc === base || entry.loc === `https://rezumi.app${indonesian}`);
-			expect(group).toHaveLength(2);
+			const group = entries.filter((entry) =>
+				[path, indonesian, brazilian].some((item) => entry.loc === `https://rezumi.app${item}`),
+			);
+			expect(group).toHaveLength(3);
 			for (const entry of group) {
-				expect(entry.alternates).toEqual([
+				expect(entry.alternates).toHaveLength(indexedLocales.length + 1);
+				for (const alternate of [
 					{ language: "en", href: base },
 					{ language: "id", href: `https://rezumi.app${indonesian}` },
+					{ language: "pt-BR", href: `https://rezumi.app${brazilian}` },
 					{ language: "x-default", href: base },
-				]);
+				])
+					expect(entry.alternates).toContainEqual(alternate);
 				for (const alternate of entry.alternates) expect(locations).toContain(alternate.href);
 			}
 		}
-		// A language whose public pages aren't fully translated yet stays out.
-		expect(xml).not.toContain("/de");
 		expect(xml).not.toContain("locale=");
 		expect(xml).not.toContain("zu-ZA");
 		expect(xml).not.toContain("/dashboard");

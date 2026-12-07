@@ -18,7 +18,10 @@ export function TemplateGallery() {
 	const shown = templateLineup.filter((id) => suitsCareerField(id, field));
 
 	return (
-		<main id="main-content" className="min-h-svh bg-background px-5 pt-28 pb-16 text-foreground sm:px-8">
+		<main
+			id="main-content"
+			className="min-h-svh bg-background px-5 pt-28 pb-16 wrap-break-word text-foreground sm:px-8"
+		>
 			<div className="mx-auto max-w-6xl">
 				<div className="max-w-3xl">
 					<Typography type="h1" className="text-balance sm:text-6xl">

@@ -150,7 +150,7 @@ msgstr "{0, plural, =1 {Suntingan digunakan} other {# suntingan digunakan}}"
 #. placeholder {2}: open.label
 #: src/features/resume/editor/check/job-match.tsx
 msgid "{0, plural, one {“{1}” appears once in the posting.} other {“{2}” appears #× in the posting.}}"
-msgstr "{0, plural, one {“{1}” muncul sekali dalam siaran kerja.} other {“{2}” muncul #× dalam siaran kerja.}}"
+msgstr "{0, plural, one {“{1}” muncul sekali dalam iklan jawatan.} other {“{2}” muncul #× dalam iklan jawatan.}}"
 
 #. placeholder {0}: daysLeftInTrash(document.trashedAt)
 #: src/features/documents/document-card.tsx
@@ -200,12 +200,12 @@ msgstr "{0, plural, other {# perubahan tidak dapat dibuat:}}"
 #. placeholder {0}: state?.characters ?? 0
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "{0, plural, one {# character} other {# characters}}"
-msgstr "{0, plural, one {# watak} other {aksara #}}"
+msgstr "{0, plural, other {# aksara}}"
 
 #. placeholder {0}: result.contactsSkipped
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "{0, plural, one {# contact has an invalid email or no name; its application still imports.} other {# contacts have an invalid email or no name; their applications still import.}}"
-msgstr "{0, plural, one {Kenalan # mempunyai e-mel yang tidak sah atau tiada nama; permohonan kerjanya masih mengimport.} other {Kenalan # mempunyai e-mel yang tidak sah atau tiada nama; permohonan kerja mereka masih mengimport.}}"
+msgstr "{0, plural, one {# kenalan mempunyai e-mel yang tidak sah atau tiada nama; permohonannya tetap diimport.} other {# kenalan mempunyai e-mel yang tidak sah atau tiada nama; permohonan mereka tetap diimport.}}"
 
 #. placeholder {0}: daysLeftInTrash(document.trashedAt)
 #: src/features/documents/document-list.tsx
@@ -743,7 +743,7 @@ msgstr "Contoh portfolio dengan tema {0}"
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/conversation.tsx
 msgid "{0} posting"
-msgstr "{0} siaran kerja"
+msgstr "Iklan jawatan {0}"
 
 #. placeholder {0}: props.providerLabel
 #. placeholder {1}: getOrpcErrorMessage(error, { fallback: t`an error`, allowServerMessage: true, })
@@ -772,7 +772,7 @@ msgstr "{0} disokong, {1} disokong sebahagian, {2} belum ada bukti. {3}"
 #. placeholder {0}: findings.length
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
-msgstr "{0} untuk dibaiki"
+msgstr "{0} perlu dibaiki"
 
 #. placeholder {0}: formatDate(payment.periodStart)
 #. placeholder {1}: formatDate(payment.periodEnd)
@@ -843,7 +843,7 @@ msgstr "{characters, plural, other {# aksara}}"
 
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{column, plural, one {# column} other {# columns}}"
-msgstr "{column, plural, one {Lajur #} other {Lajur #}}"
+msgstr "{column, plural, other {# lajur}}"
 
 #: src/features/career/knowledge/facts.tsx
 msgid "{company} only"
@@ -877,7 +877,7 @@ msgstr "{count, plural, other {# kredit}}"
 #: src/features/resume/editor/write/add-section.tsx
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{count, plural, one {# entry} other {# entries}}"
-msgstr "{count, plural, one {Kemasukan #} other {Entri #}}"
+msgstr "{count, plural, one {# entri} other {# entri}}"
 
 #: src/features/jobs/jobs-page.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
@@ -978,7 +978,7 @@ msgstr "{effects} disertakan. Portfolio yang sudah menggunakan kesan lain akan m
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{entries, plural, one {# entry} other {# entries}}"
-msgstr "{entries, plural, one {Kemasukan #} other {Entri #}}"
+msgstr "{entries, plural, one {# entri} other {# entri}}"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} doesn't say when. Dates place it on your timeline."
@@ -1019,7 +1019,7 @@ msgstr "{freeTemplateCount} templat"
 
 #: src/features/ats-checker/checker.tsx
 msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {Isu # boleh merugikan anda.} other {Isu # boleh merugikan anda.}}"
+msgstr "{issues, plural, other {# isu boleh menyebabkan anda terlepas padanan kerja.}}"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
@@ -1170,7 +1170,7 @@ msgstr "{name} dialih keluar"
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
 msgid "{name} resume template preview"
-msgstr "{name} pratonton templat CV"
+msgstr "Pratonton templat resume {name}"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{name} sits in the sidebar"
@@ -1336,7 +1336,7 @@ msgstr "{range} sejam"
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
-msgstr "{sections, plural, one {Bahagian #} other {# bahagian}}"
+msgstr "{sections, plural, one {# seksyen} other {# seksyen}}"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -1633,15 +1633,15 @@ msgstr "Panjang yang selesa, dan muat pada satu muka surat."
 
 #: src/features/ats-checker/messages.ts
 msgid "A date is in the future."
-msgstr "Satu tarikh berada pada masa hadapan."
+msgstr "Terdapat tarikh pada masa hadapan."
 
 #: src/features/ats-checker/messages.ts
 msgid "A date range ends before it starts."
-msgstr "Julat tarikh berakhir sebelum ia bermula."
+msgstr "Terdapat julat tarikh yang tamat sebelum bermula."
 
 #: src/features/ats-checker/messages.ts
 msgid "A date range is written in a form most software cannot read."
-msgstr "Julat tarikh ditulis dalam bentuk yang kebanyakan perisian tidak dapat baca."
+msgstr "Terdapat julat tarikh dalam format yang tidak dapat dibaca oleh kebanyakan perisian."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "A date won't be read"
@@ -1694,7 +1694,7 @@ msgstr "Pelan fokus untuk pusingan ini"
 
 #: src/features/ats-checker/messages.ts
 msgid "A font is referenced but not embedded."
-msgstr "Satu fon dirujuk tetapi tidak dibenamkan."
+msgstr "Terdapat fon yang dirujuk tetapi tidak dibenamkan."
 
 #: src/dialogs/resume/template/data.ts
 msgid "A formal page held by an accent rail down the left margin, with a solid stretch beside the name and a ringed marker for each section. For banking, audit and government."
@@ -1702,11 +1702,11 @@ msgstr "Halaman formal dengan jalur warna aksen pada jidar kiri, bahagian tebal 
 
 #: src/features/ats-checker/messages.ts
 msgid "A full-height gap splits this page into two columns."
-msgstr "Jurang setinggi penuh membahagikan halaman ini kepada dua lajur."
+msgstr "Ruang kosong dari atas ke bawah membahagikan halaman ini kepada dua lajur."
 
 #: src/features/ats-checker/messages.ts
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
-msgstr "Jurang bukan masalah. Tambah penjelasan satu baris jika anda mahu; ramai resume yang kukuh memang tidak melakukannya."
+msgstr "Jurang bukan masalah. Tambah penjelasan satu baris jika anda mahu; banyak resume yang kukuh tidak menyertakannya."
 
 #: src/features/extension/removed-page.tsx
 msgid "A job site wasn't read correctly"
@@ -1722,7 +1722,7 @@ msgstr "Pautan"
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "A Link block opens a web page, not an email address. Visitors find your email in Contact."
-msgstr "Blok Pautan membuka laman web, bukan alamat e-mel. Pelawat boleh mencari e-mel anda dalam Kenalan."
+msgstr "Blok Pautan membuka laman web, bukan alamat e-mel. Pelawat boleh mencari e-mel anda dalam Hubungi."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "A link isn't a full address"
@@ -1730,7 +1730,7 @@ msgstr "Pautan bukan alamat penuh"
 
 #: src/features/ats-checker/messages.ts
 msgid "A link points somewhere other than the address it shows."
-msgstr "Pautan menuju ke tempat lain selain alamat yang ditunjukkan."
+msgstr "Terdapat pautan yang menuju ke alamat berbeza daripada yang dipaparkan."
 
 #: src/features/homepage/features.tsx
 msgid "A live page beside every edit"
@@ -1762,7 +1762,7 @@ msgstr "Surat baharu menggunakan butiran pengirim dan reka bentuk resume terkini
 
 #: src/features/ats-checker/messages.ts
 msgid "A numeric date reads differently in different countries."
-msgstr "Tarikh berangka dibaca secara berbeza di negara yang berbeza."
+msgstr "Tarikh dalam bentuk nombor dibaca secara berbeza mengikut negara."
 
 #: src/features/portfolio/portfolio-page.tsx
 msgid "A one-page website at your own address, made from your Profile and your work."
@@ -1774,11 +1774,11 @@ msgstr "Satu halaman bagi setiap hasil kerja, dengan kata laluan apabila perlu"
 
 #: src/features/ats-checker/messages.ts
 msgid "A page is rotated."
-msgstr "Satu halaman diputar."
+msgstr "Terdapat halaman yang diputar."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
-msgstr "Siaran kerja yang ditampal boleh disimpan sebagai permohonan kerja selepas itu."
+msgstr "Iklan jawatan yang ditampal boleh disimpan sebagai permohonan kerja selepas itu."
 
 #: src/features/portfolio/create-dialog.tsx
 msgid "A photo can be added later."
@@ -1894,7 +1894,7 @@ msgstr "Pelan bermasa, pembukaan anda, cerita untuk dibawa dan soalan untuk dita
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
-msgstr "Alamat web ditulis tanpa https://."
+msgstr "Terdapat alamat web yang ditulis tanpa https://."
 
 #: src/features/homepage/plans.ts
 msgid "A web portfolio with {freeWorks} works and {freeThemes} themes"
@@ -1980,7 +1980,7 @@ msgstr "Tempoh akses"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Access your account through the API, including reading, changing and deleting your documents and job applications."
-msgstr "Akses akaun anda melalui API, termasuk membaca, menukar dan memadam dokumen dan permohonan kerja anda."
+msgstr "Mengakses akaun anda melalui API, termasuk membaca, mengubah dan memadamkan dokumen serta permohonan kerja anda."
 
 #: src/features/homepage/features.tsx
 msgid "Accessibility"
@@ -2230,7 +2230,7 @@ msgstr "Tambah jawatan untuk beralih kepadanya. Jika ada satu baris sahaja, ia d
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/onboarding/questions.tsx
 msgid "Add a role, then Enter"
-msgstr "Tambah peranan, kemudian tekan Enter"
+msgstr "Tambah jawatan, kemudian tekan Enter"
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Add a role…"
@@ -2246,11 +2246,11 @@ msgstr "Tambah bahagian"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add a section headed \"Education\". Many systems have a required education field."
-msgstr "Tambah bahagian bertajuk \"Education\". Banyak sistem mempunyai medan pendidikan yang diperlukan."
+msgstr "Tambah bahagian bertajuk \"Education\". Banyak sistem mewajibkan medan pendidikan."
 
 #: src/features/ats-checker/messages.ts
 msgid "Add a section headed \"Experience\" or \"Work Experience\". It is the field most systems rank on."
-msgstr "Tambah bahagian bertajuk \"Experience\" atau \"Work Experience\". Ini adalah medan yang paling kerap digunakan sistem untuk menyusun kedudukan."
+msgstr "Tambah bahagian bertajuk \"Experience\" atau \"Work Experience\". Kebanyakan sistem menyusun kedudukan calon berdasarkan medan ini."
 
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add a service"
@@ -2410,7 +2410,7 @@ msgstr "Tambah medan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
-msgstr "Tambah angka di mana anda memilikinya: jumlah, peratusan, tempoh masa, saiz pasukan."
+msgstr "Tambah angka jika ada: jumlah, peratusan, tempoh masa, saiz pasukan."
 
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add from Experience"
@@ -2454,11 +2454,11 @@ msgstr "Tambah penyedia dalam Tetapan untuk menggunakannya tanpa kredit"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add one link that shows your work."
-msgstr "Tambah satu pautan yang menunjukkan kerja anda."
+msgstr "Tambah satu pautan yang menunjukkan hasil kerja anda."
 
 #: src/features/ats-checker/messages.ts
 msgid "Add one with its country code; some application forms require it before you can submit."
-msgstr "Tambah satu dengan kod negaranya; sesetengah borang permohonan memerlukannya sebelum anda boleh hantar."
+msgstr "Tambah nombor telefon dengan kod negara; sesetengah borang permohonan mewajibkannya sebelum anda boleh menghantar."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Add page"
@@ -2518,7 +2518,7 @@ msgstr "Tambah kemahiran"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add some whitespace between sections so a person can skim it."
-msgstr "Tambah sedikit ruang kosong antara bahagian supaya seseorang boleh imbas baca."
+msgstr "Tambah sedikit ruang kosong antara bahagian supaya resume mudah dibaca sepintas lalu."
 
 #: src/features/applications/components/list-view.tsx
 msgid "Add tag"
@@ -2588,7 +2588,7 @@ msgstr "Tambahkan pada Kemahiran"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add two or three lines at the top describing what you do."
-msgstr "Tambah dua atau tiga baris di bahagian atas yang menerangkan apa yang anda lakukan."
+msgstr "Tambah dua atau tiga baris di bahagian atas tentang kerja yang anda lakukan."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Add video"
@@ -2644,7 +2644,7 @@ msgstr "Tambah nama anda"
 
 #: src/features/portfolio/editor/page-check.tsx
 msgid "Add your number in Contact, or switch WhatsApp off."
-msgstr "Tambah nombor anda dalam Kenalan atau matikan WhatsApp."
+msgstr "Tambah nombor anda dalam Hubungi atau matikan WhatsApp."
 
 #: src/features/portfolio/errors.ts
 #: src/features/profile/sources/messages.ts
@@ -2653,7 +2653,7 @@ msgstr "Tambah sambungan AI sendiri dalam Tetapan atau pilih Rezumi AI."
 
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
-msgstr "Tambah nombor WhatsApp dalam Kenalan untuk memaparkan butang."
+msgstr "Tambah nombor WhatsApp dalam Hubungi untuk memaparkan butang."
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -2779,7 +2779,7 @@ msgstr "Lanjutan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Advice for the person reading it. None of this affects the score."
-msgstr "Nasihat untuk orang yang membacanya. Tiada satu pun ini menjejaskan skor."
+msgstr "Nasihat untuk memudahkan orang yang membaca resume anda. Semua ini tidak menjejaskan skor."
 
 #: src/libs/locale.ts
 msgid "Afrikaans"
@@ -2978,7 +2978,7 @@ msgstr "Benarkan akses"
 
 #: src/features/ats-checker/messages.ts
 msgid "Almost none of your bullets carry a number."
-msgstr "Hampir tiada bulet anda yang membawa nombor."
+msgstr "Hampir semua bulet anda tidak mengandungi angka."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Already applied"
@@ -3087,11 +3087,11 @@ msgstr "Satu lajur editorial dengan gaya rencana majalah. Teks pembuka kecil men
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "An Email or WhatsApp button shows that address to visitors, even if Contact hides it."
-msgstr "Butang E-mel atau WhatsApp memaparkan alamat atau nombor itu kepada pelawat walaupun disembunyikan dalam Kenalan."
+msgstr "Butang E-mel atau WhatsApp memaparkan alamat atau nombor itu kepada pelawat walaupun disembunyikan dalam Hubungi."
 
 #: src/features/ats-checker/messages.ts
 msgid "An embedded font could not be read."
-msgstr "Fon terbenam tidak dapat dibaca."
+msgstr "Terdapat fon terbenam yang tidak dapat dibaca."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "An entry has no dates"
@@ -3304,7 +3304,7 @@ msgstr "Apple"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Sistem penjejakan pemohon menukar PDF anda menjadi teks biasa sebelum sesiapa membacanya. Pemeriksa melakukan perkara yang sama, dengan pustaka PDF.js dalam penyemak imbas anda, kemudian menjaringkan jumlah resume anda yang masih hidup: 0 hingga 100, daripada sejauh mana kebolehpercayaan teks keluar, bukan daripada peluang anda untuk mendapatkan pekerjaan itu."
+msgstr "Sistem penjejakan pemohon menukar PDF anda kepada teks biasa sebelum sesiapa membacanya. Penyemak ini melakukan perkara yang sama dengan pustaka PDF.js dalam pelayar anda, kemudian memberikan skor 0 hingga 100 berdasarkan sebanyak mana kandungan resume anda yang kekal. Skor ini mengukur sejauh mana teks dapat diekstrak dengan tepat, bukan peluang anda untuk mendapat kerja itu."
 
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -3440,7 +3440,7 @@ msgstr "Bidang pengajian"
 
 #: src/features/ats-checker/checker.tsx
 msgid "As software reads it"
-msgstr "Semasa perisian membacanya"
+msgstr "Seperti yang dibaca perisian"
 
 #: src/features/portfolio/admin/review-page.tsx
 msgid "As visitors would see it."
@@ -3470,7 +3470,7 @@ msgstr "Tanya tentang pencarian anda, atau bawa pencapaian yang ingin anda teran
 
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Ask anything about this job. The coach reads the posting, your notes and what you sent, and knows you're on {tabName}."
-msgstr "Tanya apa sahaja tentang kerja ini. Jurulatih membaca siaran kerja, nota anda dan apa yang anda hantar, dan tahu anda berada di {tabName}."
+msgstr "Tanya apa sahaja tentang kerja ini. Jurulatih membaca iklan jawatan, nota anda dan apa yang anda hantar, dan tahu anda berada di {tabName}."
 
 #: src/features/career/offers.tsx
 msgid "Ask before deciding."
@@ -3564,7 +3564,7 @@ msgstr "Lampirkan"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Attach a cover letter (PDF)"
-msgstr "Lampirkan surat lamaran (PDF)"
+msgstr "Lampirkan surat iringan (PDF)"
 
 #: src/features/assistant/prompt-box.tsx
 msgid "Attach a file"
@@ -3597,7 +3597,7 @@ msgstr "Purata"
 
 #: src/features/ats-checker/messages.ts
 msgid "Avoid heavy letter-spacing effects, then re-export."
-msgstr "Elakkan kesan jarak huruf yang berat, kemudian eksport semula."
+msgstr "Elakkan jarak huruf yang terlalu renggang, kemudian eksport semula."
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Awarder"
@@ -3623,7 +3623,7 @@ msgstr "Ijazah Sarjana Muda Reka Bentuk Komunikasi Visual · Nusantara Institute
 #: src/features/portfolio/works/add-work/parts.tsx
 #: src/features/profile/fill.tsx
 msgid "Back"
-msgstr "belakang"
+msgstr "Kembali"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Back to applications"
@@ -3927,7 +3927,7 @@ msgstr "Pereka jenama"
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
-msgstr "Pecahkan resume kepada bahagian biasa supaya ia boleh disegmenkan."
+msgstr "Bahagikan resume kepada bahagian yang lazim supaya perisian dapat mengenal pastinya."
 
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Breakdown"
@@ -3970,7 +3970,7 @@ msgstr "Lihat semua {total} templat"
 
 #: src/features/ats-checker/page.tsx
 msgid "Browse free resume templates and sample PDFs"
-msgstr "Semak imbas templat CV percuma dan contoh fail PDF"
+msgstr "Lihat templat resume percuma dan contoh PDF"
 
 #: src/features/settings/ai/browser-extension.tsx
 msgid "Browser extension"
@@ -4073,7 +4073,7 @@ msgstr "Panggilan mengikut penyedia"
 
 #: src/features/homepage/faq.tsx
 msgid "Can I import a resume I already have?"
-msgstr "Bolehkah saya mengimport resume yang sudah saya miliki?"
+msgstr "Bolehkah saya mengimport resume yang sedia ada?"
 
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
@@ -4406,7 +4406,7 @@ msgstr "Semak PDF"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Check a sample file"
-msgstr "Semak fail sampel"
+msgstr "Semak fail contoh"
 
 #: src/features/billing/payment-return.tsx
 #: src/features/career/workspace/fit.tsx
@@ -4455,7 +4455,7 @@ msgstr "Semak butiran"
 
 #: src/features/ats-checker/messages.ts
 msgid "Check the exported file contains everything you expect, and that all of it is selectable text."
-msgstr "Semak fail yang dieksport mengandungi semua yang anda jangkakan, dan semuanya adalah teks yang boleh dipilih."
+msgstr "Pastikan fail yang dieksport mengandungi semua yang sepatutnya dan semuanya ialah teks yang boleh dipilih."
 
 #: src/features/career/workspace/fit.tsx
 msgid "Check this role against your evidence"
@@ -4472,7 +4472,7 @@ msgstr "Semak maklumat yang ditemui"
 
 #: src/libs/seo.ts
 msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "Semak sama ada perisian boleh membaca resume anda PDF. Dijalankan sepenuhnya dalam penyemak imbas anda, jadi fail anda tidak pernah dimuat naik."
+msgstr "Semak sama ada perisian boleh membaca PDF resume anda. Semakan dibuat sepenuhnya dalam pelayar anda, jadi fail anda tidak dimuat naik."
 
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
@@ -4489,11 +4489,11 @@ msgstr "Semak e-mel anda"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
-msgstr "Semak e-mel anda untuk pautan bagi menetapkan semula kata laluan anda."
+msgstr "Semak e-mel anda untuk mendapatkan pautan tetapan semula kata laluan."
 
 #: src/features/auth/pages/register.tsx
 msgid "Check your email for a link to verify your account."
-msgstr "Semak e-mel anda untuk pautan bagi mengesahkan akaun anda."
+msgstr "Semak e-mel anda untuk mendapatkan pautan pengesahan akaun."
 
 #: src/features/portfolio/page-text.ts
 msgid "Check your name, email and message, then try again."
@@ -4501,7 +4501,7 @@ msgstr "Semak nama, e-mel dan mesej anda, kemudian cuba lagi."
 
 #: src/features/templates/gallery.tsx
 msgid "Check your resume’s ATS readability"
-msgstr "Semak kebolehbacaan ATS CV anda"
+msgstr "Semak kebolehbacaan ATS resume anda"
 
 #. placeholder {0}: getPaymentStatusLabel(result.status)
 #: src/features/billing/admin/customer.tsx
@@ -4757,7 +4757,7 @@ msgstr "Klik pada halaman ini"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Client ID"
-msgstr "ID Pelanggan"
+msgstr "ID klien"
 
 #: src/features/portfolio/editor/design-panel.tsx
 msgid "Client logos"
@@ -4820,7 +4820,7 @@ msgstr "Pelanggan"
 #: src/features/settings/ai/providers.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Close"
-msgstr "tutup"
+msgstr "Tutup"
 
 #: src/features/applications/components/board.tsx
 #: src/features/applications/components/detail/close-dialog.tsx
@@ -4981,11 +4981,11 @@ msgstr "Dibandingkan dalam mata wang dan tempoh bayaran asal. Membandingkan tida
 
 #: src/features/career/workspace/practise.tsx
 msgid "Compared with your stories and the posting."
-msgstr "Dibandingkan dengan cerita anda dan siaran kerja."
+msgstr "Dibandingkan dengan cerita anda dan iklan jawatan."
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Compares your resume with the posting"
-msgstr "Bandingkan resume anda dengan siaran kerja"
+msgstr "Bandingkan resume anda dengan iklan jawatan"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Complete data backup. Imports back into Rezumi or JSON Resume tools."
@@ -4993,7 +4993,7 @@ msgstr "sandaran data lengkap. Import semula ke dalam alat Rezumi atau JSON Resu
 
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
-msgstr "Mampatkan atau buang imej besar untuk memastikan muat naik pantas."
+msgstr "Mampatkan atau buang imej besar supaya muat naik kekal pantas."
 
 #: src/features/resume/share/web-page-preview.tsx
 #: src/routes/builder/portfolio/-components/portfolio-shell.tsx
@@ -5125,11 +5125,11 @@ msgstr "Sambungan mengenakan caj berasingan untuk pertuturan dan mungkin menggun
 #: src/features/homepage/footer.tsx
 #: src/features/portfolio/page-text.ts
 msgid "Contact"
-msgstr "Kenalan"
+msgstr "Hubungi"
 
 #: src/features/help/help-page.tsx
 msgid "Contact & complaints"
-msgstr "Kenalan dan aduan"
+msgstr "Hubungan dan aduan"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/resume/editor/check/issues.ts
@@ -5360,7 +5360,7 @@ msgstr "Salin keseluruhan penerangan kerja daripada iklan tersebut dan tampalkan
 
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
-msgstr "Salin teks daripada fail yang dieksport dan baca keseluruhannya; baiki apa-apa yang muncul di tempat yang salah."
+msgstr "Salin teks daripada fail yang dieksport dan baca semuanya; baiki apa-apa yang berada di tempat yang salah."
 
 #: src/features/portfolio/blocks/video-block.tsx
 msgid "Copy the thumbnail"
@@ -5394,7 +5394,7 @@ msgstr "Betulkan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Correct the year, or write \"Present\" for ongoing work."
-msgstr "Betulkan tahun, atau tulis \"Present\" untuk kerja yang sedang berjalan."
+msgstr "Betulkan tahun, atau tulis \"Present\" untuk kerja yang masih berjalan."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Correct this fact"
@@ -5636,7 +5636,7 @@ msgstr "Tidak dapat mengimport"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Couldn't import the file. Try again from Documents."
-msgstr "Tidak dapat mengimport fail. Cuba lagi dari Documents."
+msgstr "Tidak dapat mengimport fail. Cuba lagi dari Dokumen."
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Couldn't import the file. Try again, or start blank."
@@ -5682,7 +5682,7 @@ msgstr "Tidak dapat memuatkan laporan. Cuba lagi."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Couldn't load the sample file. Try again."
-msgstr "Tidak dapat memuatkan fail sampel. Cuba lagi."
+msgstr "Tidak dapat memuatkan fail contoh. Cuba lagi."
 
 #: src/features/portfolio/admin/review-page.tsx
 msgid "Couldn't load this portfolio. Try again."
@@ -5885,7 +5885,7 @@ msgstr "Tidak dapat menyimpan gambar: {0}"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't save the posting. Try again."
-msgstr "Tidak dapat menyimpan siaran kerja. Cuba lagi."
+msgstr "Tidak dapat menyimpan iklan jawatan. Cuba lagi."
 
 #: src/features/settings/ai/providers.tsx
 msgid "Couldn't save the provider. Try again."
@@ -6007,7 +6007,7 @@ msgstr "Tidak dapat log keluar. Cuba lagi."
 
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in. Try again."
-msgstr "Tidak dapat melog masuk anda. Cuba lagi."
+msgstr "Tidak dapat log masuk ke akaun anda. Cuba lagi."
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6144,7 +6144,7 @@ msgstr "Dikira pada Cloudflare sahaja"
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Counted separately from the parse score. Coverage does not predict anything."
-msgstr "Dikira berasingan daripada skor pembacaan. Liputan tidak meramalkan apa-apa."
+msgstr "Dikira berasingan daripada skor pembacaan. Liputan istilah tidak meramalkan apa-apa."
 
 #: src/features/jobs/admin/costs.ts
 msgid "Counting (free)"
@@ -6197,7 +6197,7 @@ msgstr "Surat Iringan"
 #. placeholder {0}: application.company
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Cover letter — {0}"
-msgstr "Surat lamaran — {0}"
+msgstr "Surat iringan — {0}"
 
 #: src/features/billing/credits.ts
 msgid "Cover letter draft"
@@ -6218,7 +6218,7 @@ msgstr "Surat iringan dalam PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Cover letter submitted (optional)"
-msgstr "Surat lamaran diserahkan (pilihan)"
+msgstr "Surat iringan diserahkan (pilihan)"
 
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Cover letters"
@@ -6275,7 +6275,7 @@ msgstr "Cipta akaun untuk melanggan"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Create and change your documents and job applications, seeing each one it changes in full, and change your profile and username."
-msgstr "Aplikasi ini boleh membuat dan mengedit dokumen dan permohonan kerja anda. Ia boleh membaca kandungan penuh setiap dokumen atau permohonan kerja yang disuntingnya. Ia juga boleh menukar profil dan nama pengguna anda."
+msgstr "Mencipta dan mengubah dokumen serta permohonan kerja anda, melihat kandungan penuh setiap item yang diubahnya, dan menukar profil serta nama pengguna anda."
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Create and open"
@@ -6656,7 +6656,7 @@ msgstr "Padam entri"
 
 #: src/features/ats-checker/messages.ts
 msgid "Delete it. Hidden keywords are treated as a deliberate attempt to game the search."
-msgstr "Padamkannya. Kata kunci tersembunyi dianggap sebagai percubaan sengaja untuk memanipulasi carian."
+msgstr "Padamkannya. Kata kunci tersembunyi dianggap sebagai cubaan sengaja untuk memanipulasi carian."
 
 #: src/features/portfolio/statistics/portfolio-messages.tsx
 msgid "Delete message"
@@ -6727,7 +6727,7 @@ msgstr "Padamkan akaun anda?"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Delete your documents and account data."
-msgstr "Padamkan dokumen dan data akaun anda."
+msgstr "Memadamkan dokumen dan data akaun anda."
 
 #: src/features/portfolio/portfolio-page.tsx
 msgid "Delete your portfolio?"
@@ -6780,7 +6780,7 @@ msgstr "Tolak akses"
 
 #: src/features/ats-checker/messages.ts
 msgid "Describe each role with short bullets. Solid paragraphs are harder to skim and to segment."
-msgstr "Terangkan setiap peranan dengan bulet pendek. Perenggan padat lebih sukar diimbas baca dan disegmenkan."
+msgstr "Terangkan setiap jawatan dengan bulet yang pendek. Perenggan yang padat lebih sukar dibaca sepintas lalu dan diproses perisian."
 
 #: src/features/portfolio/images/image-field.tsx
 msgid "Describe the picture"
@@ -7128,7 +7128,7 @@ msgstr "Muat turun {label}"
 
 #: src/features/templates/gallery.tsx
 msgid "Download {name} sample PDF"
-msgstr "Muat turun {name} sampel PDF"
+msgstr "Muat turun contoh PDF {name}"
 
 #: src/features/billing/plan.ts
 msgid "Download a PDF instead: it keeps your design exactly. Markdown and JSON downloads are included too."
@@ -7186,7 +7186,7 @@ msgstr "Muat turun resume dalam PDF"
 
 #: src/features/templates/gallery.tsx
 msgid "Download sample PDF"
-msgstr "Muat turun sampel PDF"
+msgstr "Muat turun contoh PDF"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
@@ -7232,7 +7232,7 @@ msgstr "Draf · hanya menggunakan resume anda"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Draft · uses only your resume and the posting"
-msgstr "Draf · hanya menggunakan resume anda dan siaran kerja"
+msgstr "Draf · hanya menggunakan resume anda dan iklan jawatan"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Draft a follow-up email"
@@ -7244,7 +7244,7 @@ msgstr "Draf ringkasan"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Draft from the posting"
-msgstr "Draf daripada siaran kerja"
+msgstr "Draf daripada iklan jawatan"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Draft from your Profile"
@@ -7323,7 +7323,7 @@ msgstr "Lepaskan gambar di sini"
 
 #: src/features/ats-checker/messages.ts
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
-msgstr "Buang kata ganti nama dan mulakan dengan kata kerja. Itu adalah konvensyen di kebanyakan pasaran."
+msgstr "Buang kata ganti nama dan terus mulakan dengan kata kerja. Itulah kelaziman di kebanyakan pasaran."
 
 #: src/features/documents/documents-page.tsx
 msgid "Drop to import"
@@ -7663,7 +7663,7 @@ msgstr "Benaman"
 
 #: src/features/ats-checker/messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
-msgstr "Benamkan semua fon semasa mengeksport, supaya aksara dipetakan mengikut niat anda."
+msgstr "Benamkan semua fon semasa mengeksport supaya setiap aksara dipetakan dengan betul."
 
 #: src/features/portfolio/blocks/embed-block.tsx
 msgid "Embed it instead"
@@ -7723,7 +7723,7 @@ msgstr "Bacaan dipertingkat tidak tersedia; menggunakan pembaca terbina dalam."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Enhanced reading was unavailable. The built-in reader retrieved this posting."
-msgstr "Bacaan dipertingkat tidak tersedia. Pembaca terbina dalam mendapatkan semula siaran kerja ini."
+msgstr "Bacaan dipertingkat tidak tersedia. Pembaca terbina dalam mendapatkan semula iklan jawatan ini."
 
 #. placeholder {0}: separator.trim()
 #: src/features/portfolio/metrics/metric-form.tsx
@@ -7937,7 +7937,7 @@ msgstr "Semua templat, logo alat dan muat turun Word dan ODT"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
-msgstr "Setiap penggal tekanan jawatan kerja sudah ada."
+msgstr "Semua istilah yang ditekankan dalam iklan jawatan sudah ada."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -8053,7 +8053,7 @@ msgstr "Eksport semuanya"
 
 #: src/features/ats-checker/messages.ts
 msgid "Export from the original document instead of scanning or screenshotting it."
-msgstr "Eksport daripada dokumen asal dan bukan mengimbas atau mengambil tangkapan skrin."
+msgstr "Eksport daripada dokumen asal, bukan dengan mengimbas atau mengambil tangkapan skrin."
 
 #: src/features/resume/import/read-file.ts
 msgid "export opened"
@@ -8065,7 +8065,7 @@ msgstr "Eksport PNG"
 
 #: src/features/ats-checker/messages.ts
 msgid "Export the resume as a text PDF rather than as an image or a scan."
-msgstr "Eksport resume sebagai PDF teks dan bukan sebagai imej atau imbasan."
+msgstr "Eksport resume sebagai PDF teks, bukan sebagai imej atau imbasan."
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Export to CSV…"
@@ -8209,11 +8209,11 @@ msgstr "Isi kad, kemudian bina halaman butiran menggunakan blok."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Fill in the role and company. Connect an AI provider in Settings to read them from the posting."
-msgstr "Isi peranan dan syarikat. Sambungkan pembekal AI dalam Tetapan untuk membacanya daripada siaran kerja."
+msgstr "Isi peranan dan syarikat. Sambungkan pembekal AI dalam Tetapan untuk membacanya daripada iklan jawatan."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Fill in the role and company. The posting is saved with the application."
-msgstr "Isi peranan dan syarikat. Siaran kerja disimpan dengan permohonan kerja."
+msgstr "Isi peranan dan syarikat. Iklan jawatan disimpan dengan permohonan kerja."
 
 #: src/features/profile/fill.tsx
 msgid "Fill your Profile from what you have"
@@ -8381,11 +8381,11 @@ msgstr "Betulkan tarikh"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Fix these in a few minutes"
-msgstr "Betulkan ini dalam beberapa minit"
+msgstr "Betulkan semuanya dalam beberapa minit"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Fix these in the editor"
-msgstr "Betulkan ini dalam editor"
+msgstr "Betulkan dalam penyunting"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
@@ -8897,7 +8897,7 @@ msgstr "Dapatkan maklum balas"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback sends the question, your answer, this posting and your stories to {providerName}."
-msgstr "Dapatkan maklum balas menghantar soalan, jawapan anda, siaran kerja ini dan cerita anda kepada {providerName}."
+msgstr "Dapatkan maklum balas menghantar soalan, jawapan anda, iklan jawatan ini dan cerita anda kepada {providerName}."
 
 #: src/features/homepage/portfolio.tsx
 msgid "Get found"
@@ -8937,11 +8937,11 @@ msgstr "Berikan pas"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
-msgstr "Berikan setiap peranan satu tempoh, seperti \"Jan 2020 - Present\", supaya garis masa anda boleh dibina semula."
+msgstr "Nyatakan tempoh bagi setiap jawatan, seperti \"Jan 2020 - Present\", supaya garis masa anda dapat disusun semula."
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role and qualification a date range."
-msgstr "Berikan setiap peranan dan kelayakan julat tarikh."
+msgstr "Nyatakan julat tarikh bagi setiap jawatan dan kelayakan."
 
 #: src/features/portfolio/editor/password-group.tsx
 msgid "Give it only to the people who should see your portfolio."
@@ -8970,7 +8970,7 @@ msgstr "Pulanglah ke rumah"
 
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Go to Contact"
-msgstr "Pergi ke Kenalan"
+msgstr "Pergi ke Hubungi"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9072,7 +9072,7 @@ msgstr "Panduan"
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
-msgstr "Sukar untuk perisian dibaca"
+msgstr "Sukar dibaca oleh perisian"
 
 #: src/features/portfolio/editor/contact-form.tsx
 msgid "Have a project in mind? Let's talk."
@@ -9281,7 +9281,7 @@ msgstr "tinggi"
 #: src/features/homepage/features.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Highlight"
-msgstr "Serlah"
+msgstr "Sorotan"
 
 #: src/libs/locale.ts
 msgid "Hindi"
@@ -9289,12 +9289,12 @@ msgstr "Hindi"
 
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Hiring manager"
-msgstr "Mengambil pengurus"
+msgstr "Pengurus pengambilan"
 
 #: src/features/letters/compose.ts
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Hiring team"
-msgstr "Mengupah pasukan"
+msgstr "Pasukan pengambilan"
 
 #: src/features/billing/admin/customer.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -9388,11 +9388,11 @@ msgstr "Cara menyimpan daripada pelayar"
 
 #: src/features/templates/gallery.tsx
 msgid "How to choose a template"
-msgstr "Bagaimana untuk memilih templat"
+msgstr "Cara memilih templat"
 
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
-msgstr "Bagaimana untuk menunjukkan fail"
+msgstr "Cara memaparkan fail"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
@@ -9442,7 +9442,7 @@ msgstr "Penggunaan tanda hubung"
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
 msgid "I can see this {kind} and the {0} posting. Suggestions come back as edits you can accept one by one."
-msgstr "Saya dapat melihat siaran kerja {kind} dan {0} ini. Cadangan kembali sebagai pengeditan yang boleh anda terima satu persatu."
+msgstr "Saya dapat melihat {kind} ini dan iklan jawatan {0}. Cadangan diberikan sebagai suntingan yang boleh anda terima satu demi satu."
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "I can see this {kind}. Suggestions come back as edits you can accept one by one."
@@ -9511,7 +9511,7 @@ msgstr "Ikon"
 
 #: src/features/ats-checker/messages.ts
 msgid "If it came from a scan, that is expected. Otherwise remove it; recruiters read it as keyword stuffing."
-msgstr "Jika ia berasal daripada imbasan, itu dijangka. Jika tidak, buang ia; perekrut menganggapnya sebagai pengisian kata kunci."
+msgstr "Jika fail ini hasil imbasan, perkara ini biasa. Jika tidak, buang teks itu; perekrut menganggapnya sebagai kata kunci yang sengaja disumbat."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "If it's part of your experience, add it where it belongs."
@@ -9523,7 +9523,7 @@ msgstr "Jika seseorang menghantar pautan ini kepada anda, minta mereka yang baha
 
 #: src/routes/auth/native-callback.tsx
 msgid "If the app did not open, try again on a device where it is installed."
-msgstr "Jika apl tidak dibuka, cuba lagi pada peranti yang dipasang."
+msgstr "Jika aplikasi tidak terbuka, cuba lagi pada peranti yang sudah memasangnya."
 
 #: src/hooks/use-form-blocker.tsx
 msgid "If you close this dialog, your changes are lost."
@@ -9618,7 +9618,7 @@ msgstr "Import resume sedia ada atau mulakan resume baharu daripada profil anda.
 
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free Rezumi. Every issue is waiting for you in Check."
-msgstr "Import fail ini ke dalam Rezumi percuma. Setiap isu sedang menunggu anda dalam Semak."
+msgstr "Import fail ini ke Rezumi secara percuma. Semua isu menanti anda dalam Semakan."
 
 #: src/features/billing/credits.ts
 msgid "Import with AI"
@@ -9691,7 +9691,7 @@ msgstr "Disertakan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Increase line spacing so two lines are not merged into one."
-msgstr "Tingkatkan jarak baris supaya dua baris tidak bercantum menjadi satu."
+msgstr "Tambah jarak baris supaya dua baris tidak bercantum menjadi satu."
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Indent"
@@ -10096,7 +10096,7 @@ msgstr "Butiran jawatan"
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link or posting text"
-msgstr "Pautan kerja atau teks siaran kerja"
+msgstr "Pautan kerja atau teks iklan jawatan"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Job match"
@@ -10105,11 +10105,11 @@ msgstr "Padanan kerja"
 #: src/features/homepage/features.tsx
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Job posting"
-msgstr "Pengeposan kerja"
+msgstr "Iklan jawatan"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "Iklan kerja <0>· pilihan, menambah semakan padanan kata kunci</0>"
+msgstr "Iklan jawatan <0>· pilihan, menambah padanan kata kunci</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -10230,11 +10230,11 @@ msgstr "Simpan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep a single address, so software does not have to guess which one to use."
-msgstr "Kekalkan satu alamat sahaja, supaya perisian tidak perlu meneka yang mana satu perlu digunakan."
+msgstr "Gunakan satu alamat sahaja supaya perisian tidak perlu meneka alamat yang patut digunakan."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Keep access when you are not using the application."
-msgstr "Kekalkan akses apabila anda tidak menggunakan aplikasi."
+msgstr "Mengekalkan akses semasa anda tidak menggunakan aplikasi ini."
 
 #: src/features/settings/account/data.tsx
 msgid "Keep account"
@@ -10260,7 +10260,7 @@ msgstr "Kekal jujur"
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep it under 2.5 MB, usually by removing or shrinking images."
-msgstr "Kekalkan di bawah 2.5 MB, biasanya dengan membuang atau mengecilkan imej."
+msgstr "Pastikan saiznya di bawah 2.5 MB, biasanya dengan membuang atau mengecilkan imej."
 
 #: src/features/portfolio/ai/rewrite-menu.tsx
 #: src/features/resume/editor/write/improve.tsx
@@ -10281,11 +10281,11 @@ msgstr "Simpan nota peribadi tentang resume ini di sini. Tiada orang lain boleh 
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep resume content as real text rather than as pictures of text."
-msgstr "Kekalkan kandungan resume sebagai teks sebenar dan bukan sebagai gambar teks."
+msgstr "Pastikan kandungan resume ialah teks sebenar, bukan gambar teks."
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep running heads short, or drop them. They repeat in the extracted text too."
-msgstr "Kekalkan kepala berjalan pendek, atau buang ia. Ia berulang dalam teks yang diekstrak juga."
+msgstr "Ringkaskan pengepala dan pengaki yang berulang, atau buangnya. Baris itu turut berulang dalam teks yang diekstrak."
 
 #: src/features/billing/subscription-actions.tsx
 msgid "Keep subscription"
@@ -10301,11 +10301,11 @@ msgstr "Simpan rakaman dalam pelayar ini supaya saya boleh memuat turunnya"
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep them to roughly two lines, so a skim-reader finishes them."
-msgstr "Kekalkan pada kira-kira dua baris, supaya pembaca imbas dapat menghabiskannya."
+msgstr "Hadkan kepada kira-kira dua baris supaya orang yang membaca sepintas lalu sempat menghabiskannya."
 
 #: src/features/ats-checker/messages.ts
 msgid "Keep to two or three families. Each extra font is another chance for one to map badly."
-msgstr "Kekalkan pada dua atau tiga keluarga. Setiap fon tambahan adalah satu lagi peluang untuk salah dipetakan."
+msgstr "Hadkan kepada dua atau tiga keluarga fon. Setiap fon tambahan meningkatkan risiko aksara tersalah dipetakan."
 
 #. Layout editor toggle that prevents a section from splitting across pages
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
@@ -10359,7 +10359,7 @@ msgstr "Jenis nilai"
 
 #: src/features/letters/compose.ts
 msgid "Kind regards,"
-msgstr "salam hormat,"
+msgstr "Salam hormat,"
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Kinds of work"
@@ -10402,6 +10402,7 @@ msgstr "Lanskap"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/index.tsx
 #: src/features/command-palette/pages/preferences/language.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/portfolio/editor/publish-panel.tsx
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -10415,7 +10416,6 @@ msgstr "Bahasa"
 msgid "Language options"
 msgstr "Pilihan bahasa"
 
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
 #: src/libs/resume/section.tsx
@@ -10500,7 +10500,7 @@ msgstr "Undang-undang"
 
 #: src/features/ats-checker/messages.ts
 msgid "Lay the text out horizontally. Rotated runs are often dropped or misplaced."
-msgstr "Susun teks secara mendatar. Bahagian yang diputar sering digugurkan atau tersalah letak."
+msgstr "Susun teks secara mendatar. Teks yang diputar sering tercicir atau tersalah tempat."
 
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
@@ -10509,7 +10509,7 @@ msgstr "Susun teks secara mendatar. Bahagian yang diputar sering digugurkan atau
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Layout"
-msgstr "Tataletak"
+msgstr "Susun atur"
 
 #: src/features/portfolio/editor/design-panel.tsx
 msgid "Layouts"
@@ -10623,7 +10623,7 @@ msgstr "Tempoh dalam minit"
 
 #: src/features/ats-checker/messages.ts
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
-msgstr "Panjang bukan kecacatan, dan tiada peraturan satu halaman yang universal. Kekalkan halaman yang layak berada di sana."
+msgstr "Resume yang panjang bukan satu kesilapan, dan tiada peraturan satu halaman untuk semua orang. Kekalkan halaman yang benar-benar berguna."
 
 #: src/features/settings/ai/mcp.tsx
 msgid "Let AI clients like Claude or Cursor read and edit your resumes, using an API key above."
@@ -10731,7 +10731,7 @@ msgstr "Penurunan portfolio dibatalkan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Ligatures can drop letters out of words such as \"workflow\"."
-msgstr "Ligatur boleh menggugurkan huruf daripada perkataan seperti \"workflow\"."
+msgstr "Ligatur boleh menyebabkan huruf hilang daripada perkataan seperti \"workflow\"."
 
 #: src/features/command-palette/pages/preferences/index.tsx
 #: src/features/portfolio/assistant/labels.ts
@@ -10746,7 +10746,7 @@ msgstr "Tema cerah"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Likely questions, from the posting and your resume"
-msgstr "Kemungkinan soalan, daripada siaran kerja dan resume anda"
+msgstr "Kemungkinan soalan, daripada iklan jawatan dan resume anda"
 
 #: src/features/billing/admin/customer.tsx
 msgid "Limits set by hand"
@@ -10888,7 +10888,7 @@ msgstr "Senarai"
 
 #: src/features/ats-checker/messages.ts
 msgid "List the tools and technologies you use. Recruiters search skills more than any other field."
-msgstr "Senaraikan alat dan teknologi yang anda gunakan. Perekrut mencari kemahiran lebih daripada mana-mana medan lain."
+msgstr "Senaraikan alat dan teknologi yang anda gunakan. Perekrut mencari kemahiran lebih kerap daripada medan lain."
 
 #: src/features/career/workspace/practise.tsx
 msgid "Listening… Stop when you're done."
@@ -11075,7 +11075,7 @@ msgstr "Logo"
 
 #: src/features/ats-checker/messages.ts
 msgid "Long stretches are set in capitals."
-msgstr "Bahagian panjang ditulis dalam huruf besar."
+msgstr "Terdapat teks panjang yang ditulis dengan huruf besar sepenuhnya."
 
 #: src/features/portfolio/page-text.ts
 msgid "Looking for"
@@ -11092,7 +11092,7 @@ msgstr "Kelihatan betul-betul seperti halaman. Gunakannya untuk permohonan kerja
 #. Link to backup-code verification flow when authenticator app is unavailable
 #: src/features/auth/pages/verify-2fa.tsx
 msgid "Lost access to your authenticator?"
-msgstr "Kehilangan akses kepada aplikasi pengesah anda?"
+msgstr "Tidak dapat mengakses aplikasi pengesah anda?"
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Low"
@@ -11136,7 +11136,7 @@ msgstr "Jadikan ia lebih pendek"
 
 #: src/features/templates/gallery.tsx
 msgid "Make it yours, then take it with you."
-msgstr "Jadikan ia milik anda, kemudian bawa bersama anda."
+msgstr "Sesuaikan dengan gaya anda, kemudian bawa ke mana-mana."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Make primary"
@@ -11160,7 +11160,7 @@ msgstr "Padankan teks yang kelihatan dengan destinasi."
 
 #: src/features/ats-checker/messages.ts
 msgid "Make them visibly larger, bolder or capitalized."
-msgstr "Jadikannya kelihatan lebih besar, lebih tebal atau berhuruf besar."
+msgstr "Jadikan tajuk jelas lebih besar, lebih tebal atau berhuruf besar."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Make this your primary resume?"
@@ -11317,7 +11317,7 @@ msgstr "Tema sistem padan"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Match this posting"
-msgstr "Padankan siaran kerja ini"
+msgstr "Padankan iklan jawatan ini"
 
 #. How many of the skills a job listing names appear in the person's Profile
 #: src/features/jobs/listing-card.tsx
@@ -11519,7 +11519,7 @@ msgstr "Lebih banyak templat"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
-msgstr "Lebih daripada satu alamat e-mel muncul."
+msgstr "Terdapat lebih daripada satu alamat e-mel."
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/today.tsx
@@ -11528,7 +11528,7 @@ msgstr "Pagi hari itu"
 
 #: src/features/ats-checker/messages.ts
 msgid "Most bullets open with filler rather than something you did."
-msgstr "Kebanyakan bulet bermula dengan kata pengisi dan bukannya sesuatu yang anda lakukan."
+msgstr "Kebanyakan bulet bermula dengan kata pengisi, bukan sesuatu yang anda lakukan."
 
 #: src/features/ats-checker/messages.ts
 msgid "Most entries have no dates."
@@ -11573,7 +11573,7 @@ msgstr "Pindahkannya ke lajur utama"
 
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
-msgstr "Alihkan kandungan sebenar ke bahagian utama halaman; sesetengah perisian membuang jidar."
+msgstr "Alihkan kandungan penting ke bahagian utama halaman; sesetengah perisian mengabaikan margin."
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Move role down"
@@ -11619,7 +11619,7 @@ msgstr "Bergerak ke atas"
 
 #: src/features/ats-checker/messages.ts
 msgid "Move your email and phone number to the top of page one."
-msgstr "Alihkan e-mel dan nombor telefon anda ke bahagian atas halaman satu."
+msgstr "Alihkan e-mel dan nombor telefon anda ke bahagian atas halaman pertama."
 
 #. placeholder {0}: done.length
 #. placeholder {1}: documents.length
@@ -11831,7 +11831,7 @@ msgstr "Surat iringan baharu"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "New cover letter instead"
-msgstr "Surat lamaran baharu sebaliknya"
+msgstr "Buat surat iringan baharu"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/new-document-dialog.tsx
@@ -12053,7 +12053,7 @@ msgstr "Belum ada kenalan"
 
 #: src/features/ats-checker/messages.ts
 msgid "No conventional section headings were found."
-msgstr "Tiada tajuk bahagian konvensional ditemui."
+msgstr "Tiada tajuk bahagian yang lazim ditemui."
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "No conversations about this document yet."
@@ -12158,7 +12158,7 @@ msgstr "Belum ada surat iringan"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
-msgstr "Tiada baris yang kelihatan seperti jawatan yang dipasangkan dengan majikan."
+msgstr "Tiada baris yang kelihatan seperti nama jawatan bersama majikan."
 
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/portfolio/statistics/work-statistics.tsx
@@ -12171,7 +12171,7 @@ msgstr "Tiada lokasi"
 
 #: src/features/portfolio/statistics/portfolio-messages.tsx
 msgid "No messages yet. Turn on the contact form in the editor, under Contact."
-msgstr "Belum ada mesej. Hidupkan borang hubungan dalam bahagian Kenalan pada penyunting."
+msgstr "Belum ada mesej. Hidupkan borang hubungan dalam bahagian Hubungi pada penyunting."
 
 #. placeholder {0}: day(active.nextRunAt)
 #: src/features/career/today.tsx
@@ -12321,7 +12321,7 @@ msgstr "Tiada data sumber lagi."
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "No specific terms could be pulled out of that job description, so it may be mostly boilerplate. Paste the requirements section for a more useful comparison."
-msgstr "Tiada istilah khusus dapat diekstrak daripada penerangan kerja itu, jadi ia mungkin kebanyakannya teks templat. Tampal bahagian keperluan untuk perbandingan yang lebih berguna."
+msgstr "Tiada istilah khusus dapat diekstrak daripada penerangan kerja itu, mungkin kerana kebanyakannya teks umum. Tampal bahagian syarat kelayakan untuk perbandingan yang lebih berguna."
 
 #: src/features/career/knowledge/stories.tsx
 msgid "No stories yet"
@@ -12349,7 +12349,7 @@ msgstr "Tiada templat sepadan dengan kedua-dua penapis. Cuba “Semua”."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "No terms stood out in this posting."
-msgstr "Tiada istilah yang menonjol dalam siaran kerja ini."
+msgstr "Tiada istilah yang menonjol dalam iklan jawatan ini."
 
 #: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
@@ -12540,11 +12540,11 @@ msgstr "Tidak dipaparkan: tambah alamat yang akan dibuka oleh butang."
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: add your WhatsApp number in Contact."
-msgstr "Tidak dipaparkan: tambah nombor WhatsApp dalam Kenalan."
+msgstr "Tidak dipaparkan: tambah nombor WhatsApp dalam Hubungi."
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
-msgstr "Tidak dipaparkan: bahagian Kenalan disembunyikan atau kosong."
+msgstr "Tidak dipaparkan: bahagian Hubungi disembunyikan atau kosong."
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -12667,7 +12667,7 @@ msgstr "Resume anda belum mempunyai maklumat di sini, jadi bahagian ini tidak di
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
-msgstr "Tiada apa-apa di sini yang patut membebankan anda."
+msgstr "Tiada apa-apa di sini yang sepatutnya menyebabkan anda terlepas padanan kerja."
 
 #: src/features/career/coach.tsx
 msgid "Nothing is titled “{query}”."
@@ -12675,7 +12675,7 @@ msgstr "Tiada item bertajuk “{query}”."
 
 #: src/features/ats-checker/messages.ts
 msgid "Nothing marks a role as ongoing."
-msgstr "Tiada apa-apa menandakan peranan sebagai sedang berjalan."
+msgstr "Tiada jawatan yang ditandakan sebagai masih berjalan."
 
 #. placeholder {0}: search.q.trim()
 #: src/features/documents/documents-page.tsx
@@ -12724,11 +12724,11 @@ msgstr "Tiada apa-apa untuk digunakan"
 
 #: src/features/ats-checker/report/report-view.tsx
 msgid "Nothing to fix here."
-msgstr "Tiada apa-apa untuk dibaiki di sini."
+msgstr "Tiada apa-apa yang perlu dibaiki di sini."
 
 #: src/features/ats-checker/messages.ts
 msgid "Nothing to fix. The remaining pages were simply not covered by this report."
-msgstr "Tiada apa-apa untuk dibaiki. Halaman yang tinggal hanya tidak diliputi oleh laporan ini."
+msgstr "Tiada apa-apa yang perlu dibaiki. Halaman selebihnya cuma tidak diliputi dalam laporan ini."
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Nothing to review."
@@ -12736,7 +12736,7 @@ msgstr "Tiada apa-apa untuk disemak."
 
 #: src/features/ats-checker/report/report-view.tsx
 msgid "Nothing to suggest."
-msgstr "Tiada apa-apa untuk dicadangkan."
+msgstr "Tiada cadangan."
 
 #: src/features/billing/payment-return.tsx
 msgid "Nothing was charged for it. You can start {plan} again."
@@ -12908,7 +12908,7 @@ msgstr "Satu hasil kerja dengan semua gambar"
 
 #: src/features/templates/gallery.tsx
 msgid "One-column templates give hiring software a simple top-to-bottom reading order. Two-column templates put supporting details in a sidebar and leave more room for visual hierarchy. Choose for your content, then check the exported PDF."
-msgstr "Templat satu lajur memberikan perisian pengambilan pekerja susunan bacaan dari atas ke bawah yang mudah. Templat dua lajur meletakkan butiran sokongan dalam bar sisi dan memberikan lebih banyak ruang untuk hierarki visual. Pilih untuk kandungan anda, kemudian semak PDF yang dieksport."
+msgstr "Templat satu lajur memudahkan perisian pengambilan pekerja membaca dari atas ke bawah. Templat dua lajur meletakkan butiran sokongan dalam bar sisi dan memberikan lebih banyak ruang untuk hierarki visual. Pilih mengikut kandungan anda, kemudian semak PDF yang dieksport."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
@@ -12925,7 +12925,7 @@ msgstr "Hanya jika anda mahu balasan. Pemilik portfolio tidak akan melihat alama
 
 #: src/features/ats-checker/messages.ts
 msgid "Only one recognizable section heading was found."
-msgstr "Hanya satu tajuk seksyen yang boleh dikenali ditemui."
+msgstr "Hanya satu tajuk bahagian yang dapat dikenali ditemui."
 
 #: src/features/resume/share/history-tab.tsx
 msgid "Only one version so far. Every editing session adds one automatically."
@@ -12955,7 +12955,7 @@ msgstr "Hanya {0} halaman pertama disemak, jadi laporan ini tidak meliputi kesel
 #. placeholder {0}: report.document.checkedPageCount
 #: src/features/ats-checker/checker.tsx
 msgid "Only the first {0} pages were checked."
-msgstr "Hanya halaman {0} yang pertama telah disemak."
+msgstr "Hanya {0} halaman pertama disemak."
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
@@ -12963,7 +12963,7 @@ msgstr "Hanya {MAX_IMPORT} baris pertama diimport serentak, meninggalkan {overfl
 
 #: src/features/ats-checker/messages.ts
 msgid "Only the first pages were checked."
-msgstr "Hanya halaman pertama disemak."
+msgstr "Hanya beberapa halaman pertama disemak."
 
 #: src/features/portfolio/editor/publish-panel.tsx
 msgid "Only the Rezumi team can lift this. To appeal, email <0>hi@rezumi.app</0>."
@@ -12979,7 +12979,7 @@ msgstr "Hanya anda melihat statistik ini. Lawatan anda sendiri tidak dikira."
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
-msgstr "Hanya anda, sehingga anda berkongsinya. Resumé boleh kekal peribadi, disiarkan secara langsung di pautan awam atau dilindungi dengan kata laluan dan anda boleh menukarnya pada bila-bila masa. Memadamkan akaun anda akan memadamkan resume anda dengannya."
+msgstr "Hanya anda, sehingga anda berkongsinya. Resume boleh kekal peribadi, diterbitkan melalui pautan awam atau dilindungi kata laluan, dan anda boleh mengubahnya pada bila-bila masa. Jika anda memadamkan akaun, resume anda turut dipadamkan."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Onsite"
@@ -13050,7 +13050,7 @@ msgstr "Buka dalam {0}"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Open in editor"
-msgstr "Buka editor dalam"
+msgstr "Buka dalam penyunting"
 
 #: src/features/portfolio/page-text.ts
 msgid "Open in map"
@@ -13123,7 +13123,7 @@ msgstr "Buka iklan jawatan"
 
 #: src/routes/auth/native-callback.tsx
 msgid "Open the Rezumi app"
-msgstr "Buka apl Rezumi"
+msgstr "Buka aplikasi Rezumi"
 
 #: src/features/career/today.tsx
 msgid "Open the schedule"
@@ -13465,12 +13465,12 @@ msgstr "Pas ditarik balik."
 #: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "Passkey"
-msgstr "Passkey"
+msgstr "Kunci laluan"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/account/security.tsx
 msgid "Passkeys"
-msgstr "Passkey"
+msgstr "Kunci laluan"
 
 #. Authentication provider display name in account settings
 #. Label for password input on login form
@@ -13488,7 +13488,7 @@ msgstr "Passkey"
 #: src/features/settings/account/auth-hooks.ts
 #: src/features/settings/account/security.tsx
 msgid "Password"
-msgstr "Kata Laluan"
+msgstr "Kata laluan"
 
 #: src/dialogs/auth/change-password.tsx
 #: src/features/portfolio/editor/password-group.tsx
@@ -13502,7 +13502,7 @@ msgstr "Kata laluan dialih keluar"
 
 #: src/features/auth/pages/reset-password.tsx
 msgid "Password reset. Sign in with your new password."
-msgstr "Kata laluan ditetapkan semula. Log masuk dengan kata laluan baharu anda."
+msgstr "Kata laluan telah ditetapkan semula. Log masuk dengan kata laluan baharu anda."
 
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -13516,11 +13516,11 @@ msgstr "Perbualan lepas"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Paste a job link. We'll save the posting so Check, the assistant and your letter can use it."
-msgstr "Tampal pautan kerja. Kami akan menyimpan siaran kerja supaya Semak, pembantu dan surat anda boleh menggunakannya."
+msgstr "Tampal pautan kerja. Kami akan menyimpan iklan jawatan supaya Semak, pembantu dan surat anda boleh menggunakannya."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Paste a job posting…"
-msgstr "Tampalkan siaran kerja…"
+msgstr "Tampalkan iklan jawatan…"
 
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
@@ -13565,7 +13565,7 @@ msgstr "Tampal penerangan kerja penuh di sini…"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "Tampalkan siaran kerja untuk melihat syarat-syaratnya yang sudah ada pada resume anda."
+msgstr "Tampal iklan jawatan untuk melihat istilah yang sudah ada dalam resume anda."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -13582,7 +13582,7 @@ msgstr "Penerangan ditampal"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Pasted posting"
-msgstr "Siaran kerja ditampal"
+msgstr "Iklan jawatan ditampal"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Pasting fills the fields automatically."
@@ -13837,7 +13837,7 @@ msgstr "Pilih ikon"
 
 #: src/features/ats-checker/messages.ts
 msgid "Pick one format and use it everywhere."
-msgstr "Pilih satu format dan gunakannya di mana-mana."
+msgstr "Pilih satu format dan gunakannya di seluruh resume."
 
 #: src/features/portfolio/works/work-canvas.tsx
 msgid "Pick one from the list, and its story opens here."
@@ -14083,7 +14083,7 @@ msgstr "Portugis (Portugal)"
 #: src/features/resume/editor/design/entries-group.tsx
 #: src/features/resume/editor/write/entries.tsx
 msgid "Position"
-msgstr "Kedudukan"
+msgstr "Jawatan"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Posted"
@@ -14119,12 +14119,12 @@ msgstr "Gaya poster dengan nama yang tinggi dan sempit di atas garis tebal, sert
 
 #: src/features/career/workspace/saved.tsx
 msgid "posting"
-msgstr "siaran kerja"
+msgstr "iklan jawatan"
 
 #: src/features/career/workspace/fit.tsx
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Posting"
-msgstr "Siaran kerja"
+msgstr "Iklan jawatan"
 
 #. The job posting of a tracked application was taken down by the employer
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -14142,7 +14142,7 @@ msgstr "penyiaran kerja daripada permohonan kerja yang dipautkan"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
-msgstr "sumber siaran kerja"
+msgstr "Sumber iklan jawatan"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Posting terms"
@@ -14202,7 +14202,7 @@ msgstr "Berlatih cerita anda: {storyTitle}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
-msgstr "Utamakan satu lajur, atau kekalkan lajur sisi kepada senarai pendek dan lengkap dengan sendirinya."
+msgstr "Utamakan satu lajur, atau hadkan lajur sisi kepada senarai pendek yang boleh difahami secara berasingan."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Preference"
@@ -14297,11 +14297,11 @@ msgstr "Pratonton"
 
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
-msgstr "Pratonton {name} sampel PDF"
+msgstr "Pratonton contoh PDF {name}"
 
 #: src/libs/seo.ts
 msgid "Preview every resume template and download sample PDFs. Free gives you 8 templates; Plus and Pro AI unlock them all, with Word and ODT."
-msgstr "Pratonton setiap templat resume dan muat turun PDF contoh. Free beri 8 templat; Plus dan Pro AI membuka semuanya, dengan Word dan ODT."
+msgstr "Lihat semua templat resume dan muat turun contoh PDF. Pelan percuma ada 8 templat; Plus dan Pro AI membuka semuanya, termasuk Word dan ODT."
 
 #: src/features/templates/gallery.tsx
 msgid "Preview every template before you sign up. The Free plan includes {freeCount} templates and PDF downloads without a watermark. Plus and Pro AI unlock every template, plus Word and ODT downloads."
@@ -14401,7 +14401,7 @@ msgstr "Cetakan menghasilkan sehelai kertas A4 dengan 10 kad (85 × 55 mm) dan g
 
 #: src/features/ats-checker/messages.ts
 msgid "Print or export the form to a flat PDF before sending it."
-msgstr "Cetak atau eksport borang kepada PDF rata sebelum menghantarnya."
+msgstr "Cetak atau eksport borang sebagai PDF biasa tanpa medan borang sebelum menghantarnya."
 
 #: src/features/billing/receipt.tsx
 msgid "Print or save as PDF"
@@ -14448,7 +14448,7 @@ msgstr "Pereka produk"
 #: src/features/homepage/resume.tsx
 #: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
-msgstr "Pereka Produk"
+msgstr "Pereka produk"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
@@ -14639,7 +14639,7 @@ msgstr "Ungu"
 
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
-msgstr "Letakkan alamat e-mel biasa berhampiran bahagian atas halaman pertama. Itulah yang digunakan kebanyakan sistem untuk memfailkan anda."
+msgstr "Letakkan alamat e-mel dalam teks biasa berhampiran bahagian atas halaman pertama. Kebanyakan sistem menyimpan rekod anda berdasarkan alamat ini."
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Put the caret in a line to improve it"
@@ -14738,15 +14738,15 @@ msgstr "Penilaian (4.8/5)"
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
-msgstr "Eksport semula daripada susun atur satu lajur, kemudian salin teks keluar dan semak ia dibaca dari atas ke bawah."
+msgstr "Eksport semula dengan susun atur satu lajur, kemudian salin teksnya dan pastikan teks itu dibaca dari atas ke bawah."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from the original document rather than converting from another format."
-msgstr "Eksport semula daripada dokumen asal dan bukan menukar daripada format lain."
+msgstr "Eksport semula daripada dokumen asal, bukan dengan menukar daripada format lain."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from the original document with fonts embedded properly."
-msgstr "Eksport semula daripada dokumen asal dengan fon dibenamkan dengan betul."
+msgstr "Eksport semula daripada dokumen asal dan pastikan fon dibenamkan dengan betul."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export using an ordinary TrueType or OpenType font."
@@ -14754,11 +14754,11 @@ msgstr "Eksport semula menggunakan fon TrueType atau OpenType biasa."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export with fonts embedded, and check the text copies out cleanly."
-msgstr "Eksport semula dengan fon dibenamkan, dan semak teks disalin keluar dengan bersih."
+msgstr "Eksport semula dengan fon dibenamkan dan pastikan teks dapat disalin dengan betul."
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export with fonts embedded, then open the file and check that the text copies out cleanly."
-msgstr "Eksport semula dengan fon dibenamkan, kemudian buka fail dan semak teks disalin keluar dengan bersih."
+msgstr "Eksport semula dengan fon dibenamkan, kemudian buka fail dan pastikan teks dapat disalin dengan betul."
 
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Reach, sign-ups, sales: what moved? Put the numbers below."
@@ -14801,7 +14801,7 @@ msgstr "Akses baca sahaja"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
 msgid "Read posting"
-msgstr "Baca siaran kerja"
+msgstr "Baca iklan jawatan"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Read questions with"
@@ -14845,7 +14845,7 @@ msgstr "Dibaca dengan AI. Hanya kandungan pada halaman diimport."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Read your email address."
-msgstr "Baca alamat e-mel anda."
+msgstr "Membaca alamat e-mel anda."
 
 #: src/features/assistant/conversation.tsx
 msgid "Read your Profile"
@@ -14853,11 +14853,11 @@ msgstr "Baca profil anda"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Read your profile information."
-msgstr "Baca maklumat profil anda."
+msgstr "Membaca maklumat profil anda."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Read your whole account, including a full data export: your profile and email, documents, job applications, career data and coaching conversations."
-msgstr "Baca semua data dalam akaun anda, termasuk eksport data lengkap: profil dan alamat e-mel anda, dokumen, permohonan kerja, data kerjaya dan perbualan bimbingan."
+msgstr "Membaca seluruh akaun anda, termasuk eksport data penuh: profil dan e-mel, dokumen, permohonan kerja, data kerjaya dan perbualan bimbingan anda."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Read, write and delete"
@@ -14918,7 +14918,7 @@ msgstr "Membaca PDF…"
 
 #: src/features/career/shared.tsx
 msgid "Reading the posting"
-msgstr "Membaca siaran kerja"
+msgstr "Membaca iklan jawatan"
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -14988,7 +14988,7 @@ msgstr "Sedang membaca…"
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
-msgstr "Membaca dengan bersih"
+msgstr "Mudah dibaca oleh perisian"
 
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Reads, shares, feedback or awards."
@@ -15609,7 +15609,7 @@ msgstr "Bahagian disusun semula"
 #. placeholder {0}: jd.stuffedTerms.join(", ")
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Repeated far more often than the posting itself uses them: {0}. Recruiters notice."
-msgstr "Diulang jauh lebih kerap daripada iklan itu sendiri menggunakannya: {0}. Perekrut perasan."
+msgstr "Diulang jauh lebih kerap berbanding dalam iklan jawatan itu sendiri: {0}. Perekrut akan perasan."
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "Replace"
@@ -15718,7 +15718,7 @@ msgstr "Hantar semula pautan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
-msgstr "Simpan huruf besar untuk tajuk pendek sahaja. Ia melambatkan pembacaan dan boleh menggagalkan carian sensitif huruf besar/kecil."
+msgstr "Gunakan huruf besar sepenuhnya untuk tajuk pendek sahaja. Teks sebegini lebih lambat dibaca dan boleh menggagalkan carian yang membezakan huruf besar dan kecil."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Reset design defaults"
@@ -15810,7 +15810,7 @@ msgstr "resume + surat"
 
 #: src/libs/seo.ts
 msgid "Resume builder with ATS check and AI tailoring"
-msgstr "Pembina resume dengan semakan ATS dan suaian AI"
+msgstr "Pembina resume, semakan ATS dan penyesuaian AI"
 
 #: src/features/resume/preview/preview.browser.tsx
 msgid "Resume content"
@@ -15872,7 +15872,7 @@ msgstr "resume sentiasa dipaparkan di atas kertas putih, apa jua temanya."
 
 #: src/features/homepage/testimonials.tsx
 msgid "Resumes created"
-msgstr "resume dibuat"
+msgstr "Resume dicipta"
 
 #: src/features/profile/details-page.tsx
 msgid "Resumes that still use a part follow your changes."
@@ -16272,7 +16272,7 @@ msgstr "Simpan kerja"
 
 #: src/features/ats-checker/messages.ts
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
-msgstr "Simpan salinan tidak dilindungi, tanpa kata laluan dan tanpa sekatan kebenaran."
+msgstr "Simpan salinan yang tidak dilindungi, tanpa kata laluan dan tanpa sekatan kebenaran."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Save and link"
@@ -16348,7 +16348,7 @@ msgstr "Simpan teg"
 
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
-msgstr "Simpan fail dengan setiap halaman tegak."
+msgstr "Simpan fail dengan semua halaman dalam kedudukan tegak."
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
@@ -16453,7 +16453,7 @@ msgstr "Disimpan ke Permohonan"
 
 #: src/features/career/today.tsx
 msgid "Saved to Applications with the posting"
-msgstr "Disimpan ke Permohonan bersama siaran kerja"
+msgstr "Disimpan ke Permohonan bersama iklan jawatan"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Saved to Saved · Practice"
@@ -16855,7 +16855,7 @@ msgstr "Hantar mesej"
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Send a message (to Contact)"
-msgstr "Hantar mesej (ke Kenalan)"
+msgstr "Hantar mesej (ke Hubungi)"
 
 #: src/features/portfolio/statistics/parts.tsx
 msgid "Send a message button"
@@ -16876,7 +16876,7 @@ msgstr "Hantar pautan tetapan semula"
 
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
-msgstr "Hantar resume itu sendiri dan bukannya pembungkus portfolio."
+msgstr "Hantar fail resume itu sendiri, bukan Portfolio PDF yang mengandunginya."
 
 #: src/features/homepage/testimonials.tsx
 msgid "Sending a link instead of a PDF means recruiters always see the latest version."
@@ -16931,7 +16931,7 @@ msgstr "Kanan"
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
 msgid "Senior Product Designer"
-msgstr "Pereka Produk Kanan"
+msgstr "Pereka produk kanan"
 
 #: src/features/applications/components/list-view.tsx
 #: src/features/resume/share/format.ts
@@ -17331,7 +17331,7 @@ msgstr "Papar logo {name}"
 
 #: src/features/portfolio/editor/page-check.tsx
 msgid "Show the Contact section, or add an Email or WhatsApp button to your intro."
-msgstr "Paparkan bahagian Kenalan atau tambah butang E-mel atau WhatsApp pada pengenalan."
+msgstr "Paparkan bahagian Hubungi atau tambah butang E-mel atau WhatsApp pada pengenalan."
 
 #: src/features/homepage/portfolio.tsx
 msgid "Show the work"
@@ -17460,12 +17460,12 @@ msgstr "Salam penutup"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Signed in as {email}"
-msgstr "Log masuk sebagai {email}"
+msgstr "Anda log masuk sebagai {email}"
 
 #: src/features/auth/components/social-auth.tsx
 #: src/features/auth/pages/login.tsx
 msgid "Signing in..."
-msgstr "Log masuk..."
+msgstr "Sedang log masuk..."
 
 #: src/features/user/dropdown-menu.tsx
 msgid "Signing out..."
@@ -17601,15 +17601,15 @@ msgstr "Sesetengah bulet terlalu panjang."
 
 #: src/features/ats-checker/messages.ts
 msgid "Some characters come out as question marks."
-msgstr "Sesetengah aksara keluar sebagai tanda soal."
+msgstr "Sesetengah aksara bertukar menjadi tanda soal."
 
 #: src/features/ats-checker/report/score-header.tsx
 msgid "Some checks need information this file does not carry: page contents that could not be inspected, or text in a language these checks do not cover. They count as neither a pass nor a fail."
-msgstr "Sesetengah pemeriksaan memerlukan maklumat yang tidak dibawa oleh fail ini: kandungan halaman yang tidak dapat diperiksa, atau teks dalam bahasa yang tidak diliputi pemeriksaan ini. Ia tidak dikira lulus mahupun gagal."
+msgstr "Sesetengah semakan memerlukan maklumat yang tiada dalam fail ini: kandungan halaman yang tidak dapat diperiksa, atau teks dalam bahasa yang tidak diliputi oleh semakan ini. Semakan tersebut tidak dikira lulus mahupun gagal."
 
 #: src/features/ats-checker/messages.ts
 msgid "Some glyphs have no meaning outside this file."
-msgstr "Sesetengah glif tiada makna di luar fail ini."
+msgstr "Sesetengah glif tidak membawa makna di luar fail ini."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
@@ -17617,7 +17617,7 @@ msgstr "Sesetengah butiran kerja tidak dapat dibaca. Isikan peranan dan syarikat
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
-msgstr "Sesetengah baris disimpan di luar susunan bacaan."
+msgstr "Sesetengah baris tidak disimpan mengikut susunan bacaan."
 
 #: src/features/profile/sources/messages.ts
 msgid "Some pages about your work couldn't be read. The others came in."
@@ -17637,7 +17637,7 @@ msgstr "Sesetengah sistem hanya mengenali pautan yang bermula dengan https://. Y
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
-msgstr "Sesetengah teks jatuh di luar halaman."
+msgstr "Sesetengah teks berada di luar halaman."
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text is rotated."
@@ -17730,7 +17730,7 @@ msgstr "Kelajuan dikira daripada panggilan yang sampai kepada penyedia. 95% dari
 
 #: src/features/ats-checker/messages.ts
 msgid "Spell the month, as in \"Mar 2022\"."
-msgstr "Eja bulan, seperti dalam \"Mar 2022\"."
+msgstr "Tulis nama bulan, seperti \"Mar 2022\"."
 
 #: src/features/jobs/admin/budget-card.tsx
 #: src/features/jobs/admin/costs-page.tsx
@@ -17815,7 +17815,7 @@ msgstr "Tarikh mula mestilah pada atau sebelum tarikh tamat."
 
 #: src/features/ats-checker/messages.ts
 msgid "Start each one with a concrete verb: built, led, reduced, migrated."
-msgstr "Mulakan setiap satu dengan kata kerja konkrit: built, led, reduced, migrated."
+msgstr "Mulakan setiap bulet dengan kata kerja yang konkrit: membina, mengetuai, mengurangkan, memindahkan."
 
 #: src/features/resume/editor/write/add-section.tsx
 msgid "Start empty"
@@ -17877,7 +17877,7 @@ msgstr "Mulakan pada halaman baharu"
 
 #: src/features/ats-checker/messages.ts
 msgid "Start the resume with your name on its own line."
-msgstr "Mulakan resume dengan nama anda pada baris tersendiri."
+msgstr "Mulakan resume dengan nama anda pada baris yang berasingan."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your Profile."
@@ -17885,11 +17885,11 @@ msgstr "Mula menaip atau jana draf daripada iklan jawatan {company} dan profil a
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your resume."
-msgstr "Mula menaip, atau draf daripada apa yang kami ketahui: siaran kerja {company} dan resume anda."
+msgstr "Mula menaip, atau draf daripada apa yang kami ketahui: iklan jawatan {company} dan resume anda."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Start typing, or draft from what we know: the {company} posting."
-msgstr "Mula menaip, atau draf daripada apa yang kami tahu: siaran kerja {company}."
+msgstr "Mula menaip, atau draf daripada apa yang kami tahu: iklan jawatan {company}."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Start typing, or draft from what we know: your Profile."
@@ -18248,7 +18248,7 @@ msgstr "Tukar baris: jawatan dahulu"
 
 #: src/features/ats-checker/messages.ts
 msgid "Swap the start and end dates."
-msgstr "Tukar tarikh mula dan tamat."
+msgstr "Tukar tempat tarikh mula dan tarikh tamat."
 
 #: src/libs/locale.ts
 msgid "Swedish"
@@ -18357,7 +18357,7 @@ msgstr "Tag boleh digunakan untuk mengkategorikan resume anda mengikut kata kunc
 
 #: src/features/ats-checker/messages.ts
 msgid "Tags give software an explicit reading order. Enable them when exporting, if your tool offers it."
-msgstr "Tag memberikan perisian susunan bacaan yang jelas. Aktifkan ia semasa mengeksport, jika alat anda menyediakannya."
+msgstr "Tag memberi perisian susunan bacaan yang jelas. Aktifkannya semasa mengeksport jika alat anda menyediakannya."
 
 #: src/features/documents/document-actions.tsx
 msgid "Tags group documents in the library; pick one above the grid to filter by it."
@@ -18373,7 +18373,7 @@ msgstr "Tag…"
 
 #: src/features/homepage/features.tsx
 msgid "Tailor"
-msgstr "Sesuaikan dengan deskripsi kerja"
+msgstr "Sesuaikan"
 
 #: src/features/homepage/plans.ts
 msgid "Tailor applications and prepare for interviews with AI."
@@ -18390,7 +18390,7 @@ msgstr "Sesuaikan resume"
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
 msgid "Tailor to the {0} posting"
-msgstr "menyesuaikan diri dengan siaran kerja {0}"
+msgstr "Sesuaikan dengan iklan jawatan {0}"
 
 #: src/features/homepage/plans.ts
 msgid "Tailor your resume to each posting"
@@ -18533,7 +18533,7 @@ msgstr "Templat mengikut bidang kerja"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Terms from the posting"
-msgstr "Syarat dari siaran kerja"
+msgstr "Istilah daripada iklan jawatan"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/help/help-page.tsx
@@ -18598,7 +18598,7 @@ msgstr "Teks mengikut tertib bacaan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Text is written one character at a time."
-msgstr "Teks ditulis satu aksara pada satu masa."
+msgstr "Teks disimpan satu aksara demi satu aksara."
 
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "text layer ✓ · 1 column"
@@ -18672,7 +18672,7 @@ msgstr "Fail itu tidak dapat dibaca sebagai PDF. Pilih fail PDF dan cuba lagi."
 
 #: src/features/ats-checker/checker.tsx
 msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "Fail itu terlalu besar untuk diperiksa. PDFs sehingga 25 kerja MB."
+msgstr "Fail itu terlalu besar untuk disemak. Gunakan PDF yang tidak melebihi 25 MB."
 
 #: src/features/portfolio/blocks/video-block.tsx
 msgid "That isn't a YouTube or Vimeo video link."
@@ -18684,7 +18684,7 @@ msgstr "Ini bukan pautan video YouTube atau Vimeo. Salin alamat daripada halaman
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
-msgstr "Pautan itu tidak dapat dibaca. Tampalkan teks siaran kerja sebaliknya."
+msgstr "Pautan itu tidak dapat dibaca. Tampal teks iklan jawatan."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "That password isn't correct. Check it with the resume owner and try again."
@@ -18868,7 +18868,7 @@ msgstr "Borang hubungan tidak tersedia sekarang. Pelawat masih boleh menggunakan
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "The copy is linked to the application, so Check and the assistant use its posting."
-msgstr "Salinan itu dipautkan kepada permohonan kerja, jadi Semak dan pembantu menggunakan siaran kerjanya."
+msgstr "Salinan itu dipautkan kepada permohonan kerja, jadi Semak dan pembantu menggunakan iklan jawatannya."
 
 #: src/dialogs/resume/template/data.ts
 msgid "The creative page: a block of the accent anchors the top corner, framing your portrait, beside an oversized name; two columns follow."
@@ -19026,7 +19026,7 @@ msgstr "Tawaran yang anda pilih untuk dibandingkan, bersama syaratnya"
 
 #: src/features/ats-checker/messages.ts
 msgid "The order the text is stored in disagrees badly with the order it reads in."
-msgstr "Susunan teks disimpan sangat berbeza daripada susunan ia dibaca."
+msgstr "Susunan teks yang disimpan jauh berbeza daripada susunan bacaannya."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "The original link stays with this job."
@@ -19071,7 +19071,7 @@ msgstr "PDF halaman tidak dapat dibaca. Edit apa sahaja untuk memaparkannya semu
 
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
-msgstr "Halaman adalah gambar, tanpa teks di belakangnya."
+msgstr "Halaman ini hanya gambar, tanpa teks di sebaliknya."
 
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
@@ -19138,15 +19138,15 @@ msgstr "Hasil tulisan"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "The posting asks for “{label}”. If it's true for me, work it into my resume where it fits. Ask me first."
-msgstr "Siaran kerja meminta \"{label}\". Jika ia benar untuk saya, masukkannya ke dalam resume saya yang sesuai. Tanya saya dulu."
+msgstr "Iklan jawatan meminta “{label}”. Jika benar untuk saya, masukkan ke dalam resume saya di tempat yang sesuai. Tanya saya dahulu."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "The posting couldn't be read. Fill in the role and company."
-msgstr "Siaran kerja tidak dapat dibaca. Isi peranan dan syarikat."
+msgstr "Iklan jawatan tidak dapat dibaca. Isi peranan dan syarikat."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "The posting saved with this application."
-msgstr "Siaran kerja disimpan dengan permohonan kerja ini."
+msgstr "Iklan jawatan yang disimpan bersama permohonan ini."
 
 #: src/features/portfolio/admin/review-page.tsx
 msgid "The preview couldn't be drawn. Reload the page to try again."
@@ -19192,7 +19192,7 @@ msgstr "Pembekal tidak menjawab. Semak kunci, model dan pangkalan URL."
 
 #: src/features/auth/pages/error.tsx
 msgid "The provider didn't share an email address, which is required. Allow email access when the provider asks, or use another sign-in method."
-msgstr "Penyedia tidak berkongsi alamat e-mel, yang diperlukan. Benarkan akses e-mel apabila penyedia bertanya, atau gunakan kaedah log masuk lain."
+msgstr "Penyedia tidak berkongsi alamat e-mel anda, sedangkan alamat itu diperlukan. Benarkan akses e-mel apabila diminta oleh penyedia, atau gunakan kaedah log masuk lain."
 
 #: src/features/jobs/listing-sheet.tsx
 msgid "The provider has no description for this job. The original posting has the details."
@@ -19293,7 +19293,7 @@ msgstr "Skor dihadkan kerana masalah penghalang: {0}"
 
 #: src/features/ats-checker/checker.tsx
 msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "Skor menggambarkan betapa boleh dipercayai teks diekstrak, bukan peluang anda."
+msgstr "Skor menunjukkan sejauh mana teks dapat diekstrak dengan tepat, bukan peluang anda."
 
 #: src/features/portfolio/media/pdf.ts
 msgid "The server couldn't read this PDF. Save it again as a PDF."
@@ -19335,7 +19335,7 @@ msgstr "Teks berubah sejak permintaan dibuat, jadi teks itu tidak digantikan."
 
 #: src/features/ats-checker/messages.ts
 msgid "The text comes out unreadable."
-msgstr "Teks keluar tidak boleh dibaca."
+msgstr "Teks yang diekstrak tidak dapat dibaca."
 
 #: src/features/billing/payment-return.tsx
 msgid "The time to pay has run out"
@@ -19396,7 +19396,7 @@ msgstr "Kemudian masukkan kod 6 digit daripada aplikasi."
 
 #: src/features/ats-checker/messages.ts
 msgid "There is a gap between two dated roles."
-msgstr "Terdapat jurang antara dua peranan bertarikh."
+msgstr "Terdapat jurang masa antara dua jawatan yang bertarikh."
 
 #: src/features/ats-checker/messages.ts
 msgid "There is no link to a profile, portfolio or repository."
@@ -19465,7 +19465,7 @@ msgstr "Permohonan ini tidak dapat dibuka."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "This application has no posting saved yet. Paste it to match against it."
-msgstr "Permohonan kerja ini tidak mempunyai siaran kerja yang disimpan lagi. Tampalkannya untuk dipadankan dengannya."
+msgstr "Permohonan ini belum mempunyai iklan jawatan yang disimpan. Tampal iklan itu untuk membuat padanan."
 
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't record here. Choose an audio file, or type your answer."
@@ -19546,23 +19546,23 @@ msgstr "Fail ini mengandungi medan borang."
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "This file contains text a reader cannot see, so some of these matches may be against it."
-msgstr "Fail ini mengandungi teks yang pembaca tidak dapat lihat, jadi sesetengah padanan ini mungkin terhadapnya."
+msgstr "Fail ini mengandungi teks yang tidak dapat dilihat oleh pembaca, jadi sesetengah padanan mungkin datang daripada teks itu."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file contains text drawn invisibly."
-msgstr "Fail ini mengandungi teks yang dilukis secara tidak kelihatan."
+msgstr "Fail ini mengandungi teks yang tidak kelihatan."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file contains white-on-white text."
-msgstr "Fail ini mengandungi teks putih di atas putih."
+msgstr "Fail ini mengandungi teks putih pada latar belakang putih."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file declares no language."
-msgstr "Fail ini tidak mengisytiharkan sebarang bahasa."
+msgstr "Fail ini tidak menyatakan bahasa dokumen."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file has no accessibility tags."
-msgstr "Fail ini tiada tag kebolehcapaian."
+msgstr "Fail ini tiada tag kebolehaksesan."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file is encrypted."
@@ -19570,11 +19570,11 @@ msgstr "Fail ini disulitkan."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file is large for a resume."
-msgstr "Fail ini besar untuk sebuah resume."
+msgstr "Saiz fail ini besar bagi sebuah resume."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file is larger than many application forms accept."
-msgstr "Fail ini lebih besar daripada yang diterima oleh kebanyakan borang permohonan."
+msgstr "Saiz fail ini melebihi had yang diterima oleh banyak borang permohonan."
 
 #: src/features/portfolio/errors.ts
 msgid "This file is too large to upload."
@@ -19607,7 +19607,7 @@ msgstr "Fail ini menggunakan banyak fon yang berbeza."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses Type 3 fonts, which carry drawings instead of characters."
-msgstr "Fail ini menggunakan fon Type 3, yang membawa lukisan dan bukannya aksara."
+msgstr "Fail ini menggunakan fon Type 3, yang mengandungi lukisan dan bukannya aksara."
 
 #: src/features/resume/editor/design/uploaded-fonts.tsx
 msgid "This font's licence doesn't allow embedding it in documents, so it can't be used in a PDF."
@@ -19643,7 +19643,7 @@ msgstr "Ini surat iringan. Tambah resume atau eksport LinkedIn."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is a PDF Portfolio: the visible page is only a cover."
-msgstr "Ini adalah Portfolio PDF: halaman yang kelihatan hanyalah kulit muka."
+msgstr "Ini ialah Portfolio PDF: halaman yang kelihatan hanyalah muka depan."
 
 #: src/features/portfolio/blocks/link-block.tsx
 msgid "This is a video. Add it as a Video block to play it on the page."
@@ -19651,7 +19651,7 @@ msgstr "Ini video. Tambah sebagai blok Video untuk memainkannya pada halaman."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is an XFA form, so most software reads only the empty shell."
-msgstr "Ini adalah borang XFA, jadi kebanyakan perisian hanya membaca cengkerang kosong."
+msgstr "Ini ialah borang XFA, jadi kebanyakan perisian hanya membaca kerangka kosongnya."
 
 #: src/features/profile/sources/source-fields.tsx
 msgid "This is my own profile"
@@ -19716,7 +19716,7 @@ msgstr "Penyenaraian ini tidak lagi tersedia. Iklan asal mungkin masih mempunyai
 
 #: src/features/ats-checker/report/report-view.tsx
 msgid "This measures how faithfully software can extract this file's text. It does not predict whether an application will be rejected, and no tool can. Your file was read in this browser and never uploaded."
-msgstr "Ini mengukur sejauh mana setia perisian boleh mengekstrak teks fail ini. Ia tidak meramalkan sama ada permohonan akan ditolak, dan tiada alat yang boleh. Fail anda dibaca dalam pelayar ini dan tidak pernah dimuat naik."
+msgstr "Laporan ini mengukur sejauh mana perisian dapat mengekstrak teks fail ini dengan tepat. Laporan ini tidak meramalkan sama ada permohonan akan ditolak, dan tiada alat yang mampu berbuat demikian. Fail anda dibaca dalam pelayar ini dan tidak pernah dimuat naik."
 
 #: src/features/portfolio/statistics/portfolio-messages.tsx
 msgid "This message was already deleted."
@@ -19748,11 +19748,11 @@ msgstr "Halaman ini dipotong atau tidak lengkap. Semak yang asal sebelum menggun
 
 #: src/features/ats-checker/messages.ts
 msgid "This page is in columns, and the text extracts out of order."
-msgstr "Halaman ini dalam bentuk lajur, dan teks diekstrak di luar susunan."
+msgstr "Halaman ini berlajur, dan teksnya diekstrak dalam susunan yang salah."
 
 #: src/features/ats-checker/messages.ts
 msgid "This page is very densely packed."
-msgstr "Halaman ini sangat padat."
+msgstr "Kandungan halaman ini terlalu padat."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "This page isn't shared right now."
@@ -19801,7 +19801,7 @@ msgstr "PDF ini lebih besar daripada {limit}. Kecilkan fail dan cuba lagi."
 
 #: src/features/ats-checker/checker.tsx
 msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "PDF ini dilindungi kata laluan. Simpan salinan tidak dilindungi dan cuba lagi."
+msgstr "PDF ini dilindungi kata laluan. Simpan salinan yang tidak dilindungi dan cuba lagi."
 
 #: src/features/portfolio/media/pdf.ts
 msgid "This PDF is protected by a password. Save a copy without one, then upload that."
@@ -19931,7 +19931,7 @@ msgstr "Laman ini tidak boleh dibaca secara automatik. Isi kad secara manual."
 
 #: src/features/auth/pages/register.tsx
 msgid "This step is optional, but recommended."
-msgstr "Langkah ini adalah pilihan, tetapi digalakkan."
+msgstr "Langkah ini tidak wajib, tetapi disyorkan."
 
 #: src/features/career/workspace/practise.tsx
 msgid "This story is unavailable or uses facts that are switched off."
@@ -20425,7 +20425,7 @@ msgstr "Cuba perkataan atau jenis lain."
 
 #: src/routes/auth/native-callback.tsx
 msgid "Try opening the app again"
-msgstr "Cuba buka apl sekali lagi"
+msgstr "Cuba buka aplikasi sekali lagi"
 
 #: src/features/homepage/plans.ts
 msgid "Try Plus free"
@@ -20433,7 +20433,7 @@ msgstr "Cuba Plus secara percuma"
 
 #: src/features/homepage/faq.tsx
 msgid "Try the ATS checker"
-msgstr "Cuba pemeriksa ATS"
+msgstr "Cuba penyemak ATS"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Try this opening"
@@ -20781,7 +20781,7 @@ msgstr "Sehingga 2 minit. Perkataan anda muncul semasa anda bercakap."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "Sehingga 25 MB · diperiksa dalam penyemak imbas anda, tidak pernah dimuat naik"
+msgstr "Hingga 25 MB · disemak dalam pelayar anda, tidak pernah dimuat naik"
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Up to 5, such as Product Designer."
@@ -20859,7 +20859,7 @@ msgstr "Muat naik .csv"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "Muat naik PDF dan lihat teks yang dikeluarkan oleh sistem penjejakan pemohon: apa yang hilang, apa yang tidak teratur dan cara membetulkannya. Percuma, tiada akaun diperlukan."
+msgstr "Muat naik PDF dan lihat teks yang diekstrak oleh sistem penjejakan pemohon: apa yang hilang, apa yang tidak mengikut susunan dan cara membaikinya. Percuma, tanpa perlu akaun."
 
 #: src/features/resume/editor/design/uploaded-fonts.tsx
 msgid "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
@@ -20948,19 +20948,19 @@ msgstr "Gunakan warna yang lebih gelap"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use a plain international form, such as +1 555 010 1234."
-msgstr "Gunakan bentuk antarabangsa biasa, seperti +1 555 010 1234."
+msgstr "Gunakan format antarabangsa yang biasa, seperti +1 555 010 1234."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use a recognized form such as \"Jan 2020 - Mar 2022\" or \"2020 - 2022\"."
-msgstr "Gunakan bentuk yang dikenali seperti \"Jan 2020 - Mar 2022\" atau \"2020 - 2022\"."
+msgstr "Gunakan format yang dikenali seperti \"Jan 2020 - Mar 2022\" atau \"2020 - 2022\"."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use a single column for anything that has to be read in sequence."
-msgstr "Gunakan satu lajur untuk apa-apa yang perlu dibaca secara berurutan."
+msgstr "Gunakan satu lajur untuk kandungan yang perlu dibaca mengikut urutan."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use A4 or US Letter so the layout survives being re-rendered."
-msgstr "Gunakan A4 atau US Letter supaya susun atur kekal walaupun diberi rendering semula."
+msgstr "Gunakan A4 atau US Letter supaya susun atur kekal apabila fail dipaparkan oleh perisian lain."
 
 #: src/features/career/knowledge/stories.tsx
 msgid "Use Add a story to write your first."
@@ -21037,7 +21037,7 @@ msgstr "Gunakan hanya huruf kecil, nombor, titik, sempang dan garis bawah."
 
 #: src/features/ats-checker/messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
-msgstr "Gunakan tajuk biasa seperti \"Experience\", \"Education\" dan \"Skills\"."
+msgstr "Gunakan tajuk yang biasa seperti \"Experience\", \"Education\" dan \"Skills\"."
 
 #: src/features/resume/editor/write/profile-link.tsx
 msgid "Use Profile's"
@@ -21098,7 +21098,7 @@ msgstr "Gunakan www.{0}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
-msgstr "Gunakan senarai bulet biasa penyunting anda, supaya glif sesat tidak jatuh di tengah ayat."
+msgstr "Gunakan senarai bulet biasa dalam penyunting anda supaya tiada simbol asing muncul di tengah-tengah ayat."
 
 #: src/features/career/coach-chat.tsx
 msgid "Used"
@@ -21187,7 +21187,7 @@ msgstr "Nilai tidak pasti"
 
 #: src/features/ats-checker/messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
-msgstr "Pelbagaikan pembukaan supaya bahagian itu tidak dibaca seperti teks templat."
+msgstr "Pelbagaikan permulaan ayat supaya bahagian itu tidak kedengaran seperti teks templat."
 
 #: src/features/portfolio/themes.ts
 msgid "Vector outline"
@@ -21250,7 +21250,7 @@ msgstr "Mengesahkan kod…"
 
 #: src/features/auth/pages/register.tsx
 msgid "Verifying your email confirms that you own this address."
-msgstr "Mengesahkan e-mel anda mengesahkan bahawa anda memiliki alamat ini."
+msgstr "Pengesahan e-mel membuktikan bahawa alamat ini milik anda."
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"
@@ -21275,11 +21275,11 @@ msgstr "Jarak menegak"
 
 #: src/features/ats-checker/messages.ts
 msgid "Very few words were recovered for a resume."
-msgstr "Sangat sedikit perkataan dapat dipulihkan untuk sebuah resume."
+msgstr "Terlalu sedikit perkataan dapat diekstrak bagi sebuah resume."
 
 #: src/features/ats-checker/messages.ts
 msgid "Very little text was recovered for this many pages."
-msgstr "Sangat sedikit teks dapat dipulihkan untuk halaman sebanyak ini."
+msgstr "Terlalu sedikit teks dapat diekstrak bagi jumlah halaman ini."
 
 #: src/features/jobs/format.ts
 msgid "via {name}"
@@ -21334,7 +21334,7 @@ msgstr "Lihat yang asal"
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/shell.tsx
 msgid "View posting"
-msgstr "Lihat siaran kerja"
+msgstr "Lihat iklan jawatan"
 
 #: src/features/portfolio/editor/intro-form.tsx
 #: src/features/portfolio/page-text.ts
@@ -21515,7 +21515,7 @@ msgstr "Selepas anda meneruskan, kami hanya membaca perkara yang ditambah di sin
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "We read the page and save the posting for Check, the assistant and your letter."
-msgstr "Kami membaca halaman dan menyimpan siaran kerja untuk Cek, pembantu dan surat anda."
+msgstr "Kami membaca halaman dan menyimpan iklan jawatan untuk Cek, pembantu dan surat anda."
 
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
@@ -21694,7 +21694,7 @@ msgstr "Kos setiap panggilan kepada penyedia, seperti yang direkodkan oleh Rezum
 
 #: src/features/homepage/faq.tsx
 msgid "What formats can I download?"
-msgstr "Apakah format yang boleh saya muat turun?"
+msgstr "Apakah format yang boleh dimuat turun?"
 
 #: src/features/resume/editor/write/add-section.tsx
 msgid "What goes in it?"
@@ -21726,7 +21726,7 @@ msgstr "Apa yang dimintanya"
 
 #: src/features/ats-checker/checker.tsx
 msgid "What it checks"
-msgstr "Apa yang disemaknya"
+msgstr "Perkara yang disemak"
 
 #: src/features/portfolio/images/image-field.tsx
 msgid "What it shows, for people who can't see it"
@@ -21942,23 +21942,23 @@ msgstr "Ke mana permohonan anda pergi"
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether a recruiter can reach you."
-msgstr "Sama ada perekrut boleh menghubungi anda."
+msgstr "Sama ada perekrut dapat menghubungi anda."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether software can recover the words at all."
-msgstr "Sama ada perisian dapat memulihkan perkataan itu langsung."
+msgstr "Sama ada perisian dapat mengekstrak teks resume anda."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether the page geometry preserves reading order."
-msgstr "Sama ada geometri halaman mengekalkan susunan bacaan."
+msgstr "Sama ada susunan pada halaman mengekalkan urutan bacaan."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether the resume is segmented the way software expects."
-msgstr "Sama ada resume disegmenkan mengikut cara yang dijangka oleh perisian."
+msgstr "Sama ada resume dibahagikan mengikut cara yang dijangka oleh perisian."
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether your timeline can be reconstructed."
-msgstr "Sama ada garis masa anda boleh dibina semula."
+msgstr "Sama ada garis masa anda dapat disusun semula."
 
 #: src/features/career/coach.tsx
 msgid "Which opportunities best match my priorities?"
@@ -21978,7 +21978,7 @@ msgstr "Putih dan lapang, dengan nama dalam fon serif yang anggun, bar sisi kana
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
-msgstr "Siapa yang boleh melihat resume saya?"
+msgstr "Siapakah yang boleh melihat resume saya?"
 
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Who were you trying to reach?"
@@ -22011,7 +22011,7 @@ msgstr "Lebar"
 
 #: src/features/homepage/faq.tsx
 msgid "Will my resume get past applicant tracking systems?"
-msgstr "Adakah resume saya akan melepasi sistem pengesanan pemohon?"
+msgstr "Adakah resume saya akan melepasi sistem penjejakan pemohon?"
 
 #: src/features/homepage/faq.tsx
 msgid "With a debit or credit card, Apple Pay or Google Pay, on a secure checkout by Dodo Payments, our merchant of record. Dodo Payments handles payment, invoices and sales tax. Visitors from Indonesia pay in Rupiah; everyone else in US dollars. Prices are before tax: the checkout adds the tax for where you live."
@@ -22146,7 +22146,7 @@ msgstr "Tulis"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write \"Present\" as the end date of your current role."
-msgstr "Tulis \"Present\" sebagai tarikh tamat peranan anda sekarang."
+msgstr "Tulis \"Present\" sebagai tarikh tamat jawatan semasa anda."
 
 #: src/features/portfolio/ai/draft-dialog.tsx
 msgid "Write a draft with AI"
@@ -22171,7 +22171,7 @@ msgstr "Tulis draf"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
-msgstr "Tulis setiap peranan sebagai jawatan dan baris syarikat yang jelas, dengan tarikh di sebelahnya."
+msgstr "Tulis setiap jawatan sebagai satu baris yang jelas dengan nama jawatan dan syarikat, disertai tarikh di sebelahnya."
 
 #: src/features/portfolio/blocks/block-list.tsx
 msgid "Write here. Type “/” to add a block after this one."
@@ -22179,7 +22179,7 @@ msgstr "Tulis di sini. Taip “/” untuk menambah blok selepas blok ini."
 
 #: src/features/ats-checker/messages.ts
 msgid "Write it as one uninterrupted piece, with no special spacing."
-msgstr "Tulis ia sebagai satu bahagian yang tidak terganggu, tanpa jarak khas."
+msgstr "Tulis alamat itu sebagai satu teks yang tidak terputus, tanpa jarak khas."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "Write it down while it's fresh"
@@ -22335,7 +22335,7 @@ msgstr "Semalam {time}"
 #: src/features/career/coach.tsx
 #: src/features/homepage/resume.tsx
 msgid "You"
-msgstr "awak"
+msgstr "Anda"
 
 #: src/features/portfolio/create-dialog.tsx
 msgid "You already have a portfolio, so it opens instead."
@@ -22388,7 +22388,7 @@ msgstr "Anda masih boleh menyimpan jawatan daripada pautan, teks yang ditampal a
 
 #: src/features/auth/pages/error.tsx
 msgid "You canceled the sign-in before it finished. Try again when you're ready."
-msgstr "Anda membatalkan log masuk sebelum ia selesai. Cuba lagi apabila anda bersedia."
+msgstr "Anda membatalkan log masuk sebelum selesai. Cuba lagi apabila anda bersedia."
 
 #: src/features/profile/sources/source-fields.tsx
 msgid "You check every work before it's saved."
@@ -22532,7 +22532,7 @@ msgstr "Percubaan anda"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your body text is very small."
-msgstr "Teks badan anda sangat kecil."
+msgstr "Teks isi anda sangat kecil."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Your briefing"
@@ -22568,7 +22568,7 @@ msgstr "Imlak pelayar anda berhenti. Cuba lagi, atau taip jawapan anda."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your bullets are drawn with unusual characters."
-msgstr "Bulet anda dilukis dengan aksara yang luar biasa."
+msgstr "Bulet anda menggunakan aksara yang luar biasa."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Your career as a path: experience and education hang from a fine line with an accent dot at each step, beside a left sidebar."
@@ -22606,7 +22606,7 @@ msgstr "Data anda"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your dates are written several different ways."
-msgstr "Tarikh anda ditulis dalam beberapa cara berbeza."
+msgstr "Tarikh anda ditulis dalam beberapa format yang berbeza."
 
 #: src/features/onboarding/onboarding-page.tsx
 #: src/features/profile/sources/source-review.tsx
@@ -22682,7 +22682,7 @@ msgstr "Alamat e-mel anda ditukar pada resume. Surat itu dikemas kini juga."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your email address is broken across pieces of text."
-msgstr "Alamat e-mel anda terpecah merentasi bahagian teks."
+msgstr "Alamat e-mel anda terpecah kepada beberapa bahagian teks."
 
 #: src/features/auth/pages/error.tsx
 msgid "Your email address isn't verified with the provider. Verify it there, then try again."
@@ -22739,7 +22739,7 @@ msgstr "Percubaan percuma anda sudah bermula"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your headings look the same as your body text."
-msgstr "Tajuk anda kelihatan sama seperti teks badan anda."
+msgstr "Tajuk anda kelihatan sama seperti teks isi."
 
 #: src/features/portfolio/editor/intro-effect.tsx
 msgid "Your headline"
@@ -22779,7 +22779,7 @@ msgstr "Perubahan terkini di sini belum disimpan."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
-msgstr "Talian anda padat dengan sangat ketat."
+msgstr "Jarak antara baris anda terlalu rapat."
 
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your location changed on the resume. The letter updated too."
@@ -22787,7 +22787,7 @@ msgstr "Lokasi anda ditukar pada resume. Surat itu dikemas kini juga."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your margins are very narrow."
-msgstr "Jidar anda sangat sempit."
+msgstr "Margin anda sangat sempit."
 
 #: src/features/portfolio/page-text.ts
 msgid "Your message"
@@ -22930,7 +22930,7 @@ msgstr "Nombor telefon anda ditukar pada resume. Surat itu dikemas kini juga."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your phone number is written in an unusual shape."
-msgstr "Nombor telefon anda ditulis dalam bentuk yang luar biasa."
+msgstr "Nombor telefon anda ditulis dalam format yang luar biasa."
 
 #: src/features/billing/plan-page.tsx
 #: src/features/billing/purchase.ts
@@ -23246,7 +23246,7 @@ msgstr "Teks anda dikekalkan semasa anda menukar susun atur, fon dan warna."
 
 #: src/features/auth/components/guest-banner.tsx
 msgid "Your work is lost when you sign out or the session ends. Create an account or sign in to keep your resumes, cover letters and applications."
-msgstr "Kerja anda akan hilang apabila anda log keluar atau sesi tamat. Cipta akaun atau log masuk untuk menyimpan resume, surat pengantar dan permohonan anda."
+msgstr "Kerja anda akan hilang apabila anda log keluar atau sesi tamat. Cipta akaun atau log masuk untuk menyimpan resume, surat iringan dan permohonan anda."
 
 #: src/features/portfolio/blocks/block-list.tsx
 msgid "YouTube or Vimeo, loaded when played"

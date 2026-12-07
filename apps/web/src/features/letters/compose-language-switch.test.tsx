@@ -30,7 +30,9 @@ it("keeps the shown words while another language loads, instead of suspending th
 	rerender(page("de-DE"));
 	expect(screen.getByRole("paragraph").textContent).toBe("Dear hiring team,");
 
-	expect((await screen.findByText("Liebes Einstellungsteam,")).textContent).toBe("Liebes Einstellungsteam,");
+	expect((await screen.findByText("Sehr geehrte Damen und Herren,")).textContent).toBe(
+		"Sehr geehrte Damen und Herren,",
+	);
 	expect(screen.queryByText("suspended")).toBeNull();
 	client.clear();
 });

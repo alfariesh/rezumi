@@ -90,10 +90,11 @@ export const primaryLocales: readonly Locale[] = [
 
 /**
  * The languages listed to search engines (hreflang and the sitemap): only those whose public pages are fully
- * translated, so a crawler never sees a page half in English. Others still have their own address, marked noindex.
+ * translated, so a crawler never sees a page half in English. Today that's all of them; filter a new language out here
+ * until it's translated, and it keeps its own address, marked noindex.
  * apps/web/src/libs/locale-coverage.test.ts fails when one of these has an empty public string.
  */
-export const indexedLocales: readonly Locale[] = ["en-US", "id-ID"];
+export const indexedLocales: readonly Locale[] = publishedLocales;
 
 export function isIndexedLocale(locale: Locale) {
 	return indexedLocales.includes(locale);

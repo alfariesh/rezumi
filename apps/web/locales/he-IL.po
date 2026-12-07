@@ -200,7 +200,7 @@ msgstr "{0, plural, one {שינוי אחד לא בוצע:} two {שני שינו�
 #. placeholder {0}: state?.characters ?? 0
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "{0, plural, one {# character} other {# characters}}"
-msgstr "{0, plural, one {תו #} other {תווים #}}"
+msgstr "{0, plural, one {תו אחד} two {שני תווים} other {# תווים}}"
 
 #. placeholder {0}: result.contactsSkipped
 #: src/features/applications/components/import-applications-sheet.tsx
@@ -843,7 +843,7 @@ msgstr "{characters, plural, one {תו אחד} two {שני תווים} other {# 
 
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{column, plural, one {# column} other {# columns}}"
-msgstr "{column, plural, one {עמודה #} other {# עמודות}}"
+msgstr "{column, plural, one {עמודה אחת} other {# עמודות}}"
 
 #: src/features/career/knowledge/facts.tsx
 msgid "{company} only"
@@ -877,7 +877,7 @@ msgstr "{count, plural, one {נקודה אחת} two {שתי נקודות} other 
 #: src/features/resume/editor/write/add-section.tsx
 #: src/features/resume/editor/write/section-row.tsx
 msgid "{count, plural, one {# entry} other {# entries}}"
-msgstr "{count, plural, one {ערך #} other {ערכי #}}"
+msgstr "{count, plural, one {# רשומה} other {# רשומות}}"
 
 #: src/features/jobs/jobs-page.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
@@ -978,7 +978,7 @@ msgstr "המסלול כולל {effects}. בתיק עבודות שכבר משתמ
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{entries, plural, one {# entry} other {# entries}}"
-msgstr "{entries, plural, one {ערך #} other {ערכי #}}"
+msgstr "{entries, plural, one {# רשומה} other {# רשומות}}"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "{entry} doesn't say when. Dates place it on your timeline."
@@ -1336,7 +1336,7 @@ msgstr "{range} לשעה"
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
-msgstr "{sections, plural, one {סעיף #} other {קטעי #}}"
+msgstr "{sections, plural, one {# סעיף} other {# סעיפים}}"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -6197,7 +6197,7 @@ msgstr "מכתב מקדים"
 #. placeholder {0}: application.company
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Cover letter — {0}"
-msgstr "מכתב נלווה - {0}"
+msgstr "מכתב מקדים - {0}"
 
 #: src/features/billing/credits.ts
 msgid "Cover letter draft"
@@ -6205,11 +6205,11 @@ msgstr "טיוטת מכתב מקדים"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Cover letter file"
-msgstr "תיק מכתבים נלווים"
+msgstr "קובץ מכתב מקדים"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Cover letter imported"
-msgstr "מכתב נלווה מיובא"
+msgstr "מכתב מקדים יובא"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Cover letter PDF"
@@ -6218,7 +6218,7 @@ msgstr "PDF של המכתב המקדים"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Cover letter submitted (optional)"
-msgstr "מכתב נלווה הוגש (אופציונלי)"
+msgstr "מכתב מקדים הוגש (אופציונלי)"
 
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Cover letters"
@@ -6573,12 +6573,12 @@ msgstr "ימים שמוצגים"
 
 #: src/features/letters/compose.ts
 msgid "Dear {name},"
-msgstr "{name} היקר,"
+msgstr "לכבוד {name},"
 
 #: src/features/homepage/features.tsx
 #: src/features/letters/compose.ts
 msgid "Dear hiring team,"
-msgstr "צוות גיוס יקר,"
+msgstr "לכבוד צוות הגיוס,"
 
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/saved.tsx
@@ -9572,7 +9572,7 @@ msgstr "ייבוא"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Import a resume"
-msgstr "ייבוא ​​קורות חיים"
+msgstr "ייבוא קורות חיים"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Import a resume, copy one for a job, or start blank."
@@ -9589,7 +9589,7 @@ msgstr "ייבוא מ-CSV"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Import from CSV…"
-msgstr "ייבוא ​​מ-CSV..."
+msgstr "ייבוא מ-CSV..."
 
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 #: src/features/portfolio/works/works-panel.tsx
@@ -9602,7 +9602,7 @@ msgstr "ייבא או צור קורות חיים"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Import or export CSV"
-msgstr "ייבוא ​​או ייצוא CSV"
+msgstr "ייבוא או ייצוא CSV"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Import progress"
@@ -10200,7 +10200,7 @@ msgstr "ג'ון דו"
 #. Example username placeholder on registration form
 #: src/features/auth/pages/register.tsx
 msgid "john.doe"
-msgstr "ג'ון דו"
+msgstr "john.doe"
 
 #: src/features/billing/admin/accounts.tsx
 msgid "Joined"
@@ -10402,6 +10402,7 @@ msgstr "לרוחב"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/index.tsx
 #: src/features/command-palette/pages/preferences/language.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/portfolio/editor/publish-panel.tsx
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -10415,7 +10416,6 @@ msgstr "שפה"
 msgid "Language options"
 msgstr "אפשרויות שפה"
 
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
 #: src/libs/resume/section.tsx
@@ -15781,7 +15781,7 @@ msgstr "תוצאות במספרים, למשל עלייה של 35% בהמרות"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "resume"
-msgstr "קוֹרוֹת חַיִים"
+msgstr "קורות חיים"
 
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/detail/sent-documents.tsx
@@ -18120,7 +18120,7 @@ msgstr "הגש בעצמך דרך דף המועמדות של המעסיק."
 #. placeholder {0}: application.coverLetterName ?? "PDF"
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Submitted attached cover letter: {0}"
-msgstr "הוגש מכתב נלווה מצורף: {0}"
+msgstr "הוגש מכתב מקדים מצורף: {0}"
 
 #. placeholder {0}: application.resumeFileName ?? "PDF"
 #: src/features/applications/components/application-detail-sheet.tsx

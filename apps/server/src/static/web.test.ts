@@ -1,3 +1,4 @@
+import type { Locale } from "@rezumi/utils/locale";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
@@ -24,6 +25,12 @@ vi.mock("@hono/node-server/serve-static", () => ({
 vi.mock("@rezumi/env/server", () => ({
 	env: mocks.env,
 }));
+
+// Every language is complete today; Nepali stands in for a new one that isn't listed to search engines yet.
+vi.mock("@rezumi/utils/locale", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@rezumi/utils/locale")>();
+	return { ...actual, isIndexedLocale: (locale: Locale) => locale !== "ne-NP" && actual.isIndexedLocale(locale) };
+});
 
 const { handleWebApp, isProfilePath, isPublicResumePath, listDocsPaths } = await import("./web");
 
@@ -177,13 +184,13 @@ describe("web app fallback classification", () => {
 		});
 
 		it("serves a language not yet listed to search engines, marked noindex and without alternates", async () => {
-			const response = await handleWebApp(new Request("https://example.com/ar"));
+			const response = await handleWebApp(new Request("https://example.com/ne"));
 			const html = await response.text();
 
-			expect(html).toContain('<div id="app">ar-SA</div>');
+			expect(html).toContain('<div id="app">ne-NP</div>');
 			expect(html).toContain('<meta name="robots" content="noindex, follow">');
 			expect(response.headers.get("X-Robots-Tag")).toBe("noindex, follow");
-			expect(html).toContain('<link rel="canonical" href="https://rezumi.app/ar">');
+			expect(html).toContain('<link rel="canonical" href="https://rezumi.app/ne">');
 			expect(html).not.toContain('hreflang="');
 		});
 

@@ -12,11 +12,15 @@ describe("getSuggestion", () => {
 		expect(getSuggestion("/", { "locale-suggest": "dismissed" }, "id-ID")).toBeNull();
 	});
 
-	it("never shows on a language's own address, outside the marketing pages, or for English and unfinished languages", () => {
+	it("offers German and Arabic in their own words", () => {
+		expect(getSuggestion("/", {}, "de-DE")?.locale).toBe("de-DE");
+		expect(getSuggestion("/", {}, "ar-SA")?.messages.action).not.toBe(getSuggestion("/", {}, "en-GB")?.messages.action);
+	});
+
+	it("never shows on a language's own address, outside the marketing pages, or for American English", () => {
 		expect(getSuggestion("/id", {}, "id-ID")).toBeNull();
 		expect(getSuggestion("/dashboard", {}, "id-ID")).toBeNull();
 		expect(getSuggestion("/", {}, "en-US")).toBeNull();
-		expect(getSuggestion("/", {}, "de-DE")).toBeNull();
 		expect(getSuggestion("/", {}, null)).toBeNull();
 	});
 });
