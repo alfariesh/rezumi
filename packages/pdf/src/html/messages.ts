@@ -1,3 +1,4 @@
+import { defaultLocale, matchLocale } from "@rezumi/utils/locale";
 import webPageCatalog from "./web-page-catalog.json";
 
 /** The interface text on a web page, in English; `web-page-catalog.json` translates it (`pnpm pdf:translations`). */
@@ -32,16 +33,8 @@ export function webPageMessages(locale: string): WebPageMessages {
 	) as WebPageMessages;
 }
 
-/** The catalog locale closest to a visitor's `Accept-Language`, for pages with no resume to take a language from. */
+/** The locale closest to a visitor's `Accept-Language`, for pages with no resume to take a language from. */
 export function localeFromAcceptLanguage(header: string | null): string {
-	const locales = Object.keys(catalogs);
-	for (const part of (header ?? "").split(",")) {
-		const tag = part.split(";")[0]?.trim().toLowerCase();
-		if (!tag) continue;
-		const exact = locales.find((locale) => locale.toLowerCase() === tag);
-		if (exact) return exact;
-		const language = locales.find((locale) => locale.toLowerCase().split("-")[0] === tag.split("-")[0]);
-		if (language) return language;
-	}
-	return "en-US";
+	const languages = (header ?? "").split(",").map((part) => part.split(";")[0] ?? "");
+	return matchLocale(languages) ?? defaultLocale;
 }
