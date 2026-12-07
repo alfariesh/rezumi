@@ -4,6 +4,7 @@ import { SEMANTIC_CSS_LIMITS_V1 } from "@rezumi/resume/stylesheet";
 import { parseResumeData, upgradeResumeDesign } from "@rezumi/schema/resume/data";
 import { syncResumeDates, upgradeResumeDates } from "@rezumi/schema/resume/dates";
 import { parseResumeDataForWrite } from "@rezumi/schema/resume/write";
+import { storable } from "@rezumi/utils/storable";
 
 function parseApiResumeData(data: unknown, code: "BAD_REQUEST" | "INTERNAL_SERVER_ERROR", message: string): ResumeData {
 	try {
@@ -22,8 +23,12 @@ function parseApiResumeData(data: unknown, code: "BAD_REQUEST" | "INTERNAL_SERVE
 	}
 }
 
-/** Validates data before it's saved, then writes each entry's date text from its structured dates. */
-export const parseWritableResumeData = (data: unknown) => {
+/**
+ * Validates data before it's saved, then writes each entry's date text from its structured dates. Characters the
+ * database refuses are dropped first, so one pasted character can't make every later save fail.
+ */
+export const parseWritableResumeData = (input: unknown) => {
+	const data = storable(input);
 	const parsed = parseApiResumeData(data, "BAD_REQUEST", "Resume data does not match the canonical schema.");
 	upgradeResumeDates(parsed);
 	syncResumeDates(parsed);

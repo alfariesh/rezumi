@@ -284,6 +284,26 @@ describe.skipIf(!databaseUrl)("profile service on a real database", () => {
 		expect(again.updatedResumes).toEqual([]);
 	});
 
+	it("saves from a resume with one connection, which is all a Worker request has", async () => {
+		const from = await addResume(parseResumeData(structuredClone(sampleResumeData)));
+		const shared = fixture.db;
+		const single = new Pool({
+			connectionString: databaseUrl,
+			max: 1,
+			connectionTimeoutMillis: 1_000,
+			options: `-c search_path=${schemaName}`,
+		});
+		fixture.db = drizzle({ client: single });
+		try {
+			const filled = await service.fillFromResume("alice", { resumeId: from });
+			expect(filled.data.sections.experience.length).toBeGreaterThan(0);
+			await expect(service.savePart("alice", { resumeId: from, part: { kind: "summary" } })).resolves.toBeDefined();
+		} finally {
+			fixture.db = shared;
+			await single.end();
+		}
+	});
+
 	it("completes the Profile from imported data at best, never failing the import", async () => {
 		const imported = parseResumeData(structuredClone(sampleResumeData));
 		await service.completeFrom("alice", imported);

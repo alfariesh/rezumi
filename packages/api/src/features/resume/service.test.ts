@@ -22,6 +22,12 @@ vi.mock("../../middleware/rate-limit", async (original) => ({
 
 vi.mock("../cover-letters/embedded", () => ({ adoptEmbeddedLetters: vi.fn(async () => undefined) }));
 vi.mock("@rezumi/db/client", () => ({ db: dbMock }));
+// The deadline and the second try are tested against a real database in save-stall.integration.test.ts.
+vi.mock("@rezumi/db/transaction", () => ({
+	describeDatabaseError: () => ({ name: "Error", code: "UNKNOWN" }),
+	transactionWithDeadline: (_pool: unknown, callback: (tx: unknown, attempt: number) => Promise<unknown>) =>
+		dbMock.transaction((tx: unknown) => callback(tx, 1)),
+}));
 vi.mock("@rezumi/db/schema", () => ({
 	resume: {
 		id: "id",

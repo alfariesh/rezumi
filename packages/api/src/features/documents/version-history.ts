@@ -3,6 +3,7 @@ import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import { ORPCError } from "@orpc/client";
 import { and, count, desc, eq, inArray, lt, notInArray, or } from "drizzle-orm";
 import { db } from "@rezumi/db/client";
+import { describeDatabaseError } from "@rezumi/db/transaction";
 
 // An editing session's autosave is refreshed at most this often.
 const SESSION_REFRESH_MS = 2 * 60 * 1000;
@@ -117,9 +118,9 @@ export function createVersionHistory<TKind extends string, TData>(config: {
 		 * two minutes. Callers that send no session (API clients) get a new autosave once the newest version is two
 		 * minutes old. Best effort: it never fails or delays the save beyond its own queries.
 		 */
-		async saveSession(input: Owned & { data: TData; sessionId?: string | undefined }) {
+		async saveSession(input: Owned & { data: TData; sessionId?: string | undefined }, client: DbOrTx = db) {
 			try {
-				const [latest] = await db
+				const [latest] = await client
 					.select({ id: v.id, createdAt: v.createdAt })
 					.from(v.table)
 					.where(
@@ -134,16 +135,16 @@ export function createVersionHistory<TKind extends string, TData>(config: {
 				if (latest && Date.now() - (latest.createdAt as Date).getTime() < SESSION_REFRESH_MS) return;
 
 				if (latest && input.sessionId) {
-					await db
+					await client
 						.update(v.table)
 						.set({ data: config.toStored(input.data), createdAt: new Date() } as never)
 						.where(eq(v.id, latest.id));
 					return;
 				}
 
-				await write(db, { ...input, kind: "auto" as TKind });
+				await write(client, { ...input, kind: "auto" as TKind });
 			} catch (error) {
-				console.warn(`Failed to save the ${config.label}'s session version:`, error);
+				console.warn(`Failed to save the ${config.label}'s session version:`, describeDatabaseError(error));
 			}
 		},
 
