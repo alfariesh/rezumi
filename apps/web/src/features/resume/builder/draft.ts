@@ -13,6 +13,7 @@ import { create } from "zustand/react";
 import { joinsUndoStep, MAX_HISTORY_ENTRIES } from "@rezumi/resume/draft";
 import { syncResumeDates } from "@rezumi/schema/resume/dates";
 import { toast } from "@rezumi/ui/components/toast";
+import { storable } from "@rezumi/utils/storable";
 import { generateId } from "@rezumi/utils/string";
 import { orpc, streamClient } from "@/libs/orpc/client";
 
@@ -74,6 +75,9 @@ type Runtime = {
 	pendingResume?: Resume | undefined;
 	/** The last save failed; don't loop on it. Cleared by the next edit, Retry, reconnecting or success. */
 	saveFailed: boolean;
+	/** Automatic tries since the last success, Retry or reconnecting. */
+	saveRetries: number;
+	saveRetryTimer?: ReturnType<typeof setTimeout> | undefined;
 	slowSaveToastId?: string | undefined;
 	syncResume: ReturnType<typeof debounce<(resume: Resume) => void>>;
 	beforeUnloadHandler?: () => void;
@@ -94,6 +98,8 @@ type ResumeUpdateSubscriptionOptions = {
 
 const SAVE_DEBOUNCE_MS = 500;
 const NAVIGATION_SAVE_WAIT_MS = 10_000;
+// A failed save is sent again after each of these waits; only then does the bar show "Not saved · Retry".
+const SAVE_RETRY_DELAYS_MS = [1_000, 3_000, 8_000];
 const UNSAVED_STORAGE_PREFIX = "rezumi:unsaved:";
 const runtimes = new Map<string, Runtime>();
 
@@ -230,12 +236,46 @@ function setRuntimeBaseline(resume: Resume) {
 	runtime.pendingResume = undefined;
 }
 
+/** Server trouble and dropped connections can pass by themselves; a refused save (locked, signed out) won't. */
+function isPassingFailure(error: unknown) {
+	return !(error instanceof ORPCError) || error.status >= 500;
+}
+
+function cancelSaveRetry(runtime: Runtime) {
+	clearTimeout(runtime.saveRetryTimer);
+	runtime.saveRetryTimer = undefined;
+}
+
+/** Schedules the next automatic try. False when there is none left. */
+function scheduleSaveRetry(id: string, runtime: Runtime): boolean {
+	const delay = SAVE_RETRY_DELAYS_MS[runtime.saveRetries];
+	if (delay === undefined) return false;
+
+	runtime.saveRetries += 1;
+	cancelSaveRetry(runtime);
+	runtime.saveRetryTimer = setTimeout(() => {
+		runtime.saveFailed = false;
+		void flushResumeSave(id);
+	}, delay);
+	return true;
+}
+
 async function flushResumeSave(id: string) {
 	const runtime = runtimes.get(id);
 	if (!runtime || runtime.isSaving || !runtime.pendingResume) return;
 
 	const submitted = runtime.pendingResume;
-	const submittedData = structuredClone(submitted.data);
+	const draftData = structuredClone(submitted.data);
+	// The server drops characters the database refuses; doing the same here keeps its echo identical to the draft.
+	const submittedData = storable(draftData);
+	const open = useResumeStore.getState().resume;
+	if (submittedData !== draftData && open?.id === id) {
+		const cleaned = storable(open.data);
+		useResumeStore.getState().patchResume((draft) => {
+			draft.data = cleaned;
+		});
+	}
+	cancelSaveRetry(runtime);
 	runtime.pendingResume = undefined;
 	runtime.isSaving = true;
 
@@ -272,6 +312,7 @@ async function flushResumeSave(id: string) {
 		}
 
 		runtime.saveFailed = false;
+		runtime.saveRetries = 0;
 		if (!runtime.pendingResume && !runtime.hasPendingLocalChanges) clearUnsavedResume(submitted.id);
 	} catch (error: unknown) {
 		if (runtime.abortController.signal.aborted) return;
@@ -281,8 +322,11 @@ async function flushResumeSave(id: string) {
 		runtime.hasPendingLocalChanges = true;
 		runtime.saveFailed = true;
 		storeUnsavedResume(useResumeStore.getState().resume ?? submitted);
-		// The editor bar shows the state ("Offline · saved on this device" or "Not saved · Retry").
-		useResumeStore.getState().setSaveStatus(isBrowserOffline() ? "offline" : "error");
+		// The editor bar shows the state ("Offline · saved on this device" or "Not saved · Retry"), and keeps showing
+		// "Saving" while another try is coming.
+		if (isBrowserOffline()) useResumeStore.getState().setSaveStatus("offline");
+		else if (!isPassingFailure(error) || !scheduleSaveRetry(id, runtime))
+			useResumeStore.getState().setSaveStatus("error");
 	} finally {
 		if (runtime.slowSaveToastId !== undefined) {
 			toast.close(runtime.slowSaveToastId);
@@ -317,6 +361,7 @@ function createRuntime(): Runtime {
 		hasPendingLocalChanges: false,
 		isSaving: false,
 		saveFailed: false,
+		saveRetries: 0,
 		syncResume,
 		sessionId: generateId(),
 	};
@@ -327,6 +372,7 @@ function createRuntime(): Runtime {
 	runtime.onlineHandler = () => {
 		const current = useResumeStore.getState().resume;
 		if (!runtime.hasPendingLocalChanges || !current) return;
+		runtime.saveRetries = 0;
 		queueResumeSave(current);
 	};
 	window.addEventListener("online", runtime.onlineHandler);
@@ -357,6 +403,7 @@ function cleanupRuntime(id: string) {
 
 	runtime.syncResume.flush();
 	runtime.abortController.abort();
+	cancelSaveRetry(runtime);
 
 	if (runtime.beforeUnloadHandler) {
 		window.removeEventListener("beforeunload", runtime.beforeUnloadHandler);
@@ -535,6 +582,7 @@ export const useResumeStore = create<ResumeStore>()(
 			set((state) => {
 				state.saveStatus = "saving";
 			});
+			getRuntime(current.id).saveRetries = 0;
 			queueResumeSave(current);
 		},
 	})),

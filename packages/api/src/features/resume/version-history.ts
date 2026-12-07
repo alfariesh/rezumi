@@ -31,8 +31,8 @@ export const writeVersion = (
 		sessionId: input.sessionId,
 	});
 
-export const saveSessionVersion = (input: Owned & { data: ResumeData; sessionId?: string }) =>
-	history.saveSession({ ...ids(input), data: input.data, sessionId: input.sessionId });
+export const saveSessionVersion = (input: Owned & { data: ResumeData; sessionId?: string }, client?: DbOrTx) =>
+	history.saveSession({ ...ids(input), data: input.data, sessionId: input.sessionId }, client);
 
 export const listVersions = (input: Owned) => history.list(ids(input));
 

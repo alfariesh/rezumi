@@ -10,6 +10,7 @@ import { and, arrayContains, asc, desc, eq, gte, isNotNull, isNull, lt, ne, sql 
 import { match } from "ts-pattern";
 import { db } from "@rezumi/db/client";
 import * as schema from "@rezumi/db/schema";
+import { describeDatabaseError, transactionWithDeadline } from "@rezumi/db/transaction";
 import { detachEmbeddedLetters } from "@rezumi/resume/cover-letter";
 import { applyResumePatches, ResumePatchError } from "@rezumi/resume/patch";
 import { defaultResumeData } from "@rezumi/schema/resume/default";
@@ -664,8 +665,10 @@ export const resumeService = {
 		/** A restored version brings back the resume's own earlier design, which the plan leaves as it was. */
 		restoringVersion?: boolean;
 	}) => {
-		const resume = await db
-			.transaction(async (tx) => {
+		const startedAt = Date.now();
+		const resume = await transactionWithDeadline(
+			db.$client,
+			async (tx, attempt) => {
 				const [existing] = await tx
 					.select({
 						name: schema.resume.name,
@@ -683,6 +686,9 @@ export const resumeService = {
 				if (!existing) throw new ORPCError("NOT_FOUND");
 				if (existing.isLocked) throw new ORPCError("RESUME_LOCKED", { status: 403 });
 				assertResumeVersion(existing.updatedAt, input.expectedUpdatedAt);
+				// While this save was stalled, the person may have sent a newer one. Running late must not undo it.
+				if (attempt > 1 && existing.updatedAt.getTime() >= startedAt)
+					throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Couldn't update the resume. Try again." });
 
 				// A new address must follow the pattern; existing ones that don't keep working until changed.
 				const renamed = input.slug !== undefined && input.slug !== existing.slug;
@@ -758,26 +764,41 @@ export const resumeService = {
 
 				if (!updated) throw new ORPCError("NOT_FOUND");
 				return updated;
-			})
-			.catch((error: unknown) => {
-				if (error instanceof ORPCError) throw error;
+			},
+			{ label: "resume save" },
+		).catch((error: unknown) => {
+			if (error instanceof ORPCError) throw error;
 
-				if (uniqueConstraint(error) === "resume_slug_user_id_unique") {
-					throw new ORPCError("RESUME_SLUG_ALREADY_EXISTS", { status: 400 });
-				}
+			if (uniqueConstraint(error) === "resume_slug_user_id_unique") {
+				throw new ORPCError("RESUME_SLUG_ALREADY_EXISTS", { status: 400 });
+			}
 
-				console.error("Couldn't update the resume. Try again.:", error);
-				throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Couldn't update the resume. Try again." });
+			console.error("Couldn't update the resume.", {
+				...describeDatabaseError(error),
+				durationMs: Date.now() - startedAt,
 			});
+			throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Couldn't update the resume. Try again." });
+		});
 
 		// Data edits refresh this editing session's version (see saveSessionVersion).
 		if (input.data !== undefined && !input.skipAutoSnapshot) {
-			await saveSessionVersion({
-				resumeId: resume.id,
-				userId: input.userId,
-				data: resume.data,
-				...(input.sessionId ? { sessionId: input.sessionId } : {}),
-			});
+			// The resume itself is saved by now: a stall here costs this version, not the save.
+			await transactionWithDeadline(
+				db.$client,
+				(tx) =>
+					saveSessionVersion(
+						{
+							resumeId: resume.id,
+							userId: input.userId,
+							data: resume.data,
+							...(input.sessionId ? { sessionId: input.sessionId } : {}),
+						},
+						tx,
+					),
+				{ label: "resume session version", attempts: 1 },
+			).catch((error: unknown) =>
+				console.warn("Couldn't save the resume's session version.", describeDatabaseError(error)),
+			);
 		}
 
 		await notifyResumeUpdated({
