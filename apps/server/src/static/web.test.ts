@@ -142,6 +142,18 @@ describe("web app fallback classification", () => {
 		});
 
 		it.each([
+			["/", "banner.jpg"],
+			["/id", "id/banner.jpg"],
+			["/pt-br", "pt-br/banner.jpg"],
+			// Not a primary language: no picture of its own.
+			["/ja", "banner.jpg"],
+		])("shows the language's own picture when %s is shared", async (path, image) => {
+			const html = await (await handleWebApp(new Request(`https://rezumi.app${path}`))).text();
+
+			expect(html).toContain(`<meta property="og:image" content="https://rezumi.app/opengraph/${image}">`);
+		});
+
+		it.each([
 			["/?locale=id-ID", "/id"],
 			["/?locale=de-DE&utm_source=news", "/de?utm_source=news"],
 			["/?locale=en-US", "/"],
@@ -237,6 +249,9 @@ describe("web app fallback classification", () => {
 			expect(html).toContain(`<link rel="canonical" href="https://rezumi.app/de/${path}">`);
 			expect(html).toContain('<meta property="og:title" content="ATS-Prüfung &amp; mehr">');
 			expect(html).toContain('<meta property="og:locale" content="de_DE">');
+			expect(html).toContain(`<meta property="og:image" content="https://rezumi.app/opengraph/de/${path}.jpg">`);
+			// The structured data describes the page in its own language too.
+			expect(html).toContain('"description":"Lesbar?"');
 		});
 	});
 

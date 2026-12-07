@@ -22,6 +22,12 @@ const jsonLdEscapes: Record<string, string> = {
 export const serializeJsonLd = (data: Record<string, unknown>) =>
 	JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (character) => jsonLdEscapes[character] ?? character);
 
+/*
+ * In the primary languages these titles and descriptions are written around what people search for in that country, not
+ * translated word for word (multibahasa-seo plan, 02-teknis.md §13); seo.test.ts keeps the search words and the lengths.
+ * The shared-link pictures show the titles too: rerun `pnpm --filter @rezumi/tooling opengraph:banners` after a change.
+ */
+
 /** The homepage's title and description in the active locale. The prerendered page and the route share them. */
 export const getHomepageMeta = () => ({
 	title: `${t`Resume builder with ATS check and AI tailoring`} | ${appName}`,

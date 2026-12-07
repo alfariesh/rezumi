@@ -28,6 +28,7 @@
 		"jobs:probe": "tsx --tsconfig ../tsconfig.json jobs/probe.ts",
 		"website:probe": "tsx --tsconfig ../tsconfig.json website-import/probe.ts",
 		"extension:backfill-keys": "tsx extension/backfill-source-keys.ts",
+		"opengraph:banners": "tsx --tsconfig ../tsconfig.json opengraph/banners.ts",
 		"i18n:translate": "dotenvx run --quiet --ignore=MISSING_ENV_FILE -f ../.env.local -- tsx i18n/translate.ts",
 		"i18n:check": "tsx i18n/check.ts",
 		"i18n:export": "tsx i18n/work.ts export",
