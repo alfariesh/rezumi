@@ -56,3 +56,23 @@ Setelah semua bahasa sesi ini:
 ## Setelah semua sesi Codex selesai
 
 Buka sesi Claude: `Lanjutkan Phase 02 dari .agents/docs/plans/multibahasa-seo/README.md`. Claude memeriksa hasil, menambahkan bahasa lengkap ke `indexedLocales`, membuat ulang teks pita bahasa, mengecek tampilan `de-DE`, `ja-JP`, `ar-SA`, menjalankan build, lalu menawarkan PR.
+
+## Memeriksa teks lama (boleh setelah rilis)
+
+Sesi Codex di atas mengisi teks yang kosong. Separuh katalog lainnya adalah terjemahan mesin lama yang belum pernah diperiksa di bahasa kelas 2, dan di dalam aplikasi untuk semua bahasa. Urutan usulan: `id-ID` (dalam aplikasi), kelas 1 lain (dalam aplikasi), lalu kelas 2 (halaman publik saja, tambahkan `--public`).
+
+```text
+Periksa terjemahan lama dari .agents/docs/plans/multibahasa-seo (baca phase-02-codex.md, 02-teknis.md §12 dan AGENTS.md dulu).
+
+Bahasa sesi ini: <locale>   Cakupan: <semua | --public>
+
+- git fetch origin; buat branch i18n/teks-lama-<locale> dari origin/main terbaru. Cek git status --short dulu; jangan sentuh perubahan lain.
+1. pnpm --filter @rezumi/tooling i18n:export --locale <locale> --legacy   (tambahkan --public bila cakupannya halaman publik)
+2. Baca tooling/i18n/work/<locale>/_brief.md sampai habis.
+3. Di setiap NNN.json, bandingkan "en" dengan "current" lalu isi "translation": salin "current" bila sudah benar dan alami, tulis ulang bila artinya salah, kaku, sapaannya berbeda dari brief, atau istilahnya berbeda. Terjemahkan SENDIRI, tanpa API atau layanan terjemahan.
+   Kesalahan yang sering: "issue" = masalah (bukan edisi majalah), "match" = kecocokan (bukan pertandingan), "posting" = lowongan, "Check" = nama panel, "# sections" = jumlah (bukan "Bagian nomor #"), "application" = lamaran (bukan formulir atau aplikasi).
+4. pnpm --filter @rezumi/tooling i18n:apply --locale <locale> setiap beberapa berkas, sampai folder hanya berisi _brief.md.
+5. pnpm lingui:extract, pnpm --filter @rezumi/tooling i18n:check --locale <locale> (empty dan broken 0), pnpm --filter web test.
+6. Commit "fix(i18n): correct older <bahasa Inggris> translations", tanpa atribusi AI. Push branch, buka PR, jangan merge.
+7. Laporan singkat dalam Bahasa Indonesia: jumlah yang diubah, 5 kesalahan terparah, teks yang ragu.
+```

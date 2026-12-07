@@ -16,3 +16,6 @@ Tidak dikerjakan dalam Phase 01–06. Masing-masing butuh keputusan pemilik.
 - **Mesin pencari lokal**: Naver (Korea), Yandex, Seznam (Ceko) bila bahasanya naik ke kelas 1. Baidu tidak disarankan (butuh izin ICP Tiongkok).
 - **Google Ads per negara** memakai halaman berawalan bahasa sebagai tujuan iklan (konversi `sign_up`/`purchase` sudah ada di GA4).
 - **Email per bahasa** (dari Phase 02, 2026-12-02): `packages/email` hanya Inggris (`<Html lang="en">`). Verifikasi akun, reset sandi, dan email tagihan bisa ikut bahasa akun (cookie/locale tersimpan) dengan katalog kecil seperti pita bahasa.
+- **Periksa teks lama** (dari Phase 02, 2026-12-08): terjemahan mesin lama di dalam aplikasi (semua bahasa) dan halaman publik kelas 2. Prompt siap pakai di [phase-02-codex.md](phase-02-codex.md).
+- **Pemeriksa ATS untuk CV non-Inggris** (dari Phase 02): kenali judul bagian dan kata "sekarang" dalam bahasa kelas 1 (`packages/resume/src/ats-pdf/analyze`).
+- **Teks Inggris salah ganti** (dari Phase 02): "Import this file into a free Rezumi", "Link a Rezumi to use AI match scoring" (seharusnya "resume"). Mengubahnya mengosongkan terjemahan di semua bahasa, jadi lakukan bersama perubahan teks lain.
