@@ -295,6 +295,29 @@ describe("agent session hand-off", () => {
 			3,
 		);
 	});
+
+	it("lists older translations with their present text to check, until they are applied again", async () => {
+		const work = join(directory, "work");
+		const reviewDirectory = join(directory, "review");
+		const options = { directory, work, reviewDirectory, legacy: true };
+		const path = join(work, "de-DE", "001.json");
+		const translated = (await readMessages("de-DE", directory)).filter((message) => message.translation);
+		expect(translated.length).toBeGreaterThan(0);
+
+		await exportWork("de-DE", options);
+		const file = JSON.parse(await readFile(path, "utf8")) as WorkFile;
+		const older = file.messages.filter((message) => message.current);
+		expect(older.map((message) => message.id).sort()).toEqual(translated.map((message) => message.id).sort());
+		expect(older.every((message) => message.translation === "")).toBe(true);
+
+		for (const message of older) message.translation = message.current ?? "";
+		await writeFile(path, JSON.stringify(file));
+		expect(await applyWork("de-DE", options)).toMatchObject({ applied: older.length, rejected: [] });
+
+		await exportWork("de-DE", options);
+		const again = JSON.parse(await readFile(path, "utf8")) as WorkFile;
+		expect(again.messages.some((message) => message.current)).toBe(false);
+	});
 });
 
 describe("translation API settings", () => {

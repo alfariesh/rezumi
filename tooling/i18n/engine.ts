@@ -198,7 +198,7 @@ export function parseReply(content: string): Record<string, string> {
 	);
 }
 
-async function readReviewList(locale: string, directory: string): Promise<Record<string, string>> {
+export async function readReviewList(locale: string, directory: string): Promise<Record<string, string>> {
 	try {
 		return JSON.parse(await readFile(`${directory}/${locale}.json`, "utf8")) as Record<string, string>;
 	} catch (error) {

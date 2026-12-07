@@ -3,11 +3,12 @@ import { applyWork, exportWork } from "./handoff";
 import { translatableLocales } from "./tiers";
 
 /**
- * pnpm --filter @rezumi/tooling i18n:export --locale de-DE [--size 100] [--redo]
+ * pnpm --filter @rezumi/tooling i18n:export --locale de-DE [--size 100] [--redo | --legacy] [--public]
  * pnpm --filter @rezumi/tooling i18n:apply --locale de-DE
  *
  * The agent-session path of Phase 02: export a language's empty messages to `i18n/work/<locale>/` (git-ignored), fill
- * them in the session, apply them back with every check. See handoff.ts.
+ * them in the session, apply them back with every check. `--legacy` also lists the translations older than Phase 02
+ * with their present text, to check; `--public` keeps to the public pages. See handoff.ts.
  */
 
 const [command] = process.argv.slice(2);
@@ -17,6 +18,8 @@ const { values } = parseArgs({
 		locale: { type: "string" },
 		size: { type: "string", default: "100" },
 		redo: { type: "boolean", default: false },
+		legacy: { type: "boolean", default: false },
+		public: { type: "boolean", default: false },
 	},
 });
 
@@ -27,7 +30,12 @@ if (!locales.length || locales.some((locale) => !all.includes(locale)))
 
 for (const locale of locales) {
 	if (command === "export") {
-		const result = await exportWork(locale, { size: Number(values.size), redo: values.redo });
+		const result = await exportWork(locale, {
+			size: Number(values.size),
+			redo: values.redo,
+			legacy: values.legacy,
+			publicOnly: values.public,
+		});
 		console.log(`${locale}: ${result.pending} messages in ${result.files} files → ${result.folder}`);
 	} else if (command === "apply") {
 		const result = await applyWork(locale);

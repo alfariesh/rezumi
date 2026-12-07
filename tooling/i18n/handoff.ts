@@ -5,6 +5,7 @@ import {
 	isPublicMessage,
 	markMachineTranslated,
 	messagePayload,
+	readReviewList,
 	reviewListDirectory,
 	translationBrief,
 	lengthRatioOf,
@@ -22,7 +23,22 @@ import { validateTranslation } from "./validate";
 
 export const workDirectory = fileURLToPath(new URL("./work/", import.meta.url));
 
-export type WorkMessage = ReturnType<typeof messagePayload> & { translation: string; problems?: string[] };
+export type WorkMessage = ReturnType<typeof messagePayload> & {
+	/** The catalog's present text, in a `legacy` export. */
+	current?: string;
+	translation: string;
+	problems?: string[];
+};
+
+type ExportOptions = Directories & {
+	size?: number;
+	/** Every message, translated or not. */
+	redo?: boolean;
+	/** Also the translations inherited from before Phase 02 (not in the language's `ai-translated` list), to check. */
+	legacy?: boolean;
+	/** Only messages of the public pages. */
+	publicOnly?: boolean;
+};
 export type WorkFile = { locale: string; howTo: string; messages: WorkMessage[] };
 
 type Directories = { directory?: string; work?: string; reviewDirectory?: string };
@@ -30,12 +46,22 @@ type Directories = { directory?: string; work?: string; reviewDirectory?: string
 const howTo = (locale: string) =>
 	`Fill every "translation" following _brief.md, then run: pnpm --filter @rezumi/tooling i18n:apply --locale ${locale}`;
 
-export async function exportWork(locale: string, options: Directories & { size?: number; redo?: boolean } = {}) {
-	const { directory = webLocalesDirectory, work = workDirectory, size = 100, redo = false } = options;
+export async function exportWork(locale: string, options: ExportOptions = {}) {
+	const {
+		directory = webLocalesDirectory,
+		work = workDirectory,
+		reviewDirectory = reviewListDirectory,
+		size = 100,
+		redo = false,
+		legacy = false,
+		publicOnly = false,
+	} = options;
 	const messages = await readMessages(locale, directory);
 	const glossary = await loadGlossary(locale);
+	const translated = legacy ? await readReviewList(locale, reviewDirectory) : {};
 	const pending = messages
-		.filter((message) => redo || !message.translation.trim())
+		.filter((message) => redo || !message.translation.trim() || (legacy && !(message.id in translated)))
+		.filter((message) => !publicOnly || isPublicMessage(message))
 		.sort((a, b) => Number(isPublicMessage(b)) - Number(isPublicMessage(a)));
 	const folder = join(work, locale);
 	await rm(folder, { recursive: true, force: true });
@@ -54,6 +80,11 @@ export async function exportWork(locale: string, options: Directories & { size?:
 					"- Every message is listed, including ones already translated: keep a message identical to the English when nothing needs to change.",
 				]
 			: []),
+		...(legacy
+			? [
+					'- "current" is an older translation of unknown quality. Copy it to "translation" when it is right and natural; otherwise write a better one. Fix wrong meanings, literal machine phrasing, and forms of address or terms that differ from this brief.',
+				]
+			: []),
 		`- After a few files, run \`pnpm --filter @rezumi/tooling i18n:apply --locale ${locale}\`. Accepted messages leave the files; rejected ones stay with "problems" saying what to fix.`,
 		"- Files are done when this folder holds only _brief.md.",
 	].join("\n");
@@ -63,9 +94,11 @@ export async function exportWork(locale: string, options: Directories & { size?:
 		const file: WorkFile = {
 			locale,
 			howTo: howTo(locale),
-			messages: pending
-				.slice(index * size, (index + 1) * size)
-				.map((message) => ({ ...messagePayload(message), translation: "" })),
+			messages: pending.slice(index * size, (index + 1) * size).map((message) => ({
+				...messagePayload(message),
+				...(legacy && message.translation ? { current: message.translation } : {}),
+				translation: "",
+			})),
 		};
 		await writeFile(
 			join(folder, `${String(index + 1).padStart(3, "0")}.json`),
