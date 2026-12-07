@@ -11,8 +11,8 @@ import { validateTranslation } from "./validate";
  * `ai-translated/<locale>.json` until a person reviews them.
  */
 
-export type ChatRequest = { model: string; system: string; user: string };
-export type ChatResponse = { content: string; inputTokens: number; outputTokens: number };
+type ChatRequest = { model: string; system: string; user: string };
+type ChatResponse = { content: string; inputTokens: number; outputTokens: number };
 /** One chat completion. Tests pass a fake; the CLI an OpenAI-compatible HTTP client. */
 export type ChatClient = (request: ChatRequest) => Promise<ChatResponse>;
 
@@ -32,7 +32,7 @@ export type TranslateOptions = {
 	log?: (line: string) => void;
 };
 
-export type FailedMessage = { id: string; source: string; translation: string; problems: string[] };
+type FailedMessage = { id: string; source: string; translation: string; problems: string[] };
 
 export type TranslateResult = {
 	locale: string;
@@ -53,7 +53,7 @@ export const reviewListDirectory = fileURLToPath(new URL("./ai-translated/", imp
  * Where the public pages' words come from; translated first, so a run cut short still covers them. Keep in step with
  * apps/web/src/libs/locale-coverage.test.ts.
  */
-export const publicSources = [
+const publicSources = [
 	"src/features/homepage/",
 	"src/features/templates/",
 	"src/features/ats-checker/",
@@ -155,7 +155,7 @@ export function translationBrief(locale: string, glossary: Glossary, messages: C
 	];
 }
 
-export function systemPrompt(locale: string, glossary: Glossary, messages: CatalogMessage[]) {
+function systemPrompt(locale: string, glossary: Glossary, messages: CatalogMessage[]) {
 	return [
 		...translationBrief(locale, glossary, messages),
 		"",
@@ -174,7 +174,7 @@ export const messagePayload = (message: CatalogMessage) => ({
 	files: message.origins.slice(0, 3).map((origin) => origin.replace(/^src\//, "")),
 });
 
-export function userPrompt(items: Item[]) {
+function userPrompt(items: Item[]) {
 	return JSON.stringify({
 		messages: items.map(({ message, problems, previous }) => ({
 			...messagePayload(message),

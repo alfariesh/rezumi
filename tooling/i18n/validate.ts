@@ -36,7 +36,7 @@ function walk(tokens: Token[], shape: Shape) {
 }
 
 /** The placeholders, tags and plural/select structure of an ICU message, or the parse error. */
-export function messageShape(message: string): Shape | { error: string } {
+function messageShape(message: string): Shape | { error: string } {
 	try {
 		const shape: Shape = { args: [], tags: [], selects: [], plurals: [], octothorpes: 0 };
 		walk(parse(message, { strict: false }), shape);
@@ -56,7 +56,7 @@ const sameSet = (a: string[], b: string[]) => {
 const pluralCategoryCache = new Map<string, Set<string>>();
 
 /** CLDR plural categories of a locale (`one`, `few`, `many`, `other`, ...), cardinal or ordinal. */
-export function pluralCategories(locale: string, type = "plural") {
+function pluralCategories(locale: string, type = "plural") {
 	const key = `${locale}:${type}`;
 	let categories = pluralCategoryCache.get(key);
 	if (!categories) {
@@ -139,10 +139,10 @@ const scripts: Record<string, RegExp> = {
 	am: /\p{Script=Ethiopic}/u,
 };
 
-export const languageOf = (locale: string) => locale.split("-")[0] ?? locale;
+const languageOf = (locale: string) => locale.split("-")[0] ?? locale;
 
 /** The words of a message a translator writes: ICU arguments, tags and the glossary's kept terms removed. */
-export function translatableText(message: string, keep: readonly string[] = []) {
+function translatableText(message: string, keep: readonly string[] = []) {
 	const parts: string[] = [];
 	const collect = (tokens: Token[]) => {
 		for (const token of tokens) {

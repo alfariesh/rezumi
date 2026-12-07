@@ -94,7 +94,7 @@ export const primaryLocales: readonly Locale[] = [
  * until it's translated, and it keeps its own address, marked noindex.
  * apps/web/src/libs/locale-coverage.test.ts fails when one of these has an empty public string.
  */
-export const indexedLocales: readonly Locale[] = publishedLocales;
+export const indexedLocales: readonly Locale[] = [...publishedLocales];
 
 export function isIndexedLocale(locale: Locale) {
 	return indexedLocales.includes(locale);

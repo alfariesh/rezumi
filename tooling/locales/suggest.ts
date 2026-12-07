@@ -5,7 +5,7 @@ import { formatter } from "@lingui/format-po";
 import { defaultLocale, indexedLocales, nativeLocaleName } from "@rezumi/utils/locale";
 
 /** The language banner's source messages, declared for extraction in apps/web's `locale-suggest/source-text.ts`. */
-export const bannerSourceMessages = {
+const bannerSourceMessages = {
 	label: "Language options",
 	question: "See this page in {language}?",
 	action: "Switch to {language}",
@@ -13,7 +13,7 @@ export const bannerSourceMessages = {
 	close: "Close",
 } as const;
 
-export type BannerMessages = Record<keyof typeof bannerSourceMessages, string>;
+type BannerMessages = Record<keyof typeof bannerSourceMessages, string>;
 
 /**
  * The banner's words in each language listed to search engines, with {language} filled in with that language's own

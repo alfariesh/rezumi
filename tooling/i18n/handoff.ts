@@ -21,9 +21,9 @@ import { validateTranslation } from "./validate";
  * file with the problems named, so the agent can fix them and apply again.
  */
 
-export const workDirectory = fileURLToPath(new URL("./work/", import.meta.url));
+const workDirectory = fileURLToPath(new URL("./work/", import.meta.url));
 
-export type WorkMessage = ReturnType<typeof messagePayload> & {
+type WorkMessage = ReturnType<typeof messagePayload> & {
 	/** The catalog's present text, in a `legacy` export. */
 	current?: string;
 	translation: string;
