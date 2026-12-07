@@ -118,17 +118,23 @@ async function updateLinkedResumes(tx: Transaction, userId: string, before: Prof
 }
 
 /**
+ * Produces the next Profile from the current one. Reads go through `tx`: a Worker request has one connection, and the
+ * transaction holds it, so a query on `db` in here would wait for itself.
+ */
+type ProfileBuild = (current: ProfileDto, tx: Transaction) => ProfileData | null | Promise<ProfileData | null>;
+
+/**
  * The one way the Profile changes. Under the account's lock: reads the Profile, lets `build` produce the next data
  * (null: nothing to change), saves it with a new version and updates the linked resumes.
  */
 async function write(
 	tx: Transaction,
 	userId: string,
-	build: (current: ProfileDto) => ProfileData | null | Promise<ProfileData | null>,
+	build: ProfileBuild,
 ): Promise<ProfileDto & { changed: ChangedResume[] }> {
 	await lockUser(tx, userId);
 	const current = await readProfile(tx, userId);
-	const built = await build(current);
+	const built = await build(current, tx);
 	if (!built) return { ...current, changed: [] };
 
 	const data = canonicalProfileData(built);
@@ -159,10 +165,7 @@ async function announce(userId: string, changed: ChangedResume[]) {
 	);
 }
 
-async function save(
-	userId: string,
-	build: (current: ProfileDto) => ProfileData | null | Promise<ProfileData | null>,
-): Promise<ProfileSaveResult> {
+async function save(userId: string, build: ProfileBuild): Promise<ProfileSaveResult> {
 	const { changed, ...profile } = await db.transaction((tx) => write(tx, userId, build));
 	await announce(userId, changed);
 	return { ...profile, updatedResumes: changed.map(({ id, name }) => ({ id, name })) };
@@ -198,13 +201,15 @@ export const profileService = {
 
 	/** "Save to Profile": makes one resume's version of a part the Profile's, which every linked resume then follows. */
 	savePart: (userId: string, input: { resumeId: string; part: ProfilePart }) =>
-		save(userId, async (current) =>
-			saveToProfile(current.data, await activeResumeData(db, userId, input.resumeId), input.part),
+		save(userId, async (current, tx) =>
+			saveToProfile(current.data, await activeResumeData(tx, userId, input.resumeId), input.part),
 		),
 
 	/** Fills what the Profile still lacks (blank basics, photo, summary, empty sections) from one resume. */
 	fillFromResume: (userId: string, input: { resumeId: string }) =>
-		save(userId, async (current) => completeProfile(current.data, await activeResumeData(db, userId, input.resumeId))),
+		save(userId, async (current, tx) =>
+			completeProfile(current.data, await activeResumeData(tx, userId, input.resumeId)),
+		),
 
 	/**
 	 * The Profile's project for each work a website import saves (`.agents/docs/plans/impor-website` D3), by draft ID:

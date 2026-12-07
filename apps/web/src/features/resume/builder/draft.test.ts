@@ -251,12 +251,12 @@ describe("builder resume autosave", () => {
 		useResumeStore.getState().initialize(initial);
 		routerParamsMock.value = { resumeId: initial.id };
 		const hook = renderHook(() => useResumeCleanup());
-		orpcMocks.updateResume.mockRejectedValueOnce(new Error("Offline"));
 		useResumeStore.getState().updateResumeData((draft) => {
 			draft.basics.name = "Keep this draft";
 		});
 		const blocker = useBlockerMock.mock.lastCall?.[0];
 		expect(blocker).toBeDefined();
+		orpcMocks.updateResume.mockRejectedValue(new ORPCError("RESUME_LOCKED", { status: 403 }));
 		expect(await blocker.shouldBlockFn({ next: { params: {} } })).toBe(true);
 		expect(useResumeStore.getState().resume?.data.basics.name).toBe("Keep this draft");
 		expect(blocker.enableBeforeUnload()).toBe(true);
@@ -375,6 +375,93 @@ describe("builder resume autosave", () => {
 		expect(useResumeStore.getState().saveStatus).toBe("saved");
 		expect(readUnsavedResumeData("resume-offline")).toBeUndefined();
 		onLine.mockRestore();
+	});
+
+	const editName = async (name: string) => {
+		useResumeStore.getState().updateResumeData((draft) => {
+			draft.basics.name = name;
+		});
+		await vi.advanceTimersByTimeAsync(500);
+	};
+	const echo = (input: { id: string; data: ResumeData }) =>
+		Promise.resolve({ ...makeResume(input.id), data: input.data });
+
+	it("sends a save the server failed again by itself, still showing Saving", async () => {
+		orpcMocks.updateResume.mockRejectedValueOnce(new ORPCError("INTERNAL_SERVER_ERROR")).mockImplementation(echo);
+		useResumeStore.getState().initialize(makeResume("retry-once"));
+
+		await editName("Sent twice");
+		expect(useResumeStore.getState().saveStatus).toBe("saving");
+		expect(readUnsavedResumeData("retry-once")?.basics.name).toBe("Sent twice");
+
+		await vi.advanceTimersByTimeAsync(1_000);
+		expect(orpcMocks.updateResume).toHaveBeenCalledTimes(2);
+		expect(useResumeStore.getState().saveStatus).toBe("saved");
+		expect(readUnsavedResumeData("retry-once")).toBeUndefined();
+	});
+
+	it("stops after three automatic tries, and Retry starts over", async () => {
+		orpcMocks.updateResume.mockRejectedValue(new ORPCError("INTERNAL_SERVER_ERROR"));
+		useResumeStore.getState().initialize(makeResume("retry-limit"));
+
+		await editName("Still here");
+		await vi.advanceTimersByTimeAsync(60_000);
+		expect(orpcMocks.updateResume).toHaveBeenCalledTimes(4);
+		expect(useResumeStore.getState().saveStatus).toBe("error");
+
+		useResumeStore.getState().retrySave();
+		await flushMicrotasks();
+		expect(useResumeStore.getState().saveStatus).toBe("saving");
+		orpcMocks.updateResume.mockImplementation(echo);
+		await vi.advanceTimersByTimeAsync(1_000);
+		expect(useResumeStore.getState().saveStatus).toBe("saved");
+	});
+
+	it("sends the newest edit, not the failed one, when typing goes on before the next try", async () => {
+		orpcMocks.updateResume.mockRejectedValueOnce(new ORPCError("INTERNAL_SERVER_ERROR")).mockImplementation(echo);
+		useResumeStore.getState().initialize(makeResume("retry-newer"));
+
+		await editName("Old");
+		await editName("New");
+		await vi.advanceTimersByTimeAsync(60_000);
+
+		expect(orpcMocks.updateResume.mock.calls.map(([input]) => input.data.basics.name)).toEqual(["Old", "New"]);
+		expect(useResumeStore.getState().saveStatus).toBe("saved");
+	});
+
+	it("doesn't repeat a save the server refused", async () => {
+		orpcMocks.updateResume.mockRejectedValue(new ORPCError("RESUME_LOCKED", { status: 403 }));
+		useResumeStore.getState().initialize(makeResume("retry-refused"));
+
+		await editName("Refused");
+		await vi.advanceTimersByTimeAsync(60_000);
+
+		expect(orpcMocks.updateResume).toHaveBeenCalledTimes(1);
+		expect(useResumeStore.getState().saveStatus).toBe("error");
+	});
+
+	it("sends nothing more once the drafts are cleared while a try is waiting", async () => {
+		orpcMocks.updateResume.mockRejectedValue(new ORPCError("INTERNAL_SERVER_ERROR"));
+		useResumeStore.getState().initialize(makeResume("retry-cleared"));
+
+		await editName("Private");
+		clearResumeDrafts();
+		await vi.advanceTimersByTimeAsync(60_000);
+
+		expect(orpcMocks.updateResume).toHaveBeenCalledTimes(1);
+	});
+
+	it("drops characters the database refuses from the draft and the save, once", async () => {
+		orpcMocks.updateResume.mockImplementation(echo);
+		useResumeStore.getState().initialize(makeResume("broken-characters"));
+
+		await editName("A\0da \uD83D😀");
+		await vi.advanceTimersByTimeAsync(60_000);
+
+		expect(orpcMocks.updateResume).toHaveBeenCalledTimes(1);
+		expect(orpcMocks.updateResume.mock.lastCall?.[0].data.basics.name).toBe("Ada 😀");
+		expect(useResumeStore.getState().resume?.data.basics.name).toBe("Ada 😀");
+		expect(useResumeStore.getState().saveStatus).toBe("saved");
 	});
 
 	it("does not recreate private recovery data after account cleanup during a failed save", async () => {
