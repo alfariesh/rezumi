@@ -25,6 +25,7 @@ async function prepareNavigationTest(page: Page, testInfo: TestInfo) {
 }
 
 test("retains the current draft when saving during navigation fails", async ({ authPage: page }, testInfo) => {
+	test.setTimeout(60_000);
 	const url = await prepareNavigationTest(page, testInfo);
 	let attempts = 0;
 	await page.route(updateUrl, async (route) => {
@@ -32,9 +33,11 @@ test("retains the current draft when saving during navigation fails", async ({ a
 		await route.abort("failed");
 	});
 	await page.getByRole("textbox", { name: "Full name", exact: true }).fill("Keep unsaved draft");
-	await expect(page.getByRole("status").filter({ hasText: "Not saved" })).toBeVisible();
+	// The editor tries three more times by itself, over about twelve seconds, before it says so.
+	await expect(page.getByRole("status").filter({ hasText: "Not saved" })).toBeVisible({ timeout: 20_000 });
+	expect(attempts).toBe(4);
 	await clickDashboardWithoutNavigationWait(page);
-	await expect.poll(() => attempts).toBe(2);
+	await expect.poll(() => attempts).toBe(5);
 	await expect(page.getByRole("status").filter({ hasText: "Not saved" })).toBeVisible();
 	expect(page.url()).toBe(url);
 	await expect(page.getByRole("textbox", { name: "Full name", exact: true })).toHaveValue("Keep unsaved draft");
