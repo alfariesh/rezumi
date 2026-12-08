@@ -193,7 +193,7 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 	return (
 		<div className="mx-auto grid w-full max-w-[640px] gap-6 px-4 py-16 sm:py-20">
 			<div className="grid justify-items-center gap-3 text-center">
-				<Typography type="h1" className="sm:text-5xl">
+				<Typography type="h1" className="text-center text-balance sm:text-5xl">
 					<Trans>Can software read your resume?</Trans>
 				</Typography>
 				<p className="max-w-[520px] text-base text-muted">

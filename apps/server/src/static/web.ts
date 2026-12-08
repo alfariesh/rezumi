@@ -17,8 +17,10 @@ import {
 	isIndexedLocale,
 	isLocale,
 	isLocalizedPagePath,
+	localeSlug,
 	localizedPath,
 	localizedUrl,
+	primaryLocales,
 	splitLocalePath,
 } from "@rezumi/utils/locale";
 import { escapeHtml } from "@rezumi/utils/string";
@@ -305,7 +307,7 @@ function planOffers(locale: Locale): StructuredData[] {
 	];
 }
 
-function homepageStructuredData(origin: string, locale: Locale): StructuredData {
+function homepageStructuredData(origin: string, locale: Locale, description: string): StructuredData {
 	const rootUrl = pageUrlIn(origin, "/", locale);
 	return {
 		"@context": "https://schema.org",
@@ -323,7 +325,7 @@ function homepageStructuredData(origin: string, locale: Locale): StructuredData 
 				"@type": ["SoftwareApplication", "WebApplication"],
 				name: "Rezumi",
 				url: rootUrl,
-				description: ROOT_DESCRIPTION,
+				description,
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Web",
 				isAccessibleForFree: true,
@@ -345,7 +347,7 @@ function homepageStructuredData(origin: string, locale: Locale): StructuredData 
 	};
 }
 
-function atsCheckerStructuredData(origin: string, locale: Locale): StructuredData {
+function atsCheckerStructuredData(origin: string, locale: Locale, description: string): StructuredData {
 	return {
 		"@context": "https://schema.org",
 		"@graph": [
@@ -354,7 +356,7 @@ function atsCheckerStructuredData(origin: string, locale: Locale): StructuredDat
 				"@type": "WebApplication",
 				name: "ATS Checker",
 				url: pageUrlIn(origin, "/ats-checker", locale),
-				description: ATS_CHECKER_DESCRIPTION,
+				description,
 				inLanguage: hreflangFor(locale),
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Web",
@@ -522,37 +524,48 @@ const withMeta = (html: string, meta: { title: string; description: string }) =>
 		.replace(/<meta\s+name="description"[^>]*>/, () => `<meta name="description" content="${meta.description}">`);
 
 /** The indexable pages the web build prerenders, by path. */
+/**
+ * The picture a shared link to a marketing page shows: the primary languages have their own (drawn by
+ * tooling/opengraph/banners.ts), the others show the English one.
+ */
+const shareImagePath = (file: string, locale: Locale) => {
+	const slug = primaryLocales.includes(locale) ? localeSlug(locale) : "";
+	return `/opengraph/${slug ? `${slug}/` : ""}${file}`;
+};
+
 const prerenderedPages: Record<
 	string,
 	{
 		name: string;
 		meta: { title: string; description: string };
+		/** The shared-link picture's file name; {@link shareImagePath} finds the language's own. */
 		image: string;
-		structuredData: (origin: string, locale: Locale) => StructuredData;
+		/** `description` is the page's own, in its language. */
+		structuredData: (origin: string, locale: Locale, description: string) => StructuredData;
 	}
 > = {
 	"/": {
 		name: "home",
 		meta: { title: ROOT_TITLE, description: ROOT_DESCRIPTION },
-		image: "/opengraph/banner.jpg",
+		image: "banner.jpg",
 		structuredData: homepageStructuredData,
 	},
 	"/ats-checker": {
 		name: "ats-checker",
 		meta: { title: ATS_CHECKER_TITLE, description: ATS_CHECKER_DESCRIPTION },
-		image: "/opengraph/ats-checker.png",
+		image: "ats-checker.jpg",
 		structuredData: atsCheckerStructuredData,
 	},
 	"/resume-templates": {
 		name: "resume-templates",
 		meta: { title: TEMPLATES_TITLE, description: TEMPLATES_DESCRIPTION },
-		image: "/opengraph/banner.jpg",
-		structuredData: (origin, locale) => ({
+		image: "resume-templates.jpg",
+		structuredData: (origin, locale, description) => ({
 			"@context": "https://schema.org",
 			"@type": "CollectionPage",
 			name: "Resume templates",
 			url: pageUrlIn(origin, "/resume-templates", locale),
-			description: TEMPLATES_DESCRIPTION,
+			description,
 			inLanguage: hreflangFor(locale),
 			mainEntity: {
 				"@type": "ItemList",
@@ -696,12 +709,13 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 		const page = await readFile(`${prerenderRoot}/${prerendered.name}/${locale}.html`).catch(() =>
 			withMeta(html, prerendered.meta),
 		);
+		const meta = readPageMeta(page, prerendered.meta);
 		const markup = createPageSeoMarkup({
 			pageUrl: new URL(pagePath, env.APP_URL).toString(),
 			locale,
-			...readPageMeta(page, prerendered.meta),
-			imageUrl: `${origin}${prerendered.image}`,
-			structuredData: prerendered.structuredData(origin, locale),
+			...meta,
+			imageUrl: `${origin}${shareImagePath(prerendered.image, locale)}`,
+			structuredData: prerendered.structuredData(origin, locale, unescapeHtml(meta.description)),
 		});
 
 		// A language's own address always shows that language. The plain address answers a saved language with a redirect
