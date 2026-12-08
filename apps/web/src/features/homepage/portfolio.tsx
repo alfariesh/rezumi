@@ -8,6 +8,7 @@ import { portfolioThemeLineup } from "@rezumi/schema/portfolio/themes";
 import { Icon } from "@rezumi/ui/components/icon";
 import { cn } from "@rezumi/utils/style";
 import { BentoCard } from "./bento-card";
+import { useSamplePerson } from "./sample-people";
 import { ThemePreview } from "./theme-preview";
 import { Container, SectionHeading, SectionTitle } from "./ui";
 import { themePicture } from "@/features/portfolio/themes";
@@ -36,6 +37,7 @@ function MiniBrowser({ address, className, children }: MiniBrowserProps) {
 
 /** The resume page on the left, the website it becomes on the right, one arrow between them. */
 function FromResumeGraphic() {
+	const { name, initials, handle, city } = useSamplePerson();
 	const lines = ["w-full", "w-11/12", "w-4/5", "w-full", "w-2/3", "w-11/12"];
 	return (
 		<div className="absolute inset-0 flex items-start justify-center gap-4 px-6 pt-10 sm:gap-6">
@@ -53,13 +55,13 @@ function FromResumeGraphic() {
 				<Icon name="arrow-right" size={16} />
 			</span>
 
-			<MiniBrowser address="rezumi.app/alex" className="w-1/2 max-w-72 shrink-0">
+			<MiniBrowser address={`rezumi.app/${handle}`} className="w-1/2 max-w-72 shrink-0">
 				<div className="p-4">
 					<span className="grid size-8 place-items-center rounded-full bg-accent text-[10px] font-semibold text-accent-foreground">
-						AM
+						{initials}
 					</span>
-					<p className="mt-2 text-base font-semibold tracking-tight">Alex Morgan</p>
-					<p className="text-[10px] text-muted">{t`Product Designer · Jakarta`}</p>
+					<p className="mt-2 text-base font-semibold tracking-tight">{name}</p>
+					<p className="text-[10px] text-muted">{t`Product Designer · ${city}`}</p>
 					<div className="mt-3 grid grid-cols-2 gap-2">
 						<div className="aspect-[4/3] rounded-md bg-linear-to-br from-accent/30 to-accent/5" />
 						<div className="aspect-[4/3] rounded-md bg-linear-to-br from-violet-400/30 to-violet-400/5" />
@@ -72,24 +74,22 @@ function FromResumeGraphic() {
 
 /** A case study card with its result as a metric widget, before and after. */
 function WorkGraphic() {
+	const { companies } = useSamplePerson();
+	const company = companies[0];
 	return (
 		<div className="absolute inset-0 flex flex-col justify-center gap-3 px-8">
 			<div className="rounded-2xl bg-surface-secondary p-4">
-				<p className="text-xs text-muted">{t`Case study · Lumen Labs`}</p>
+				<p className="text-xs text-muted">{t`Case study · ${company}`}</p>
 				<p className="mt-1 font-medium">{t`Checkout redesign`}</p>
 				<p className="mt-4 flex items-baseline gap-2">
 					<span className="text-4xl font-semibold tracking-tight text-success tabular-nums">+18%</span>
 					<span className="text-sm text-muted">{t`conversion`}</span>
 				</p>
-				<div className="mt-3 flex flex-col gap-1.5 text-[10px] text-muted">
-					<div className="flex items-center gap-2">
-						<span className="w-10 shrink-0">{t`Before`}</span>
-						<span className="h-2 w-[55%] rounded-full bg-default" />
-					</div>
-					<div className="flex items-center gap-2">
-						<span className="w-10 shrink-0">{t`After`}</span>
-						<span className="h-2 w-[72%] rounded-full bg-success" />
-					</div>
+				<div className="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1.5 text-[10px] text-muted">
+					<span>{t`Before`}</span>
+					<span className="h-2 w-[65%] rounded-full bg-default" />
+					<span>{t`After`}</span>
+					<span className="h-2 w-[85%] rounded-full bg-success" />
 				</div>
 			</div>
 		</div>
@@ -98,12 +98,13 @@ function WorkGraphic() {
 
 /** The address, this week's visitors as a small bar chart and the messages from the contact form. */
 function AddressGraphic() {
+	const { handle } = useSamplePerson();
 	const week = ["h-[30%]", "h-[45%]", "h-[35%]", "h-[60%]", "h-[50%]", "h-[85%]", "h-[70%]"];
 	return (
 		<div className="absolute inset-0 flex flex-col justify-center gap-3 px-8">
 			<div className="flex items-center gap-2 rounded-full bg-surface-secondary px-4 py-2.5 text-sm">
 				<Icon name="globe" size={16} className="text-accent" />
-				<span className="truncate">rezumi.app/alex</span>
+				<span className="truncate">rezumi.app/{handle}</span>
 			</div>
 			<div className="grid grid-cols-2 gap-3">
 				<div className="rounded-2xl bg-surface-secondary p-4">
@@ -130,9 +131,10 @@ function AddressGraphic() {
 
 /** A work page at its own address, with the portfolio closed behind a password. */
 function PrivateGraphic() {
+	const { handle } = useSamplePerson();
 	return (
 		<div className="absolute inset-0 flex items-start justify-center px-8 pt-10">
-			<MiniBrowser address="rezumi.app/alex/work/northwind-app" className="w-full max-w-md">
+			<MiniBrowser address={`rezumi.app/${handle}/work/northwind-app`} className="w-full max-w-md">
 				<div className="relative p-5">
 					<div aria-hidden="true" className="flex flex-col gap-2 blur-[3px]">
 						<div className="h-3 w-1/2 rounded-full bg-foreground/70" />

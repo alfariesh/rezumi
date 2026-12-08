@@ -81,10 +81,6 @@ msgstr "“{value}” sākas pēc šodienas. Pārbaudiet gadu vai atzīmējiet t
 msgid "“{written}” added to Skills"
 msgstr "“{written}” ir pievienots prasmēm"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "„Vienā vakarā pielāgoju CV trim vakancēm un tajā pašā nedēļā saņēmu divus uzaicinājumus uz interviju.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(jau ir jūsu)"
@@ -1803,10 +1799,6 @@ msgstr "Portfolio ietilpst ne vairāk kā {maxWorks} darbu. Pirms pievienojat v�
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profils (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "Personāla atlases speciālists pēdējā brīdī palūdza Word failu. Lejupielādēju to ar tādu pašu noformējumu un uzreiz nosūtīju."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "Azerbaidžāņu"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Bakalaurs vizuālās komunikācijas dizainā · Nusantara Institute of Design"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Bakalaurs vizuālās komunikācijas dizainā · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Atpakaļ uz jūsu plānu"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Pamato"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Servera puses programmētājs"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Gadījuma izpēte"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Gadījuma izpēte · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Gadījuma izpēte · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Beidzas pēc (dienas, 1–366)"
 msgid "English"
 msgstr "Angļu"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Latviešu valoda (dzimtā) · angļu valoda (profesionālā līmenī)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Angļu valoda (Lielbritānija)"
@@ -8262,10 +8255,6 @@ msgstr "Filtri ({filters})"
 msgid "Finance"
 msgstr "Finanses"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Finanšu analītiķis"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Atrast klientu"
@@ -8715,10 +8704,6 @@ msgstr "Franču"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Nesen absolvējis"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Nesen absolvējis datorzinātnes"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Kā jūs sākāt darbu un kādus rīkus un valodas izmantojāt."
 msgid "How you work"
 msgstr "Kā jūs strādājat"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "Personāla speciālists"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS sertifikāts"
@@ -9459,10 +9440,6 @@ msgstr "Redzu jūsu portfolio. Izmaiņas uzreiz redzamas lapā, un katras atbild
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Veidoju lietotnes, kuras cilvēki labprāt lieto, un meklēju nākamo komandu."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Man ir viens galvenais CV un atsevišķa versija katram uzņēmumam. Pieteikumu panelī redzu, kur katru nosūtīju."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Palielināt atkāpi"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Indonēziešu"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Indonēziešu valoda (dzimtā) · angļu valoda (profesionālā līmenī)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Atzīmēts kā pieteikts. Nosūtītās versijas ir saglabātas."
 msgid "Marked as read"
 msgstr "Atzīmēts kā izlasīts"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Mārketinga speciālists"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Pārvieto pieteikumu no posma “{0}”."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Mūzika un video"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Prakse un studiju projekti beidzot izskatās pēc īstas pieredzes. ATS pārbaude parādīja, ko labot."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Cilvēki"
 msgid "People reaching the interview with Rezumi."
 msgstr "Cilvēki, kuri ar Rezumi nonākuši līdz intervijai."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumi lietotāji"
 
@@ -14192,10 +14157,6 @@ msgstr "Vingrināšanās prioritāte:"
 msgid "Practice question"
 msgstr "Treniņa jautājums"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Trenējoties ar saviem stāstiem, otrā intervija jau šķita kā saruna."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Vingrināšanās ar stāstu: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Produktu dizainers"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Produktu dizainers"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Produktu dizainers · Džakarta"
+msgid "Product Designer · {city}"
+msgstr "Produktu dizainers · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Pievienots rindā kā pirkums, bez maksājuma un kredītiem."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Citāts"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "Vērtējums 5 no 5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "CV"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "CV vienmēr renderē uz balta papīra neatkarīgi no tēmas."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "izveidoti CV"
 
@@ -16229,10 +16185,6 @@ msgstr "Algas diapazons"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Pārdošana"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Pārdošanas speciālists"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Nosūtīt atiestatīšanas saiti"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Nosūtiet pašu CV, nevis portfolio apvalku."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "Nosūtot saiti PDF vietā, atlases speciālisti vienmēr redz jaunāko versiju."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Domēns mainījās pārbaudes laikā. Pārbaudiet vēlreiz."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Beigas ir pirms sākuma."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Angļu un indonēziešu versijām ir viens noformējums, tāpēc valodas maiņa aizņēma dažas minūtes, nevis visu pēcpusdienu."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

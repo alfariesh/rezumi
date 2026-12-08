@@ -6,6 +6,7 @@ import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { Homepage } from "./page";
+import { testimonials } from "./testimonial-list";
 import { ThemeProvider } from "@/features/theme/provider";
 
 beforeEach(() => {
@@ -45,11 +46,19 @@ describe("the portfolio on the landing page", () => {
 		expect(screen.getByRole("heading", { name: "Portfolio" })).toBeTruthy();
 		const nav = screen.getByRole("navigation", { name: "Sections" });
 		expect(nav.querySelector('a[href="#portfolio"]')?.textContent).toBe("01Portfolio");
-		expect(nav.querySelector('a[href="#testimonials"]')?.textContent).toBe("04Testimonials");
+		expect(nav.querySelector('a[href="#pricing"]')?.textContent).toBe("04Pricing");
 		for (const theme of ["Lugas", "Prima", "Kanvas", "Mozaik", "Paper", "Brutal", "Sintaks", "Warta"]) {
 			expect(screen.getByRole("img", { name: `${theme} portfolio theme preview` })).toBeTruthy();
 			expect(screen.getByRole("button", { name: `Preview the ${theme} theme` })).toBeTruthy();
 		}
 		expect(document.querySelector('a[href="/docs/guides/creating-a-portfolio"]')).toBeTruthy();
+	});
+});
+
+describe("testimonials on the landing page", () => {
+	it("leaves out the section, its link and the hero quote while there are no real ones", () => {
+		renderHomepage(true);
+		expect(testimonials).toEqual([]);
+		expect(document.querySelector("#testimonials, a[href='#testimonials'], blockquote")).toBeNull();
 	});
 });

@@ -81,10 +81,6 @@ msgstr "“{value}”从今天开始。检查年份，或将其标记为当前�
 msgid "“{written}” added to Skills"
 msgstr "技能中添加“{written}”"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“我一个晚上就针对三个职位改好了简历，那周就接到了两次面试通知。”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "（已拥有）"
@@ -1803,10 +1799,6 @@ msgstr "作品集最多放 {maxWorks} 个作品。请先移除部分作品，再
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "个人主页（LinkedIn、GitHub 等…）"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "招聘人员临时要 Word 文件。我下载了同样版式的文件，马上就发过去了。"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "阿塞拜疆语"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "视觉传达设计学士 · 努桑塔拉设计学院"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "视觉传达设计学士 · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "返回套餐"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "依据"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "后端工程师"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "案例"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "案例 · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "案例 · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "结束前的天数（1–366 天）"
 msgid "English"
 msgstr "英语"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "中文（母语） · 英语（工作水平）"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "英语（英国）"
@@ -8262,10 +8255,6 @@ msgstr "筛选（{filters}）"
 msgid "Finance"
 msgstr "金融"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "财务分析师"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "查找客户"
@@ -8715,10 +8704,6 @@ msgstr "法语"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "应届毕业生"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "信息学专业应届毕业生"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "你如何开展工作，以及用了哪些工具和语言。"
 msgid "How you work"
 msgstr "你的工作方式"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "人力资源专员"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS 证书"
@@ -9459,10 +9440,6 @@ msgstr "我可以看到你的作品集。改动会立刻显示在页面上，每
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "我设计人们乐于使用的应用，正在寻找下一个合作团队。"
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "我保留一份基础简历，每家公司用一个版本。申请看板能告诉我每份发给了谁。"
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "增加缩进"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "印尼语"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "印度尼西亚语（母语） · 英语（工作水平）"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "已标记为已申请。您发送的版本已保留。"
 msgid "Marked as read"
 msgstr "已标记为已读"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "市场营销专员"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "将申请从“{0}”移出。"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "音乐与视频"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "我的实习和校园项目终于写出了真实经历的感觉。ATS 检查也告诉我哪里需要改。"
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "人物"
 msgid "People reaching the interview with Rezumi."
 msgstr "通过 Rezumi 进入面试的求职者。"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "正在使用 Rezumi 的人"
 
@@ -14192,10 +14157,6 @@ msgstr "练习重点："
 msgid "Practice question"
 msgstr "练习题"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "用自己的经历练习之后，第二次面试就像平常聊天一样自然。"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "正在练习您的故事：{storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "产品设计师"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "产品设计师"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "产品设计师 · 雅加达"
+msgid "Product Designer · {city}"
+msgstr "产品设计师 · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "与购买的套餐一样进入队列，但不付款也不发放额度。
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "引用"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "评分 5 分，满分 5 分"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "简历"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "无论主题是什么，简历总是呈现在白纸上。"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "创建的简历"
 
@@ -16229,10 +16185,6 @@ msgstr "薪资范围"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "销售"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "销售专员"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "发送重置链接"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "直接发送简历本身，而不是包在作品集外层的文件。"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "发送链接而非 PDF，招聘人员就能始终看到最新版。"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "检查过程中域名已更改。请重新检查。"
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "结束在开始之前。"
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "英文版和印尼语版共用同一套设计，换语言只花了几分钟。"
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

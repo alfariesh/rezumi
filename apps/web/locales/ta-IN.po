@@ -81,10 +81,6 @@ msgstr "\"{value}\" இன்றிலிருந்து தொடங்க�
 msgid "“{written}” added to Skills"
 msgstr "\"{written}\" திறன்களில் சேர்க்கப்பட்டது"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“ஒரே மாலையில் மூன்று பணிகளுக்கு ஏற்ப என் ரெஸ்யூமை மாற்றினேன். அதே வாரத்தில் இரண்டு நேர்காணல் அழைப்புகள் வந்தன.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(ஏற்கெனவே உங்களுடையது)"
@@ -1803,10 +1799,6 @@ msgstr "போர்ட்ஃபோலியோவில் அதிகபட�
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "ஒரு சுயவிவரம் (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "கடைசி நேரத்தில் ஆட்சேர்ப்பாளர் Word கோப்பைக் கேட்டார். அதே வடிவமைப்பில் பதிவிறக்கி உடனே அனுப்பினேன்."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "அசர்பைஜானி"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "இளங்கலை, காட்சித் தொடர்பு வடிவமைப்பு · நுசாந்தரா வடிவமைப்புக் கழகம்"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "இளங்கலை, காட்சித் தொடர்பு வடிவமைப்பு · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "உங்கள் திட்டத்துக்குத் தி�
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "ஆதாரமாக"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "பின்தளப் பொறியாளர்"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "வழக்கு ஆய்வு"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "வழக்கு ஆய்வு · லூமென் லேப்ஸ்"
+msgid "Case study · {company}"
+msgstr "வழக்கு ஆய்வு · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "இத்தனை நாட்களுக்குப் பின் 
 msgid "English"
 msgstr "ஆங்கிலம்"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "தமிழ் (தாய்மொழி) · ஆங்கிலம் (தொழில்முறை)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "ஆங்கிலம் (ஐக்கிய இராச்சியம்)"
@@ -8262,10 +8255,6 @@ msgstr "வடிகட்டிகள் ({filters})"
 msgid "Finance"
 msgstr "நிதி"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "நிதிப் பகுப்பாய்வாளர்"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "வாடிக்கையாளரைத் தேடு"
@@ -8715,10 +8704,6 @@ msgstr "பிரெஞ்சு"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "புதிய பட்டதாரி"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "புதிய பட்டதாரி, தகவலியல்"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "அதை எப்படிக் கையாண்டீர்கள�
 msgid "How you work"
 msgstr "உங்கள் பணி முறை"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "மனிதவளப் பொதுப் பிரிவு அலுவலர்"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS சான்றிதழ்"
@@ -9459,10 +9440,6 @@ msgstr "உங்கள் போர்ட்ஃபோலியோவை என�
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "மக்கள் விரும்பிப் பயன்படுத்தும் செயலிகளை வடிவமைக்கிறேன். எனது அடுத்த குழுவைத் தேடுகிறேன்."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "ஒரு முதன்மை ரெஸ்யூமையும் ஒவ்வொரு நிறுவனத்துக்கும் ஒரு பதிப்பையும் வைத்திருக்கிறேன். எதை எங்கு அனுப்பினேன் என்று கண்காணிப்பில் தெரிகிறது."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "உள்தள்ளலை அதிகரி"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "இந்தோனேஷியன்"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "இந்தோனேசியம் (தாய்மொழி) · ஆங்கிலம் (தொழில்முறை)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "விண்ணப்பித்ததாகக் குறிக்�
 msgid "Marked as read"
 msgstr "படித்ததாகக் குறிக்கப்பட்டது"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "சந்தைப்படுத்தல் இணை அலுவலர்"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "விண்ணப்பத்தை {0} நிலையிலிரு�
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "இசையும் காணொளியும்"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "என் பயிற்சிப் பணிகளும் கல்லூரித் திட்டங்களும் இறுதியாக உண்மையான அனுபவத்தைப் போலத் தெரிந்தன. எதைச் சரிசெய்ய வேண்டும் என்று ATS சோதனை காட்டியது."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "நபர்கள்"
 msgid "People reaching the interview with Rezumi."
 msgstr "Rezumi மூலம் நேர்காணல் வரை சென்றவர்கள்."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumi பயனர்கள்"
 
@@ -14192,10 +14157,6 @@ msgstr "பயிற்சி முன்னுரிமை:"
 msgid "Practice question"
 msgstr "பயிற்சிக் கேள்வி"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "என் அனுபவங்களிலிருந்து பதில்களைப் பயிற்சி செய்ததால் இரண்டாவது நேர்காணல் இயல்பான உரையாடல் போல இருந்தது."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "உங்கள் கதையைப் பயிற்சி செய்கிறீர்கள்: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "தயாரிப்பு வடிவமைப்பாளர்"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "தயாரிப்பு வடிவமைப்பாளர்"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "தயாரிப்பு வடிவமைப்பாளர் · ஜகார்த்தா"
+msgid "Product Designer · {city}"
+msgstr "தயாரிப்பு வடிவமைப்பாளர் · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "வாங்கியதைப் போல வரிசையில் 
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "மேற்கோள்"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "5 இல் 5 மதிப்பீடு"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "வாழ்க்கைக் குறிப்புகள்"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "கருப்பொருள் எதுவாக இருந்தாலும் ரெஸ்யூம்கள் எப்போதும் வெள்ளைத் தாளில் வழங்கப்படுகின்றன."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "ரெஸ்யூம்கள் உருவாக்கப்பட்டது"
 
@@ -16229,10 +16185,6 @@ msgstr "சம்பள வரம்பு"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "விற்பனை"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "விற்பனை நிர்வாகி"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "மீட்டமைப்பு இணைப்பை அனுப்�
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "போர்ட்ஃபோலியோ உறையாக அல்லாமல் ரெஸ்யூமையே அனுப்பவும்."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "PDF கோப்புக்குப் பதில் இணைப்பை அனுப்பினால் ஆட்சேர்ப்பாளர்கள் எப்போதும் சமீபத்திய பதிப்பைப் பார்ப்பார்கள்."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "சரிபார்க்கும்போது டொமைன் �
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "ஆரம்பத்திற்கு முன் முடிவு."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "ஆங்கில, இந்தோனேசியப் பதிப்புகள் ஒரே வடிவமைப்பைப் பயன்படுத்தியதால் சில நிமிடங்களிலேயே மொழியை மாற்ற முடிந்தது."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

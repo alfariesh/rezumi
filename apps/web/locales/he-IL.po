@@ -81,10 +81,6 @@ msgstr "\"{value}\" מתחיל אחרי היום. בדוק את השנה, או �
 msgid "“{written}” added to Skills"
 msgstr "\"{written}\" נוסף ל-Skills"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "״התאמתי את קורות החיים לשלוש משרות בערב אחד, וקיבלתי שתי הזמנות לראיונות באותו שבוע.״"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(כבר ברשותך)"
@@ -1803,10 +1799,6 @@ msgstr "תיק עבודות מכיל עד {maxWorks} עבודות. כדי להו
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "פרופיל מקוון (LinkedIn, ‏GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "המגייס ביקש קובץ Word ברגע האחרון. הורדתי עותק באותו עיצוב ושלחתי אותו מיד."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "אזרית"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "תואר ראשון בעיצוב תקשורת חזותית · מכון Nusantara לעיצוב"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "תואר ראשון בעיצוב תקשורת חזותית · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "חזרה למסלול שלך"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "מבוסס על"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "מהנדס צד שרת"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "תיאור מקרה"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "תיאור מקרה · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "תיאור מקרה · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "מסתיים כעבור (ימים, 1–366)"
 msgid "English"
 msgstr "אנגלית"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "עברית (שפת אם) · אנגלית (רמה מקצועית)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "אנגלית (בריטניה)"
@@ -8262,10 +8255,6 @@ msgstr "מסננים ({filters})"
 msgid "Finance"
 msgstr "פיננסים"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "אנליסט פיננסי"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "חיפוש לקוח"
@@ -8715,10 +8704,6 @@ msgstr "צרפתית"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "בוגר טרי"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "בוגר טרי, מדעי המידע"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "איך ניגשת לאתגר, ובאילו כלים ושפות השתמ�
 msgid "How you work"
 msgstr "איך העבודה שלך מתנהלת"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "מומחה משאבי אנוש"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "אישור HTTPS"
@@ -9459,10 +9440,6 @@ msgstr "אני יכול לראות את תיק העבודות שלך. השינו
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "אני מעצב אפליקציות שאנשים נהנים להשתמש בהן ומחפש את הצוות הבא שלי."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "אני שומר גרסה ראשית של קורות החיים וגרסה לכל חברה. כלי המעקב מראה לאן שלחתי כל אחת."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "הגדלת כניסה"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "אינדונזית"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "אינדונזית (שפת אם) · אנגלית (רמה מקצועית)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "סומן כהוגש. הגרסאות ששלחת נשמרו."
 msgid "Marked as read"
 msgstr "סומן כנקרא"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "רכז שיווק"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "מעביר את המועמדות מ-{0}."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "מוזיקה ווידאו"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "סוף־סוף הצלחתי להציג את ההתמחויות והפרויקטים מהלימודים כניסיון מעשי. בדיקת ה־ATS הראתה לי מה לתקן."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "אנשים"
 msgid "People reaching the interview with Rezumi."
 msgstr "אנשים שהגיעו לראיון עם Rezumi."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "משתמשי Rezumi"
 
@@ -14192,10 +14157,6 @@ msgstr "עדיפות לתרגול:"
 msgid "Practice question"
 msgstr "שאלת תרגול"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "אחרי שתרגלתי תשובות מתוך הסיפורים שלי, הראיון השני הרגיש כמו שיחה."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "מתרגל את הסיפור שלך: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "מעצב מוצר"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "מעצב מוצר"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "מעצב מוצר · ג׳קרטה"
+msgid "Product Designer · {city}"
+msgstr "מעצב מוצר · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "נכנס לתור כמו רכישה, בלי חיוב ובלי נקודו
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "ציטוט"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "דירוג 5 מתוך 5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "מסמכי קורות חיים"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "קורות חיים תמיד מוצגים על נייר לבן, לא משנה מה הנושא."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "נוצרו קורות חיים"
 
@@ -16229,10 +16185,6 @@ msgstr "טווח שכר"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "מכירות"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "נציג מכירות"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "שליחת קישור לאיפוס"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "שלח את קורות החיים עצמם ולא עטיפת תיק עבודות."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "עם קישור במקום PDF, המגייסים תמיד רואים את הגרסה האחרונה."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "הדומיין השתנה בזמן הבדיקה. כדאי לבדוק א�
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "הסוף הוא לפני ההתחלה."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "לגרסאות באנגלית ובאינדונזית יש אותו עיצוב, כך שהמעבר בין השפות לקח רק כמה דקות."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

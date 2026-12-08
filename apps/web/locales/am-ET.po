@@ -81,10 +81,6 @@ msgstr "\"{value}\" ከዛሬ በኋላ ይጀምራል። ዓመቱን ያረ�
 msgid "“{written}” added to Skills"
 msgstr "\"{written}\" ወደ ችሎታዎች ታክሏል።"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“በአንድ ምሽት የስራ ልምድ ማስረጃዬን ለሦስት የሥራ መደቦች አስማማሁ። በዚያው ሳምንት ለሁለት ቃለ መጠይቆች ተጠራሁ።”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(አስቀድሞ የእርስዎ ነው)"
@@ -1803,10 +1799,6 @@ msgstr "ፖርትፎሊዮ እስከ {maxWorks} ሥራዎች ይይዛል። ተ
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "መገለጫ (LinkedIn፣ GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "ቀጣሪው በመጨረሻው ደቂቃ የWord ፋይል ጠየቀኝ። በተመሳሳይ ንድፍ አውርጄ ወዲያውኑ ላክሁት።"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "አዘርባይጃንኛ"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "ቢኤ፣ የእይታ ግንኙነት ንድፍ · የኑሳንታራ የንድፍ ተቋም"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "ቢኤ፣ የእይታ ግንኙነት ንድፍ · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "ወደ ዕቅድዎ ተመለስ"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "የሚደግፉት"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "የጀርባ ሥርዓት መሐንዲስ"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "የሥራ ጥናት"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "የሥራ ጥናት · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "የሥራ ጥናት · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "የሚያበቃበት ጊዜ (ቀናት፣ 1–366)"
 msgid "English"
 msgstr "እንግሊዝኛ"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "አማርኛ (የአፍ መፍቻ) · እንግሊዝኛ (ሙያዊ)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "እንግሊዝኛ (ዩናይትድ ኪንግደም)"
@@ -8262,10 +8255,6 @@ msgstr "ማጣሪያዎች ({filters})"
 msgid "Finance"
 msgstr "ፋይናንስ"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "የፋይናንስ ተንታኝ"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "ደንበኛ ፈልግ"
@@ -8715,10 +8704,6 @@ msgstr "ፈረንሳይኛ"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "አዲስ ተመራቂ"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "አዲስ የኢንፎርማቲክስ ተመራቂ"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "ሥራውን እንዴት እንደፈቱት እና የተጠቀሙባ�
 msgid "How you work"
 msgstr "እንዴት እንደሚሠሩ"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "የሰው ኃይል አጠቃላይ ባለሙያ"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "የHTTPS ሰርተፍኬት"
@@ -9459,10 +9440,6 @@ msgstr "ፖርትፎሊዮዎን ማየት እችላለሁ። ለውጦች ወ�
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "ሰዎች በደስታ የሚጠቀሙባቸውን መተግበሪያዎች እነድፋለሁ፤ አሁን ቀጣዩን ቡድኔን እየፈለግኩ ነው።"
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "አንድ ዋና የስራ ልምድ ማስረጃና ለእያንዳንዱ ድርጅት አንድ ስሪት አስቀምጣለሁ። መከታተያው እያንዳንዱን የላክሁበትን ቦታ ያሳየኛል።"
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "ውስጠ-ገብ ጨምር"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "ኢንዶኔዥኛ"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "ኢንዶኔዥኛ (የአፍ መፍቻ) · እንግሊዝኛ (ሙያዊ)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "ማመልከቻ እንደቀረበ ምልክት ተደርጓል። የ�
 msgid "Marked as read"
 msgstr "እንደተነበበ ምልክት ተደርጓል"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "የግብይት ባለሙያ"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "ማመልከቻውን ከ{0} ያዛውራል።"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "ሙዚቃና ቪዲዮ"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "የልምምድ ሥራዎቼና የዩኒቨርሲቲ ፕሮጀክቶቼ በመጨረሻ እንደ እውነተኛ ልምድ ታዩ። የATS ፍተሻው ማስተካከል ያለብኝን አሳየኝ።"
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "ሰዎች"
 msgid "People reaching the interview with Rezumi."
 msgstr "በRezumi ለቃለ መጠይቅ የደረሱ ሰዎች።"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumi የሚጠቀሙ ሰዎች"
 
@@ -14192,10 +14157,6 @@ msgstr "የልምምድ ቅድሚያ፦"
 msgid "Practice question"
 msgstr "የልምምድ ጥያቄ"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "ከራሴ ታሪኮች መልሶችን ስለተለማመድኩ ሁለተኛው ቃለ መጠይቅ እንደ ተራ ውይይት ተሰማኝ።"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "ታሪክዎን በመለማመድ ላይ፦ {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "የምርት ንድፍ ባለሙያ"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "የምርት ንድፍ አውጪ"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "የምርት ንድፍ ባለሙያ · ጃካርታ"
+msgid "Product Designer · {city}"
+msgstr "የምርት ንድፍ ባለሙያ · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "እንደ ግዢ ወረፋ ገብቷል። ክፍያም ሆነ ክሬዲ
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "ጥቅስ"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "ከ5 ነጥብ 5 አግኝቷል"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "የስራ ልምድ ማስረጃዎች"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "ርእሶች ሁልጊዜ በነጭ ወረቀት ይሰጣሉ፣ ጭብጥ ምንም ይሁን።"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "የትምህርት ማስረጃዎች ተፈጥረዋል።"
 
@@ -16229,10 +16185,6 @@ msgstr "የደመወዝ ክልል"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "ሽያጭ"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "የሽያጭ ኃላፊ"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "የዳግም ማስጀመሪያ አገናኝ ላክ"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "ከፖርትፎሊዮ መጠቅለያ ይልቅ የስራ ልምድ ማስረጃውን ራሱን ይላኩ።"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "ከPDF ይልቅ አገናኝ ሲልኩ ቀጣሪዎች ሁልጊዜ የቅርብ ጊዜውን ስሪት ያያሉ።"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "ዶሜይኑ በፍተሻው መካከል ተቀይሯል። ዳግም �
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "መጨረሻው ከመጀመሩ በፊት ነው።"
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "የእንግሊዝኛና የኢንዶኔዥኛ ስሪቶች አንድ ንድፍ ይጠቀማሉ። ቋንቋውን መቀየር የፈጀብኝ ደቂቃዎችን ብቻ ነው።"
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

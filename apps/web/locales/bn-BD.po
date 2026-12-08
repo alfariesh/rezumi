@@ -81,10 +81,6 @@ msgstr "\"{value}\" আজকের পরে শুরু হবে৷ বছ�
 msgid "“{written}” added to Skills"
 msgstr "\"{written}\" দক্ষতা যোগ করা হয়েছে"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“এক সন্ধ্যায় তিনটি পদের জন্য জীবনবৃত্তান্ত সাজিয়েছিলাম। ওই সপ্তাহেই দুটি ইন্টারভিউয়ের ডাক পেলাম।”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(আগেই আপনার)"
@@ -1803,10 +1799,6 @@ msgstr "পোর্টফোলিওতে সর্বোচ্চ {maxWorks}
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "একটি প্রোফাইল (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "শেষ মুহূর্তে নিয়োগকারী Word ফাইল চেয়েছিলেন। একই ডিজাইনে ফাইলটি ডাউনলোড করে সঙ্গে সঙ্গে পাঠালাম।"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "আজারবাইজানি"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "বিএ, ভিজ্যুয়াল কমিউনিকেশন ডিজাইন · নুসানতারা ইনস্টিটিউট অব ডিজাইন"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "বিএ, ভিজ্যুয়াল কমিউনিকেশন ডিজাইন · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "প্ল্যানে ফিরুন"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "যার সমর্থনে"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "ব্যাকএন্ড ইঞ্জিনিয়ার"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "কেস স্টাডি"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "কেস স্টাডি · লুমেন ল্যাবস"
+msgid "Case study · {company}"
+msgstr "কেস স্টাডি · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "শেষ হবে (দিন, ১–৩৬৬)"
 msgid "English"
 msgstr "ইংরেজি"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "বাংলা (মাতৃভাষা) · ইংরেজি (পেশাদার)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "ইংরেজি (যুক্তরাজ্য)"
@@ -8262,10 +8255,6 @@ msgstr "ফিল্টার ({filters})"
 msgid "Finance"
 msgstr "অর্থ"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "অর্থ বিশ্লেষক"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "গ্রাহক খুঁজুন"
@@ -8715,10 +8704,6 @@ msgstr "ফরাসি"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "সদ্য স্নাতক"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "সদ্য স্নাতক, তথ্যবিজ্ঞান"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "কীভাবে কাজটি করেছেন, কী টুল 
 msgid "How you work"
 msgstr "আপনি কীভাবে কাজ করেন"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "মানবসম্পদ কর্মকর্তা"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS সার্টিফিকেট"
@@ -9459,10 +9440,6 @@ msgstr "আপনার পোর্টফোলিও দেখতে পাচ
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "আমি এমন অ্যাপ ডিজাইন করি যা মানুষ পছন্দ করে। নতুন টিম খুঁজছি।"
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "আমার একটি মূল জীবনবৃত্তান্ত আর প্রতি প্রতিষ্ঠানের জন্য আলাদা সংস্করণ আছে। ট্র্যাকার দেখায় কোনটি কোথায় পাঠিয়েছি।"
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "ইন্ডেন্ট বাড়ান"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "ইন্দোনেশিয়ান"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "ইন্দোনেশীয় (মাতৃভাষা) · ইংরেজি (পেশাদার)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "আবেদন করা হয়েছে বলে চিহ্ন�
 msgid "Marked as read"
 msgstr "পড়া হয়েছে বলে চিহ্নিত"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "মার্কেটিং সহযোগী"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "আবেদনটিকে {0} থেকে সরিয়ে নে�
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "সংগীত ও ভিডিও"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "আমার ইন্টার্নশিপ ও ক্যাম্পাসের প্রকল্পগুলো শেষমেশ বাস্তব অভিজ্ঞতা হিসেবে ফুটে উঠেছে। ATS যাচাইয়ে কী ঠিক করতে হবে দেখেছি।"
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "মানুষ"
 msgid "People reaching the interview with Rezumi."
 msgstr "Rezumi দিয়ে ইন্টারভিউ পর্যন্ত পৌঁছেছেন যাঁরা।"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumi ব্যবহার করছেন যাঁরা"
 
@@ -14192,10 +14157,6 @@ msgstr "অনুশীলনের অগ্রাধিকার:"
 msgid "Practice question"
 msgstr "অনুশীলনের প্রশ্ন"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "নিজের গল্প থেকে উত্তর অনুশীলন করায় দ্বিতীয় ইন্টারভিউটা আলাপের মতো লেগেছে।"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "আপনার গল্প অনুশীলন করছেন: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "প্রোডাক্ট ডিজাইনার"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "পণ্য ডিজাইনার"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "প্রোডাক্ট ডিজাইনার · জাকার্তা"
+msgid "Product Designer · {city}"
+msgstr "প্রোডাক্ট ডিজাইনার · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "কেনাকাটার মতো কিউতে যোগ হয�
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "উদ্ধৃতি"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "৫-এর মধ্যে ৫ রেটিং"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "জীবনবৃত্তান্তসমূহ"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "জীবনবৃত্তান্ত সবসময় সাদা কাগজে রেন্ডার হয়, থিম যাই হোক না কেন।"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "জীবনবৃত্তান্ত তৈরি করা হয়েছে"
 
@@ -16229,10 +16185,6 @@ msgstr "বেতনের পরিসর"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "বিক্রি"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "বিক্রয় নির্বাহী"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "রিসেট লিঙ্ক পাঠান"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "পোর্টফোলিও র‍্যাপারের বদলে জীবনবৃত্তান্তটি নিজেই পাঠান।"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "PDF-এর বদলে লিংক পাঠালে নিয়োগকারীরা সব সময় সর্বশেষ সংস্করণ দেখবেন।"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "যাচাই করার সময় ডোমেইন বদল�
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "শুরুর আগেই শেষ।"
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "ইংরেজি ও ইন্দোনেশীয় সংস্করণের ডিজাইন একই, তাই ভাষা বদলাতে কয়েক মিনিটই লেগেছে।"
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

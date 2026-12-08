@@ -6,6 +6,7 @@ import { templateSample } from "@rezumi/resume/template-sample";
 import { Icon } from "@rezumi/ui/components/icon";
 import { cn } from "@rezumi/utils/style";
 import { BentoCard } from "./bento-card";
+import { useSamplePerson } from "./sample-people";
 import { Container, SectionHeading, SectionTitle } from "./ui";
 
 /** A resume page in miniature: bars for lines, one of them marked as the line being edited. */
@@ -27,6 +28,7 @@ function MiniPage({ className }: MiniPageProps) {
 }
 
 function WriteGraphic() {
+	const { companies } = useSamplePerson();
 	return (
 		<div className="absolute inset-0 flex items-start justify-center gap-6 px-8 pt-10">
 			<div className="flex w-1/2 max-w-64 flex-col gap-3 text-sm">
@@ -36,7 +38,7 @@ function WriteGraphic() {
 				</div>
 				<div>
 					<p className="text-xs text-muted">{t`Company`}</p>
-					<p className="mt-1 rounded-xl bg-surface-secondary px-3 py-2">Lumen Labs</p>
+					<p className="mt-1 rounded-xl bg-surface-secondary px-3 py-2">{companies[0]}</p>
 				</div>
 				<div>
 					<p className="text-xs text-muted">{t`Highlight`}</p>
@@ -141,11 +143,12 @@ function TailorGraphic() {
 }
 
 function ShareGraphic() {
+	const { handle } = useSamplePerson();
 	return (
 		<div className="absolute inset-0 flex flex-col justify-center gap-4 px-8">
 			<div className="flex items-center gap-2 rounded-full bg-surface-secondary px-4 py-2.5 text-sm">
 				<Icon name="lock" size={16} className="text-muted" />
-				<span className="truncate">rezumi.app/alex/product-designer</span>
+				<span className="truncate">rezumi.app/{handle}/product-designer</span>
 			</div>
 			<div className="grid grid-cols-2 gap-3">
 				<div className="rounded-2xl bg-surface-secondary p-4">
@@ -162,18 +165,20 @@ function ShareGraphic() {
 }
 
 function TrackerGraphic() {
+	const { companies, prospects } = useSamplePerson();
+	const [saved, applied, interview] = prospects;
 	const columns = [
-		{ label: t`Saved`, dot: "bg-stage-saved", cards: [["Kopi Kita", t`Brand Designer`]] },
+		{ label: t`Saved`, dot: "bg-stage-saved", cards: [[saved, t`Brand Designer`]] },
 		{
 			label: t`Applied`,
 			dot: "bg-stage-applied",
 			cards: [
 				["Northwind", t`Lead Designer`],
-				["Arunika", t`UX Designer`],
+				[applied, t`UX Designer`],
 			],
 		},
-		{ label: t`Interview`, dot: "bg-stage-interview", cards: [["Sagara Digital", t`Product Designer`]] },
-		{ label: t`Offer`, dot: "bg-stage-offer", cards: [["Lumen Labs", t`Design Lead`]] },
+		{ label: t`Interview`, dot: "bg-stage-interview", cards: [[interview, t`Product Designer`]] },
+		{ label: t`Offer`, dot: "bg-stage-offer", cards: [[companies[0], t`Design Lead`]] },
 	];
 	return (
 		<div className="absolute inset-0 grid grid-cols-4 gap-3 px-8 pt-10">

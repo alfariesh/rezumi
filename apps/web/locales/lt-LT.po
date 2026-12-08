@@ -81,10 +81,6 @@ msgstr "„{value}“ prasideda po šiandien. Patikrinkite metus arba pažymėki
 msgid "“{written}” added to Skills"
 msgstr "„{written}“ pridėtas prie įgūdžių"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "„Per vieną vakarą pritaikiau gyvenimo aprašymą trims pozicijoms, o tą pačią savaitę sulaukiau dviejų kvietimų į darbo pokalbį.“"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(jau jūsų)"
@@ -1803,10 +1799,6 @@ msgstr "Portfelyje telpa iki {maxWorks} darbų. Prieš pridėdami daugiau, paša
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profilis (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "Atrankos specialistas paskutinę minutę paprašė „Word“ failo. Atsisiunčiau tokio pat dizaino failą ir iškart išsiunčiau."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "Azerbaidžaniečių"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Vizualinės komunikacijos dizaino bakalauras · Nusantara Institute of Design"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Vizualinės komunikacijos dizaino bakalauras · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Atgal į jūsų planą"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Pagrindžia"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Serverinės dalies programuotojas"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Atvejo analizė"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Atvejo analizė · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Atvejo analizė · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Baigiasi po (dienos, 1–366)"
 msgid "English"
 msgstr "Anglų"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Lietuvių (gimtoji) · anglų (profesinis lygis)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Anglų (Jungtinė Karalystė)"
@@ -8262,10 +8255,6 @@ msgstr "Filtrai ({filters})"
 msgid "Finance"
 msgstr "Finansai"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Finansų analitikas"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Rasti klientą"
@@ -8715,10 +8704,6 @@ msgstr "Prancūzų"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Neseniai baigęs studijas"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Neseniai baigęs informatikos studijas"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Kaip ėmėtės darbo ir kokius įrankius bei kalbas naudojote."
 msgid "How you work"
 msgstr "Kaip dirbate"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "Personalo specialistas"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS sertifikatas"
@@ -9459,10 +9440,6 @@ msgstr "Matau jūsų portfelį. Pakeitimai iškart matomi puslapyje, o kiekvieno
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Kuriu programėles, kuriomis žmonėms patinka naudotis, ir ieškau naujos komandos."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Turiu vieną pagrindinį gyvenimo aprašymą ir po versiją kiekvienai įmonei. Paraiškų sekimo įrankyje matau, kurią kur siunčiau."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Didinti įtrauką"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Indoneziečių"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Indoneziečių (gimtoji) · anglų (profesinis lygis)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Pažymėta kaip pateikta. Išsiųstos versijos išsaugotos."
 msgid "Marked as read"
 msgstr "Pažymėta kaip perskaityta"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Rinkodaros specialistas"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Perkelia paraišką iš etapo „{0}“."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Muzika ir vaizdo įrašai"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Stažuotės ir universiteto projektai pagaliau atrodo kaip tikra patirtis. ATS patikra parodė, ką pataisyti."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Žmonės"
 msgid "People reaching the interview with Rezumi."
 msgstr "Žmonės, kuriems Rezumi padėjo patekti į darbo pokalbį."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumi naudotojai"
 
@@ -14192,10 +14157,6 @@ msgstr "Praktikos prioritetas:"
 msgid "Practice question"
 msgstr "Treniruotės klausimas"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Atsakymus treniravausi remdamasis savo istorijomis, todėl antrasis pokalbis buvo lyg natūralus pašnekesys."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Praktikuojatės pasakoti istoriją: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Produktų dizaineris"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Produktų dizaineris"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Produktų dizaineris · Džakarta"
+msgid "Product Designer · {city}"
+msgstr "Produktų dizaineris · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Įtraukta į eilę kaip pirkinys. Mokėjimas ir kreditai nesuteikiami."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Citata"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "Įvertinta 5 iš 5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "Gyvenimo aprašymai"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "gyvenimo aprašymai visada pateikiami ant balto popieriaus, nesvarbu, kokia tema."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "sukurti gyvenimo aprašymai"
 
@@ -16229,10 +16185,6 @@ msgstr "Atlyginimo intervalas"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Pardavimai"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Pardavimų atstovas"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Siųsti atkūrimo nuorodą"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Siųskite patį gyvenimo aprašymą, o ne portfolio apvalkalą."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "Siunčiant nuorodą vietoj PDF, atrankos specialistai visada mato naujausią versiją."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Tikrinant domenas pasikeitė. Patikrinkite jį dar kartą."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Pabaiga yra prieš pradžią."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Angliškos ir indonezietiškos versijos dizainas vienodas, todėl kalbą pakeičiau per kelias minutes, o ne per visą popietę."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

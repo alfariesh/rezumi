@@ -36,7 +36,7 @@ Bagian yang berubah per bahasa (semua fiktif):
 
 | Bagian           | Inggris AS (contoh)       | Indonesia (contoh)           | Jerman (contoh)            |
 | ---------------- | ------------------------- | ---------------------------- | -------------------------- |
-| Nama + inisial   | Alex Morgan · AM          | Rani Pratiwi · RP            | Lena Hoffmann · LH         |
+| Nama + inisial   | Alex Bennett · AB         | Rani Pratiwi · RP            | Lena Hoffmann · LH         |
 | Kota             | Austin                    | Bandung                      | München                    |
 | Perusahaan 1 / 2 | Lumen Labs / Parcel & Co. | Kirana Digital / Kurir Kilat | Nordlicht GmbH / Paketwerk |
 | Alamat portfolio | rezumi.app/alex           | rezumi.app/rani              | rezumi.app/lena            |
@@ -44,7 +44,9 @@ Bagian yang berubah per bahasa (semua fiktif):
 
 Peran, kalimat pengalaman, dan keterampilan tetap lewat terjemahan biasa. Angka dan tanggal diformat oleh browser sesuai bahasa.
 
-Testimoni: mengikuti jawaban K5. Bila disembunyikan, posisi testimoni hero diganti baris fakta nyata (misalnya "Dipakai untuk N CV" dari statistik yang sudah ada, hanya bila angkanya ≥ 100, aturan yang sudah berlaku di `testimonials.tsx`).
+Setiap bahasa punya orangnya sendiri (K6, 2026-12-08). Daftar lengkap: `apps/web/src/features/homepage/sample-people.ts`.
+
+Testimoni (K5): kutipan hero, bintang 5, bagian testimoni, dan tautan menunya tidak tampil sampai ada testimoni nyata. Jumlah pengguna dan CV nyata muncul di hero, di bawah catatan "Paket gratis…", hanya bila angkanya ≥ 100. Pada 2026-12-08 angkanya masih di bawah itu, jadi belum tampil.
 
 ## 5. Contoh template CV
 

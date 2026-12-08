@@ -78,7 +78,9 @@ Pilihan:
 
 Orang contoh di **mockup CV/portfolio** (hero "Alex Morgan") boleh tetap fiktif karena jelas sebuah contoh, dan memang akan dibuat per negara (K6).
 
-## K6 — Orang contoh per negara 💡
+## K6 — Orang contoh per negara ✅
+
+✅ 2026-12-08: pemilik memilih **satu orang per bahasa** (bukan satu per wilayah) untuk bahasa kelas 2. Nama, kota, dan nomor telepon lokal di semua 54 bahasa; perusahaan dan sekolah lokal hanya untuk bahasa kelas 1, bahasa lain memakai nama internasional. Butir kedua di bawah tidak berlaku lagi.
 
 - Setiap bahasa kelas 1 punya **satu orang contoh** untuk mockup hero (CV ↔ portfolio): nama, kota, nama perusahaan, nomor telepon, tanggal, angka — semua fiktif dan khas negara itu (Indonesia: "Rani Pratiwi · Bandung"; Jerman: "Lena Hoffmann · München"; Brasil: "Camila Souza · São Paulo").
 - Bahasa kelas 2 memakai orang contoh **regional** (Eropa Timur, Timur Tengah, Asia Selatan, Asia Timur, Afrika, Amerika Latin) atau orang contoh default bila tidak ada.

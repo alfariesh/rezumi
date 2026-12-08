@@ -81,10 +81,6 @@ msgstr "“{value}” bermula selepas hari ini. Semak tahun, atau tandakannya se
 msgid "“{written}” added to Skills"
 msgstr "“{written}” ditambahkan pada Kemahiran"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“Saya sesuaikan resume untuk tiga jawatan dalam satu malam dan menerima dua panggilan temu duga pada minggu yang sama.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(sudah menjadi milik anda)"
@@ -1803,10 +1799,6 @@ msgstr "Portfolio boleh memuatkan maksimum {maxWorks} hasil kerja. Alih keluar b
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "Perekrut meminta fail Word pada saat akhir. Saya memuat turun resume dengan reka bentuk yang sama dan terus menghantarnya."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "Azerbaijani"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Ijazah Sarjana Muda Reka Bentuk Komunikasi Visual · Nusantara Institute of Design"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Ijazah Sarjana Muda Reka Bentuk Komunikasi Visual · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Kembali ke pelan anda"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Disokong oleh"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Jurutera bahagian belakang"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Kajian kes"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Kajian kes · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Kajian kes · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Tamat selepas (hari, 1–366)"
 msgid "English"
 msgstr "Bahasa Inggeris"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Bahasa Melayu (bahasa ibunda) · Bahasa Inggeris (profesional)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Bahasa Inggeris (United Kingdom)"
@@ -8262,10 +8255,6 @@ msgstr "Penapis ({filters})"
 msgid "Finance"
 msgstr "Kewangan"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Penganalisis kewangan"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Cari pelanggan"
@@ -8715,10 +8704,6 @@ msgstr "Perancis"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Graduan baharu"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Graduan baharu dalam bidang Informatik"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Cara anda menanganinya serta alat dan bahasa yang digunakan."
 msgid "How you work"
 msgstr "Cara anda bekerja"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "Pegawai sumber manusia"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "Sijil HTTPS"
@@ -9459,10 +9440,6 @@ msgstr "Saya boleh melihat portfolio anda. Perubahan muncul pada halaman serta-m
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Saya mereka bentuk aplikasi yang seronok digunakan dan sedang mencari pasukan baharu."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Saya simpan satu resume induk dan satu versi untuk setiap syarikat. Penjejak menunjukkan versi yang dihantar kepada setiap syarikat."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Tambah inden"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Indonesia"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Bahasa Indonesia (bahasa ibunda) · Bahasa Inggeris (profesional)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Ditandakan sebagai dimohon. Versi yang anda hantar disimpan."
 msgid "Marked as read"
 msgstr "Ditandakan sebagai dibaca"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Eksekutif pemasaran"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Memindahkan permohonan daripada {0}."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Muzik dan video"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Latihan industri dan projek kampus saya akhirnya menunjukkan pengalaman sebenar. Semakan ATS menunjukkan perkara yang perlu saya baiki."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Orang"
 msgid "People reaching the interview with Rezumi."
 msgstr "Pengguna yang mendapat temu duga dengan Rezumi."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Pengguna Rezumi"
 
@@ -14192,10 +14157,6 @@ msgstr "Keutamaan latihan:"
 msgid "Practice question"
 msgstr "Soalan latihan"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Berlatih dengan contoh pengalaman sendiri membuatkan temu duga kedua terasa seperti perbualan biasa."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Berlatih cerita anda: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Pereka produk"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Pereka produk"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Pereka produk · Jakarta"
+msgid "Product Designer · {city}"
+msgstr "Pereka produk · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Dimasukkan dalam giliran seperti pembelian, tanpa bayaran atau kredit."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Petikan"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "Penilaian 5 daripada 5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "Resume"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "resume sentiasa dipaparkan di atas kertas putih, apa jua temanya."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "Resume dicipta"
 
@@ -16229,10 +16185,6 @@ msgstr "Julat gaji"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Jualan"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Eksekutif jualan"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Hantar pautan tetapan semula"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Hantar fail resume itu sendiri, bukan Portfolio PDF yang mengandunginya."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "Pautan membolehkan perekrut melihat versi terkini resume anda setiap kali."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Domain berubah semasa disemak. Semak semula."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Pengakhiran adalah sebelum permulaan."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Versi bahasa Inggeris dan bahasa Indonesia menggunakan reka bentuk yang sama. Saya cuma mengambil masa beberapa minit untuk menukar bahasa."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

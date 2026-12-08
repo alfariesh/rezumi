@@ -81,10 +81,6 @@ msgstr "本日より『{value}』が始まります。年を確認するか、�
 msgid "“{written}” added to Skills"
 msgstr "スキルに「{written}」を追加"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "「一晩で3件の求人に合わせて履歴書を作り、その週に2件の面接の連絡が来ました。」"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "（取得済み）"
@@ -1803,10 +1799,6 @@ msgstr "ポートフォリオの作品は最大{maxWorks}件です。追加す�
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "プロフィール（LinkedIn、GitHubなど…）"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "直前に採用担当者からWordファイルを求められました。同じデザインのままダウンロードして、すぐに送れました。"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "アゼルバイジャン語"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "視覚コミュニケーションデザイン学士 · ヌサンタラデザイン研究所"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "視覚コミュニケーションデザイン学士 · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "プランに戻る"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "裏付け"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "バックエンドエンジニア"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "事例紹介"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "事例紹介 · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "事例紹介 · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "終了までの日数（1〜366日）"
 msgid "English"
 msgstr "英語"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "日本語（母語） · 英語（ビジネスレベル）"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "英語（イギリス）"
@@ -8262,10 +8255,6 @@ msgstr "フィルター（{filters}）"
 msgid "Finance"
 msgstr "金融"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "財務アナリスト"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "顧客を検索"
@@ -8715,10 +8704,6 @@ msgstr "フランス語"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "新卒"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "情報科学専攻の新卒者"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "行った取り組みと、使ったツールや言語。"
 msgid "How you work"
 msgstr "仕事の進め方"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "人事担当者"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS証明書"
@@ -9459,10 +9440,6 @@ msgstr "ポートフォリオを確認できます。変更はすぐページに
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "使っていて楽しいアプリをデザインしています。次に働くチームを探しています。"
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "基本の履歴書を1つ作り、応募先ごとに版を用意しています。どれをどこに送ったか、応募管理で確認できます。"
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "インデントを増やす"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "インドネシア語"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "インドネシア語（母語） · 英語（ビジネスレベル）"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "応募済みにしました。送信したバージョンは保管され
 msgid "Marked as read"
 msgstr "既読にしました"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "マーケティング担当者"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "応募を{0}から移動します。"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "音楽と動画"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "インターンと大学でのプロジェクトを、きちんと経験として伝えられるようになりました。ATSチェックで修正点も分かりました。"
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "人物"
 msgid "People reaching the interview with Rezumi."
 msgstr "Rezumiで面接に進んだ人たち。"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumiの利用者"
 
@@ -14192,10 +14157,6 @@ msgstr "練習の優先事項："
 msgid "Practice question"
 msgstr "練習問題"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "自分の経験をもとに回答を練習したら、2回目の面接では自然に話せました。"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "ストーリーを練習中: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "プロダクトデザイナー"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "プロダクトデザイナー"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "プロダクトデザイナー · ジャカルタ"
+msgid "Product Designer · {city}"
+msgstr "プロダクトデザイナー · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "購入と同じように開始待ちになります。支払いもクレ
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "引用"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "評価5点満点中5点"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "履歴書"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "履歴書は、テーマが何であれ、常に白い紙にレンダリングされます。"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "作成された履歴書"
 
@@ -16229,10 +16185,6 @@ msgstr "給与範囲"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "営業"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "営業担当者"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "リセットリンクを送信"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "ポートフォリオの表紙ではなく、履歴書そのものを送付してください。"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "PDFの代わりにリンクを送ると、採用担当者はいつでも最新版を見られます。"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "確認中にドメインが変わりました。もう一度確認して
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "終わりは始まりの前にある。"
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "英語版とインドネシア語版でデザインを共通にできたので、言語の変更は数分で済みました。"
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

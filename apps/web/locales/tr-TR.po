@@ -81,10 +81,6 @@ msgstr "“{value}” bugünden sonra başlıyor. Yılı kontrol edin veya günc
 msgid "“{written}” added to Skills"
 msgstr "Becerilere “{written}” eklendi"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“Bir akşamda özgeçmişimi üç pozisyona uyarladım ve aynı hafta iki görüşme daveti aldım.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(zaten sizde var)"
@@ -1803,10 +1799,6 @@ msgstr "Bir portföy en çok {maxWorks} çalışma alır. Yeni çalışma ekleme
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Çevrimiçi profil (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "İşe alım uzmanı son anda Word dosyası istedi. Aynı tasarımla indirip hemen gönderdim."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "Azerice"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Görsel İletişim Tasarımı Lisansı · Nusantara Tasarım Enstitüsü"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Görsel İletişim Tasarımı Lisansı · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Plan sayfanıza dön"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Dayanağı"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Arka uç mühendisi"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Vaka çalışması"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Vaka çalışması · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Vaka çalışması · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Bitişe kalan süre (gün, 1–366)"
 msgid "English"
 msgstr "İngilizce"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Türkçe (ana dil) · İngilizce (profesyonel)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "İngilizce (Birleşik Krallık)"
@@ -8262,10 +8255,6 @@ msgstr "Filtreler ({filters})"
 msgid "Finance"
 msgstr "Finans"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Finans analisti"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Müşteri bul"
@@ -8715,10 +8704,6 @@ msgstr "Fransızca"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Yeni mezun"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Yeni mezun, Bilişim"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "İzlediğiniz yol ve kullandığınız araçlar ile diller."
 msgid "How you work"
 msgstr "Nasıl çalışırsınız"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "İnsan kaynakları uzmanı"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS sertifikası"
@@ -9459,10 +9440,6 @@ msgstr "Portföyünüzü görebiliyorum. Değişiklikler sayfada hemen görünü
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "İnsanların keyifle kullandığı uygulamalar tasarlıyorum. Yeni ekibimi arıyorum."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Ana bir özgeçmişim ve her şirkete özel bir sürümüm var. Takip aracı her birini nereye gönderdiğimi gösteriyor."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Girintiyi artır"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Endonezce"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Endonezce (ana dil) · İngilizce (profesyonel)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Başvuruldu olarak işaretlendi. Gönderdiğiniz sürümler saklandı."
 msgid "Marked as read"
 msgstr "Okundu olarak işaretlendi"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Pazarlama uzmanı"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Başvuruyu {0} aşamasından taşır."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Müzik ve video"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Sonunda stajlarımı ve üniversite projelerimi gerçek iş deneyimi gibi anlatabildim. ATS kontrolü neyi düzeltmem gerektiğini gösterdi."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Kişiler"
 msgid "People reaching the interview with Rezumi."
 msgstr "Rezumi ile görüşmeye ulaşanlar."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumi kullanıcıları"
 
@@ -14192,10 +14157,6 @@ msgstr "Pratik önceliği:"
 msgid "Practice question"
 msgstr "Prova sorusu"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Kendi deneyimlerimle yanıt vermeyi prova edince ikinci görüşme sohbet gibi geçti."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Hikayenizle pratik yapıyorsunuz: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Ürün tasarımcısı"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Ürün Tasarımcısı"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Ürün tasarımcısı · Cakarta"
+msgid "Product Designer · {city}"
+msgstr "Ürün tasarımcısı · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Satın alma gibi sıraya alındı. Ödeme veya kredi içermez."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Alıntı"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "5 üzerinden 5 puan"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "Özgeçmişler"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "Tema ne olursa olsun özgeçmişler her zaman beyaz kağıda işlenir."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "özgeçmişler oluşturuldu"
 
@@ -16229,10 +16185,6 @@ msgstr "Maaş aralığı"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Satış"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Satış uzmanı"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Sıfırlama bağlantısı gönder"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Bir portföy sarmalayıcısı yerine özgeçmişin kendisini gönderin."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "PDF yerine bağlantı gönderdiğinizde işe alım uzmanları her zaman en son sürümü görür."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Alan adı kontrol sırasında değişti. Yeniden kontrol edin."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Son, başlangıçtan öncedir."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "İngilizce ve Endonezce sürümler aynı tasarımı kullandığından dil değişikliği sadece birkaç dakika sürdü."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."
