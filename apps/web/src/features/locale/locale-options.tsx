@@ -1,40 +1,16 @@
 import type { Locale } from "@rezumi/utils/locale";
 import { i18n } from "@lingui/core";
-import { primaryLocales, publishedLocales } from "@rezumi/utils/locale";
+import { nativeLocaleName, primaryLocales, publishedLocales } from "@rezumi/utils/locale";
 import { FlagIcon } from "@/components/flag-icon";
 import { localeMap } from "@/libs/locale";
+
+export { nativeLocaleName };
 
 /** The country a locale's region names. Serbian's "SP" is not an ISO code: Serbia is "RS". */
 const localeFlagCode = (locale: string) => {
 	const region = locale.split("-")[1] ?? "";
 	return region === "SP" ? "RS" : region;
 };
-
-const languageOf = (locale: Locale) => locale.split("-")[0] ?? locale;
-
-// How speakers name their own language where Intl says it differently ("Indonesia", "American English").
-const nativeNames: Partial<Record<Locale, string>> = {
-	"en-US": "English",
-	"en-GB": "English (UK)",
-	"id-ID": "Bahasa Indonesia",
-	"ms-MY": "Bahasa Melayu",
-};
-
-/**
- * A language's name in itself ("Deutsch", "日本語", "Português (Brasil)"), so a visitor finds their own. The region shows
- * only where two locales share a language (English, Portuguese, Chinese).
- */
-export function nativeLocaleName(locale: Locale) {
-	const custom = nativeNames[locale];
-	if (custom) return custom;
-	const language = languageOf(locale);
-	const shared = publishedLocales.filter((other) => languageOf(other) === language).length > 1;
-	try {
-		return new Intl.DisplayNames([locale], { type: "language" }).of(shared ? locale : language) ?? locale;
-	} catch {
-		return locale;
-	}
-}
 
 const collator = new Intl.Collator("en");
 

@@ -77,7 +77,7 @@ function FooterLanguages() {
 	return (
 		<details className="group">
 			<summary className="cursor-(--cursor-interactive) list-none hover:text-foreground">
-				{t`Languages`}: {nativeLocaleName(i18n.locale as Locale)}
+				{t`Language`}: {nativeLocaleName(i18n.locale as Locale)}
 			</summary>
 			<ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
 				{sortedLocales().map((locale) => (

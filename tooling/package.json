@@ -27,13 +27,18 @@
 		"benchmark:ai:report": "tsx benchmark/report.ts",
 		"jobs:probe": "tsx --tsconfig ../tsconfig.json jobs/probe.ts",
 		"website:probe": "tsx --tsconfig ../tsconfig.json website-import/probe.ts",
-		"extension:backfill-keys": "tsx extension/backfill-source-keys.ts"
+		"extension:backfill-keys": "tsx extension/backfill-source-keys.ts",
+		"i18n:translate": "dotenvx run --quiet --ignore=MISSING_ENV_FILE -f ../.env.local -- tsx i18n/translate.ts",
+		"i18n:check": "tsx i18n/check.ts",
+		"i18n:export": "tsx i18n/work.ts export",
+		"i18n:apply": "tsx i18n/work.ts apply"
 	},
 	"dependencies": {
 		"@rezumi/job-sites": "workspace:*",
 		"@rezumi/pdf": "workspace:*",
 		"@rezumi/portfolio": "workspace:*",
-		"@rezumi/schema": "workspace:*"
+		"@rezumi/schema": "workspace:*",
+		"@rezumi/utils": "workspace:*"
 	},
 	"devDependencies": {
 		"@lingui/format-po": "^6.10.1",
@@ -45,7 +50,6 @@
 		"@rezumi/docx": "workspace:*",
 		"@rezumi/env": "workspace:*",
 		"@rezumi/resume": "workspace:*",
-		"@rezumi/utils": "workspace:*",
 		"@types/pg": "catalog:",
 		"ai": "catalog:",
 		"bcryptjs": "catalog:",
@@ -55,6 +59,7 @@
 		"tsrs": "catalog:",
 		"tsx": "^4.23.15",
 		"vite-plus": "catalog:",
-		"wrangler": "catalog:"
+		"wrangler": "catalog:",
+		"@messageformat/parser": "^5.2.0"
 	}
 }

@@ -47,7 +47,7 @@ Ada 54 bahasa di aplikasi. Usulan dibagi dua kelas:
 - Alasan: Google merayapi dari AS; pemindahan otomatis berdasarkan IP membuat Google hanya melihat satu versi dan sering membuat pengguna kesal (misalnya ekspat di Jakarta yang ingin Inggris).
 - Untuk dashboard/editor (bukan halaman Google): bila belum ada cookie, bahasa awal diambil dari bahasa browser. Saat ini selalu Inggris.
 
-## K4 — Cara menerjemahkan dan anggaran ✅ (cara) · ❓ (kunci/model) (sebelum Phase 02)
+## K4 — Cara menerjemahkan dan anggaran ✅ (sebelum Phase 02)
 
 **Usulan:** skrip terjemahan AI di `tooling/` mengisi teks yang kosong, dengan glosarium per bahasa (istilah yang tidak diterjemahkan, "CV" vs "resume", gaya sapaan formal/informal) dan pemeriksaan otomatis (placeholder utuh, panjang wajar, tidak ada teks Inggris tertinggal).
 
@@ -55,7 +55,11 @@ Ada 54 bahasa di aplikasi. Usulan dibagi dua kelas:
 - Kunci API: pemilik mengetik sendiri di `.env.local` (Claude memandu; tidak pernah di chat). Pakai penyedia yang sudah ada (AI Gateway / OpenRouter) bila memungkinkan.
 - Review manusia: 💡 untuk kelas 1, pemilik boleh minta teman/penutur asli membaca halaman landing saja (±300 teks). Tidak wajib untuk rilis.
 
-✅ 2026-12-01: pemilik setuju cara di atas dan kisaran biaya US$20–150 (kelas 1 model lebih bagus, kelas 2 model murah). ❓ Masih ditanyakan di awal Phase 02: penyedia/model mana yang kuncinya dimiliki pemilik. Tetap uji satu bahasa dulu dan laporkan biaya sebelum lanjut.
+✅ 2026-12-01: pemilik setuju cara di atas dan kisaran biaya US$20–150 (kelas 1 model lebih bagus, kelas 2 model murah). Ditanyakan di awal Phase 02: penyedia/model mana yang kuncinya dimiliki pemilik. Tetap uji satu bahasa dulu dan laporkan biaya sebelum lanjut.
+
+✅ 2026-12-02: pemilik memilih **tanpa API**: terjemahan dikerjakan agent di sesi Codex (langganan pemilik), memakai berkas kerja `i18n:export` → isi → `i18n:apply` (validasi sama). Prompt: [phase-02-codex.md](phase-02-codex.md). Skrip API (`i18n:translate`) tetap ada untuk teks baru nanti bila pemilik mau. Uji biaya satu bahasa tidak diperlukan.
+
+Catatan K9 (💡, 2026-12-02): `ms-MY` tetap memakai "resume" di aplikasi karena terjemahan lama (±2.700 teks) sudah memakai "resume" dan kata itu umum di Malaysia. Kata kunci judul Google ("CV" atau "resume") diputuskan di Phase 03 dari data pencarian.
 
 ## K5 — Testimoni di landing page ✅ (sebelum Phase 04)
 

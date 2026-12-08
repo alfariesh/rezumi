@@ -90,10 +90,11 @@ export const primaryLocales: readonly Locale[] = [
 
 /**
  * The languages listed to search engines (hreflang and the sitemap): only those whose public pages are fully
- * translated, so a crawler never sees a page half in English. Others still have their own address, marked noindex.
+ * translated, so a crawler never sees a page half in English. Today that's all of them; filter a new language out here
+ * until it's translated, and it keeps its own address, marked noindex.
  * apps/web/src/libs/locale-coverage.test.ts fails when one of these has an empty public string.
  */
-export const indexedLocales: readonly Locale[] = ["en-US", "id-ID"];
+export const indexedLocales: readonly Locale[] = [...publishedLocales];
 
 export function isIndexedLocale(locale: Locale) {
 	return indexedLocales.includes(locale);
@@ -284,4 +285,28 @@ export function formatList(locale: string, items: readonly string[]): string {
 	return typeof Intl.ListFormat === "function"
 		? new Intl.ListFormat(locale, { type: "conjunction" }).format(items)
 		: items.join(", ");
+}
+
+// How speakers name their own language where Intl says it differently ("Indonesia", "American English").
+const nativeNames: Partial<Record<Locale, string>> = {
+	"en-US": "English",
+	"en-GB": "English (UK)",
+	"id-ID": "Bahasa Indonesia",
+	"ms-MY": "Bahasa Melayu",
+};
+
+/**
+ * A language's name in itself ("Deutsch", "日本語", "Português (Brasil)"), so a visitor finds their own. The region shows
+ * only where two locales share a language (English, Portuguese, Chinese).
+ */
+export function nativeLocaleName(locale: Locale) {
+	const custom = nativeNames[locale];
+	if (custom) return custom;
+	const language = languageOf(locale);
+	const shared = publishedLocales.filter((other) => languageOf(other) === language).length > 1;
+	try {
+		return new Intl.DisplayNames([locale], { type: "language" }).of(shared ? locale : language) ?? locale;
+	} catch {
+		return locale;
+	}
 }

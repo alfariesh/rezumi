@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { WEB_PAGE_SOURCE_MESSAGES } from "@rezumi/pdf/web-page-messages";
 import { PORTFOLIO_SOURCE_MESSAGES } from "@rezumi/portfolio/messages";
 import { generatePresentLabels, generateSectionTitleCatalog, generateWebPageCatalog } from "./section-titles";
+import { generateBannerCatalog } from "./suggest";
 
 const catalogs = fileURLToPath(new URL("../../apps/web/locales/", import.meta.url));
 
@@ -28,3 +29,8 @@ delete portfolio["en-US"];
 const portfolioOutput = new URL("../../packages/portfolio/src/portfolio-catalog.json", import.meta.url);
 await writeFile(portfolioOutput, `${JSON.stringify(portfolio, null, "\t")}\n`);
 console.log(`Updated the portfolio page's interface text for ${Object.keys(portfolio).length} locales.`);
+
+const banner = await generateBannerCatalog(catalogs);
+const bannerOutput = new URL("../../apps/web/src/features/locale-suggest/suggest-catalog.json", import.meta.url);
+await writeFile(bannerOutput, `${JSON.stringify(banner, null, "\t")}\n`);
+console.log(`Updated the language banner for ${Object.keys(banner).length} locales.`);

@@ -86,11 +86,15 @@ describe("locale URLs", () => {
 	it("lists only the indexed locales as hreflang alternates, plus x-default", () => {
 		const alternates = getLocaleAlternates("https://rezumi.app/resume-templates");
 
-		expect(alternates).toEqual([
+		expect(alternates).toHaveLength(indexedLocales.length + 1);
+		expect(new Set(alternates.map((alternate) => alternate.hreflang)).size).toBe(alternates.length);
+		for (const alternate of [
 			{ hreflang: "en", href: "https://rezumi.app/resume-templates" },
 			{ hreflang: "id", href: "https://rezumi.app/id/resume-templates" },
-			{ hreflang: "x-default", href: "https://rezumi.app/resume-templates" },
-		]);
+			{ hreflang: "pt-BR", href: "https://rezumi.app/pt-br/resume-templates" },
+		])
+			expect(alternates).toContainEqual(alternate);
+		expect(alternates.at(-1)).toEqual({ hreflang: "x-default", href: "https://rezumi.app/resume-templates" });
 	});
 
 	it("writes hreflang as the language, with the region only where it tells two apart", () => {
@@ -115,8 +119,8 @@ describe("browser languages", () => {
 		expect(matchLocale([])).toBeNull();
 	});
 
-	it("can be limited to some locales, such as those listed to search engines", () => {
-		expect(matchLocale(["de-DE", "id"], indexedLocales)).toBe("id-ID");
-		expect(matchLocale(["de-DE"], indexedLocales)).toBeNull();
+	it("can be limited to some locales", () => {
+		expect(matchLocale(["de-DE", "id"], ["en-US", "id-ID"])).toBe("id-ID");
+		expect(matchLocale(["de-DE"], ["en-US", "id-ID"])).toBeNull();
 	});
 });
