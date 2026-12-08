@@ -1,8 +1,10 @@
+import type { SamplePerson } from "./sample-people";
 import type { RefObject } from "react";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@rezumi/ui/components/icon";
 import { cn } from "@rezumi/utils/style";
+import { useSamplePerson } from "./sample-people";
 
 type CalloutIcon =
 	| "seal-check"
@@ -143,13 +145,15 @@ function useHeroLoop(enabled: boolean, ref: RefObject<HTMLDivElement | null>, li
 }
 
 type HeroPortfolioProps = {
+	person: SamplePerson;
 	summary: string;
 	experience: { role: string; company: string; dates: string }[];
 	skills: string[];
 };
 
 /** The same person's portfolio website, drawn in the resume's spot: the address bar, the intro, two works, the career. */
-function HeroPortfolio({ summary, experience, skills }: HeroPortfolioProps) {
+function HeroPortfolio({ person, summary, experience, skills }: HeroPortfolioProps) {
+	const { city } = person;
 	return (
 		<div className="flex h-full flex-col overflow-hidden rounded-lg bg-paper text-foreground shadow-page">
 			<div className="flex items-center gap-2 border-b border-separator bg-surface-secondary px-3 py-2">
@@ -160,18 +164,18 @@ function HeroPortfolio({ summary, experience, skills }: HeroPortfolioProps) {
 				</span>
 				<span className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full bg-paper px-2.5 py-1 text-[10px] text-muted">
 					<Icon name="lock" size={10} className="shrink-0" />
-					<span className="truncate">rezumi.app/alex</span>
+					<span className="truncate">rezumi.app/{person.handle}</span>
 				</span>
 			</div>
 
 			<div className="flex flex-1 flex-col p-5 sm:p-7">
 				<div className="flex items-center gap-3">
 					<span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-accent-foreground">
-						AM
+						{person.initials}
 					</span>
 					<div>
-						<p className="text-xl font-semibold tracking-tight">Alex Morgan</p>
-						<p className="text-sm text-accent">{t`Product Designer · Jakarta`}</p>
+						<p className="text-xl font-semibold tracking-tight">{person.name}</p>
+						<p className="text-sm text-accent">{t`Product Designer · ${city}`}</p>
 					</div>
 				</div>
 				<p className="mt-3 text-[11px] leading-relaxed text-pretty">{summary}</p>
@@ -219,7 +223,7 @@ function HeroPortfolio({ summary, experience, skills }: HeroPortfolioProps) {
 					{experience.map((item) => (
 						<div key={item.company} className="flex items-baseline justify-between gap-2">
 							<p className="text-[11px]">
-								<span className="font-semibold">{item.role}</span> · {item.company}
+								<span className="font-semibold">{item.role}</span> · <bdi>{item.company}</bdi>
 							</p>
 							<p className="shrink-0 text-[10px] text-muted tabular-nums">{item.dates}</p>
 						</div>
@@ -251,6 +255,8 @@ type HeroResumeProps = {
  * beside it says the same in words.
  */
 export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
+	const person = useSamplePerson();
+	const { city, school } = person;
 	const ref = useRef<HTMLDivElement>(null);
 	const tailoredLine = t`Led the redesign of checkout, lifting conversion by 18% in two quarters.`;
 	const tailoredCharacters = Array.from(tailoredLine);
@@ -262,7 +268,7 @@ export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
 	const experience = [
 		{
 			role: t`Senior Product Designer`,
-			company: "Lumen Labs",
+			company: person.companies[0],
 			dates: t`2022 – Present`,
 			bullets: [
 				{ text: tailoredLine, tailored: true },
@@ -271,7 +277,7 @@ export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
 		},
 		{
 			role: t`Product Designer`,
-			company: "Parcel & Co.",
+			company: person.companies[1],
 			dates: t`2019 – 2022`,
 			bullets: [{ text: t`Shipped the courier app for iOS and Android to 40,000 drivers.`, tailored: false }],
 		},
@@ -287,9 +293,11 @@ export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
 						onWebsite && "scale-95 opacity-0 blur-sm",
 					)}
 				>
-					<p className="text-xl font-semibold tracking-tight">Alex Morgan</p>
-					<p className="mt-0.5 text-sm text-accent">{t`Product Designer · Jakarta`}</p>
-					<p className="mt-1.5 font-mono text-[10px] text-muted">alex@morgan.design · +62 812 0000 0000</p>
+					<p className="text-xl font-semibold tracking-tight">{person.name}</p>
+					<p className="mt-0.5 text-sm text-accent">{t`Product Designer · ${city}`}</p>
+					<p className="mt-1.5 font-mono text-[10px] text-muted">
+						<bdi>{person.handle}@example.com</bdi> · <bdi dir="ltr">{person.phone}</bdi>
+					</p>
 
 					<p className="mt-5 text-[10px] font-semibold tracking-wide text-muted">{t`Summary`}</p>
 					<p className="mt-1 text-[11px] leading-relaxed">{summary}</p>
@@ -300,7 +308,7 @@ export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
 							<div key={item.company}>
 								<div className="flex items-baseline justify-between gap-2">
 									<p className="text-[11px] font-semibold">
-										{item.role} · {item.company}
+										{item.role} · <bdi>{item.company}</bdi>
 									</p>
 									<p className="shrink-0 text-[10px] text-muted tabular-nums">{item.dates}</p>
 								</div>
@@ -337,10 +345,16 @@ export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
 					</div>
 
 					<p className="mt-4 text-[10px] font-semibold tracking-wide text-muted">{t`Education`}</p>
-					<p className="mt-1 text-[11px]">{t`BA, Visual Communication Design · Nusantara Institute of Design`}</p>
+					<p className="mt-1 text-[11px]">{t`BA, Visual Communication Design · ${school}`}</p>
 
 					<p className="mt-4 text-[10px] font-semibold tracking-wide text-muted">{t`Languages`}</p>
-					<p className="mt-1 text-[11px]">{t`Indonesian (native) · English (professional)`}</p>
+					<p className="mt-1 text-[11px]">
+						{t({
+							message: "English (native) · Spanish (professional)",
+							comment:
+								"The example person speaks the page's language: name your own language as the native one and English as the second.",
+						})}
+					</p>
 				</div>
 
 				{portfolioEnabled && (
@@ -352,7 +366,7 @@ export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
 								: "scale-[1.03] opacity-0 [clip-path:inset(0_0_100%_0_round_0.5rem)]",
 						)}
 					>
-						<HeroPortfolio summary={summary} experience={experience} skills={skills} />
+						<HeroPortfolio person={person} summary={summary} experience={experience} skills={skills} />
 					</div>
 				)}
 			</div>
@@ -372,7 +386,7 @@ export function HeroResume({ portfolioEnabled = false }: HeroResumeProps) {
 
 			<Callout
 				note={{ icon: "seal-check", title: t`ATS readable`, detail: t`94 of 100 checks passed` }}
-				websiteNote={portfolioEnabled && { icon: "globe", title: t`Published`, detail: "rezumi.app/alex" }}
+				websiteNote={portfolioEnabled && { icon: "globe", title: t`Published`, detail: `rezumi.app/${person.handle}` }}
 				onWebsite={onWebsite}
 				className="-end-3 -top-10 sm:-end-10 sm:top-10"
 			/>

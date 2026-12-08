@@ -19,3 +19,5 @@ Tidak dikerjakan dalam Phase 01–06. Masing-masing butuh keputusan pemilik.
 - **Periksa teks lama** (dari Phase 02, 2026-12-08): terjemahan mesin lama di dalam aplikasi (semua bahasa) dan halaman publik kelas 2. Prompt siap pakai di [phase-02-codex.md](phase-02-codex.md).
 - **Pemeriksa ATS untuk CV non-Inggris** (dari Phase 02): kenali judul bagian dan kata "sekarang" dalam bahasa kelas 1 (`packages/resume/src/ats-pdf/analyze`).
 - **Teks Inggris salah ganti** (dari Phase 02): "Import this file into a free Rezumi", "Link a Rezumi to use AI match scoring" (seharusnya "resume"). Mengubahnya mengosongkan terjemahan di semua bahasa, jadi lakukan bersama perubahan teks lain.
+- **Contoh tema portfolio per bahasa** (dari Phase 04, 2026-12-08): `apps/web/public/portfolio-themes/sample` adalah HTML statis, hanya Inggris dan Indonesia, dan karyanya memakai nama Indonesia. Bahasa lain melihat versi Inggris.
+- **Kartu CV di hero terpotong** (dari Phase 04): bagian bawahnya terpotong di lebar 640 px (semua bahasa) dan 1024 px (sebagian). Sudah begitu sebelum Phase 04.

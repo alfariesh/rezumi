@@ -81,10 +81,6 @@ msgstr "“{value}” bugundan keyin boshlanadi. Yilni tekshiring yoki joriy deb
 msgid "“{written}” added to Skills"
 msgstr "“{written}” mahoratga qo‘shildi"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“Bir oqshomda rezyumemni uchta lavozimga mosladim va oʻsha haftadayoq ikkita suhbatga taklif oldim.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(allaqachon sizniki)"
@@ -1803,10 +1799,6 @@ msgstr "Portfolioga koʻpi bilan {maxWorks} ta ish sigʻadi. Yangi ish qoʻshish
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "Ishga oluvchi oxirgi daqiqada Word faylini soʻradi. Uni oʻsha dizaynda yuklab olib, darhol yubordim."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "Ozarbayjon tili"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Vizual kommunikatsiya dizayni bakalavri · Nusantara dizayn instituti"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Vizual kommunikatsiya dizayni bakalavri · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Tarifingizga qayting"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Asoslanadi"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Bekend muhandisi"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Loyiha tahlili"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Loyiha tahlili · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Loyiha tahlili · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Tugashigacha (kun, 1–366)"
 msgid "English"
 msgstr "Inglizcha"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Oʻzbek tili (ona tili) · Ingliz tili (professional)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Inglizcha (Birlashgan Qirollik)"
@@ -8262,10 +8255,6 @@ msgstr "Filtrlar ({filters})"
 msgid "Finance"
 msgstr "Moliya"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Moliyaviy tahlilchi"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Mijozni topish"
@@ -8715,10 +8704,6 @@ msgstr "Fransuz tili"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Yangi bitiruvchi"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Informatika boʻyicha yangi bitiruvchi"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Ishni qanday bajardingiz, qaysi vositalar va tillardan foydalandingiz?"
 msgid "How you work"
 msgstr "Qanday ishlaysiz"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "Kadrlar boʻyicha mutaxassis"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS sertifikati"
@@ -9459,10 +9440,6 @@ msgstr "Portfoliongizni koʻra olaman. Oʻzgarishlar darhol sahifada koʻrinadi,
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Odamlar zavq bilan ishlatadigan ilovalarni loyihalayman va keyingi jamoamni izlayapman."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Bitta asosiy rezyume va har bir kompaniya uchun alohida nusxa saqlayman. Kuzatuvchi qaysi nusxani qayerga yuborganimni koʻrsatadi."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Chekinishni oshirish"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Indonez tili"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Indonez tili (ona tili) · Ingliz tili (professional)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Topshirildi deb belgilandi. Yuborgan versiyalaringiz saqlandi."
 msgid "Marked as read"
 msgstr "O'qilgan deb belgilandi"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Marketing mutaxassisi"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Arizani “{0}” bosqichidan o'tkazadi."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Musiqa va video"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Amaliyotlarim va universitet loyihalarim nihoyat haqiqiy tajriba sifatida koʻrindi. ATS tekshiruvi nimani tuzatish kerakligini koʻrsatdi."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Odamlar"
 msgid "People reaching the interview with Rezumi."
 msgstr "Rezumi orqali suhbatgacha yetib borganlar."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumi foydalanuvchilari"
 
@@ -14192,10 +14157,6 @@ msgstr "Mashq ustuvorligi:"
 msgid "Practice question"
 msgstr "Mashq savoli"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Oʻz hikoyalarim asosida javob mashq qilganimdan keyin ikkinchi intervyu oddiy suhbatdek oʻtdi."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Hikoyangizni mashq qilyapsiz: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Mahsulot dizayneri"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Mahsulot dizayneri"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Mahsulot dizayneri · Jakarta"
+msgid "Product Designer · {city}"
+msgstr "Mahsulot dizayneri · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Xarid kabi navbatga qoʻyildi. Toʻlov olinmaydi va kredit berilmaydi."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Iqtibos"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "5 balldan 5 ball"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "Rezyumelar"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "rezyumelar har doim oq qog'ozda, har qanday mavzuda ko'rsatiladi."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "rezyumelar yaratildi"
 
@@ -16229,10 +16185,6 @@ msgstr "Maosh oralig'i"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Savdo"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Savdo mutaxassisi"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Tiklash havolasini yuborish"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Portfolio qobigʻi oʻrniga rezyumening oʻzini yuboring."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "PDF oʻrniga havola yuborsangiz, ishga oluvchilar har doim eng soʻnggi nusxani koʻradi."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Domen tekshirish vaqtida oʻzgardi. Yana tekshiring."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Oxiri boshlanishidan oldin."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Inglizcha va indonezcha nusxalar bir xil dizaynda, shuning uchun tilni almashtirishga yarim kun emas, bir necha daqiqa ketdi."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

@@ -81,10 +81,6 @@ msgstr "A „{value}” a mai nap után kezdődik. Ellenőrizze az évet, vagy j
 msgid "“{written}” added to Skills"
 msgstr "A „{written}” hozzáadva a Skills-hez"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "„Egy este három állásra szabtam az önéletrajzomat, és még azon a héten két interjúra hívtak.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(már a tiéd)"
@@ -1803,10 +1799,6 @@ msgstr "Egy portfólióba legfeljebb {maxWorks} munka fér. Újabbak hozzáadás
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "A toborzó az utolsó pillanatban Word-fájlt kért. Letöltöttem ugyanolyan kinézettel, és rögtön elküldtem."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "azerbajdzsáni"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Vizuális kommunikációs tervezés, BA · Nusantara Institute of Design"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Vizuális kommunikációs tervezés, BA · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Vissza a csomagodhoz"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Alátámasztja"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Backendfejlesztő"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Esettanulmány"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Esettanulmány · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Esettanulmány · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Ennyi nap után ér véget (1–366)"
 msgid "English"
 msgstr "Angol"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Magyar (anyanyelv) · angol (szakmai szint)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Angol (Egyesült Királyság)"
@@ -8262,10 +8255,6 @@ msgstr "Szűrők ({filters})"
 msgid "Finance"
 msgstr "Pénzügy"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Pénzügyi elemző"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Ügyfél keresése"
@@ -8715,10 +8704,6 @@ msgstr "francia"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Pályakezdő"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Pályakezdő informatikus"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Hogyan közelítetted meg, és milyen eszközöket és nyelveket haszná
 msgid "How you work"
 msgstr "Hogyan dolgozol"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "HR-generalista"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS-tanúsítvány"
@@ -9459,10 +9440,6 @@ msgstr "Látom a portfóliódat. A módosítások azonnal megjelennek, és bárm
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Olyan alkalmazásokat tervezek, amelyeket az emberek szívesen használnak, és keresem a következő csapatomat."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Van egy alap-önéletrajzom és minden céghez egy külön változatom. A jelentkezéseimnél látom, melyiket hova küldtem."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Behúzás növelése"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "indonéz"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Indonéz (anyanyelv) · angol (szakmai szint)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Beadottként megjelölve. Az elküldött verziók megmaradnak."
 msgid "Marked as read"
 msgstr "Olvasottként megjelölve"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Marketingmunkatárs"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Áthelyezi a jelentkezést innen: {0}."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Zene és videó"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "A gyakornoki és egyetemi projektjeim végre valódi tapasztalatként jelennek meg. Az ATS-ellenőrzés megmutatta, mit javítsak."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Emberek"
 msgid "People reaching the interview with Rezumi."
 msgstr "Akik eljutottak az interjúig a Rezumi segítségével."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "A Rezumi felhasználói"
 
@@ -14192,10 +14157,6 @@ msgstr "Gyakorlási prioritás:"
 msgid "Practice question"
 msgstr "Gyakorlókérdés"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "A saját történeteimből gyakoroltam a válaszokat, így a második interjú már beszélgetésnek érződött."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "A történeted gyakorlása: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Terméktervező"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Terméktervező"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Terméktervező · Jakarta"
+msgid "Product Designer · {city}"
+msgstr "Terméktervező · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Vásárlásként sorba állítva. Nem jár hozzá fizetés vagy kredit."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Idézet"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "5-ből 5 pont"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "Önéletrajzok"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "Az önéletrajzok mindig fehér papírra jelennek meg, bármilyen témáról is legyen szó."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "önéletrajzok készültek"
 
@@ -16229,10 +16185,6 @@ msgstr "Fizetési sáv"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Értékesítés"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Értékesítési munkatárs"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Visszaállító link küldése"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Küldd el magát az önéletrajzot, ne egy portfólió-csomagolást."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "Ha PDF helyett linket küldesz, a toborzók mindig a legfrissebb változatot látják."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "A domain ellenőrzés közben megváltozott. Ellenőrizd újra."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "A vége a kezdet előtt van."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Az angol és az indonéz változat ugyanolyan megjelenésű, így a nyelvváltás csak perceket vett igénybe."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

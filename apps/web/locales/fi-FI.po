@@ -81,10 +81,6 @@ msgstr "\"{value}\" alkaa tämän päivän jälkeen. Tarkista vuosi tai merkitse
 msgid "“{written}” added to Skills"
 msgstr "\"{written}\" lisättiin Skillsiin"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "”Räätälöin ansioluetteloni kolmeen tehtävään yhden illan aikana ja sain samalla viikolla kaksi haastattelukutsua.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(jo omasi)"
@@ -1803,10 +1799,6 @@ msgstr "Portfolioon mahtuu enintään {maxWorks} projektia. Poista osa ennen uus
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profiili (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "Rekrytoija pyysi viime hetkellä Word-tiedostoa. Latasin ansioluettelon samalla ulkoasulla ja lähetin sen saman tien."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "azeri"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Kandidaatti, visuaalinen viestintä · Nusantara Institute of Design"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Kandidaatti, visuaalinen viestintä · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Takaisin tilaukseen"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Perusteena"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Taustajärjestelmäkehittäjä"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Projektikuvaus"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Projektikuvaus · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Projektikuvaus · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Päättyy (päivää, 1–366)"
 msgid "English"
 msgstr "englanti"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Suomi (äidinkieli) · englanti (työkieli)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Englanti (Yhdistynyt kuningaskunta)"
@@ -8262,10 +8255,6 @@ msgstr "Suodattimet ({filters})"
 msgid "Finance"
 msgstr "Rahoitusala"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Talousanalyytikko"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Etsi asiakas"
@@ -8715,10 +8704,6 @@ msgstr "ranska"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Vastavalmistunut"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Vastavalmistunut tietojenkäsittelyn alalta"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Miten tartuit tehtävään ja mitä työkaluja ja kieliä käytit."
 msgid "How you work"
 msgstr "Näin työskentelet"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "HR-asiantuntija"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "HTTPS-varmenne"
@@ -9459,10 +9440,6 @@ msgstr "Näen portfoliosi. Muutokset näkyvät heti sivulla, ja voit perua ne jo
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Suunnittelen sovelluksia, joita ihmiset käyttävät mielellään, ja etsin seuraavaa tiimiäni."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Minulla on yksi pohja ja oma ansioluetteloversio jokaiselle yritykselle. Seurannasta näen, mihin kukin versio lähti."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Suurenna sisennystä"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "indonesia"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Indonesia (äidinkieli) · englanti (työkieli)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Merkitty haetuksi. Lähettämäsi versiot säilytetään."
 msgid "Marked as read"
 msgstr "Merkitty luetuksi"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Markkinoinnin asiantuntija"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Siirtää hakemuksen vaiheesta {0}."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Musiikki ja videot"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Harjoittelut ja opiskeluprojektit näyttävät vihdoin siltä kokemukselta, jota ne ovat. ATS-tarkistus näytti, mitä piti korjata."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Henkilöt"
 msgid "People reaching the interview with Rezumi."
 msgstr "Rezumin avulla haastatteluun päässeet."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Rezumin käyttäjiä"
 
@@ -14192,10 +14157,6 @@ msgstr "Harjoittelun painopiste:"
 msgid "Practice question"
 msgstr "Harjoituskysymys"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Kun harjoittelin vastauksia omilla tarinoillani, toinen haastattelu tuntui tavalliselta keskustelulta."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Harjoittelet tarinaasi: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Tuotesuunnittelija"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Tuotesuunnittelija"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Tuotesuunnittelija · Jakarta"
+msgid "Product Designer · {city}"
+msgstr "Tuotesuunnittelija · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Lisätty jonoon kuten osto. Maksua tai krediittejä ei liitetä."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Lainaus"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "Arvosana 5/5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "Ansioluettelot"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "Ansioluettelot tehdään aina valkoiselle paperille teemasta riippumatta."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "ansioluettelot luotu"
 
@@ -16229,10 +16185,6 @@ msgstr "Palkkahaarukka"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Myynti"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Myyntiasiantuntija"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Lähetä palautuslinkki"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Lähetä itse ansioluettelo portfoliokääreen sijaan."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "Linkin kautta rekrytoijat näkevät aina uusimman version."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Verkkotunnus muuttui tarkistuksen aikana. Tarkista uudelleen."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Loppu on ennen alkua."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Englannin- ja indonesiankielisissä versioissa on sama ulkoasu, joten kielen vaihtaminen vei vain muutaman minuutin."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

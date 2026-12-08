@@ -16,7 +16,7 @@ import { LandingSectionsProvider } from "./ui";
  * The public landing page, built from HeroUI surfaces and tokens: a hero with an example portfolio website on the
  * accent panel (turning into its resume and back; the resume alone until portfolios are open), a short introduction,
  * then numbered sections under a sticky bar (the portfolio first, then the resume features as bento grids, templates,
- * testimonials, pricing, questions) and a closing call to action. The server prerenders it (prerender.tsx), so every word is in the
+ * testimonials once there are real ones, pricing, questions) and a closing call to action. The server prerenders it (prerender.tsx), so every word is in the
  * first response.
  */
 type HomepageProps = { billingEnabled?: boolean; portfolioEnabled?: boolean };

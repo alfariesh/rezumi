@@ -263,3 +263,14 @@ Sumber: Google Ads lewat treg (`dataforseo.google.keywords.volume`), rata-rata p
 - **`FAQPage` JSON-LD** sudah ada sejak sebelumnya (`faq.tsx`) dan ikut berubah. Deskripsi di JSON-LD server kini dalam bahasa halamannya (dulu selalu Inggris).
 - **Gambar tautan:** `pnpm --filter @rezumi/tooling opengraph:banners` membuat 3 gambar × 8 bahasa dari katalog. Yang lama (`banner.jpg`, `ats-checker.png`) masih bermerek "Rx Resume / rxresu.me"; diganti, `ats-checker.png` dihapus. Bahasa lain memakai gambar Inggris. Jalankan ulang setelah mengubah judul.
 - **Ide lanjutan:** volume terbesar ada di "contoh CV" (Indonesia 165.000), "surat lamaran kerja" (450.000) dan "lettre de motivation" (165.000). Belum ada halaman untuk itu; cocok untuk artikel blog atau halaman contoh.
+
+## 14. Hasil Phase 04 (2026-12-08): orang contoh di landing page
+
+- **Data:** `apps/web/src/features/homepage/sample-people.ts`. `people` wajib berisi semua bahasa (TypeScript gagal bila ada yang lupa); `localPlaces` berisi perusahaan, sekolah, dan calon pemberi kerja untuk 7 bahasa kelas 1; `internationalPlaces` untuk `en-US` dan sisanya. Komponen memakai `useSamplePerson()`. Beda dari §6: tidak ada peta wilayah (K6).
+- **Orang kelas 1:** Alex Bennett · Austin (`en-US`), Olivia Hughes · Manchester, Rani Pratiwi · Bandung, Aisyah Rahman · Kuala Lumpur, Álvaro Serrano · Valencia, Camila Souza · São Paulo, Lena Hoffmann · München, Élodie Marchand · Lyon. "Alex Morgan" diganti karena nama pesepak bola terkenal; nama itu masih ada di data contoh editor dan docs.
+- **Jenis kelamin orang harus cocok dengan terjemahan.** Di bahasa yang membedakannya, jabatan dan kalimat pengalaman di katalog berbentuk maskulin, kecuali `de-DE` (feminin). Komentar di berkas itu mendaftar bahasanya; periksa sebelum mengganti nama.
+- **Teks Lingui berparameter:** `Product Designer · {city}`, `Case study · {company}`, `BA, Visual Communication Design · {school}`. Baris bahasa di CV contoh: tiap katalog menyebut bahasanya sendiri sebagai bahasa ibu, lalu Inggris (`en-GB`: Prancis).
+- **Kanan-ke-kiri:** email, telepon, dan perusahaan di CV contoh dibungkus `<bdi>`; tanpa itu titik "Parcel & Co." pindah sisi.
+- **Testimoni:** `testimonial-list.ts` kosong = kutipan hero, bagian testimoni, dan tautan menu hilang. Menambah satu isi (`consent: true`, izin tertulis) menyalakan bagian dan menunya; hero hanya memakai kutipan yang bahasanya sama dengan halaman. Angka nyata pindah ke `totals.tsx`.
+- **Cek merek:** satu pencarian web per pasangan perusahaan kelas 1 (`en-GB`: hanya Hartwell Digital), tidak ada merek besar yang sama. Sekolah, calon pemberi kerja, Swiftmoor Couriers, dan nama internasional belum dicari.
+- **Tata letak:** landing diukur di 54 bahasa × 5 lebar, tidak ada halaman yang lebih lebar dari layar. Bagian bawah kartu CV terpotong di lebar 640 px (semua bahasa) dan 1024 px (sebagian); halaman produksi yang disampel juga begitu. Masuk backlog.

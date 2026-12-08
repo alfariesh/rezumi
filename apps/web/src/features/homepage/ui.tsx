@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { createContext, useContext, useMemo } from "react";
 import { Icon } from "@rezumi/ui/components/icon";
 import { cn } from "@rezumi/utils/style";
+import { testimonials } from "./testimonial-list";
 
 /** The landing page's column: the same width and gutters for every section. */
 export function Container({ className, ...props }: ComponentProps<"div">) {
@@ -17,9 +18,13 @@ const allLandingSectionIds = ["portfolio", "features", "templates", "testimonial
 
 type LandingSectionId = (typeof allLandingSectionIds)[number];
 
-/** The sections on the page: the portfolio has one only once portfolios are open to everyone. */
+/** The sections on the page: the portfolio once portfolios are open to everyone, testimonials once there are some. */
 const landingSectionIds = (portfolioEnabled: boolean): LandingSectionId[] =>
-	allLandingSectionIds.filter((id) => portfolioEnabled || id !== "portfolio");
+	allLandingSectionIds.filter((id) => {
+		if (id === "portfolio") return portfolioEnabled;
+		if (id === "testimonials") return testimonials.length > 0;
+		return true;
+	});
 
 const LandingSectionsContext = createContext<LandingSectionId[]>(landingSectionIds(false));
 

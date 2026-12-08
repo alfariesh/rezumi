@@ -81,10 +81,6 @@ msgstr "„{value}” începe după astăzi. Verificați anul sau marcați-l ca 
 msgid "“{written}” added to Skills"
 msgstr "„{written}” a fost adăugat la Abilități"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "„Într-o seară mi-am adaptat CV-ul pentru trei posturi și am primit două invitații la interviu în aceeași săptămână.”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(deja al tău)"
@@ -1803,10 +1799,6 @@ msgstr "Un portofoliu conține cel mult {maxWorks} lucrări. Elimină câteva î
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Un profil (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "Un recrutor mi-a cerut în ultimul moment un fișier Word. L-am descărcat cu același design și l-am trimis imediat."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "Azeră"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Licență, design de comunicare vizuală · Nusantara Institute of Design"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Licență, design de comunicare vizuală · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Înapoi la planul tău"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Susținut de"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Inginer backend"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Studiu de caz"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Studiu de caz · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Studiu de caz · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Se încheie după (zile, 1–366)"
 msgid "English"
 msgstr "Engleză"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Română (limbă maternă) · engleză (nivel profesional)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Engleză (Regatul Unit)"
@@ -8262,10 +8255,6 @@ msgstr "Filtre ({filters})"
 msgid "Finance"
 msgstr "Finanțe"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Analist financiar"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Caută un client"
@@ -8715,10 +8704,6 @@ msgstr "Franceză"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Proaspăt absolvent"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Absolvent de informatică"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Cum ai abordat lucrarea și ce instrumente și limbaje ai folosit."
 msgid "How you work"
 msgstr "Cum lucrezi"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "Generalist resurse umane"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "Certificat HTTPS"
@@ -9459,10 +9440,6 @@ msgstr "Îți văd portofoliul. Modificările apar imediat pe pagină și poți 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Proiectez aplicații pe care oamenii le folosesc cu plăcere și îmi caut următoarea echipă."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Păstrez un CV principal și câte o versiune pentru fiecare companie. În panou văd unde am trimis fiecare versiune."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Mărire indentare"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Indoneziană"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Indoneziană (nativ) · engleză (nivel profesional)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Marcată ca trimisă. Versiunile trimise sunt păstrate."
 msgid "Marked as read"
 msgstr "Marcat ca citit"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Specialist marketing"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Mută candidatura din {0}."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Muzică și video"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Stagiile și proiectele din facultate arată în sfârșit ca experiență reală. Verificarea ATS mi-a arătat ce să corectez."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Persoane"
 msgid "People reaching the interview with Rezumi."
 msgstr "Oameni care ajung la interviu cu Rezumi."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Utilizatori Rezumi"
 
@@ -14192,10 +14157,6 @@ msgstr "Prioritate de exersare:"
 msgid "Practice question"
 msgstr "Întrebare de antrenament"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Am exersat răspunsurile pe baza propriilor povești, așa că al doilea interviu a părut o conversație."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Exersați povestea: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Designer de produs"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Designer de produs"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Designer de produs · Jakarta"
+msgid "Product Designer · {city}"
+msgstr "Designer de produs · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "Pus în așteptare ca o achiziție. Fără plată sau credite incluse."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Citat"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "Evaluare de 5 din 5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "CV-uri"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "CV-urile se redau întotdeauna pe hârtie albă, indiferent de temă."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "CV-urile create"
 
@@ -16229,10 +16185,6 @@ msgstr "Gama de salariu"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Vânzări"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Reprezentant vânzări"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Trimite linkul de resetare"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Trimiteți CV-ul propriu-zis, nu un ambalaj de tip portofoliu."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "Cu un link în loc de PDF, recrutorii văd mereu ultima versiune."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Domeniul s-a schimbat în timpul verificării. Verifică-l din nou."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Sfârșitul este înainte de început."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Versiunile în engleză și indoneziană au același design, așa că schimbarea limbii a durat câteva minute în loc de o după-amiază."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

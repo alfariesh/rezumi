@@ -26,6 +26,15 @@ describe("prerendered marketing pages", () => {
 		if (name !== "ats-checker") expect(links.some((href) => /^\/de(\/|$)/.test(href))).toBe(true);
 	});
 
+	it("shows each language's own sample person in the hero", async () => {
+		const german = await renderPage("home", "de-DE", { portfolioEnabled: true });
+		expect(german.html).toContain("Lena Hoffmann");
+		expect(german.html).toContain("Produktdesignerin · München");
+		const english = await renderPage("home", "en-US", { portfolioEnabled: true });
+		expect(english.html).toContain("Alex Bennett");
+		for (const { html } of [german, english]) expect(html).not.toMatch(/Jakarta|Nusantara|Kopi Kita/);
+	});
+
 	it("links the English pages at their plain addresses", async () => {
 		const { html } = await renderPage("home", "en-US", { portfolioEnabled: true });
 		expect(hrefs(html)).toContain("/resume-templates");

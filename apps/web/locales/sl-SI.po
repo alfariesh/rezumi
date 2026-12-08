@@ -81,10 +81,6 @@ msgstr "»{value}« se začne po današnjem dnevu. Preverite leto ali ga označi
 msgid "“{written}” added to Skills"
 msgstr "»{written}« dodan v spretnosti"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "»V enem večeru sem življenjepis prilagodil trem delovnim mestom in še isti teden prejel dve vabili na intervju.«"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(že imate)"
@@ -1803,10 +1799,6 @@ msgstr "V portfelju je lahko največ {maxWorks} del. Pred dodajanjem odstranite 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "Kadrovski strokovnjak je tik pred zdajci prosil za Wordovo datoteko. Prenesel sem jo v isti obliki in jo takoj poslal."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "Azerbajdžanščina"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "Dipl. oblikovalec vizualnih komunikacij · Nusantara Institute of Design"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "Dipl. oblikovalec vizualnih komunikacij · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "Nazaj na paket"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "Opira se na"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "Razvijalec zalednih sistemov"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "Študija primera"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "Študija primera · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "Študija primera · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "Konča se po (dnevi, 1–366)"
 msgid "English"
 msgstr "Angleščina"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "Slovenščina (materni jezik) · angleščina (poklicna raven)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "Angleščina (Združeno kraljestvo)"
@@ -8262,10 +8255,6 @@ msgstr "Filtri ({filters})"
 msgid "Finance"
 msgstr "Finance"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "Finančni analitik"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "Poišči stranko"
@@ -8715,10 +8704,6 @@ msgstr "Francoščina"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "Nedavni diplomant"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "Nedavni diplomant informatike"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "Kako ste se lotili dela ter katera orodja in jezike ste uporabili."
 msgid "How you work"
 msgstr "Kako delate"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "Kadrovski strokovnjak"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "Potrdilo HTTPS"
@@ -9459,10 +9440,6 @@ msgstr "Vidim vaš portfelj. Spremembe so takoj vidne na strani in dejanja po vs
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "Oblikujem aplikacije, ki jih ljudje radi uporabljajo, in iščem novo ekipo."
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "Imam glavni življenjepis in ločeno različico za vsako podjetje. V pregledu prijav vidim, kam sem poslal katero."
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "Povečaj zamik"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Indonezijščina"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "Indonezijščina (materni jezik) · angleščina (poklicna raven)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "Označeno kot prijavljeno. Poslane različice so shranjene."
 msgid "Marked as read"
 msgstr "Označeno kot prebrano"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "Sodelavec v trženju"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "Premakne prijavo s stopnje {0}."
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "Glasba in video"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "Moja pripravništva in študijski projekti končno delujejo kot prave izkušnje. Preverjanje ATS mi je pokazalo, kaj popraviti."
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "Ljudje"
 msgid "People reaching the interview with Rezumi."
 msgstr "Ljudje, ki so z Rezumi prišli do intervjuja."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "Uporabniki Rezumi"
 
@@ -14192,10 +14157,6 @@ msgstr "Prednost pri vadbi:"
 msgid "Practice question"
 msgstr "Vprašanje za vajo"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "Ker sem vadil odgovore iz svojih zgodb, je bil drugi intervju bolj podoben pogovoru."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "Vadite svojo zgodbo: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "Produktni oblikovalec"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "Oblikovalec izdelkov"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "Produktni oblikovalec · Džakarta"
+msgid "Product Designer · {city}"
+msgstr "Produktni oblikovalec · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "V čakalni vrsti kot nakup. Brez plačila ali kreditov."
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "Citat"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "Ocena 5 od 5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "Življenjepisi"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "življenjepisi so vedno prikazani na belem papirju, ne glede na temo."
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "ustvarjeni življenjepisi"
 
@@ -16229,10 +16185,6 @@ msgstr "Razpon plač"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "Prodaja"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "Prodajni predstavnik"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "Pošlji povezavo za ponastavitev"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "Pošljite kar sam življenjepis, ne ovoja v obliki portfelja."
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "Če pošljete povezavo namesto PDF, bodo kadroviki vedno videli najnovejšo različico."
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "Domena se je med preverjanjem spremenila. Preverite jo znova."
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Konec je pred začetkom."
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "Angleška in indonezijska različica imata isto obliko, zato je preklop jezika trajal nekaj minut namesto celega popoldneva."
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."

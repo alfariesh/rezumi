@@ -81,10 +81,6 @@ msgstr "“{value}” เริ่มหลังจากวันนี้ ต
 msgid "“{written}” added to Skills"
 msgstr "เพิ่ม “{written}” ให้กับทักษะแล้ว"
 
-#: src/features/homepage/hero.tsx
-msgid "“I tailored my resume for three roles in one evening and had two interview calls that week.”"
-msgstr "“ฉันปรับเรซูเม่ให้เหมาะกับงานสามตำแหน่งในคืนเดียว และได้รับการติดต่อให้นัดสัมภาษณ์สองครั้งในสัปดาห์นั้น”"
-
 #: src/features/billing/purchase-dialog.tsx
 msgid "(already yours)"
 msgstr "(คุณมีอยู่แล้ว)"
@@ -1803,10 +1799,6 @@ msgstr "แฟ้มผลงานเก็บผลงานได้สูง
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "โปรไฟล์ออนไลน์ (LinkedIn, GitHub…)"
-
-#: src/features/homepage/testimonials.tsx
-msgid "A recruiter asked for a Word file at the last minute. I downloaded one in the same design and sent it right away."
-msgstr "เจ้าหน้าที่สรรหาขอไฟล์ Word ตอนใกล้หมดเวลา ฉันดาวน์โหลดไฟล์ที่ใช้ดีไซน์เดิมแล้วส่งได้ทันที"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -3614,8 +3606,8 @@ msgid "Azerbaijani"
 msgstr "อาเซอร์ไบจาน"
 
 #: src/features/homepage/resume.tsx
-msgid "BA, Visual Communication Design · Nusantara Institute of Design"
-msgstr "ศิลปศาสตรบัณฑิต สาขาออกแบบนิเทศศิลป์ · สถาบันออกแบบ Nusantara"
+msgid "BA, Visual Communication Design · {school}"
+msgstr "ศิลปศาสตรบัณฑิต สาขาออกแบบนิเทศศิลป์ · {school}"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -3686,10 +3678,6 @@ msgstr "กลับไปที่แพ็กเกจของคุณ"
 #: src/features/career/workspace/apply.tsx
 msgid "Backed by"
 msgstr "มีหลักฐานจาก"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Backend Engineer"
-msgstr "วิศวกรแบ็กเอนด์"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Background color"
@@ -4176,8 +4164,8 @@ msgid "Case study"
 msgstr "กรณีศึกษา"
 
 #: src/features/homepage/portfolio.tsx
-msgid "Case study · Lumen Labs"
-msgstr "กรณีศึกษา · Lumen Labs"
+msgid "Case study · {company}"
+msgstr "กรณีศึกษา · {company}"
 
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Case study (public version)"
@@ -7713,6 +7701,11 @@ msgstr "สิ้นสุดหลังจาก (วัน, 1–366)"
 msgid "English"
 msgstr "ภาษาอังกฤษ"
 
+#. The example person speaks the page's language: name your own language as the native one and English as the second.
+#: src/features/homepage/resume.tsx
+msgid "English (native) · Spanish (professional)"
+msgstr "ภาษาไทย (ภาษาแม่) · ภาษาอังกฤษ (ระดับทำงาน)"
+
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
 msgstr "อังกฤษ (สหราชอาณาจักร)"
@@ -8262,10 +8255,6 @@ msgstr "ตัวกรอง ({filters})"
 msgid "Finance"
 msgstr "การเงิน"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Finance Analyst"
-msgstr "นักวิเคราะห์การเงิน"
-
 #: src/features/billing/admin/overview.tsx
 msgid "Find a customer"
 msgstr "ค้นหาลูกค้า"
@@ -8715,10 +8704,6 @@ msgstr "ฝรั่งเศส"
 #: src/dialogs/resume/template/data.ts
 msgid "Fresh graduate"
 msgstr "บัณฑิตจบใหม่"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Fresh graduate, Informatics"
-msgstr "บัณฑิตจบใหม่ สาขาวิทยาการสารสนเทศ"
 
 #: src/features/jobs/admin/costs-page.tsx
 msgid "Fresh result pages"
@@ -9406,10 +9391,6 @@ msgstr "คุณรับมืออย่างไรและใช้เค
 msgid "How you work"
 msgstr "วิธีทำงานของคุณ"
 
-#: src/features/homepage/testimonials.tsx
-msgid "HR Generalist"
-msgstr "เจ้าหน้าที่ทรัพยากรบุคคล"
-
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "HTTPS certificate"
 msgstr "ใบรับรอง HTTPS"
@@ -9459,10 +9440,6 @@ msgstr "ฉันดูแฟ้มผลงานของคุณได้ �
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "I design apps people enjoy using, and I'm looking for my next team."
 msgstr "ฉันออกแบบแอปที่คนสนุกกับการใช้และกำลังมองหาทีมใหม่"
-
-#: src/features/homepage/testimonials.tsx
-msgid "I keep one master resume and a version for every company. The tracker tells me where each one went."
-msgstr "ฉันเก็บเรซูเม่ต้นฉบับไว้หนึ่งฉบับ แล้วทำฉบับแยกสำหรับแต่ละบริษัท ระบบติดตามบอกได้ว่าส่งแต่ละฉบับไปที่ไหน"
 
 #: src/features/portfolio/ai/draft-form.tsx
 msgid "I want freelance branding work, so lead with my client projects."
@@ -9700,10 +9677,6 @@ msgstr "เพิ่มการเยื้อง"
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "อินโดนีเซีย"
-
-#: src/features/homepage/resume.tsx
-msgid "Indonesian (native) · English (professional)"
-msgstr "ภาษาอินโดนีเซีย (ภาษาแม่) · ภาษาอังกฤษ (ระดับทำงาน)"
 
 #: src/features/career/workspace/fit.tsx
 msgid "Inferred"
@@ -11289,10 +11262,6 @@ msgstr "ทำเครื่องหมายว่าสมัครแล้
 msgid "Marked as read"
 msgstr "ทำเครื่องหมายว่าอ่านแล้ว"
 
-#: src/features/homepage/hero.tsx
-msgid "Marketing Associate"
-msgstr "เจ้าหน้าที่การตลาด"
-
 #. Story outline for marketing and growth work
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Marketing or growth"
@@ -11674,10 +11643,6 @@ msgstr "ย้ายใบสมัครจาก {0}"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Music and video"
 msgstr "เพลงและวิดีโอ"
-
-#: src/features/homepage/testimonials.tsx
-msgid "My internships and campus projects finally read like real experience. The ATS check showed me what to fix."
-msgstr "ในที่สุดฉันก็เล่าการฝึกงานและโปรเจกต์มหาวิทยาลัยให้เห็นเป็นประสบการณ์จริงได้ การตรวจ ATS บอกว่าควรแก้ตรงไหน"
 
 #. Story outline heading
 #: src/features/portfolio/blocks/story-templates.ts
@@ -13725,7 +13690,7 @@ msgstr "ผู้คน"
 msgid "People reaching the interview with Rezumi."
 msgstr "ผู้ที่ไปถึงรอบสัมภาษณ์ด้วย Rezumi"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "People using Rezumi"
 msgstr "ผู้ใช้ Rezumi"
 
@@ -14192,10 +14157,6 @@ msgstr "สิ่งที่ควรฝึกก่อน:"
 msgid "Practice question"
 msgstr "คำถามฝึกสัมภาษณ์"
 
-#: src/features/homepage/testimonials.tsx
-msgid "Practicing answers from my own stories made the second interview feel like a conversation."
-msgstr "การฝึกตอบจากเรื่องจริงของตัวเองทำให้การสัมภาษณ์ครั้งที่สองรู้สึกเหมือนการสนทนา"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Practicing your story: {storyTitle}"
 msgstr "กำลังฝึกเรื่องราวของคุณ: {storyTitle}"
@@ -14446,14 +14407,13 @@ msgstr "นักออกแบบผลิตภัณฑ์"
 
 #: src/features/homepage/features.tsx
 #: src/features/homepage/resume.tsx
-#: src/features/homepage/testimonials.tsx
 msgid "Product Designer"
 msgstr "นักออกแบบผลิตภัณฑ์"
 
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/resume.tsx
-msgid "Product Designer · Jakarta"
-msgstr "นักออกแบบผลิตภัณฑ์ · จาการ์ตา"
+msgid "Product Designer · {city}"
+msgstr "นักออกแบบผลิตภัณฑ์ · {city}"
 
 #: src/features/homepage/resume.tsx
 msgid "Product designer with seven years of experience turning complex flows into simple, measurable products."
@@ -14727,10 +14687,6 @@ msgstr "เข้าคิวเหมือนรายการซื้อโ
 #: src/features/portfolio/editor/rich-text-editor.tsx
 msgid "Quote"
 msgstr "คำพูดอ้างอิง"
-
-#: src/features/homepage/hero.tsx
-msgid "Rated 5 out of 5"
-msgstr "ได้คะแนน 5 จาก 5"
 
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Rating (4.8/5)"
@@ -15870,7 +15826,7 @@ msgstr "เรซูเม่"
 msgid "Resumes always render on white paper, whatever the theme."
 msgstr "เรซูเม่จะแสดงผลบนกระดาษขาวเสมอ ไม่ว่าจะเป็นธีมใดก็ตาม"
 
-#: src/features/homepage/testimonials.tsx
+#: src/features/homepage/totals.tsx
 msgid "Resumes created"
 msgstr "เรซูเม่ที่สร้างขึ้น"
 
@@ -16229,10 +16185,6 @@ msgstr "ช่วงเงินเดือน"
 #: src/features/billing/admin/overview.tsx
 msgid "Sales"
 msgstr "ยอดขาย"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sales Executive"
-msgstr "เจ้าหน้าที่ฝ่ายขาย"
 
 #: src/features/portfolio/assistant/labels.ts
 msgid "Same as my Profile"
@@ -16877,10 +16829,6 @@ msgstr "ส่งลิงก์รีเซ็ต"
 #: src/features/ats-checker/messages.ts
 msgid "Send the resume itself rather than a portfolio wrapper."
 msgstr "ส่งเรซูเม่โดยตรงแทนที่จะห่อด้วยพอร์ตโฟลิโอ"
-
-#: src/features/homepage/testimonials.tsx
-msgid "Sending a link instead of a PDF means recruiters always see the latest version."
-msgstr "เมื่อส่งลิงก์แทน PDF เจ้าหน้าที่สรรหาจะเห็นฉบับล่าสุดเสมอ"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email..."
@@ -18890,10 +18838,6 @@ msgstr "โดเมนเปลี่ยนระหว่างตรวจส
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "จุดสิ้นสุดอยู่ก่อนที่จะเริ่มต้น"
-
-#: src/features/homepage/testimonials.tsx
-msgid "The English and Indonesian versions share one design, so switching languages took minutes, not an afternoon."
-msgstr "ฉบับภาษาอังกฤษและอินโดนีเซียใช้ดีไซน์เดียวกัน จึงเปลี่ยนภาษาได้ในไม่กี่นาที"
 
 #: src/features/billing/admin/overview.tsx
 msgid "The export failed. Try again."
