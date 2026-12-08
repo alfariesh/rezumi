@@ -1,13 +1,26 @@
 // A template's sample files on the server. Kept apart from `design-presets` (which pulls in the resume schemas) so
 // the marketing homepage and other light pages can show samples without loading the schemas.
 import type { Template } from "@rezumi/schema/templates";
+import type { Locale } from "@rezumi/utils/locale";
+import { localeSlug } from "@rezumi/utils/locale";
 
 /**
- * A template's sample PDF and its previews, as server paths (`pnpm --filter @rezumi/tooling templates:previews`). Each
- * sample has an English and an Indonesian version: Indonesian shows the Indonesian one, every other language English.
+ * The languages with samples of their own: a person from that country, in that language, for every template
+ * (`tooling/templates/personas`). Add one here together with its people and files; the tooling tests check both.
+ */
+export const templateSampleLocales = ["en-US", "id-ID"] as const satisfies readonly Locale[];
+
+export type TemplateSampleLocale = (typeof templateSampleLocales)[number];
+
+/**
+ * A template's sample PDF and its previews, as server paths (`pnpm --filter @rezumi/tooling templates:previews`). A
+ * language with its own samples has them in a folder named like its address prefix (`id/`); English sits at the root,
+ * and every other language shows it.
  */
 export const templateSample = (id: Template, locale: string) => {
-	const folder = locale.split("-")[0] === "id" ? "id/" : "";
+	const own = templateSampleLocales.find((sample) => sample === locale);
+	const slug = own ? localeSlug(own) : "";
+	const folder = slug && `${slug}/`;
 	return {
 		pdf: `/templates/pdf/${folder}${id}.pdf`,
 		/** 600×848 JPEG: builder and letter cards. */

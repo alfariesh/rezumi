@@ -139,8 +139,8 @@ function lengthen(data: ResumeData, times: number) {
 }
 
 function variantResume(template: Template, variant: Variant, index: number): ResumeData {
-	const persona = personas[template];
-	const data = buildPersonaResume(persona, template, "en", "");
+	const persona = personas["en-US"][template];
+	const data = buildPersonaResume(persona, template, "en-US");
 	applyTemplatePreset(data, template);
 	persona.finish?.(data);
 
@@ -166,8 +166,9 @@ function variantResume(template: Template, variant: Variant, index: number): Res
 }
 
 async function photoFor(template: Template) {
-	if (!personas[template].photo) return undefined;
-	return `data:image/jpeg;base64,${(await readFile(join(import.meta.dirname, "photos", `${template}.jpg`))).toString("base64")}`;
+	const { photo } = personas["en-US"][template];
+	if (!photo) return undefined;
+	return `data:image/jpeg;base64,${(await readFile(join(import.meta.dirname, "photos", photo))).toString("base64")}`;
 }
 
 const label = (text: string, width: number) =>

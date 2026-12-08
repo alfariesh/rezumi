@@ -2,7 +2,8 @@
  * The fictional people of the portfolio themes (`01-desain.md` sections 5 and 14), in English and Indonesian: Nadia
  * Rahmawati (Lugas, Paper), Anindya Dewi (Prima), Bayu Saputra (Kanvas), Citra Maharani (Mozaik, Brutal), Raka
  * Mahendra (Sintaks) and Laras Kusumawardhani (Warta). Their
- * careers are the gallery's resume personas (`tooling/templates/personas`), their portfolios follow the Phase 00
+ * careers are the gallery's Indonesian resume personas (`tooling/templates/personas/id`), in English in `resumes/`
+ * (the gallery's English samples show other people), their portfolios follow the Phase 00
  * mockups (`.agents/docs/plans/portfolio/mockups/<theme>.html`). Every name, company, client, testimonial, number and
  * link is made up. Theme-specific WebP pictures live in `images/`. Sample wordmarks come from `logos/`. Sample PDFs are drawn here.
  *
@@ -10,13 +11,14 @@
  * photo, no work pictures and one Text block per work; `long` (C) has many works, a very long name and long work
  * titles; `rtl` (D) is the full portfolio as an Arabic (`ar-SA`) page with an Arabic intro.
  */
+import type { Persona as ResumePersona } from "../templates/personas/persona";
 import type { PortfolioDataInput } from "@rezumi/schema/portfolio/data";
 import type { PortfolioScheme, PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import type { ResumeData } from "@rezumi/schema/resume/data";
 import type { Template } from "@rezumi/schema/templates";
 import { readFile } from "node:fs/promises";
 import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
-import { personas as resumePersonas } from "../templates/personas";
+import { id as indonesianResumes } from "../templates/personas/id";
 import { buildPersonaResume } from "../templates/personas/persona";
 import { anindya } from "./personas/anindya";
 import { bayu } from "./personas/bayu";
@@ -24,6 +26,12 @@ import { citra } from "./personas/citra";
 import { laras } from "./personas/laras";
 import { nadia } from "./personas/nadia";
 import { raka } from "./personas/raka";
+import { anindya as anindyaResume } from "./resumes/anindya";
+import { bayu as bayuResume } from "./resumes/bayu";
+import { citra as citraResume } from "./resumes/citra";
+import { laras as larasResume } from "./resumes/laras";
+import { nadia as nadiaResume } from "./resumes/nadia";
+import { raka as rakaResume } from "./resumes/raka";
 
 const IMAGES = new URL("./images/", import.meta.url);
 
@@ -81,7 +89,7 @@ type PersonaKit = {
 export type PersonaDefinition = {
 	id: PersonaId;
 	theme: PortfolioTheme;
-	/** The gallery's resume persona with the same career. */
+	/** The template whose Indonesian gallery persona has the same career. */
 	resume: Template;
 	username: string;
 	/** The resume's accent, which the portfolio follows ("Follow resume", the mockup's own colour). */
@@ -99,6 +107,16 @@ export type PersonaDefinition = {
 };
 
 const DEFINITIONS: Record<PersonaId, PersonaDefinition> = { nadia, anindya, bayu, citra, raka, laras };
+
+/** The same careers as their Indonesian gallery resumes, in English. */
+const ENGLISH_RESUMES: Record<PersonaId, ResumePersona> = {
+	nadia: nadiaResume,
+	anindya: anindyaResume,
+	bayu: bayuResume,
+	citra: citraResume,
+	raka: rakaResume,
+	laras: larasResume,
+};
 
 /** The persona each theme's gallery picture, mockup and default matrix rows show. */
 export const THEME_PERSONAS: Record<PortfolioTheme, PersonaId> = {
@@ -286,7 +304,10 @@ function createKit(
 
 /** The resume: the gallery persona's career in the chosen language, with the portfolio's accent and profiles. */
 function personaResume(definition: PersonaDefinition, lang: PersonaLang): ResumeData {
-	const data = buildPersonaResume(resumePersonas[definition.resume], definition.resume, lang);
+	const data =
+		lang === "en"
+			? buildPersonaResume(ENGLISH_RESUMES[definition.id], definition.resume, "en-US")
+			: buildPersonaResume(indonesianResumes[definition.resume], definition.resume, "id-ID");
 	data.metadata.design.colors.primary = definition.accent;
 	data.picture = { ...data.picture, url: "", hidden: false };
 	data.basics.customFields = [];

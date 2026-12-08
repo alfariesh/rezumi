@@ -14,6 +14,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
+import { templateSample } from "@rezumi/resume/template-sample";
 import { localeSlug, primaryLocales } from "@rezumi/utils/locale";
 import { readMessages } from "../i18n/po";
 import { Camera, closePage, loadPictures } from "../portfolio/browser";
@@ -91,7 +92,6 @@ try {
 			return message.translation;
 		};
 		const slug = localeSlug(locale);
-		const samples = join(webPublic, "templates/jpg", locale === "id-ID" ? "id" : "");
 		await mkdir(join(values.out, slug), { recursive: true });
 
 		for (const page of pages) {
@@ -103,7 +103,7 @@ try {
 					title: text(page.title),
 					line: text(page.line),
 					address: `rezumi.app${slug && `/${slug}`}${page.path}`,
-					papers: page.papers.map((paper) => pathToFileURL(join(samples, `${paper}.jpg`)).href),
+					papers: page.papers.map((paper) => pathToFileURL(join(webPublic, templateSample(paper, locale).image)).href),
 				}),
 			);
 			const tab = await camera.open({ viewport: size, deviceScaleFactor: 2 }, file);
