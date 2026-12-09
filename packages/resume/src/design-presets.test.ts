@@ -109,7 +109,7 @@ describe("template gallery", () => {
 		expect(academic).not.toContain("vector");
 	});
 
-	it("points Indonesian pages at the Indonesian samples and every other language at English", () => {
+	it("points a language at its own samples and, without any, at English", () => {
 		expect(templateSample("kirana", "id-ID").smallThumbnail).toBe("/templates/thumb/id/kirana-small.webp");
 		expect(templateSample("kirana", "en-US")).toEqual({
 			pdf: "/templates/pdf/kirana.pdf",
@@ -117,6 +117,7 @@ describe("template gallery", () => {
 			thumbnail: "/templates/thumb/kirana.webp",
 			smallThumbnail: "/templates/thumb/kirana-small.webp",
 		});
+		expect(templateSample("kirana", "ja-JP")).toEqual(templateSample("kirana", "en-US"));
 	});
 });
 

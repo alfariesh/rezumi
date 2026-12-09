@@ -126,6 +126,9 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 	let jobs: typeof import("./jobs").careerJobs;
 	let run: typeof import("./jobs").runCareerJobs;
 	let runNext: typeof import("./jobs").runNextCareerJob;
+	let careers: typeof import("./service").careerService;
+	let upsertListings: typeof import("../jobs/store").upsertListings;
+	let trackListing: typeof import("../jobs/track").trackListing;
 	let admin: Pool;
 	let pool: Pool;
 	const schemaName = `career_jobs_test_${randomUUID().replaceAll("-", "")}`;
@@ -148,6 +151,12 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 			if (existsSync(file)) await pool.query((await readFile(file, "utf8")).replaceAll('"public".', ""));
 		}
 		({ careerJobs: jobs, runCareerJobs: run, runNextCareerJob: runNext } = await import("./jobs"));
+		// Loaded here because a cold import can use up a single test's five seconds on a busy CI runner.
+		({ careerService: careers } = await import("./service"));
+		({ upsertListings } = await import("../jobs/store"));
+		({ trackListing } = await import("../jobs/track"));
+		// `trackListing` imports this one on first use.
+		await import("../jobs/fit");
 	}, 30_000);
 
 	afterAll(async () => {
@@ -332,9 +341,6 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 	});
 
 	it("never offers a listing the person hid, tracked or dismissed, and leaves closed ones out", async () => {
-		const careers = (await import("./service")).careerService;
-		const { upsertListings } = await import("../jobs/store");
-		const { trackListing } = await import("../jobs/track");
 		fixture.hirebase.mockResolvedValue(answer("hirebase", [role(1), role(2), role(3)]));
 		const saved = await schedule();
 		await run();
@@ -723,7 +729,6 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 	);
 
 	it("tracks an older role without a listing once, from its own copy of the posting", async () => {
-		const careers = (await import("./service")).careerService;
 		const url = "https://example.test/jobs/42";
 		const [opportunity] = await getDb()
 			.insert(tables.careerOpportunity)
