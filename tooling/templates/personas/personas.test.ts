@@ -25,7 +25,7 @@ describe.each(templateSampleLocales)("gallery samples in %s", (locale) => {
 		}
 	});
 
-	it("credit the photographer of every portrait", async () => {
+	it("list the source of every portrait", async () => {
 		const sources = await readFile(join(repo, ".agents/docs/template-showcase-sources.json"), "utf8");
 		const photos = people.flatMap(({ person }) => (person.photo ? [`tooling/templates/photos/${person.photo}`] : []));
 		expect(photos.filter((photo) => !existsSync(join(repo, photo)) || !sources.includes(`"${photo}"`))).toEqual([]);
