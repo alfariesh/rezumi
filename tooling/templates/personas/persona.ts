@@ -1,7 +1,7 @@
 /**
  * The fictional people the gallery samples show: one per template in each sample language (`templateSampleLocales`), a
  * different person in each, not a translation. Every name, company, address, number and link is made up; the photos
- * are Unsplash portraits, listed with their photographers in `.agents/docs/template-showcase-sources.json`.
+ * are Unsplash portraits or AI-generated faces, each listed with its source in `.agents/docs/template-showcase-sources.json`.
  */
 import type { ResumeData } from "@rezumi/schema/resume/data";
 import type { Template } from "@rezumi/schema/templates";

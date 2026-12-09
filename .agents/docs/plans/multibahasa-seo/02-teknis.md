@@ -288,3 +288,13 @@ Sumber: Google Ads lewat treg (`dataforseo.google.keywords.volume`), rata-rata p
 - **Gambar tautan** dibuat ulang untuk semua bahasa kecuali Indonesia. `opengraph/id/ats-checker.jpg` selalu berubah sedikit karena derau JPEG: kembalikan dengan `git checkout`.
 - **Belum dijalankan:** `pnpm build` penuh setelah 36 contoh selesai (disk Mac penuh); CI PR yang memeriksanya.
 - **Ukuran:** ±6,4 MB (Inggris) dan ±6,8 MB (Indonesia). Enam bahasa baru ≈ +41 MB, di bawah batas 60 MB (K7).
+
+## 16. Phase 05 (2026-12-09): contoh Jerman dan foto buatan AI
+
+- **36 contoh Jerman** di `tooling/templates/personas/de/`, `de-DE` ada di `templateSampleLocales`. Ditulis langsung dalam bahasa Jerman: tanggal `03/2022 – heute`, nilai `Note 1,6`, tingkat bahasa `Fließend (C1)`, jabatan dan sekolah Jerman nyata. Wibawa memuat tanggal lahir, kewarganegaraan, masa pemberitahuan, dan SIM (kebiasaan CV Jerman); Teras memuat ketersediaan dan lokasi kerja. Semua satu halaman.
+- **Telepon:** hanya blok fiksi resmi Bundesnetzagentur ("Drama Numbers"): `030 23125`, `069 90009`, `040 66969`, `0221 4710`, `089 99998` (000–999), dan ponsel `0171 39200` (00–99).
+- **Nama:** perusahaan dicari di web. Tujuh diganti karena dekat dengan yang ada: Zahlwerk (ZahlungsWERK) → Groschenlauf, Kassenwerk → Talerfluss, Geestland Regionalbank (Geestland kota nyata) → Torfkamp, Hinterhof Magazin → Kellerlicht, Hotel Altes Zollamt (dekat Landhotel Altes Zollhaus Dresden) → Fliederwehr, Kornfeld & Söhne → Dinkelmoor, Nordlicht Designpreis (Nordlicht dipakai di homepage) → Strandgut. Satu ORCID ternyata berdigit cek valid, diganti. Nama orang tidak bisa dicari (alat pencarian menolak nama orang); semuanya nama umum.
+- **Foto:** 32 foto dibuat pemilik dengan OpenAI ImageGen di Codex dari [phase-05-foto.md](phase-05-foto.md), WebP 1024 px (Tenun dan Wibawa 3:4), dicatat di `aiGeneratedPhotos` dalam `template-showcase-sources.json`. 8 foto Jerman dipakai. `templates:previews` mengecilkan WebP ke JPEG 480 px saat menyematkan, jadi JPEG lama (Indonesia) tetap byte-identik. 24 foto Prancis, Spanyol, dan Malaysia ikut di PR ini dan sudah dilihat: wajar, tanpa tulisan atau keanehan; belum dipasang ke contoh.
+- **Ukuran:** contoh Jerman ±6,5 MB (pdf 2,5 + jpg 1,9 + thumb 2,1); 8 foto Jerman 316 KB, 32 foto ±1,2 MB. Total contoh Inggris + Indonesia + Jerman ±19,7 MB, masih di bawah K7.
+- **Catatan:** aplikasi mencetak tanggal berjalan sebagai "Heute" (`present-labels.json`, dari katalog `de-DE.po` "Present"); kebiasaan Jerman huruf kecil "heute". Tidak diubah di sini karena memengaruhi semua CV Jerman pengguna; masuk backlog.
+- **Cek:** tes tooling 107, resume, web, server static; typecheck resume/web/tooling; `lint:agent`, `format:check`, `turbo boundaries`, `pnpm build` lulus.
