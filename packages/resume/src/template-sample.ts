@@ -8,7 +8,16 @@ import { localeSlug } from "@rezumi/utils/locale";
  * The languages with samples of their own: a person from that country, in that language, for every template
  * (`tooling/templates/personas`). Add one here together with its people and files; the tooling tests check both.
  */
-export const templateSampleLocales = ["en-US", "de-DE", "id-ID", "ms-MY"] as const satisfies readonly Locale[];
+export const templateSampleLocales = [
+	"en-US",
+	"de-DE",
+	"id-ID",
+	"ms-MY",
+	"es-ES",
+	"fr-FR",
+	"pt-BR",
+	"en-GB",
+] as const satisfies readonly Locale[];
 
 export type TemplateSampleLocale = (typeof templateSampleLocales)[number];
 
