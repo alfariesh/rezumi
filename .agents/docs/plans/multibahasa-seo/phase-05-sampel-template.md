@@ -13,7 +13,7 @@
 3. `templateSample()` memilih folder dari daftar bahasa yang punya contoh; fallback Inggris. Tes.
 4. **Inggris (internasional):** tulis persona baru per template (nama dan tempat dari berbagai negara berbahasa Inggris, telepon/format netral), render, tunjukkan 3 contoh ke pemilik.
 5. Setelah pemilik setuju: bahasa kelas 1 lain, 2–3 per sesi. Ikuti kebiasaan CV negara itu (`01-desain.md` §5). Tunjukkan 2 contoh per bahasa di laporan.
-6. Foto: Jerman, Prancis, Spanyol, dan Malaysia memakai foto buatan AI dari pemilik ([daftar orang dan prompt](phase-05-foto.md)); AS, Inggris, dan Brasil tanpa foto. Sumber dicatat di `.agents/docs/template-showcase-sources.json`. Jerman selesai (8 foto dipakai, 2026-12-09).
+6. Foto: Jerman, Prancis, Spanyol, dan Malaysia memakai foto buatan AI dari pemilik ([daftar orang dan prompt](phase-05-foto.md)); AS, Inggris, dan Brasil tanpa foto. Sumber dicatat di `.agents/docs/template-showcase-sources.json`. Jerman dan Malaysia selesai (masing-masing 8 foto dipakai, 2026-12-09).
 7. Ukur ukuran folder baru; laporkan total dan pastikan di bawah batas K7.
 8. Cek: tes web + tooling, `pnpm build`, lint/format. Periksa galeri `/de/resume-templates` dengan mata.
 
