@@ -118,3 +118,14 @@ Sekarang GA4 di Eropa/UK/Swiss berjalan **tanpa cookie** (Google memperkirakan a
 ## K12 — Properti Search Console per bahasa 💡 (Phase 07)
 
 Properti domain `rezumi.app` tetap utama. 💡 Tambahkan properti awalan URL untuk tiap bahasa kelas 1 (`https://rezumi.app/id/`, `/de/`, …) supaya laporan dan email peringatan terpisah per bahasa. Gratis, verifikasi otomatis.
+
+## K13 — Contoh tema portfolio per bahasa ✅ (Phase 08)
+
+Ditambahkan 2026-12-10 atas permintaan pemilik: kartu tema portfolio di landing masih contoh Inggris/Indonesia dengan orang Indonesia di semua bahasa.
+
+- 💡 Sama dengan K7: bahasa kelas 1 mendapat contoh 8 tema dengan orang dari negara itu; Inggris diganti orang internasional; bahasa kelas 2 memakai Inggris.
+- 💡 Orangnya = orang contoh CV template yang sama di bahasa itu (sudah disetujui di Phase 05), jadi nama, kota, dan karier tidak dikarang ulang.
+- ❓ **Foto potret.** Tema portfolio menampilkan foto. Orang CV Jerman, Melayu, Spanyol, dan Prancis sudah punya foto AI kecuali Aksara (Laras/Warta). Inggris, Inggris UK, dan Brasil tidak punya foto sama sekali (aturan CV Inggris: tanpa foto). Pilihan: (a) pemilik membuat foto AI seperti Phase 05 (22 foto, prompt di [phase-08-foto.md](phase-08-foto.md)), atau (b) tema tanpa foto untuk orang yang tidak punya foto. 💡 Usulan: (a), karena kartu tanpa foto terlihat kosong di tema Prima, Kanvas, dan Warta.
+- 💡 Gambar karya dipakai ulang di semua bahasa; peta kota dibuat baru per kota (OpenFreeMap, gratis).
+
+✅ 2026-12-10: pemilik memilih (a) dan membuat 22 foto lewat sesi Codex. Gambar karya yang khas Indonesia diganti kembaran internasional untuk bahasa lain (Claude mengusulkan, pemilik membuat lewat Codex).

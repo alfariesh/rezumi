@@ -1,13 +1,15 @@
 /**
  * Renders the theme gallery pictures: each theme with its fictional persona (`THEME_PERSONAS` in `persona.ts`: Lugas and
- * Paper Nadia, Prima Anindya, Kanvas Bayu, Mozaik and Brutal Citra, Sintaks Raka, Warta Laras), in English and Indonesian, photographed in the
- * system Chrome at twice the pixels. The picture is the top of the page on a 1440×900 desktop screen, in the theme's
- * own mode (`defaultScheme`) and accent (`fallbackAccent`), with the intro effect finished.
+ * Paper Nadia, Prima Anindya, Kanvas Bayu, Mozaik and Brutal Citra, Sintaks Raka, Warta Laras), in every language
+ * with samples (`PERSONA_LANGS`), photographed in the system Chrome at twice the pixels. The picture is the top of the
+ * page on a 1440×900 desktop screen, in the theme's own mode (`defaultScheme`) and accent (`fallbackAccent`), with the
+ * intro effect finished.
  *
- *   pnpm --filter @rezumi/tooling portfolio:previews [themes…] [--lang en|id] [--out <dir>]
+ *   pnpm --filter @rezumi/tooling portfolio:previews [themes…] [--lang <folder>…] [--out <dir>]
  *
- * Writes, under `apps/web/public/portfolio-themes` unless `--out` says otherwise (Indonesian in an `id/` folder of
- * each): `webp/<theme>.webp` at 1200×750 and `thumb/<theme>.webp` at 600×375 (gallery cards from `themePicture`).
+ * Writes, under `apps/web/public/portfolio-themes` unless `--out` says otherwise (English at the root, every other
+ * language in a folder named like its address prefix, `id/`, `de/`): `webp/<theme>.webp` at 1200×750 and
+ * `thumb/<theme>.webp` at 600×375 (gallery cards from `portfolioThemePicture`).
  */
 import type { PersonaLang } from "./persona";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
@@ -34,7 +36,7 @@ const themes = positionals.length
 	: portfolioThemeSchema.options;
 const langs = values.lang.map((lang) => {
 	if (!(PERSONA_LANGS as readonly string[]).includes(lang))
-		throw new Error(`Unknown language "${lang}": use en or id.`);
+		throw new Error(`Unknown language "${lang}": use one of ${PERSONA_LANGS.join(", ")}.`);
 	return lang as PersonaLang;
 });
 const viewport = { width: 1440, height: 900 };

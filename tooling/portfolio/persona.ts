@@ -1,9 +1,10 @@
 /**
- * The fictional people of the portfolio themes (`01-desain.md` sections 5 and 14), in English and Indonesian: Nadia
- * Rahmawati (Lugas, Paper), Anindya Dewi (Prima), Bayu Saputra (Kanvas), Citra Maharani (Mozaik, Brutal), Raka
- * Mahendra (Sintaks) and Laras Kusumawardhani (Warta). Their
- * careers are the gallery's Indonesian resume personas (`tooling/templates/personas/id`), in English in `resumes/`
- * (the gallery's English samples show other people), their portfolios follow the Phase 00
+ * The fictional people of the portfolio themes (`01-desain.md` sections 5 and 14), one folder per language in
+ * `personas/<slug>/` (multilingual SEO Phase 08). Each language shows the people of the CV gallery in that language
+ * (`tooling/templates/personas/<locale>`), one per template: in Indonesian Nadia Rahmawati (Lugas, Paper), Anindya
+ * Dewi (Prima), Bayu Saputra (Kanvas), Citra Maharani (Mozaik, Brutal), Raka Mahendra (Sintaks) and Laras
+ * Kusumawardhani (Warta); in English Maya Thompson, Sophia Marchetti, Jonah Reyes, Chloe Nguyen, David Okonkwo and
+ * Nora Gallagher. The ids name the theme slots, not the people. Their portfolios follow the Phase 00
  * mockups (`.agents/docs/plans/portfolio/mockups/<theme>.html`). Every name, company, client, testimonial, number and
  * link is made up. Theme-specific WebP pictures live in `images/`. Sample wordmarks come from `logos/`. Sample PDFs are drawn here.
  *
@@ -11,39 +12,52 @@
  * photo, no work pictures and one Text block per work; `long` (C) has many works, a very long name and long work
  * titles; `rtl` (D) is the full portfolio as an Arabic (`ar-SA`) page with an Arabic intro.
  */
-import type { Persona as ResumePersona } from "../templates/personas/persona";
+import type { PortfolioSampleLocale } from "@rezumi/portfolio/theme-sample";
 import type { PortfolioDataInput } from "@rezumi/schema/portfolio/data";
 import type { PortfolioScheme, PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import type { ResumeData } from "@rezumi/schema/resume/data";
 import type { Template } from "@rezumi/schema/templates";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import sharp from "sharp";
 import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
-import { id as indonesianResumes } from "../templates/personas/id";
+import { portfolioThemeSchema } from "@rezumi/schema/portfolio/themes";
+import { personas as galleryResumes } from "../templates/personas";
 import { buildPersonaResume } from "../templates/personas/persona";
-import { anindya } from "./personas/anindya";
-import { bayu } from "./personas/bayu";
-import { citra } from "./personas/citra";
-import { laras } from "./personas/laras";
-import { nadia } from "./personas/nadia";
-import { raka } from "./personas/raka";
-import { anindya as anindyaResume } from "./resumes/anindya";
-import { bayu as bayuResume } from "./resumes/bayu";
-import { citra as citraResume } from "./resumes/citra";
-import { laras as larasResume } from "./resumes/laras";
-import { nadia as nadiaResume } from "./resumes/nadia";
-import { raka as rakaResume } from "./resumes/raka";
+import { de } from "./personas/de";
+import { en } from "./personas/en";
+import { enGb } from "./personas/en-gb";
+import { es } from "./personas/es";
+import { fr } from "./personas/fr";
+import { id as indonesian } from "./personas/id";
+import { ms } from "./personas/ms";
+import { ptBr } from "./personas/pt-br";
 
 const IMAGES = new URL("./images/", import.meta.url);
 
 export const PERSONA_IDS = ["nadia", "anindya", "bayu", "citra", "raka", "laras"] as const;
 export type PersonaId = (typeof PERSONA_IDS)[number];
-export const PERSONA_LANGS = ["en", "id"] as const;
-export type PersonaLang = (typeof PERSONA_LANGS)[number];
+/**
+ * The languages with samples, by their folder name (`personas/<lang>`, the address prefix; English is `en`). Each is
+ * a language in `portfolioSampleLocales` (`@rezumi/portfolio/theme-sample`), which the web reads.
+ */
+export const PERSONA_LOCALES = {
+	en: "en-US",
+	id: "id-ID",
+	de: "de-DE",
+	ms: "ms-MY",
+	es: "es-ES",
+	fr: "fr-FR",
+	"pt-br": "pt-BR",
+	"en-gb": "en-GB",
+} as const satisfies Record<string, PortfolioSampleLocale>;
+export type PersonaLang = keyof typeof PERSONA_LOCALES;
+export const PERSONA_LANGS = Object.keys(PERSONA_LOCALES) as PersonaLang[];
 export const PERSONA_VARIANTS = ["full", "minimal", "long", "rtl"] as const;
 export type PersonaVariant = (typeof PERSONA_VARIANTS)[number];
 
-/** A text in English, then Indonesian. A plain string reads the same in both (names, companies, numbers). */
-type Text = string | readonly [en: string, id: string];
+/** A text in the persona file's own language. */
+type Text = string;
 
 type WorkInput = NonNullable<NonNullable<PortfolioDataInput["works"]>["items"]>[number];
 type BlockInput = NonNullable<WorkInput["blocks"]>[number];
@@ -78,6 +92,11 @@ type PersonaKit = {
 	t: (text: Text) => string;
 	/** A stored picture (960×720 unless `size` says otherwise). */
 	picture: (file: string, alt?: Text, size?: { width: number; height: number }) => ImageInput;
+	/**
+	 * A sample PDF's first page (640×905): the theme's cover art from `images/` (`<theme>-pdf.webp`) with this
+	 * persona's own words on it, so each language names its own people and companies.
+	 */
+	cover: (file: string, words: CoverWords, alt?: Text) => ImageInput;
 	clients: NonNullable<PortfolioDataInput["clients"]>;
 	/** A sample PDF with `pages` pages, as its storage key. */
 	pdf: (name: string, title: string, pages: number) => string;
@@ -94,8 +113,13 @@ export type PersonaDefinition = {
 	username: string;
 	/** The resume's accent, which the portfolio follows ("Follow resume", the mockup's own colour). */
 	accent: string;
-	/** The portrait filename in `images/`. */
+	/**
+	 * The portrait: a file in `images/` (560 px), or else one of the gallery's photos in `../templates/photos/`
+	 * (1024 px, made 560 px when read).
+	 */
 	photo: string;
+	/** Another portrait for a theme with its own art direction (Paper, Brutal), from `images/`. */
+	portraits?: Partial<Record<PortfolioTheme, string>>;
 	profiles: readonly { network: string; username: string; url: string; icon: string }[];
 	/** Variant B's one-sentence intro. */
 	minimal: Text;
@@ -106,16 +130,27 @@ export type PersonaDefinition = {
 	portfolio: (kit: PersonaKit) => PortfolioDataInput;
 };
 
-const DEFINITIONS: Record<PersonaId, PersonaDefinition> = { nadia, anindya, bayu, citra, raka, laras };
+const DEFINITIONS: Record<PersonaLang, Record<PersonaId, PersonaDefinition>> = {
+	en,
+	id: indonesian,
+	de,
+	ms,
+	es,
+	fr,
+	"pt-br": ptBr,
+	"en-gb": enGb,
+};
 
-/** The same careers as their Indonesian gallery resumes, in English. */
-const ENGLISH_RESUMES: Record<PersonaId, ResumePersona> = {
-	nadia: nadiaResume,
-	anindya: anindyaResume,
-	bayu: bayuResume,
-	citra: citraResume,
-	raka: rakaResume,
-	laras: larasResume,
+/** The few words the kit adds itself: a cover's alt text and the long variant's longer work titles. */
+const KIT_TEXT: Record<PersonaLang, { cover: (title: string) => string; longer: string }> = {
+	en: { cover: (title) => `Cover: ${title}`, longer: ": a follow-up note whose title runs much longer" },
+	id: { cover: (title) => `Sampul: ${title}`, longer: ": catatan lanjutan yang judulnya jauh lebih panjang" },
+	de: { cover: (title) => `Titelbild: ${title}`, longer: ": eine ausführliche Fortsetzung" },
+	ms: { cover: (title) => `Kulit: ${title}`, longer: ": catatan susulan yang lebih panjang" },
+	es: { cover: (title) => `Portada: ${title}`, longer: ": una nota de seguimiento más extensa" },
+	fr: { cover: (title) => `Couverture : ${title}`, longer: " : une note de suivi plus détaillée" },
+	"pt-br": { cover: (title) => `Capa: ${title}`, longer: ": uma nota de acompanhamento mais detalhada" },
+	"en-gb": { cover: (title) => `Cover: ${title}`, longer: ": a more detailed follow-up note" },
 };
 
 /** The persona each theme's gallery picture, mockup and default matrix rows show. */
@@ -157,6 +192,18 @@ export type Persona = {
 
 const readPicture = (name: string) => () => readFile(new URL(name, IMAGES));
 
+const GALLERY_PHOTOS = new URL("../templates/photos/", import.meta.url);
+
+/** A portrait from `images/`, or a gallery photo at the portfolio's 560 px. */
+const readPortrait = (name: string) => async () => {
+	const own = new URL(name, IMAGES);
+	if (existsSync(own)) return readFile(own);
+	return sharp(await readFile(new URL(name, GALLERY_PHOTOS)))
+		.resize(560, 560, { fit: "cover", position: "top" })
+		.webp({ quality: 82 })
+		.toBuffer();
+};
+
 // These themes reuse a persona's project stories with their own art direction.
 type AlternateArt = { persona: PersonaId; theme: PortfolioTheme; prefix: string };
 
@@ -166,6 +213,80 @@ const ALTERNATE_ART: Partial<Record<PortfolioTheme, AlternateArt>> = {
 };
 
 const escapeXml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** The words on a sample PDF's cover: a small label above, the title, and a line below it. */
+type CoverWords = { label: string; title: string; subtitle: string };
+
+type CoverStyle = {
+	font: string;
+	weight: number;
+	/** Average glyph width in em, to break the title into lines that fit 512 px. */
+	glyph: number;
+	upper?: boolean;
+	/** Where the cover's picture starts; the words stay above it. */
+	art: number;
+};
+
+const SANS = "Helvetica Neue, Helvetica, Arial, sans-serif";
+const SERIF = "Georgia, Times New Roman, serif";
+
+/** The covers' own type, measured from the drawn covers in `images/`. */
+const COVER_STYLES: Record<PortfolioTheme, CoverStyle> = {
+	lugas: { font: SANS, weight: 700, glyph: 0.56, art: 364 },
+	prima: { font: SERIF, weight: 700, glyph: 0.55, art: 370 },
+	kanvas: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
+	mozaik: { font: SANS, weight: 700, glyph: 0.56, art: 359 },
+	paper: { font: SERIF, weight: 700, glyph: 0.55, art: 363 },
+	brutal: { font: SANS, weight: 900, glyph: 0.72, upper: true, art: 359 },
+	sintaks: { font: "Menlo, Courier New, monospace", weight: 700, glyph: 0.61, art: 444 },
+	warta: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
+};
+
+/** Breaks `text` into lines of at most `chars` characters, at spaces. */
+function breakLines(text: string, chars: number): string[] {
+	const lines: string[] = [];
+	for (const word of text.split(" ")) {
+		const last = lines.at(-1);
+		if (last !== undefined && `${last} ${word}`.length <= chars) lines[lines.length - 1] = `${last} ${word}`;
+		else lines.push(word);
+	}
+	return lines;
+}
+
+/** Draws `words` on the cover art `file`: the band above the picture is cleared and set again in the cover's type. */
+async function drawCover(file: string, words: CoverWords): Promise<Buffer> {
+	const theme = portfolioThemeSchema.parse(file.split("-")[0]);
+	const style = COVER_STYLES[theme];
+	const base = sharp(await readFile(new URL(file, IMAGES)));
+	const { data } = await base
+		.clone()
+		.extract({ left: 30, top: 220, width: 1, height: 1 })
+		.raw()
+		.toBuffer({ resolveWithObject: true });
+	const [r = 255, g = 255, b = 255] = data;
+	const dark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 110;
+	const ink = dark ? "#e9f1ec" : "#2a2724";
+	const title = style.upper ? words.title.toUpperCase() : words.title;
+	let size = 58;
+	let lines = breakLines(title, Math.floor(512 / (style.glyph * size)));
+	// Smaller type until the title and the line under it clear the picture.
+	while (size > 34 && (lines.length > 3 || 207 + (lines.length - 1) * size * 1.04 + 46 > style.art - 12)) {
+		size -= 4;
+		lines = breakLines(title, Math.floor(512 / (style.glyph * size)));
+	}
+	const step = size * (style.upper ? 0.98 : 1.04);
+	const subtitleY = 207 + (lines.length - 1) * step + 44;
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="905">
+<rect x="56" y="96" width="528" height="${style.art - 100}" fill="rgb(${r},${g},${b})"/>
+<text x="64" y="121" font-family="${SANS}" font-weight="700" font-size="17.5" letter-spacing="2.2" fill="${ink}">${escapeXml(words.label.toUpperCase())}</text>
+${lines.map((line, index) => `<text x="62" y="${207 + index * step}" font-family="${style.font}" font-weight="${style.weight}" font-size="${size}" fill="${ink}">${escapeXml(line)}</text>`).join("\n")}
+<text x="64" y="${subtitleY}" font-family="${SANS}" font-size="17" fill="${ink}">${escapeXml(words.subtitle)}</text>
+</svg>`;
+	return base
+		.composite([{ input: Buffer.from(svg) }])
+		.webp({ quality: 90 })
+		.toBuffer();
+}
 
 const CLIENT_LOGOS = [
 	{ slug: "boltshift", name: "Boltshift", width: 207 },
@@ -211,20 +332,23 @@ function createKit(
 	alternate: AlternateArt | undefined,
 	useDarkLogos: boolean,
 ): PersonaKit {
-	const t = (text: Text) => (typeof text === "string" ? text : text[lang === "en" ? 0 : 1]);
+	const t = (text: Text) => text;
 	const root = `uploads/persona-${definition.id}`;
 	const register = (file: PersonaFile) => {
 		if (!files.has(file.key)) files.set(file.key, file);
 		return file;
 	};
 	const picture: PersonaKit["picture"] = (source, alt = "", size = { width: 960, height: 720 }) => {
-		const name = alternate ? source.replace(alternate.prefix, `${alternate.theme}-`) : source;
+		const art = alternate ? source.replace(alternate.prefix, `${alternate.theme}-`) : source;
+		// Pictures that only fit an Indonesian story have an international twin in `images/intl/`.
+		const intl = lang !== "id" && existsSync(new URL(`intl/${art}`, IMAGES));
+		const name = intl ? `intl-${art}` : art;
 		const file = register({
 			key: `${root}/pictures/portfolio/${name}`,
 			name,
 			kind: "image",
 			...size,
-			read: readPicture(name),
+			read: readPicture(intl ? `intl/${art}` : art),
 		});
 		return { key: file.key, width: file.width, height: file.height, alt: t(alt) };
 	};
@@ -241,9 +365,22 @@ function createKit(
 			...(change ? { change: { ...change, text: t(change.text) } } : {}),
 		};
 	};
+	const cover: PersonaKit["cover"] = (source, words, alt = "") => {
+		const art = alternate ? source.replace(alternate.prefix, `${alternate.theme}-`) : source;
+		const file = register({
+			key: `${root}/pictures/portfolio/${definition.username}-${art}`,
+			name: `${definition.username}-${art}`,
+			kind: "image",
+			width: 640,
+			height: 905,
+			read: () => drawCover(art, words),
+		});
+		return { key: file.key, width: file.width, height: file.height, alt: t(alt) };
+	};
 	return {
 		t,
 		picture,
+		cover,
 		clients: {
 			items: CLIENT_LOGOS.map(({ slug, name, width }) => {
 				const filename = `untitled-ui-${slug}${useDarkLogos ? "-dark" : ""}.webp`;
@@ -265,7 +402,7 @@ function createKit(
 		pdf: (name, title, pages) => {
 			const file = register({
 				key: `${root}/documents/portfolio/${name}.pdf`,
-				name: `${definition.id}-${name}.pdf`,
+				name: `${definition.username}-${name}.pdf`,
 				kind: "pdf",
 				width: 0,
 				height: 0,
@@ -287,7 +424,7 @@ function createKit(
 				role: t(work.role),
 				date: t(work.date),
 				tags: (work.tags ?? []).map(t),
-				cover: picture(work.cover, [`Cover: ${title}`, `Sampul: ${title}`]),
+				cover: picture(work.cover, KIT_TEXT[lang].cover(title)),
 				...(work.metrics[0] ? { highlightMetricId: work.metrics[0].id } : {}),
 				// The highlighted metric's block follows the first text block, where a reader expects the result.
 				blocks: [
@@ -304,10 +441,9 @@ function createKit(
 
 /** The resume: the gallery persona's career in the chosen language, with the portfolio's accent and profiles. */
 function personaResume(definition: PersonaDefinition, lang: PersonaLang): ResumeData {
-	const data =
-		lang === "en"
-			? buildPersonaResume(ENGLISH_RESUMES[definition.id], definition.resume, "en-US")
-			: buildPersonaResume(indonesianResumes[definition.resume], definition.resume, "id-ID");
+	const locale = PERSONA_LOCALES[lang];
+	const source = galleryResumes[locale][definition.resume];
+	const data = buildPersonaResume(source, definition.resume, locale);
 	data.metadata.design.colors.primary = definition.accent;
 	data.picture = { ...data.picture, url: "", hidden: false };
 	data.basics.customFields = [];
@@ -354,11 +490,12 @@ export function buildPersona(
 	id: PersonaId,
 	options: { lang?: PersonaLang; variant?: PersonaVariant; theme?: PortfolioTheme; scheme?: PortfolioScheme } = {},
 ): Persona {
-	const definition = DEFINITIONS[id];
-	const { lang = "id", variant = "full", theme = definition.theme } = options;
+	const { lang = "id", variant = "full" } = options;
+	const definition = DEFINITIONS[lang][id];
+	const { theme = definition.theme } = options;
 	const art = ALTERNATE_ART[theme];
 	const alternate = art?.persona === id ? art : undefined;
-	const photo = alternate ? `${theme}-portrait.webp` : definition.photo;
+	const photo = definition.portraits?.[theme] ?? definition.photo;
 	const files = new Map<string, PersonaFile>();
 	const useDarkLogos = theme === "kanvas" && (options.scheme ?? "dark") === "dark";
 	const kit = createKit(definition, lang, files, alternate, useDarkLogos);
@@ -367,7 +504,7 @@ export function buildPersona(
 	let portfolio: PortfolioDataInput = {
 		...full,
 		theme,
-		locale: lang === "en" ? "en-US" : "id-ID",
+		locale: PERSONA_LOCALES[lang],
 	};
 
 	if (variant === "minimal") {
@@ -396,10 +533,7 @@ export function buildPersona(
 	if (variant === "long") {
 		resume.basics.name = definition.long.name;
 		const works = full.works?.items ?? [];
-		const longer = kit.t([
-			": a follow-up note whose title runs much longer",
-			": catatan lanjutan yang judulnya jauh lebih panjang",
-		]);
+		const longer = KIT_TEXT[lang].longer;
 		portfolio = {
 			...portfolio,
 			basics: { ...portfolio.basics, headline: kit.t(definition.long.headline) },
@@ -441,7 +575,7 @@ export function buildPersona(
 		resume,
 		portfolio,
 		files: [...files.values()],
-		photo: { name: photo, read: readPicture(photo) },
+		photo: { name: photo, read: readPortrait(photo) },
 	};
 }
 

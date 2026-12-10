@@ -236,7 +236,7 @@ function LocationMap({ location }: LocationMapProps) {
 				<Picture image={image} />
 			)}
 			{(location.point?.precision ?? "city") === "city" && <span className="pf-loc__pin" aria-hidden="true" />}
-			<span className="pf-loc__attr">© OpenMapTiles © OpenStreetMap contributors</span>
+			<span className="pf-loc__attr">OpenFreeMap © OpenMapTiles © OpenStreetMap contributors</span>
 		</div>
 	);
 }
