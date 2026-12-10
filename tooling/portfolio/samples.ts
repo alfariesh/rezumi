@@ -1,13 +1,14 @@
 /**
  * Writes the landing page's theme previews: each theme's whole page with its fictional persona (`THEME_PERSONAS`), in
- * English and Indonesian, as a still document the landing opens in a sandboxed frame (no script runs; the intro effect
- * shows its end). Each case study has its own still document. The pages share one folder of pictures.
+ * every language with samples (`PERSONA_LANGS`), as a still document the landing opens in a sandboxed frame (no script
+ * runs; the intro effect shows its end). Each case study has its own still document. The pages share one folder of
+ * pictures.
  *
- *   pnpm --filter @rezumi/tooling portfolio:samples [themes…] [--lang en|id] [--out <dir>]
+ *   pnpm --filter @rezumi/tooling portfolio:samples [themes…] [--lang <folder>…] [--out <dir>]
  *
  * Writes, under `apps/web/public/portfolio-themes/sample` unless `--out` says otherwise: `<theme>.html` (English),
- * `id/<theme>.html` (Indonesian), their neighbouring `<theme>.work-<slug>.html` pages, and `img/`. Run it
- * with `portfolio:previews` whenever a theme or a persona changes.
+ * `<folder>/<theme>.html` (other languages: `id/`, `de/`, …), their neighbouring `<theme>.work-<slug>.html` pages,
+ * and `img/`. Run it with `portfolio:previews` whenever a theme or a persona changes.
  */
 import type { PersonaLang } from "./persona";
 import type { PageOptions } from "./render";
@@ -32,7 +33,7 @@ const themes = positionals.length
 	: portfolioThemeSchema.options;
 const langs = values.lang.map((lang) => {
 	if (!(PERSONA_LANGS as readonly string[]).includes(lang))
-		throw new Error(`Unknown language "${lang}": use en or id.`);
+		throw new Error(`Unknown language "${lang}": use one of ${PERSONA_LANGS.join(", ")}.`);
 	return lang as PersonaLang;
 });
 

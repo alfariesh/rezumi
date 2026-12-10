@@ -1,4 +1,3 @@
-import type { PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import { PORTFOLIO_QR_UTM_SOURCE } from "@rezumi/schema/portfolio/statistics";
 
 /**
@@ -41,7 +40,4 @@ export function portfolioPageUrl(
 		: `${origin}/${encodeURIComponent(username)}`;
 }
 
-export function portfolioThemePicture(theme: PortfolioTheme, locale: string) {
-	const file = `${locale.split("-")[0] === "id" ? "id/" : ""}${theme}.webp`;
-	return { thumb: `/portfolio-themes/thumb/${file}?v=2`, full: `/portfolio-themes/webp/${file}` };
-}
+export { portfolioThemePicture } from "./theme-sample";

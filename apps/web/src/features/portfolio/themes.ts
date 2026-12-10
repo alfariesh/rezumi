@@ -1,22 +1,18 @@
 import type { PortfolioHeroEffect, PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import { t } from "@lingui/core/macro";
-import { portfolioThemePicture } from "@rezumi/portfolio/sharing";
+import { portfolioThemePicture, portfolioThemeSample } from "@rezumi/portfolio/theme-sample";
 
 /**
  * A theme's gallery picture (`pnpm --filter @rezumi/tooling portfolio:previews`): the top of its sample page with a
- * fictional persona. Indonesian pages show the Indonesian one, every other language the English one.
+ * fictional persona, in the page's language when it has samples of its own, else English.
  */
 export function themePicture(theme: PortfolioTheme, locale: string) {
 	const { thumb, full } = portfolioThemePicture(theme, locale);
 	return { src: thumb, srcSet: `${thumb} 600w, ${full} 1200w` };
 }
 
-/**
- * A theme's whole sample page (`pnpm --filter @rezumi/tooling portfolio:samples`): the same persona as its picture, as
- * a still document without script, for a sandboxed preview frame. Indonesian pages show the Indonesian one.
- */
-export const themeSample = (theme: PortfolioTheme, locale: string) =>
-	`/portfolio-themes/sample/${locale.split("-")[0] === "id" ? "id/" : ""}${theme}.html?v=5`;
+/** A theme's whole sample page, as a still document for a sandboxed preview frame (`portfolio:samples`). */
+export const themeSample = portfolioThemeSample;
 
 /** What each theme looks like, in the theme gallery (create dialog and Design). */
 export const themeDescription = (theme: PortfolioTheme) =>
