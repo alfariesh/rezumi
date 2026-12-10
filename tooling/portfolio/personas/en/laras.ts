@@ -1,4 +1,5 @@
 import type { PersonaDefinition } from "../../persona";
+import { cityMapName } from "../../city-map";
 
 /**
  * Warta: Nora Gallagher, a features editor and content strategist in Dublin (the gallery's English Aksara person,
@@ -342,11 +343,11 @@ export const laras: PersonaDefinition = {
 			point: { lat: 53.35, lng: -6.26, precision: "city" },
 			showMap: true,
 			map: {
-				light: picture("map-warta-light.webp", "Map around Dublin", {
+				light: picture(cityMapName({ lat: 53.35, lng: -6.26 }, "light"), "Map around Dublin", {
 					width: 800,
 					height: 480,
 				}),
-				dark: picture("map-warta-dark.webp", "Map around Dublin", {
+				dark: picture(cityMapName({ lat: 53.35, lng: -6.26 }, "dark"), "Map around Dublin", {
 					width: 800,
 					height: 480,
 				}),

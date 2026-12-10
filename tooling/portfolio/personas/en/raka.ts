@@ -1,4 +1,5 @@
 import type { PersonaDefinition } from "../../persona";
+import { cityMapName } from "../../city-map";
 
 /**
  * Sintaks: David Okonkwo, who leads data analytics and analytics engineering at a marketplace in Chicago (the
@@ -369,11 +370,11 @@ export const raka: PersonaDefinition = {
 			point: { lat: 41.88, lng: -87.63, precision: "city" },
 			showMap: true,
 			map: {
-				light: picture("map-sintaks-light.webp", "Map around Chicago", {
+				light: picture(cityMapName({ lat: 41.88, lng: -87.63 }, "light"), "Map around Chicago", {
 					width: 800,
 					height: 480,
 				}),
-				dark: picture("map-sintaks-dark.webp", "Map around Chicago", {
+				dark: picture(cityMapName({ lat: 41.88, lng: -87.63 }, "dark"), "Map around Chicago", {
 					width: 800,
 					height: 480,
 				}),

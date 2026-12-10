@@ -8,7 +8,16 @@ import { localeSlug } from "@rezumi/utils/locale";
  * The languages with theme samples of their own: a person from that country, in that language, for every theme
  * (`tooling/portfolio/personas`). Add one here together with its people and files; the tooling tests check both.
  */
-export const portfolioSampleLocales = ["en-US", "id-ID"] as const satisfies readonly Locale[];
+export const portfolioSampleLocales = [
+	"en-US",
+	"en-GB",
+	"id-ID",
+	"ms-MY",
+	"es-ES",
+	"pt-BR",
+	"de-DE",
+	"fr-FR",
+] as const satisfies readonly Locale[];
 
 export type PortfolioSampleLocale = (typeof portfolioSampleLocales)[number];
 
@@ -25,7 +34,7 @@ function sampleFolder(locale: string) {
  */
 export function portfolioThemePicture(theme: PortfolioTheme, locale: string) {
 	const file = `${sampleFolder(locale)}${theme}.webp`;
-	return { thumb: `/portfolio-themes/thumb/${file}?v=3`, full: `/portfolio-themes/webp/${file}` };
+	return { thumb: `/portfolio-themes/thumb/${file}?v=4`, full: `/portfolio-themes/webp/${file}?v=4` };
 }
 
 /**
@@ -33,4 +42,4 @@ export function portfolioThemePicture(theme: PortfolioTheme, locale: string) {
  * a still document without script, for a sandboxed preview frame.
  */
 export const portfolioThemeSample = (theme: PortfolioTheme, locale: string) =>
-	`/portfolio-themes/sample/${sampleFolder(locale)}${theme}.html?v=6`;
+	`/portfolio-themes/sample/${sampleFolder(locale)}${theme}.html?v=7`;

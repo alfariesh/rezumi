@@ -215,6 +215,8 @@ Realistic professional headshot photo for a portfolio website: a 36-year-old Fre
 
 ## Gambar karya untuk bahasa selain Indonesia
 
+✅ Selesai 2026-12-10: ke-11 gambar dibuat sesi Codex pemilik dan sudah dicek.
+
 11 gambar karya yang ceritanya khas Indonesia (kain batik, petani bercaping, koran berjudul bahasa Indonesia, bendera merah putih, candi) mendapat kembaran internasional. Semua bahasa selain Indonesia memakai kembaran ini; contoh Indonesia tetap memakai gambar lama. Yang bertulisan tidak perlu Codex: sampul PDF semua tema kini ditulis kode per bahasa (nama orang dan perusahaannya sendiri), dan grafik Warta (`warta-g2`) sudah dibuat ulang lewat kode.
 
 ### Aturan

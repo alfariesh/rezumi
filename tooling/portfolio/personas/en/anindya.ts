@@ -1,4 +1,5 @@
 import type { PersonaDefinition } from "../../persona";
+import { cityMapName } from "../../city-map";
 
 /**
  * Prima: Sophia Marchetti, a private banker in Boston, the gallery's English Purnama person
@@ -329,11 +330,11 @@ export const anindya: PersonaDefinition = {
 			point: { lat: 42.36, lng: -71.06, precision: "city" },
 			showMap: true,
 			map: {
-				light: picture("map-prima-light.webp", "Map around Boston", {
+				light: picture(cityMapName({ lat: 42.36, lng: -71.06 }, "light"), "Map around Boston", {
 					width: 800,
 					height: 480,
 				}),
-				dark: picture("map-prima-dark.webp", "Map around Boston", {
+				dark: picture(cityMapName({ lat: 42.36, lng: -71.06 }, "dark"), "Map around Boston", {
 					width: 800,
 					height: 480,
 				}),

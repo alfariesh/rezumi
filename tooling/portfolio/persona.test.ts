@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import sharp from "sharp";
 import { portfolioSampleLocales } from "@rezumi/portfolio/theme-sample";
 import { PORTFOLIO_THEMES } from "@rezumi/schema/portfolio/themes";
-import { localeSlug } from "@rezumi/utils/locale";
+import { localeSlug, primaryLocales } from "@rezumi/utils/locale";
 import { personas as galleryPersonas } from "../templates/personas";
 import { buildPersona, PERSONA_IDS, PERSONA_LANGS, PERSONA_LOCALES, THEME_PERSONAS } from "./persona";
 
@@ -63,6 +63,7 @@ describe("portfolio samples per language", () => {
 
 	it("has people for exactly the languages the web shows samples for", () => {
 		expect(Object.values(PERSONA_LOCALES).toSorted()).toEqual([...portfolioSampleLocales].toSorted());
+		expect(Object.values(PERSONA_LOCALES).toSorted()).toEqual(primaryLocales.toSorted());
 		for (const lang of PERSONA_LANGS) expect(localeSlug(PERSONA_LOCALES[lang]) || "en").toBe(lang);
 	});
 
@@ -97,20 +98,47 @@ describe("portfolio samples per language", () => {
 			}
 	});
 
-	it.each(PERSONA_IDS)(
-		"en %s is the gallery's English person and shows no Indonesian place, money or contact",
-		(id) => {
-			const own = buildPersona(id, { lang: "en" });
-			expect(own.resume.basics.name).toBe(galleryPersonas["en-US"][own.resume.metadata.template].name);
+	it.each(PERSONA_LANGS.filter((lang) => lang !== "id"))(
+		"%s shows the local gallery cases, portraits and city maps",
+		async (lang) => {
+			const locale = PERSONA_LOCALES[lang];
 			for (const theme of PORTFOLIO_THEMES) {
-				const persona = buildPersona(id, { lang: "en", theme });
-				const text = JSON.stringify({ resume: persona.resume, portfolio: persona.portfolio });
-				expect(text).not.toMatch(
+				const persona = buildPersona(THEME_PERSONAS[theme], { lang, theme });
+				const { resume, portfolio } = persona;
+				expect(resume.basics.name).toBe(galleryPersonas[locale][resume.metadata.template].name);
+				expect(portfolio.works?.items).toHaveLength(6);
+				const data = JSON.stringify({ resume, portfolio });
+				expect(data).not.toMatch(
 					/Jakarta|Indonesia|Bandung|Bali|Denpasar|Yogyakarta|Semarang|Rupiah|\bIDR\b|\+62|"62\d{8,}/,
 				);
-				for (const url of text.match(/https?:\/\/[^"\s<]+/g) ?? []) expect(url).toBe("https://example.com");
-				for (const email of text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(email).toMatch(/@example\.com$/);
-				expect(persona.files.map((file) => file.name).join(" ")).not.toContain(id);
+				for (const url of data.match(/https?:\/\/[^"\s<]+/g) ?? []) expect(url).toBe("https://example.com");
+				for (const email of data.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(email).toMatch(/@example\.com$/);
+				for (const map of [portfolio.location?.map?.light, portfolio.location?.map?.dark]) {
+					expect(map?.key).toContain("/map-city-");
+					const file = persona.files.find((file) => file.key === map?.key);
+					expect(file).toBeDefined();
+					if (!file) continue;
+					expect(await sharp(await file.read()).metadata()).toMatchObject({ width: 800, height: 480, format: "webp" });
+				}
+			}
+		},
+	);
+
+	it.each(PERSONA_LANGS.filter((lang) => lang !== "en" && lang !== "id"))(
+		"%s gives every service its own words and price, and shows three testimonials",
+		(lang) => {
+			for (const id of PERSONA_IDS) {
+				const { portfolio } = buildPersona(id, { lang });
+				const summaries = new Set(portfolio.works?.items?.map((item) => item.summary));
+				const services = portfolio.services?.items ?? [];
+				expect(services, id).toHaveLength(3);
+				for (const service of services) {
+					expect(service.description, id).toBeTruthy();
+					expect(summaries.has(service.description), `${id}: ${service.title}`).toBe(false);
+					expect(service.price, id).toBeTruthy();
+				}
+				expect(portfolio.testimonials?.items, id).toHaveLength(3);
+				expect(JSON.stringify(portfolio), id).not.toContain("TODO");
 			}
 		},
 	);

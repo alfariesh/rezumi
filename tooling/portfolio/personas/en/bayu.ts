@@ -1,4 +1,5 @@
 import type { PersonaDefinition } from "../../persona";
+import { cityMapName } from "../../city-map";
 
 /**
  * Kanvas: Jonah Reyes, a creative director and photographer in Portland, the gallery's English Senja person
@@ -332,11 +333,11 @@ export const bayu: PersonaDefinition = {
 			point: { lat: 45.52, lng: -122.68, precision: "city" },
 			showMap: true,
 			map: {
-				light: picture("map-kanvas-light.webp", "Map around Portland", {
+				light: picture(cityMapName({ lat: 45.52, lng: -122.68 }, "light"), "Map around Portland", {
 					width: 800,
 					height: 480,
 				}),
-				dark: picture("map-kanvas-dark.webp", "Map around Portland", {
+				dark: picture(cityMapName({ lat: 45.52, lng: -122.68 }, "dark"), "Map around Portland", {
 					width: 800,
 					height: 480,
 				}),

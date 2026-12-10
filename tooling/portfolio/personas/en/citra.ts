@@ -1,4 +1,5 @@
 import type { PersonaDefinition } from "../../persona";
+import { cityMapName } from "../../city-map";
 
 /**
  * Mozaik (and Brutal): Chloe Nguyen, a brand and visual designer in Melbourne, the gallery's English Kirana person
@@ -316,11 +317,11 @@ export const citra: PersonaDefinition = {
 			point: { lat: -37.81, lng: 144.96, precision: "city" },
 			showMap: true,
 			map: {
-				light: picture("map-mozaik-light.webp", "Map around Melbourne", {
+				light: picture(cityMapName({ lat: -37.81, lng: 144.96 }, "light"), "Map around Melbourne", {
 					width: 800,
 					height: 480,
 				}),
-				dark: picture("map-mozaik-dark.webp", "Map around Melbourne", {
+				dark: picture(cityMapName({ lat: -37.81, lng: 144.96 }, "dark"), "Map around Melbourne", {
 					width: 800,
 					height: 480,
 				}),

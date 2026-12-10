@@ -24,8 +24,14 @@ import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { portfolioThemeSchema } from "@rezumi/schema/portfolio/themes";
 import { personas as galleryResumes } from "../templates/personas";
 import { buildPersonaResume } from "../templates/personas/persona";
+import { de } from "./personas/de";
 import { en } from "./personas/en";
+import { enGb } from "./personas/en-gb";
+import { es } from "./personas/es";
+import { fr } from "./personas/fr";
 import { id as indonesian } from "./personas/id";
+import { ms } from "./personas/ms";
+import { ptBr } from "./personas/pt-br";
 
 const IMAGES = new URL("./images/", import.meta.url);
 
@@ -35,7 +41,16 @@ export type PersonaId = (typeof PERSONA_IDS)[number];
  * The languages with samples, by their folder name (`personas/<lang>`, the address prefix; English is `en`). Each is
  * a language in `portfolioSampleLocales` (`@rezumi/portfolio/theme-sample`), which the web reads.
  */
-export const PERSONA_LOCALES = { en: "en-US", id: "id-ID" } as const satisfies Record<string, PortfolioSampleLocale>;
+export const PERSONA_LOCALES = {
+	en: "en-US",
+	id: "id-ID",
+	de: "de-DE",
+	ms: "ms-MY",
+	es: "es-ES",
+	fr: "fr-FR",
+	"pt-br": "pt-BR",
+	"en-gb": "en-GB",
+} as const satisfies Record<string, PortfolioSampleLocale>;
 export type PersonaLang = keyof typeof PERSONA_LOCALES;
 export const PERSONA_LANGS = Object.keys(PERSONA_LOCALES) as PersonaLang[];
 export const PERSONA_VARIANTS = ["full", "minimal", "long", "rtl"] as const;
@@ -115,12 +130,27 @@ export type PersonaDefinition = {
 	portfolio: (kit: PersonaKit) => PortfolioDataInput;
 };
 
-const DEFINITIONS: Record<PersonaLang, Record<PersonaId, PersonaDefinition>> = { en, id: indonesian };
+const DEFINITIONS: Record<PersonaLang, Record<PersonaId, PersonaDefinition>> = {
+	en,
+	id: indonesian,
+	de,
+	ms,
+	es,
+	fr,
+	"pt-br": ptBr,
+	"en-gb": enGb,
+};
 
 /** The few words the kit adds itself: a cover's alt text and the long variant's longer work titles. */
 const KIT_TEXT: Record<PersonaLang, { cover: (title: string) => string; longer: string }> = {
 	en: { cover: (title) => `Cover: ${title}`, longer: ": a follow-up note whose title runs much longer" },
 	id: { cover: (title) => `Sampul: ${title}`, longer: ": catatan lanjutan yang judulnya jauh lebih panjang" },
+	de: { cover: (title) => `Titelbild: ${title}`, longer: ": eine ausführliche Fortsetzung" },
+	ms: { cover: (title) => `Kulit: ${title}`, longer: ": catatan susulan yang lebih panjang" },
+	es: { cover: (title) => `Portada: ${title}`, longer: ": una nota de seguimiento más extensa" },
+	fr: { cover: (title) => `Couverture : ${title}`, longer: " : une note de suivi plus détaillée" },
+	"pt-br": { cover: (title) => `Capa: ${title}`, longer: ": uma nota de acompanhamento mais detalhada" },
+	"en-gb": { cover: (title) => `Cover: ${title}`, longer: ": a more detailed follow-up note" },
 };
 
 /** The persona each theme's gallery picture, mockup and default matrix rows show. */

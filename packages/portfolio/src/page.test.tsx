@@ -172,10 +172,10 @@ describe("renderPortfolioPage (Lugas)", () => {
 		expect(dark).not.toContain("map-light.webp");
 		expect(html).toContain('alt="Peta sekitar Jakarta, Indonesia"');
 		expect(html).toContain('class="pf-loc__pin"');
-		expect(html).toContain("© OpenMapTiles © OpenStreetMap contributors");
+		expect(html).toContain("OpenFreeMap © OpenMapTiles © OpenStreetMap contributors");
 		// The point is rounded to its precision: about a kilometre for a city.
 		expect(html).toContain('href="https://www.openstreetmap.org/?mlat=-6.21&amp;mlon=106.85#map=10/-6.21/106.85"');
-		expect(html).not.toMatch(/openfreemap|maplibre|tiles\./i);
+		expect(html).not.toMatch(/openfreemap\.org|maplibre|tiles\./i);
 		// A province or country is an area: no pin, no marker on the map link.
 		const region = render({
 			...fullData,

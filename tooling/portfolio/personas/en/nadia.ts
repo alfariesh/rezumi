@@ -1,4 +1,5 @@
 import type { PersonaDefinition } from "../../persona";
+import { cityMapName } from "../../city-map";
 
 /**
  * Lugas (and Paper): Maya Thompson, a payments product manager in Toronto, the gallery's English Meridian person
@@ -337,11 +338,11 @@ export const nadia: PersonaDefinition = {
 			point: { lat: 43.65, lng: -79.38, precision: "city" },
 			showMap: true,
 			map: {
-				light: picture("map-lugas-light.webp", "Map around Toronto", {
+				light: picture(cityMapName({ lat: 43.65, lng: -79.38 }, "light"), "Map around Toronto", {
 					width: 800,
 					height: 480,
 				}),
-				dark: picture("map-lugas-dark.webp", "Map around Toronto", {
+				dark: picture(cityMapName({ lat: 43.65, lng: -79.38 }, "dark"), "Map around Toronto", {
 					width: 800,
 					height: 480,
 				}),
