@@ -20,9 +20,9 @@ function getGtag() {
  * Sends a Google Analytics event when the tag is on the page; nothing otherwise. Never pass names, emails, resume text or
  * ids that identify a person: Google's terms forbid it and the privacy policy promises it.
  *
- * Every event names the page's language (`site_language`, a custom dimension in GA) itself. The tag's `config` and
- * `gtag("set")` can't be relied on for it: with "Ignore duplicate instances of on-page configuration" on in the Google
- * tag's settings, Google drops the page's `config` parameters (seen on production, multilingual SEO Phase 06).
+ * Every event names the page's language (`site_language`, a custom dimension in GA) itself: Google copies `gtag("set")`
+ * page fields onto later events but not custom parameters (seen on production, multilingual SEO Phase 07), and with
+ * "Ignore duplicate instances of on-page configuration" on in the Google tag it drops the page's `config` too.
  */
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
 	getGtag()?.("event", name, { site_language: i18n.locale, ...params });
@@ -74,7 +74,9 @@ export function analyticsLocation(origin: string, routeId: string, search: strin
 /**
  * Sends a Google Analytics page view after each navigation that changes the path, when the server put the tag on the
  * page (apps/server/src/static/web.ts → `analyticsTag`). The title is the route pattern too, since page titles carry
- * resume names.
+ * resume names. Both are also `set` on the tag, so its automatic events (scroll, outbound click, form, file download)
+ * carry the pattern instead of the real address and title. The Google tag itself sends no page view
+ * (`send_page_view: false` in its container, multilingual SEO Phase 07).
  */
 export function trackPageViews(router: AnyRouter) {
 	const gtag = getGtag();
@@ -98,11 +100,9 @@ export function trackPageViews(router: AnyRouter) {
 			window.location.search,
 			window.location.pathname,
 		);
-		trackEvent("page_view", {
-			page_location: pageLocation,
-			page_title: new URL(pageLocation).pathname,
-			page_referrer: referrer,
-		});
+		const page = { page_location: pageLocation, page_title: new URL(pageLocation).pathname };
+		gtag("set", page);
+		trackEvent("page_view", { ...page, page_referrer: referrer });
 		referrer = pageLocation;
 		trackSignUp(queryClient?.getQueryData<AuthSession | null>(sessionQueryKey));
 	};
