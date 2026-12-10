@@ -358,7 +358,7 @@ Bing Webmaster Tools menampilkan tiga rekomendasi: "Set up IndexNow", "limited c
 - **Inbound links:** bukan masalah teknis, butuh tautan dari situs lain (README GitHub, direktori tools, Product Hunt, artikel tamu).
 - **Cek setelah #141 di-merge:** langkah "Tell IndexNow what changed" di run deploy berhasil, halaman IndexNow di Bing Webmaster Tools mulai menampilkan URL, dan `/sitemaps/pages.xml` punya `<lastmod>`.
 
-## 21. Phase 08 (2026-12-10, sesi 1): struktur contoh tema portfolio per bahasa
+## 22. Phase 08 (2026-12-10, sesi 1): struktur contoh tema portfolio per bahasa
 
 - **Daftar bahasa:** `portfolioSampleLocales` di `packages/portfolio/src/theme-sample.ts` (ekspor `@rezumi/portfolio/theme-sample`), sekarang `en-US` dan `id-ID`. `portfolioThemePicture` (web dan app mobile, lewat `@rezumi/portfolio/sharing` yang tetap mengekspornya) dan `portfolioThemeSample` memilih folder `<slug>/` bila bahasa halaman punya contoh, selain itu Inggris di akar. Dulu semua bahasa berawalan `id` memakai `id/`; kini cocok persis seperti `templateSample`.
 - **Persona:** `tooling/portfolio/personas/<lang>/` (`en`, `id`, nama folder = awalan alamat), satu bahasa per berkas, `index.ts` per bahasa. 571 teks `[en, id]` dipecah otomatis dengan TypeScript API (hanya larik yang tipe kontekstualnya tuple `Text`, jadi `roles`, `workModes`, dan `tags` tidak tersentuh). `PERSONA_LOCALES` di `persona.ts` memetakan folder ke locale; teks bawaan kit (alt sampul, judul varian panjang) di `KIT_TEXT` per bahasa.
@@ -368,7 +368,7 @@ Bing Webmaster Tools menampilkan tiga rekomendasi: "Set up IndexNow", "limited c
 - **Menambah bahasa:** buat `personas/<slug>/` (6 berkas + `index.ts`), daftarkan di `DEFINITIONS`, `KIT_TEXT`, `PERSONA_LOCALES`, dan `portfolioSampleLocales`, lalu `pnpm --filter @rezumi/tooling portfolio:samples --lang <slug>` dan `portfolio:previews --lang <slug>`. `persona.test.ts` memeriksa bahwa daftar tooling sama dengan daftar web, tiap persona memakai locale bahasanya, dan gambar + halaman tiap tema ada.
 - **Belum:** isi orang baru (Inggris internasional, lalu 6 bahasa), peta kota baru, foto potret (K13).
 
-## 22. Phase 08 (2026-12-10, sesi 2): foto, gambar internasional, Inggris pertama
+## 23. Phase 08 (2026-12-10, sesi 2): foto, gambar internasional, Inggris pertama
 
 - **Worktree sendiri:** sesi Phase 07 memakai worktree `rezumi-i18n-05` yang sama, pindah ke branch `feat/i18n-seo-07-selesai`, dan ikut meng-commit dokumen Phase 08 (7d767cfc, sudah di-push). Branch `feat/i18n-seo-08-tema-portfolio` kini ditumpuk di atas commit itu, di worktree `rezumi-i18n-08`.
 - **Foto:** 22 foto AI (`tooling/templates/photos/{en,en-gb,pt-br}-*.webp`, `{de,ms,es,fr}-aksara.webp`), dicatat di `aiGeneratedPortfolioPhotos` dalam `template-showcase-sources.json`. Contoh CV bahasa itu tetap tanpa foto. `PersonaDefinition.photo` membaca `images/` dulu, lalu foto galeri yang dikecilkan ke 560 px. Potret khusus Paper/Brutal kini bidang `portraits` (hanya orang Indonesia).
@@ -378,7 +378,7 @@ Bing Webmaster Tools menampilkan tiga rekomendasi: "Set up IndexNow", "limited c
 - **Bukti:** data 640 dari 768 kombinasi identik dengan sebelum Phase 08; yang berubah hanya Nadia dan Anindya versi Inggris. Tes baru: contoh Inggris yang sudah dipindah tidak memuat kota/uang/nomor Indonesia, tautan hanya `https://example.com`; foto galeri yang dipakai portfolio harus tercatat.
 - **Sisa:** Inggris untuk Kanvas (Jonah Reyes), Mozaik/Brutal (Chloe Nguyen), Sintaks (David Okonkwo), Warta (Nora Gallagher) setelah pemilik menyetujui contoh dan gambar Codex selesai; lalu 6 bahasa lain dengan cerita yang sama.
 
-## 23. Phase 08 (2026-12-10, sesi 3): semua contoh Inggris internasional
+## 24. Phase 08 (2026-12-10, sesi 3): semua contoh Inggris internasional
 
 - **Pemilik menyetujui** contoh Lugas, Paper dan Prima Inggris.
 - **Empat persona Inggris lagi**, cerita sama dengan CV galeri Inggris padanannya: Kanvas = Jonah Reyes · Portland (High Ground Coffee dari Guatemala, Larkspur Woolen, pameran di Alder Room Gallery, USD), Mozaik/Brutal = Chloe Nguyen · Melbourne (Loom & Field, Brineleaf, Early Tram Coffee, A$; potret Brutal Citra tidak dipakai lagi), Sintaks = David Okonkwo · Chicago (Wickerly, $31 juta GMV), Warta = Nora Gallagher · Dublin (Lantern Quay, liputan jalan pesisir yang banjir dua kali setahun, podcast The Waiting Room, €). Semua tanpa WhatsApp, tautan `https://example.com`.
@@ -388,7 +388,7 @@ Bing Webmaster Tools menampilkan tiga rekomendasi: "Set up IndexNow", "limited c
 - **Halaman usang:** 25 halaman karya Inggris dengan alamat lama (bahasa Indonesia) dihapus; generator tidak menghapus sendiri.
 - **Sisa:** 11 gambar karya lewat Codex (Kanvas, Warta, Mozaik), lalu render ulang Inggris; lalu 6 bahasa lain.
 
-## 24. Phase 08 (2026-12-10, sesi 4): gambar Codex, peta kota asli, 6 bahasa
+## 25. Phase 08 (2026-12-10, sesi 4): gambar Codex, peta kota asli, 6 bahasa
 
 - **Gambar karya:** sesi Codex pemilik menyimpan ke-11 gambar di `tooling/portfolio/images/intl/` (960 × 720) dan mencatatnya di `aiGeneratedPortfolioWorkImages` dalam `template-showcase-sources.json`.
 - **Codex melampaui tugasnya** (lalu kehabisan token sebelum render): peta kota asli dan 6 bahasa. Pemilik memilih memperbaiki versi Codex, bukan menulis ulang selengkap Inggris.
