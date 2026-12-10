@@ -19,9 +19,13 @@ function getGtag() {
 /**
  * Sends a Google Analytics event when the tag is on the page; nothing otherwise. Never pass names, emails, resume text or
  * ids that identify a person: Google's terms forbid it and the privacy policy promises it.
+ *
+ * Every event names the page's language (`site_language`, a custom dimension in GA) itself. The tag's `config` and
+ * `gtag("set")` can't be relied on for it: with "Ignore duplicate instances of on-page configuration" on in the Google
+ * tag's settings, Google drops the page's `config` parameters (seen on production, multilingual SEO Phase 06).
  */
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
-	getGtag()?.("event", name, params);
+	getGtag()?.("event", name, { site_language: i18n.locale, ...params });
 }
 
 // An account this recent, seen for the first time in this browser, has just signed up (time to confirm the email included).
@@ -75,8 +79,8 @@ export function analyticsLocation(origin: string, routeId: string, search: strin
 export function trackPageViews(router: AnyRouter) {
 	const gtag = getGtag();
 	if (!gtag) return;
-	// The page's language on every event (`site_language`, a custom dimension in GA). The language only changes with a
-	// page load, so once is enough; the server's tag already names it on prerendered pages.
+	// Also for events this app doesn't send itself (the tag's automatic ones), when Google honours it; `trackEvent` names
+	// the language on the app's own events either way.
 	gtag("set", { site_language: i18n.locale });
 	const queryClient = (router.options.context as { queryClient?: QueryClient }).queryClient;
 
@@ -94,7 +98,7 @@ export function trackPageViews(router: AnyRouter) {
 			window.location.search,
 			window.location.pathname,
 		);
-		gtag("event", "page_view", {
+		trackEvent("page_view", {
 			page_location: pageLocation,
 			page_title: new URL(pageLocation).pathname,
 			page_referrer: referrer,

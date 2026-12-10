@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { analyticsLocation, trackSignUp } from "./analytics";
+import { i18n } from "@lingui/core";
+import { analyticsLocation, trackEvent, trackSignUp } from "./analytics";
 
 declare global {
 	var gtag: unknown;
@@ -36,7 +37,7 @@ describe("analyticsLocation", () => {
 	});
 });
 
-describe("trackSignUp", () => {
+describe("trackSignUp and trackEvent", () => {
 	const session = (createdAt: Date) =>
 		({ user: { id: "user-1", createdAt } }) as unknown as Parameters<typeof trackSignUp>[0];
 
@@ -47,6 +48,7 @@ describe("trackSignUp", () => {
 			setItem: (key: string, value: string) => stored.set(key, value),
 		});
 		vi.stubGlobal("gtag", vi.fn());
+		i18n.loadAndActivate({ locale: "en-US", messages: {} });
 	});
 
 	afterEach(() => {
@@ -58,7 +60,15 @@ describe("trackSignUp", () => {
 		trackSignUp(session(new Date(now - 60_000)), now);
 		trackSignUp(session(new Date(now - 60_000)), now);
 		expect(globalThis.gtag).toHaveBeenCalledTimes(1);
-		expect(globalThis.gtag).toHaveBeenCalledWith("event", "sign_up", {});
+		expect(globalThis.gtag).toHaveBeenCalledWith("event", "sign_up", { site_language: "en-US" });
+	});
+
+	it("names the page's language on every event, unless the event names its own", () => {
+		i18n.loadAndActivate({ locale: "de-DE", messages: {} });
+		trackEvent("purchase", { value: 5 });
+		trackEvent("probe", { site_language: "id-ID" });
+		expect(globalThis.gtag).toHaveBeenNthCalledWith(1, "event", "purchase", { site_language: "de-DE", value: 5 });
+		expect(globalThis.gtag).toHaveBeenNthCalledWith(2, "event", "probe", { site_language: "id-ID" });
 	});
 
 	it("ignores older accounts and signed-out visits", () => {
