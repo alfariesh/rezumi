@@ -55,8 +55,8 @@ Status: ⬜ belum mulai · 🟡 berjalan/sebagian · ✅ selesai · ⛔ diblokir
 | 04    | [Orang contoh per negara di landing page](phase-04-persona-landing.md)           | Claude + review pemilik  | — (K5 dijawab)                                               | 02              | ✅     |
 | 05    | [Contoh template CV per bahasa](phase-05-sampel-template.md)                     | Claude + review pemilik  | Melihat contoh 2–3 template sebelum semua dibuat             | 04              | ✅     |
 | 06    | [Uji, Search Console, dan rilis](phase-06-rilis.md)                              | Claude + pemilik         | Akses Search Console (sudah terhubung); izin merge           | 01–05           | 🟡     |
-| 07    | [Google Analytics, Search Console, dan alat lain per bahasa](phase-07-google.md) | Claude + pemilik         | ±30 menit di Chrome, dipandu                                 | 06              | ⬜     |
-| 08    | [Contoh tema portfolio per bahasa](phase-08-tema-portfolio.md)                   | Claude + review pemilik  | K13: foto potret; melihat 2 contoh Inggris                   | 05              | 🟡     |
+| 07    | [Google Analytics, Search Console, dan alat lain per bahasa](phase-07-google.md) | Claude + pemilik         | ±30 menit di Chrome, dipandu                                 | 06              | 🟡     |
+| 08    | [Contoh tema portfolio per bahasa](phase-08-tema-portfolio.md)                   | Claude + review pemilik  | K13: foto potret; melihat 2 contoh Inggris                   | 05              | ✅     |
 
 Phase 01 dan 02 tidak saling bergantung dan **boleh dikerjakan bersamaan** di sesi terpisah (berkas yang disentuh berbeda: 01 server/routing, 02 `apps/web/locales` + `tooling/i18n`). Phase 03–07 berurutan. Phase 08 (ditambahkan 2026-12-10) menyusul Phase 05 dan tidak menunggu Phase 06–07. Phase 07 diulang 2–4 minggu setelah rilis untuk laporan pertama per bahasa.
 
