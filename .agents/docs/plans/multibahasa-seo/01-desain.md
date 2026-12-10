@@ -57,6 +57,11 @@ Testimoni (K5): kutipan hero, bintang 5, bagian testimoni, dan tautan menunya ti
   - Indonesia: seperti sekarang.
   - Prancis: "Expériences professionnelles", format `mars 2022 – aujourd'hui`.
 
+## 5b. Contoh tema portfolio (Phase 08)
+
+- Kartu tema di bagian Portfolio landing page, pratinjau halaman penuh ("Lihat tema"), dan galeri tema di dialog buat portfolio dan panel Desain memakai contoh berbahasa sama dengan halaman, dengan orang dari negara itu. Bahasa tanpa contoh sendiri → contoh Inggris (orang internasional).
+- Orangnya sama dengan contoh CV template padanannya di bahasa itu, jadi CV dan portfolio contoh bercerita tentang orang yang sama.
+
 ## 6. Yang tidak berubah
 
 - Alamat dashboard, editor, CV publik (`/<username>/<slug>`), portfolio (`/<username>`), docs, blog.
