@@ -7,7 +7,7 @@
  * Reads `--state` (missing on the first deploy, or when the CI cache expired: then every page counts as changed),
  * writes it back with this build's fingerprints, writes `apps/web/dist-prerender/seo/lastmod.json` (path → date the
  * server puts in the sitemap, apps/server/src/static/seo.ts) and, with `--changed`, the changed paths one per line for
- * IndexNow (`seo/indexnow.ts`). Run between the web build and `tooling/cloudflare/build.mjs`, which copies the
+ * IndexNow (`seo/indexnow.ts`). That file is kept with the record: paths a failed send left in it stay listed. Run between the web build and `tooling/cloudflare/build.mjs`, which copies the
  * prerendered pages into the Worker's assets.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -65,6 +65,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
 	await writeFile(resolve(seoDir, "lastmod.json"), JSON.stringify(lastmod));
 	await mkdir(dirname(resolve(values.state)), { recursive: true });
 	await writeFile(values.state, JSON.stringify(state));
-	if (values.changed) await writeFile(values.changed, changed.map((path) => `${path}\n`).join(""));
 	console.log(`${Object.keys(state).length} pages, ${changed.length} changed since the last deploy`);
+	if (values.changed) {
+		// What the last deploy couldn't send to IndexNow is sent again with this one's changes.
+		const unsent = (await readFile(values.changed, "utf8").catch(() => "")).split("\n").filter(Boolean);
+		const toSend = [...new Set([...unsent, ...changed])];
+		await writeFile(values.changed, toSend.map((path) => `${path}\n`).join(""));
+		if (unsent.length) console.log(`${unsent.length} pages left unsent by the last deploy, sent again`);
+	}
 }
