@@ -215,7 +215,7 @@ const ALTERNATE_ART: Partial<Record<PortfolioTheme, AlternateArt>> = {
 const escapeXml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** The words on a sample PDF's cover: a small label above, the title, and a line below it. */
-export type CoverWords = { label: string; title: string; subtitle: string };
+type CoverWords = { label: string; title: string; subtitle: string };
 
 type CoverStyle = {
 	font: string;
