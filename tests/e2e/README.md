@@ -36,6 +36,7 @@ and production build. The runner still uses zero retries, so parallelism cannot 
 ## Coverage
 
 - Email/password sign-up, sign-out and sign-in through the UI.
+- Language addresses: `/de` in German with links kept under `/de`, the old `?locale=` address moving there, the footer's language list, sign-up continuing in German, and the language banner (offered to an `id-ID` browser, closed for good with ×).
 - Guest login, and a guest's resume carried over when they create an account. Skips without `FLAG_ENABLE_GUEST_LOGIN=true`.
 - Builder section editing, with autosave across reloads and a draft kept when saving during navigation fails.
 - JSON export/import through the New dialog, including an older file whose resume still carries a cover letter.
