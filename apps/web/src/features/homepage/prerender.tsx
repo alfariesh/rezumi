@@ -87,5 +87,5 @@ export async function renderPage(name: PrerenderedPage, locale: Locale, options:
 		</RouterContextProvider>,
 	);
 
-	return { html, dir, ...page.meta() };
+	return { html, dir, path: localizedPath(page.path, locale), ...page.meta() };
 }

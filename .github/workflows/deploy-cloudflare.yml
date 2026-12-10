@@ -62,8 +62,24 @@ jobs:
         if: ${{ env.DATABASE_URL != '' }}
         run: pnpm --filter @rezumi/db db:migrate
 
+      # The marketing pages' dates for the sitemap's <lastmod>, and the pages that changed, for IndexNow: each deploy
+      # compares the web build's fingerprints with the record the last successful deploy saved (tooling/seo). The
+      # cache key is unique per run so the newest record restores; once it expires (7 days without a deploy) every
+      # page counts as changed today.
+      - name: Restore page dates
+        uses: actions/cache/restore@v6
+        with:
+          path: .seo-state
+          key: seo-page-dates-${{ github.run_id }}
+          restore-keys: seo-page-dates-
+
+      # pnpm build:cloudflare in three parts, so the dates land in the prerendered pages before the Worker bundles them.
       - name: Build
-        run: pnpm build:cloudflare
+        run: |
+          pnpm pdf:translations
+          pnpm --filter web build
+          pnpm --filter @rezumi/tooling exec tsx seo/page-dates.ts --state "$GITHUB_WORKSPACE/.seo-state/pages.json" --changed "$GITHUB_WORKSPACE/.seo-state/changed.txt"
+          node tooling/cloudflare/build.mjs
 
       # Cloudflare validates the Worker's startup CPU time on upload and the Worker sits close to the limit, so the
       # same bundle is accepted or rejected (error 10021) from one attempt to the next. Retry only that error; a
@@ -81,3 +97,15 @@ jobs:
           done
           echo "::error::Worker failed the startup CPU limit validation 3 times"
           exit 1
+
+      - name: Save page dates
+        uses: actions/cache/save@v6
+        with:
+          path: .seo-state
+          key: seo-page-dates-${{ github.run_id }}
+
+      # Bing, Yandex and the other IndexNow engines recrawl the changed pages now instead of on their next visit. A
+      # failure here leaves the deploy in place; the sitemap's <lastmod> still tells them later.
+      - name: Tell IndexNow what changed
+        continue-on-error: true
+        run: pnpm --filter @rezumi/tooling exec tsx seo/indexnow.ts --changed "$GITHUB_WORKSPACE/.seo-state/changed.txt"

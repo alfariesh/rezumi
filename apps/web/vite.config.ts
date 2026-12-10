@@ -1,4 +1,5 @@
 import type { Plugin, ProxyOptions } from "vite-plus";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -30,7 +31,9 @@ const escapeHtml = (value: string) =>
  * Writes dist-prerender/<page>/<locale>.html: the built index.html with the page rendered into #app, in that locale's
  * language, direction, title and description. The server sends them for "/" and "/ats-checker"
  * (apps/server/src/static/web.ts). The docs, written in English, render once, each at its address: docs.html for
- * /docs, docs/<slug>.html for /docs/<slug>, and docs/pages.json, the addresses, for the sitemap.
+ * /docs, docs/<slug>.html for /docs/<slug>, and docs/pages.json, the addresses, for the sitemap. seo/content.json
+ * fingerprints what each address shows (title, description, rendered page; not the app's scripts), so a deploy can tell
+ * which pages changed (tooling/seo/page-dates.ts).
  */
 async function prerenderPages() {
 	type PrerenderModule = typeof import("./src/features/homepage/prerender");
@@ -88,12 +91,21 @@ async function prerenderPages() {
 
 	await rm(prerenderOutDir, { recursive: true, force: true });
 
+	const fingerprints: Record<string, string> = {};
+	const fingerprint = (path: string, page: { title: string; description: string; html: string }) => {
+		fingerprints[path] = createHash("sha256")
+			.update(`${page.title}\n${page.description}\n${page.html}`)
+			.digest("hex")
+			.slice(0, 16);
+	};
+
 	for (const name of prerenderedPages) {
 		await mkdir(`${prerenderOutDir}/${name}`, { recursive: true });
 
 		for (const locale of locales) {
 			const page = await renderPage(name, locale, { portfolioEnabled });
 			await writeFile(`${prerenderOutDir}/${name}/${locale}.html`, fillShell({ ...page, locale }));
+			fingerprint(page.path, page);
 		}
 	}
 
@@ -104,8 +116,11 @@ async function prerenderPages() {
 		await mkdir(dirname(file), { recursive: true });
 		await writeFile(file, fillShell({ ...page, dir: "ltr" }));
 		docsPaths.push(page.path);
+		fingerprint(page.path, page);
 	}
 	await writeFile(`${prerenderOutDir}/docs/pages.json`, JSON.stringify(docsPaths));
+	await mkdir(`${prerenderOutDir}/seo`, { recursive: true });
+	await writeFile(`${prerenderOutDir}/seo/content.json`, JSON.stringify(fingerprints));
 }
 
 // Each Phosphor icon module carries all six weights, and every page loads the ~165 icons of the Icon registry

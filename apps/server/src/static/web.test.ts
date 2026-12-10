@@ -32,7 +32,7 @@ vi.mock("@rezumi/utils/locale", async (importOriginal) => {
 	return { ...actual, isIndexedLocale: (locale: Locale) => locale !== "ne-NP" && actual.isIndexedLocale(locale) };
 });
 
-const { handleWebApp, isProfilePath, isPublicResumePath, listDocsPaths } = await import("./web");
+const { handleWebApp, isProfilePath, isPublicResumePath, listDocsPaths, readPageDates } = await import("./web");
 
 const searchLink =
 	'<https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac>; rel="search"; type="text/plain"; title="Search rezumi.app"';
@@ -409,6 +409,15 @@ describe("public docs", () => {
 		expect(await listDocsPaths()).toEqual(["/docs", "/docs/guides/editor-overview"]);
 		vi.mocked(fs.readFile).mockRejectedValue(new Error("ENOENT"));
 		expect(await listDocsPaths()).toEqual([]);
+	});
+
+	it("reads the pages' dates the deploy recorded, dropping malformed entries, and none without them", async () => {
+		vi.mocked(fs.readFile).mockResolvedValueOnce(
+			JSON.stringify({ "/": "2026-12-01", "/de": "2026-12-10", "/bad": "yesterday", nope: "2026-12-10" }),
+		);
+		expect(await readPageDates()).toEqual({ "/": "2026-12-01", "/de": "2026-12-10" });
+		vi.mocked(fs.readFile).mockRejectedValueOnce(new Error("ENOENT"));
+		expect(await readPageDates()).toEqual({});
 	});
 });
 

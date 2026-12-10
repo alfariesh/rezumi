@@ -347,3 +347,13 @@ Phase 01–05 sudah di `main` dan tayang sebelum sesi ini (deploy terakhir f918b
 - **PageSpeed (ponsel, pagespeed.web.dev):** `/` 98, `/id` 90, `/de` 72 lalu 98 pada uji ulang (uji pertama LCP 8,0 dtk karena cache edge masih dingin); SEO 100 di ketiganya, Aksesibilitas 96. Alamat bahasa tidak lebih lambat.
 - **Bing:** Chrome pemilik belum login Bing Webmaster Tools → pemilik login lalu kirim ulang sitemap `https://rezumi.app/sitemap.xml`. **Cloudflare Crawler Hints** (Caching → Configuration, mengirim IndexNow ke Bing/Yandex) dinyalakan 2026-12-10 setelah pemilik menyetujui Supplemental Terms Cloudflare.
 - **OpenSEO** tidak dipakai di sesi ini; audit judul/canonical/noindex dijalankan dengan skrip (atas).
+
+## 21. Rekomendasi Bing: IndexNow dan kapasitas crawl (2026-12-10)
+
+Bing Webmaster Tools menampilkan tiga rekomendasi: "Set up IndexNow", "limited crawl capacity" dan "not enough inbound links".
+
+- **Crawler Hints tidak berguna untuk rezumi.app.** Fitur itu hanya memantau perubahan di cache Cloudflare, sedangkan halaman pemasaran dikirim Worker tanpa lewat cache (tidak ada `cf-cache-status`). Jadi Bing tidak pernah diberi tahu.
+- **Perbaikan (PR alfariesh/rezumi#141):** build web menulis sidik isi tiap halaman (`dist-prerender/seo/content.json`). Deploy membandingkannya dengan catatan deploy sukses sebelumnya (cache Actions, `tooling/seo/page-dates.ts`), menulis tanggal perubahan untuk `<lastmod>` di `/sitemaps/pages.xml`, lalu mengirim halaman yang berubah dan ada di sitemap ke IndexNow (`tooling/seo/indexnow.ts`, kunci publik di `apps/web/public/<kunci>.txt`). Deploy pertama mengirim semua halaman sekali.
+- **Crawl Control Bing:** kecepatan crawl rezumi.app diubah dari Default ke Custom, maksimum untuk 24 jam (2026-12-10).
+- **Inbound links:** bukan masalah teknis, butuh tautan dari situs lain (README GitHub, direktori tools, Product Hunt, artikel tamu).
+- **Cek setelah #141 di-merge:** langkah "Tell IndexNow what changed" di run deploy berhasil, halaman IndexNow di Bing Webmaster Tools mulai menampilkan URL, dan `/sitemaps/pages.xml` punya `<lastmod>`.
