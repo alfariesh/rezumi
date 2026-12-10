@@ -1,6 +1,7 @@
+import type { AnyRouter } from "@tanstack/react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { i18n } from "@lingui/core";
-import { analyticsLocation, trackEvent, trackSignUp } from "./analytics";
+import { analyticsLocation, trackEvent, trackPageViews, trackSignUp } from "./analytics";
 
 declare global {
 	var gtag: unknown;
@@ -76,5 +77,39 @@ describe("trackSignUp and trackEvent", () => {
 		trackSignUp(session(new Date(now - 2 * 60 * 60_000)), now);
 		trackSignUp(null, now);
 		expect(globalThis.gtag).not.toHaveBeenCalled();
+	});
+});
+
+describe("trackPageViews", () => {
+	beforeEach(() => {
+		vi.stubGlobal("gtag", vi.fn());
+		vi.stubGlobal("window", { location: new URL("https://rezumi.app/builder/abc-123?email=a%40b.c") });
+		vi.stubGlobal("document", { referrer: "https://www.google.com/" });
+		i18n.loadAndActivate({ locale: "id-ID", messages: {} });
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it("puts the route pattern on the tag before the page view, so its automatic events never carry ids", () => {
+		const router = {
+			options: { context: {} },
+			state: {
+				status: "idle",
+				location: { pathname: "/builder/abc-123" },
+				matches: [{ routeId: "/builder/$resumeId/" }],
+			},
+			subscribe: vi.fn(),
+		} as unknown as AnyRouter;
+		trackPageViews(router);
+		const page = { page_location: "https://rezumi.app/builder/$resumeId", page_title: "/builder/$resumeId" };
+		expect(globalThis.gtag).toHaveBeenNthCalledWith(1, "set", { site_language: "id-ID" });
+		expect(globalThis.gtag).toHaveBeenNthCalledWith(2, "set", page);
+		expect(globalThis.gtag).toHaveBeenNthCalledWith(3, "event", "page_view", {
+			site_language: "id-ID",
+			...page,
+			page_referrer: "https://www.google.com/",
+		});
 	});
 });
