@@ -41,7 +41,14 @@ import {
 	handleSitemap,
 } from "../static/seo";
 import { handleUpload } from "../static/uploads";
-import { handleWebApp, isProfilePath, isPublicResumePath, listDocsPaths, serveWebDistStatic } from "../static/web";
+import {
+	handleWebApp,
+	isProfilePath,
+	isPublicResumePath,
+	listDocsPaths,
+	readPageDates,
+	serveWebDistStatic,
+} from "../static/web";
 import { handleAlias } from "./alias";
 import { handleAppleAppSiteAssociation, handleAndroidAssetLinks } from "./app-links";
 import { handleAuth, handleOAuth } from "./auth";
@@ -223,7 +230,13 @@ export function createApp(options: AppOptions = {}) {
 
 	app.get("/robots.txt", () => handleRobots());
 	app.get("/sitemap.xml", () => handleSitemap());
-	app.get("/sitemaps/pages.xml", async () => handlePagesSitemap(await listDocsPaths(options.readWebFile)));
+	app.get("/sitemaps/pages.xml", async () => {
+		const [docsPaths, dates] = await Promise.all([
+			listDocsPaths(options.readWebFile),
+			readPageDates(options.readWebFile),
+		]);
+		return handlePagesSitemap(docsPaths, dates);
+	});
 	app.get("/sitemaps/:page{resumes-[0-9]+\\.xml}", (c) =>
 		handleResumesSitemap(Number(c.req.param("page").slice("resumes-".length, -".xml".length))),
 	);

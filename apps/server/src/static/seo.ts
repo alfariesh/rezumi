@@ -85,10 +85,16 @@ export async function handleSitemap() {
 
 /**
  * The marketing pages, once for each language listed to search engines (`indexedLocales`), each at its own address
- * with the same set of alternates; then the docs pages (`docsPaths`), which are written in English only.
+ * with the same set of alternates; then the docs pages (`docsPaths`), which are written in English only. `lastmod`
+ * gives the day a page's content last changed, by path (`/de/ats-checker`), as the deploy recorded it
+ * (tooling/seo/page-dates.ts); a page it doesn't know has no date.
  */
-export function handlePagesSitemap(docsPaths: string[] = []) {
+export function handlePagesSitemap(docsPaths: string[] = [], lastmod: Record<string, string> = {}) {
 	const baseUrl = appUrl();
+	const lastmodLine = (href: string) => {
+		const date = lastmod[new URL(href).pathname];
+		return date ? [`    <lastmod>${escapeXml(date)}</lastmod>`] : [];
+	};
 	const urls = sitemapPaths.flatMap((path) => {
 		const languages = getLocaleAlternates(`${baseUrl}${path}`);
 		const alternates = languages.map(
@@ -96,10 +102,14 @@ export function handlePagesSitemap(docsPaths: string[] = []) {
 		);
 		// x-default shares the English URL, so each address appears once.
 		return [...new Set(languages.map(({ href }) => href))].map((href) =>
-			["  <url>", `    <loc>${escapeXml(href)}</loc>`, ...alternates, "  </url>"].join("\n"),
+			["  <url>", `    <loc>${escapeXml(href)}</loc>`, ...lastmodLine(href), ...alternates, "  </url>"].join("\n"),
 		);
 	});
-	const docs = docsPaths.map((path) => `  <url><loc>${escapeXml(`${baseUrl}${path}`)}</loc></url>`);
+	const docs = docsPaths.map((path) => {
+		const date = lastmod[path];
+		const loc = `<loc>${escapeXml(`${baseUrl}${path}`)}</loc>`;
+		return date ? `  <url>${loc}<lastmod>${escapeXml(date)}</lastmod></url>` : `  <url>${loc}</url>`;
+	});
 	return xmlResponse(
 		'urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"',
 		[...urls, ...docs],

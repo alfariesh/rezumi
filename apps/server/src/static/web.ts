@@ -612,6 +612,25 @@ export async function listDocsPaths(readFile: ReadWebFile = readWebDistFile): Pr
 	}
 }
 
+/**
+ * When each prerendered page's content last changed, by path, as `YYYY-MM-DD`: written by the deploy beside the pages
+ * (tooling/seo/page-dates.ts). Empty for a build that didn't record dates (local and CI builds).
+ */
+export async function readPageDates(readFile: ReadWebFile = readWebDistFile): Promise<Record<string, string>> {
+	try {
+		const dates: unknown = JSON.parse(await readFile(`${prerenderRoot}/seo/lastmod.json`));
+		if (!dates || typeof dates !== "object") return {};
+		return Object.fromEntries(
+			Object.entries(dates).filter(
+				(entry): entry is [string, string] =>
+					entry[0].startsWith("/") && typeof entry[1] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry[1]),
+			),
+		);
+	} catch {
+		return {};
+	}
+}
+
 /** A page's escaped title or description as text again, for structured data, where entities are not decoded. */
 const unescapeHtml = (text: string) =>
 	text

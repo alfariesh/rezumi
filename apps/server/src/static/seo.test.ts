@@ -108,6 +108,17 @@ it("lists the docs pages in the pages sitemap, without language alternates", asy
 	expect(xml).toContain("<url><loc>https://rezumi.app/docs/guides/editor-overview</loc></url>");
 });
 
+it("dates the pages the deploy recorded and leaves the others undated", async () => {
+	const xml = await handlePagesSitemap(["/docs", "/docs/guides/editor-overview"], {
+		"/de": "2026-12-10",
+		"/docs": "2026-12-01",
+	}).text();
+	expect(xml).toContain("<loc>https://rezumi.app/de</loc>\n    <lastmod>2026-12-10</lastmod>");
+	expect(xml).toContain("<url><loc>https://rezumi.app/docs</loc><lastmod>2026-12-01</lastmod></url>");
+	expect(xml).toContain("<url><loc>https://rezumi.app/docs/guides/editor-overview</loc></url>");
+	expect(xml.match(/<lastmod>/g)).toHaveLength(2);
+});
+
 it("describes portfolios and their plans to AI readers only once portfolios are open to everyone", async () => {
 	expect(await handleLlms().text()).not.toContain("- Portfolio:");
 	mockEnv.PORTFOLIO_MODE = "admins";
