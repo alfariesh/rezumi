@@ -22,8 +22,17 @@ test("a language address serves that language and keeps internal links in it", a
 
 test("the footer's language list moves to the chosen language's address", async ({ page }) => {
 	await page.goto("/de");
-	await page.getByText("Sprache: Deutsch", { exact: true }).click();
-	await page.getByRole("contentinfo").getByRole("link", { name: "Bahasa Indonesia", exact: true }).click();
+	// A click before the app has started can be undone when it renders, closing the list again: wait for it, and open
+	// the list until its links show.
+	await expect
+		.poll(async () => (await page.context().cookies()).find((cookie) => cookie.name === "locale")?.value)
+		.toBe("de-DE");
+	const indonesian = page.getByRole("contentinfo").getByRole("link", { name: "Bahasa Indonesia", exact: true });
+	await expect(async () => {
+		if (!(await indonesian.isVisible())) await page.getByText("Sprache: Deutsch", { exact: true }).click();
+		await expect(indonesian).toBeVisible({ timeout: 1_000 });
+	}).toPass();
+	await indonesian.click();
 
 	await expect(page).toHaveURL(/\/id$/);
 	await expect(page.locator("html")).toHaveAttribute("lang", "id-ID");
