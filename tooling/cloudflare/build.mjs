@@ -28,6 +28,9 @@ await build({
 		sharp: "./apps/server/src/cloudflare/sharp.ts",
 	},
 	define: {
+		// The Worker always runs with NODE_ENV=production (wrangler.jsonc). Saying so here lets the bundler drop the
+		// development builds of React and its renderers (about 0.6 MiB of script the Worker would parse and never run).
+		"process.env.NODE_ENV": '"production"',
 		__APP_VERSION__: JSON.stringify(require("../../package.json").version),
 		"import.meta.url": JSON.stringify("file:///bundle/index.js"),
 	},
