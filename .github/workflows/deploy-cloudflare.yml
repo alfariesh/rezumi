@@ -98,14 +98,15 @@ jobs:
           echo "::error::Worker failed the startup CPU limit validation 3 times"
           exit 1
 
+      # Bing, Yandex and the other IndexNow engines recrawl the changed pages now instead of on their next visit. A
+      # failure here leaves the deploy in place and the pages in changed.txt, which the record below keeps, so the next
+      # deploy sends them again.
+      - name: Tell IndexNow what changed
+        continue-on-error: true
+        run: pnpm --filter @rezumi/tooling exec tsx seo/indexnow.ts --changed "$GITHUB_WORKSPACE/.seo-state/changed.txt"
+
       - name: Save page dates
         uses: actions/cache/save@v6
         with:
           path: .seo-state
           key: seo-page-dates-${{ github.run_id }}
-
-      # Bing, Yandex and the other IndexNow engines recrawl the changed pages now instead of on their next visit. A
-      # failure here leaves the deploy in place; the sitemap's <lastmod> still tells them later.
-      - name: Tell IndexNow what changed
-        continue-on-error: true
-        run: pnpm --filter @rezumi/tooling exec tsx seo/indexnow.ts --changed "$GITHUB_WORKSPACE/.seo-state/changed.txt"

@@ -5,11 +5,12 @@
  *
  *   tsx seo/indexnow.ts --changed <changed.txt> [--site https://rezumi.app] [--dry-run]
  *
- * `--changed` is `seo/page-dates.ts`'s list of paths. Only the ones the live pages sitemap lists are sent (a page that
+ * `--changed` is `seo/page-dates.ts`'s list of paths. It is emptied once IndexNow accepts them; after a failure it keeps
+ * them, so the next deploy sends them again. Only the ones the live pages sitemap lists are sent (a page that
  * isn't indexed shouldn't be announced). The key is public by design: search engines read it back from
  * `<site>/<key>.txt` (apps/web/public) to check the request comes from the site.
  */
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -69,4 +70,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
 		console.log(`IndexNow accepted ${batch.length} pages (${response.status}).`);
 	}
 	if (!urls.length) console.log(`${changed.length} pages changed, none of them in the sitemap.`);
+	if (!values["dry-run"]) await writeFile(values.changed, "");
 }
