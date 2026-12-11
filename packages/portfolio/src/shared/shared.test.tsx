@@ -184,7 +184,7 @@ describe("the navigation", () => {
 			/>
 		));
 		expect(html).toMatch(
-			/^<header class="x-head"><div class="pf-wrap"><nav class="pf-nav" aria-label="[^"]+"><a class="pf-nav__brand x-brand" href="#main"><i class="x-mark"><\/i><span>Nadia Rahmawati<\/span><\/a>/,
+			/^<header class="pf-head x-head"><div class="pf-wrap"><nav class="pf-nav" aria-label="[^"]+"><a class="pf-nav__brand x-brand" href="#main"><i class="x-mark"><\/i><span>Nadia Rahmawati<\/span><\/a>/,
 		);
 		// Four sections and Contact, in the bar and in the phone menu; the button only in the bar.
 		expect(html.match(/<li><a href="#/g)).toHaveLength(10);

@@ -80,10 +80,28 @@ function schemeTokens(accent: string, neutrals: ThemeNeutrals, mode: "light" | "
 	};
 }
 
-const declarations = (tokens: Record<string, string>) =>
-	Object.entries(tokens)
+/**
+ * The corner tokens for a radius the person chose: cards and pictures take it as given, small parts a share of it,
+ * large panels a little more, and controls (buttons, chips, the menu) twice it, which makes them pills from about
+ * 12 px on. They are set on the page's root element, where a theme declares its own, and outrank the theme's.
+ */
+export function radiusCss(radius: number | null): string {
+	if (radius === null) return "";
+	const px = (value: number) => `${Math.round(value)}px`;
+	return `:root .pf[data-theme]{${declarations({
+		"--pf-radius": px(radius),
+		"--pf-radius-xs": px(Math.min(radius, Math.max(radius * 0.34, 2))),
+		"--pf-radius-sm": px(radius * 0.62),
+		"--pf-radius-lg": px(radius * 1.5),
+		"--pf-radius-ctl": px(radius * 2),
+	})}}`;
+}
+
+function declarations(tokens: Record<string, string>) {
+	return Object.entries(tokens)
 		.map(([name, value]) => `${name}:${value}`)
 		.join(";");
+}
 
 const FALLBACK_STACKS: Record<string, string> = {
 	serif: 'ui-serif,Georgia,"Times New Roman",serif',
@@ -124,7 +142,10 @@ export function designCss(view: PortfolioView, palette: ThemePalette): string {
 		// Dark on screens only: paper is white and browsers leave backgrounds out, so a printout keeps the light set.
 		`@media screen{:root[data-pf-scheme="dark"]{color-scheme:dark;${dark}}}`,
 		`@media screen and (prefers-color-scheme:dark){:root[data-pf-scheme="auto"]{color-scheme:dark;${dark}}}`,
-	].join("\n");
+		radiusCss(view.design.radius),
+	]
+		.filter(Boolean)
+		.join("\n");
 }
 
 type FontFace = { family: string; weight: FontWeight; italic: boolean; src: string };
@@ -145,13 +166,15 @@ function nearestWeight(available: readonly FontWeight[], wanted: FontWeight): Fo
 const DEFAULT_HEADING_WEIGHTS: readonly FontWeight[] = ["700", "800"];
 
 /**
- * The font files a page loads: headings in the theme's weights (700 and 800 unless the theme sets its own), body text
- * in 400 and 600 plus 400 italic, and an optional theme-specific mono face in 400 and 700. Files come from the web
+ * The font files a page loads: headings in the theme's weights (700 and 800 unless the theme sets its own) and, for a
+ * theme that sets titles in italics, those weights' italics; body text in 400 and 600 plus 400 italic; and an optional
+ * theme-specific mono face in 400 and 700. Files come from the web
  * font list (the same files the resume pages load), with `font-display: swap`.
  */
 export function portfolioFontFaces(
 	view: PortfolioView,
 	headingWeights: readonly FontWeight[] = DEFAULT_HEADING_WEIGHTS,
+	headingItalics: readonly FontWeight[] = [],
 ): FontFace[] {
 	const wanted = new Map<string, Set<string>>();
 	const want = (family: string, weight: FontWeight, italic = false) => {
@@ -165,6 +188,7 @@ export function portfolioFontFaces(
 		want(view.design.fonts.mono, "700");
 	}
 	for (const weight of headingWeights) want(heading, weight);
+	for (const weight of headingItalics) want(heading, weight, true);
 	want(body, "400");
 	want(body, "600");
 	want(body, "400", true);

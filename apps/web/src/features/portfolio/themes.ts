@@ -25,6 +25,10 @@ export const themeDescription = (theme: PortfolioTheme) =>
 		brutal: t`Bold type, solid colours, thick outlines and hard offset shadows.`,
 		sintaks: t`A terminal window for your intro, repositories for your work and a git log of your career.`,
 		warta: t`A magazine: your name as the masthead, a cover story and articles with reading times.`,
+		sisi: t`A split screen: your intro stays at the side while your story scrolls beside it.`,
+		aurora: t`Frosted glass cards floating over a glowing wash of color.`,
+		rancang: t`A blueprint of your career: drafting grid, dimension lines and stamped labels.`,
+		galeri: t`A quiet gallery: fine serif type, wide margins and your work shown large.`,
 	})[theme];
 
 /** Whom each theme suits (`01-desain.md` section 5). */
@@ -38,6 +42,10 @@ export const themeAudience = (theme: PortfolioTheme) =>
 		brutal: t`For creatives, developers and makers with a bold point of view.`,
 		sintaks: t`For developers, data people and IT.`,
 		warta: t`For writers, PR, marketing and researchers.`,
+		sisi: t`Suits every field, from developers to consultants.`,
+		aurora: t`For product, tech, marketing and startup people.`,
+		rancang: t`For engineers, architects, product and project managers.`,
+		galeri: t`For photographers, designers, stylists and artists.`,
 	})[theme];
 
 /** The intro effects' names and what they do (`01-desain.md` section 18). */

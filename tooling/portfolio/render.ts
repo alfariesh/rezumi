@@ -30,6 +30,8 @@ export type PageOptions = {
 	effect?: PortfolioHeroEffect;
 	/** Section variants, such as `{ work: "grid-2" }`. */
 	variants?: Record<string, string>;
+	/** Other design choices as stored: `{ radius: 16, navigation: "dock", menu: "drawer", tone: "warm" }`. */
+	design?: Record<string, string | number>;
 	/** Draw this work's own page (by its slug) instead of the home page, at `workPageFile(name, slug)`. */
 	work?: string;
 	/** The intro's background instead of the persona's own (plain); `image` uses the first work's cover. */
@@ -98,6 +100,7 @@ export async function writePersonaPage(dir: string, name: string, options: PageO
 			...data.design,
 			...(options.scheme ? { scheme: options.scheme } : {}),
 			...(options.accent ? { accent: { source: "custom", color: options.accent } } : {}),
+			...options.design,
 			variants: { ...(data.design?.variants as Record<string, string> | undefined), ...options.variants },
 		},
 	};

@@ -6,15 +6,11 @@
  * are data attributes.
  */
 export const PRIMA_CSS = String.raw`
-.pf[data-theme="prima"]{--pf-max-width:1160px;--pf-radius:2px;--pf-radius-sm:2px;--pf-hero-ground:var(--pf-surface);--pf-hero-shade:rgb(8 10 14/.68),rgb(8 10 14/.76)}
-.pf[data-theme="prima"] .pf-btn{border-radius:var(--pf-radius)}
+.pf[data-theme="prima"]{--pf-max-width:1160px;--pf-radius:2px;--pf-radius-xs:2px;--pf-radius-sm:2px;--pf-radius-lg:4px;--pf-radius-ctl:2px;--pf-hero-ground:var(--pf-surface);--pf-hero-shade:rgb(8 10 14/.68),rgb(8 10 14/.76)}
 .pf[data-theme="prima"] .pf-btn--primary{border-color:color-mix(in oklab,var(--pf-accent) 78%,var(--pf-text))}
-.pf[data-theme="prima"] .pf-chip{border-radius:var(--pf-radius-sm);background:var(--pf-surface);border:1px solid var(--pf-border)}
-.pf[data-theme="prima"] .pf-tags li{border-radius:var(--pf-radius-sm);background:var(--pf-surface)}
-.pf[data-theme="prima"] :is(.pf-trend,.pf-work-metric){border-radius:var(--pf-radius-sm)}
-.pf[data-theme="prima"] :is(.pf-skip,.pf-badge,.pf-menu>summary,.pf-workpage__back){border-radius:var(--pf-radius)}
-.pf[data-theme="prima"] .pf-menu__list{border-radius:var(--pf-radius);background:var(--pf-surface)}
-.pf[data-theme="prima"] .pf-menu__list a{border-radius:var(--pf-radius-sm)}
+.pf[data-theme="prima"] .pf-chip{background:var(--pf-surface);border:1px solid var(--pf-border)}
+.pf[data-theme="prima"] .pf-tags li{background:var(--pf-surface)}
+.pf[data-theme="prima"] .pf-menu__list{background:var(--pf-surface)}
 .pf[data-theme="prima"] .pf-menu__list a:hover{background:var(--pf-bg)}
 .pf[data-theme="prima"] .pf-metrics[data-variant="kpi"] .pf-metric{background:var(--pf-surface)}
 .pf[data-theme="prima"] .pr-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in oklab,var(--pf-bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--pf-border)}
@@ -37,7 +33,7 @@ export const PRIMA_CSS = String.raw`
 .pf[data-theme="prima"] .pr-hero[data-variant="no-photo"]{--pr-col:var(--pr-inner)}
 .pf[data-theme="prima"] .pr-hero[data-variant="no-photo"] .pr-hero__grid{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.pf[data-theme="prima"] .pr-hero{--pr-col:var(--pr-inner)}.pf[data-theme="prima"] .pr-hero[data-variant] .pr-hero__grid{grid-template-columns:minmax(0,1fr)}.pf[data-theme="prima"] .pr-hero[data-variant] .pr-photo{order:-1;justify-self:start;max-width:200px}}
-.pf[data-theme="prima"] .pr-hero[data-bg]:not([data-bg="plain"]){--pr-pad:clamp(24px,5vw,56px);position:relative;margin-block:clamp(16px,3vw,32px) clamp(40px,6vw,72px);padding:var(--pr-pad);border:1px solid var(--pf-border);border-radius:calc(var(--pf-radius) + 4px);overflow:hidden;background:var(--pf-hero-bg)}
+.pf[data-theme="prima"] .pr-hero[data-bg]:not([data-bg="plain"]){--pr-pad:clamp(24px,5vw,56px);position:relative;margin-block:clamp(16px,3vw,32px) clamp(40px,6vw,72px);padding:var(--pr-pad);border:1px solid var(--pf-border);border-radius:calc(var(--pf-radius) * 3);overflow:hidden;background:var(--pf-hero-bg)}
 .pf[data-theme="prima"] .pr-hero[data-bg="image"]{border-color:transparent}
 .pf[data-theme="prima"] .pr-hero[data-bg="image"] .pr-headline{color:color-mix(in oklab,var(--pf-accent-text) 40%,#fff)}
 .pf[data-theme="prima"] .pr-hero[data-bg="image"] .pr-kpis .pf-metric{background:rgb(8 10 14/.5)}

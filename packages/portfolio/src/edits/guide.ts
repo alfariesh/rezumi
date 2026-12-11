@@ -20,7 +20,12 @@ import {
 	PORTFOLIO_ACCENT_IDS,
 	PORTFOLIO_FONT_PAIR_IDS,
 	PORTFOLIO_HERO_EFFECTS,
+	PORTFOLIO_MENUS,
+	PORTFOLIO_MOTIONS,
+	PORTFOLIO_NAVIGATIONS,
+	PORTFOLIO_RADIUS,
 	PORTFOLIO_SCHEMES,
+	PORTFOLIO_TONES,
 	PORTFOLIO_THEME_INFO,
 	PORTFOLIO_THEMES,
 	PORTFOLIO_VARIANT_OPTIONS,
@@ -141,7 +146,7 @@ Edits change the portfolio through \`edit_portfolio\`: \`{ "title": "<what they 
 - \`theme\`: ${themes}. Layouts, fonts and effects a theme doesn't offer are refused: read \`design.offered\` (or set the theme first).
 - \`locale\`: the page's language, e.g. "id-ID"; \`null\` follows the CV.
 - \`basics.name\` (≤${max.name}), \`basics.headline\` (≤${max.headline}), \`basics.location\` (≤${max.location}): portfolio-only overrides; \`null\` follows the CV. \`basics.picture\`: an image ref, \`null\` (no photo) or \`"resume"\` (the CV's photo).
-- \`design.scheme\`: ${list(PORTFOLIO_SCHEMES)}, \`null\` = the theme's. \`design.accent\`: \`"resume"\`, a preset (${list(PORTFOLIO_ACCENT_IDS)}) or \`"#rrggbb"\`. \`design.fonts\`: \`"theme"\`, \`"resume"\` or a pair the theme offers (${PORTFOLIO_FONT_PAIR_IDS.length} pairs, e.g. ${list(PORTFOLIO_FONT_PAIR_IDS.slice(0, 3))}). \`design.variants.<section>\`: a layout the theme offers, \`null\` = the theme's default (${variants}).
+- \`design.scheme\`: ${list(PORTFOLIO_SCHEMES)}, \`null\` = the theme's. \`design.tone\`: a tint for backgrounds, cards and borders (${list(PORTFOLIO_TONES)}), \`null\` = the theme's own neutrals. \`design.radius\`: corner radius of cards and pictures in px, a whole number ${PORTFOLIO_RADIUS.min}–${PORTFOLIO_RADIUS.max} (buttons follow: pills from about 12), \`null\` = the theme's own (\`design.themeRadius\`). \`design.navigation\`: the header's design (${list(PORTFOLIO_NAVIGATIONS)}: a bar stuck to the top, a floating island, or a dock at the bottom of the screen), \`null\` = the theme's own header. \`design.menu\`: how the menu opens on a phone (${list(PORTFOLIO_MENUS)}), \`null\` = dropdown. \`design.motion\`: ${list(PORTFOLIO_MOTIONS)} (sections rise into view while scrolling), \`null\` = none. \`design.accent\`: \`"resume"\`, a preset (${list(PORTFOLIO_ACCENT_IDS)}) or \`"#rrggbb"\`. \`design.fonts\`: \`"theme"\`, \`"resume"\` or a pair the theme offers (${PORTFOLIO_FONT_PAIR_IDS.length} pairs, e.g. ${list(PORTFOLIO_FONT_PAIR_IDS.slice(0, 3))}). \`design.variants.<section>\`: a layout the theme offers, \`null\` = the theme's default (${variants}).
 - \`hero.greeting\` (≤${max.greeting}), \`hero.showPicture\`, \`hero.showLocation\` (booleans), \`hero.availability\` \`{"show":true,"text":"","roles":["Product Designer"],"types":["freelance"]}\` (whole; types: ${list(PORTFOLIO_JOB_TYPES)}; empty text says "Open to work"), \`hero.buttons\` (the whole list, ≤${PORTFOLIO_LIMITS.heroButtons} buttons), \`hero.effect\` \`{"id":E,"target":"name"|"headline","phrases":[≤${PORTFOLIO_LIMITS.typewriterPhrases}]}\` or just the effect id; effects ${effects}. \`hero.background\` \`{"kind":${PORTFOLIO_HERO_BACKGROUNDS.map((value) => `"${value}"`).join("|")},"image":ref}\`.
 - \`about.content\`: rich text (≤${max.about}).
 - \`sections.order\` and \`sections.hidden\`: lists of section keys (${list(PORTFOLIO_STANDARD_SECTIONS)}, \`custom:<id>\` (or \`custom:<ref>\` for a section added earlier in the call), \`resume:<id>\`); sections left out of the order go where the theme puts them. \`sections.titles.<key>\`: a custom title (≤${max.sectionTitle}), \`null\` restores the default. \`sections.hiddenItems.<key>\`: the ids of CV items hidden on the portfolio only (the whole list for that section; \`null\` shows all).

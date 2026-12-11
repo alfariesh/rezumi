@@ -16,13 +16,17 @@ import {
 	testResume,
 } from "./fixtures.test-helpers";
 import { BASE_CSS } from "./shared/base-css";
+import { AURORA_CSS } from "./themes/aurora/css";
 import { BRUTAL_CSS } from "./themes/brutal/css";
+import { GALERI_CSS } from "./themes/galeri/css";
 import { KANVAS_CSS } from "./themes/kanvas/css";
 import { LUGAS_CSS } from "./themes/lugas/css";
 import { MOZAIK_CSS } from "./themes/mozaik/css";
 import { PAPER_CSS } from "./themes/paper/css";
 import { PRIMA_CSS } from "./themes/prima/css";
+import { RANCANG_CSS } from "./themes/rancang/css";
 import { SINTAKS_CSS } from "./themes/sintaks/css";
+import { SISI_CSS } from "./themes/sisi/css";
 import { WARTA_CSS } from "./themes/warta/css";
 
 describe("portfolio font pairs", () => {
@@ -128,6 +132,10 @@ describe("shared and theme rules", () => {
 		BRUTAL_CSS,
 		SINTAKS_CSS,
 		WARTA_CSS,
+		SISI_CSS,
+		AURORA_CSS,
+		RANCANG_CSS,
+		GALERI_CSS,
 	];
 
 	it("draws the timeline on a list's own items only, so a job's roles get no dots or second rail", () => {

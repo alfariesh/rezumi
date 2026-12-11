@@ -27,6 +27,10 @@ describe("portfolio themes", () => {
 			"brutal",
 			"sintaks",
 			"warta",
+			"sisi",
+			"aurora",
+			"rancang",
+			"galeri",
 		]);
 		expect(PORTFOLIO_THEMES.filter(isFreePortfolioTheme)).toEqual(["lugas", "prima"]);
 		expect(defaultPortfolioTheme).toBe("lugas");
@@ -48,6 +52,10 @@ describe("portfolio themes", () => {
 			brutal: ["light", "none", "kpi", "space-inter"],
 			sintaks: ["dark", "scramble", "kpi", "geist"],
 			warta: ["light", "fade-up", "big", "newsreader-franklin"],
+			sisi: ["light", "fade-up", "kpi", "inter"],
+			aurora: ["dark", "gradient", "kpi", "mona"],
+			rancang: ["dark", "scramble", "big", "chakra-plex"],
+			galeri: ["light", "fade-up", "big", "cormorant-jost"],
 		});
 	});
 

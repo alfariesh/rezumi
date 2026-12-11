@@ -31,6 +31,12 @@ export const PORTFOLIO_THEME_CHARACTER: Record<PortfolioTheme, string> = {
 	brutal: "Neobrutalist: thick borders, hard shadows, loud colour; bold and playful.",
 	sintaks: "Dark, code-like with monospace labels: developers, data and IT.",
 	warta: "Newspaper style with serif headlines: writers, PR, marketing, researchers.",
+	sisi: "Split screen: the intro stays fixed at the side while the content scrolls; calm and modern, fits any field.",
+	aurora: "Frosted glass cards over a glowing colour gradient, dark by default: product, tech, marketing, startups.",
+	rancang:
+		"Blueprint: drafting grid, dimension lines and stamped labels: engineers, architects, product and project people.",
+	galeri:
+		"Quiet luxury gallery: fine serif type, lots of space, large pictures: photographers, designers, fashion, art.",
 };
 
 const RESUME_SECTIONS = new Set<string>(PORTFOLIO_RESUME_SECTIONS);
@@ -301,6 +307,12 @@ export function portfolioAiView(input: PortfolioAiViewInput): Record<string, unk
 		design: compact({
 			scheme: data.design.scheme,
 			themeScheme: theme.defaultScheme,
+			radius: data.design.radius,
+			themeRadius: theme.radius,
+			navigation: data.design.navigation,
+			menu: data.design.menu,
+			tone: data.design.tone,
+			motion: data.design.motion,
 			accent: data.design.accent,
 			fonts: data.design.fonts,
 			variants: data.design.variants,

@@ -18,7 +18,7 @@ const K = '.pf[data-theme="kanvas"]';
  * below; pointer screens from 641 px get fixed-height rows with the caption over the picture on hover or focus.
  */
 export const KANVAS_CSS = String.raw`
-${K}{--pf-max-width:1400px;--pf-radius:4px;--pf-radius-sm:3px;--kv-display:800;--kv-strong:700;--kv-k:.6;--kv-track:-.03em;font-synthesis-weight:none}
+${K}{--pf-max-width:1400px;--pf-radius:4px;--pf-radius-xs:2px;--pf-radius-sm:3px;--pf-radius-lg:8px;--pf-radius-ctl:999px;--kv-display:800;--kv-strong:700;--kv-k:.6;--kv-track:-.03em;font-synthesis-weight:none}
 ${K}[data-font-pair="archivo"]{--kv-k:.76;--kv-track:-.045em}
 ${K}[data-font-pair="bodoni-work"]{--kv-display:600;--kv-strong:600;--kv-track:-.035em}
 ${K}[data-font-pair="instrument"]{--kv-display:400;--kv-strong:400;--kv-track:-.02em;--kv-k:.48}

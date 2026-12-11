@@ -8,8 +8,10 @@ import { PORTFOLIO_LIVE_SCRIPT } from "./live-script";
 import { PORTFOLIO_PAGE_SCRIPT } from "./script";
 import { BASE_CSS } from "./shared/base-css";
 import { RenderContextValue } from "./shared/context";
+import { NAVIGATION_CSS } from "./shared/navigation-css";
 import { isPlainUrl } from "./shared/primitives";
 import { themeRenderer } from "./themes";
+import { tonedPalette } from "./themes/palettes";
 
 export type RenderPortfolioPageInput = {
 	view: PortfolioView;
@@ -110,6 +112,19 @@ export function portfolioIconNames(view: PortfolioView, page?: PortfolioPageKind
 	return [...names];
 }
 
+/** Whether the page draws a navigation design or a phone menu other than the theme's own. */
+const customNavigation = (view: PortfolioView) => view.design.navigation !== "theme" || view.design.menu !== "dropdown";
+
+/**
+ * Sections that rise into view while scrolling, by a scroll-driven animation: no script, and only where the browser
+ * has one and the visitor hasn't asked for less motion. Elsewhere, and in print, sections are simply there.
+ */
+const REVEAL_CSS =
+	"@media screen and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){" +
+	// Every theme's sections name themselves by their heading (`Section`, `ExtraSection`); the intro does not.
+	'.pf[data-motion="reveal"] main section[aria-labelledby]{animation:pf-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 32%}' +
+	"@keyframes pf-reveal{from{opacity:0;translate:0 28px}}}}";
+
 /** The page to draw: a work's page finds the work and its neighbours in `view.works`, the order the page lists them. */
 function resolvePage(view: PortfolioView, page: PortfolioPageKind): RenderContext["page"] {
 	if (page.kind === "home") return page;
@@ -131,6 +146,7 @@ function resolvePage(view: PortfolioView, page: PortfolioPageKind): RenderContex
 export function renderPortfolioPage(input: RenderPortfolioPageInput): PortfolioPage {
 	const { view } = input;
 	const theme = themeRenderer(view.theme);
+	const palette = tonedPalette(theme.palette, view.design.tone, view.design.accent);
 	const page = resolvePage(view, input.page ?? { kind: "home" });
 	let counter = 0;
 	const icons = input.icons ?? {};
@@ -156,9 +172,9 @@ export function renderPortfolioPage(input: RenderPortfolioPageInput): PortfolioP
 	// React hoists a preload for the high-priority picture to the front of its output; it belongs in <head>.
 	const hoisted = /^(?:<link [^>]*\/?>)+/.exec(markup)?.[0] ?? "";
 	const html = markup.slice(hoisted.length);
-	const faces = portfolioFontFaces(view, theme.headingWeights);
+	const faces = portfolioFontFaces(view, theme.headingWeights, theme.headingItalics);
 	// A work's page has no intro, so it plays no intro effect.
-	const effect = page.kind === "home" ? effectAssets(view, theme.palette) : { css: "", script: "" };
+	const effect = page.kind === "home" ? effectAssets(view, palette) : { css: "", script: "" };
 	return {
 		lang: view.locale,
 		dir: view.dir,
@@ -167,15 +183,18 @@ export function renderPortfolioPage(input: RenderPortfolioPageInput): PortfolioP
 		head: hoisted,
 		css: [
 			fontFaceCss(faces, theme.headingDisplay === "optional" ? view.design.fonts.heading : undefined),
-			designCss(view, theme.palette),
+			designCss(view, palette),
 			BASE_CSS,
 			theme.css,
+			// After the theme's rules, which it adjusts; a page with the theme's own header and menu doesn't carry them.
+			customNavigation(view) ? NAVIGATION_CSS : "",
+			view.design.motion === "reveal" ? REVEAL_CSS : "",
 			effect.css,
 		]
 			.filter(Boolean)
 			.join("\n"),
 		script: PORTFOLIO_PAGE_SCRIPT + effect.script + (input.live ? PORTFOLIO_LIVE_SCRIPT : ""),
 		preloadFont: preloadFont(view, faces, theme.nameWeight),
-		themeColors: { light: theme.palette.light.bg, dark: theme.palette.dark.bg },
+		themeColors: { light: palette.light.bg, dark: palette.dark.bg },
 	};
 }

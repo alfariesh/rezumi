@@ -16,7 +16,12 @@ import {
 	PORTFOLIO_ACCENT_IDS,
 	PORTFOLIO_FONT_PAIR_IDS,
 	PORTFOLIO_HERO_EFFECTS,
+	PORTFOLIO_MENUS,
+	PORTFOLIO_MOTIONS,
+	PORTFOLIO_NAVIGATIONS,
+	PORTFOLIO_RADIUS,
 	PORTFOLIO_SCHEMES,
+	PORTFOLIO_TONES,
 	PORTFOLIO_VARIANT_KEYS,
 	portfolioThemeSchema,
 } from "./themes";
@@ -266,6 +271,21 @@ function createPortfolioSchemas(kit: SchemaKit) {
 					{ source: "theme" },
 				),
 				variants: kit.field(variants, {}),
+				radius: kit
+					.optional(z.number().int().min(PORTFOLIO_RADIUS.min).max(PORTFOLIO_RADIUS.max))
+					.describe("Corner radius of cards and pictures in px; missing uses the theme's own corners."),
+				navigation: kit
+					.optional(z.enum(PORTFOLIO_NAVIGATIONS))
+					.describe("The navigation's design: bar, floating or dock; missing uses the theme's own header."),
+				menu: kit
+					.optional(z.enum(PORTFOLIO_MENUS))
+					.describe("How the menu opens on a phone: dropdown, drawer or sheet; missing is dropdown."),
+				tone: kit
+					.optional(z.enum(PORTFOLIO_TONES))
+					.describe("A tint for backgrounds, cards and borders; missing uses the theme's own neutrals."),
+				motion: kit
+					.optional(z.enum(PORTFOLIO_MOTIONS))
+					.describe("Movement while scrolling: none or reveal; missing is none."),
 			}),
 			{ accent: { source: "resume" }, fonts: { source: "theme" }, variants: {} },
 		),
