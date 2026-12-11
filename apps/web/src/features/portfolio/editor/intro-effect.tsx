@@ -43,7 +43,7 @@ export function IntroEffectPicker() {
 	const effects = PORTFOLIO_THEME_INFO[theme].effects;
 	const current = view.design.effect.id;
 	const mode = view.design.scheme === "dark" ? "dark" : "light";
-	const colors = effectDemoColors(theme, view.design.accent, mode);
+	const colors = effectDemoColors(theme, view.design.accent, mode, view.design.tone);
 	const name = view.basics.name || t`Your name`;
 	const roles = data.hero.effect.phrases;
 	const typed = typewriterPhrases(view.basics.headline, roles);

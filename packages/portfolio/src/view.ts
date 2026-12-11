@@ -20,8 +20,12 @@ import type {
 import type {
 	PortfolioFontPairId,
 	PortfolioHeroEffect,
+	PortfolioMenu,
+	PortfolioMotion,
+	PortfolioNavigation,
 	PortfolioScheme,
 	PortfolioTheme,
+	PortfolioTone,
 	PortfolioVariantKey,
 	PortfolioVariantValue,
 } from "@rezumi/schema/portfolio/themes";
@@ -34,6 +38,7 @@ import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { isAllowedPortfolioUrl, PORTFOLIO_WEB_PROTOCOLS } from "@rezumi/schema/portfolio/links";
 import { isPortfolioSectionKey } from "@rezumi/schema/portfolio/sections";
 import {
+	defaultPortfolioMenu,
 	fallbackPortfolioAccent,
 	PORTFOLIO_ACCENTS,
 	PORTFOLIO_FONT_PAIRS,
@@ -42,6 +47,7 @@ import {
 	PORTFOLIO_VARIANT_KEYS,
 	themeEffect,
 	themeFontPair,
+	themeRadius,
 	themeScheme,
 	themeVariant,
 } from "@rezumi/schema/portfolio/themes";
@@ -310,6 +316,15 @@ export type PortfolioView = {
 		};
 		variants: { [K in PortfolioVariantKey]: PortfolioVariantValue<K> };
 		effect: { id: PortfolioHeroEffect; target: "name" | "headline"; phrases: string[] };
+		/** The chosen corner radius for cards and pictures in px; null keeps the theme's own corners. */
+		radius: number | null;
+		/** The navigation's design; `theme` is the theme's own header. */
+		navigation: PortfolioNavigation | "theme";
+		/** How the navigation's menu opens on a phone. */
+		menu: PortfolioMenu;
+		/** A tint for the neutral colours; null keeps the theme's own. */
+		tone: PortfolioTone | null;
+		motion: PortfolioMotion;
 	};
 	basics: {
 		name: string;
@@ -606,6 +621,11 @@ export function buildPortfolioView(input: PortfolioViewInput): PortfolioView {
 				target: data.hero.effect.target,
 				phrases: data.hero.effect.phrases.map((phrase) => phrase.trim()).filter(Boolean),
 			},
+			radius: themeRadius(data.design.radius),
+			navigation: data.design.navigation ?? "theme",
+			menu: data.design.menu ?? defaultPortfolioMenu,
+			tone: data.design.tone ?? null,
+			motion: data.design.motion ?? "none",
 		},
 		basics: {
 			name,

@@ -15,6 +15,7 @@ import type { PersonaLang } from "./persona";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { PORTFOLIO_THEME_INFO, portfolioThemeSchema } from "@rezumi/schema/portfolio/themes";
@@ -58,6 +59,10 @@ try {
 			await loadPictures(tab);
 			// The intro effect plays to its end, so the picture shows the name as visitors read it.
 			await tab.clock.runFor(6000);
+			// Loading the pictures scrolled the page, and the navigation marks the section on screen from an observer that
+			// reports after a frame is drawn: draw one and give it a moment, so the picture shows the page at its top.
+			await tab.screenshot({ type: "jpeg", quality: 1 });
+			await sleep(200);
 			const shot = await tab.screenshot({ animations: "disabled" });
 			await closePage(tab);
 

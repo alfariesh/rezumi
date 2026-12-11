@@ -3,7 +3,7 @@
  * `mockups/lugas.html`; the variants the theme offers (`PORTFOLIO_THEME_INFO.lugas.variants`) are data attributes.
  */
 export const LUGAS_CSS = String.raw`
-.pf[data-theme="lugas"]{--pf-max-width:680px;--pf-radius:14px}
+.pf[data-theme="lugas"]{--pf-max-width:680px;--pf-radius:14px;--pf-radius-xs:4px;--pf-radius-sm:8px;--pf-radius-lg:18px;--pf-radius-ctl:999px}
 .pf[data-theme="lugas"] .lg-top{padding-block:12px}
 .pf[data-theme="lugas"] .lg-mono{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pf-text);color:var(--pf-bg);font-size:12px;letter-spacing:.02em;flex:none}
 .pf[data-theme="lugas"] .lg-brand{font-size:var(--pf-text-sm)}
@@ -22,7 +22,7 @@ export const LUGAS_CSS = String.raw`
 .pf[data-theme="lugas"] .lg-hero[data-variant="photo-left"] .lg-photo{width:120px;height:120px}
 .pf[data-theme="lugas"] .lg-hero[data-variant="photo-left"]>:not(.lg-photo):not(.lg-hero__text){grid-column:1/-1}
 @media (max-width:520px){.pf[data-theme="lugas"] .lg-hero[data-variant="photo-left"]{grid-template-columns:minmax(0,1fr)}.pf[data-theme="lugas"] .lg-hero[data-variant="photo-left"] .lg-photo{width:88px;height:88px}}
-.pf[data-theme="lugas"] .lg-hero[data-bg]:not([data-bg="plain"]){position:relative;padding:clamp(24px,5vw,40px);border-radius:calc(var(--pf-radius) + 6px);overflow:hidden;background:var(--pf-hero-bg)}
+.pf[data-theme="lugas"] .lg-hero[data-bg]:not([data-bg="plain"]){position:relative;padding:clamp(24px,5vw,40px);border-radius:calc(var(--pf-radius) * 10 / 7);overflow:hidden;background:var(--pf-hero-bg)}
 .pf[data-theme="lugas"] .lg-sec{display:grid;gap:28px;min-width:0}
 .pf[data-theme="lugas"] .lg-sec .pf-section__title{font-size:clamp(1.5rem,1.2rem + 1vw,1.875rem);letter-spacing:-.025em;font-weight:800}
 .pf[data-theme="lugas"] .lg-lead{font-size:var(--pf-text-lg);line-height:1.6}
@@ -30,7 +30,7 @@ export const LUGAS_CSS = String.raw`
 .pf[data-theme="lugas"] .lg-work>a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;padding-block:22px;border-top:1px solid var(--pf-border);text-decoration:none}
 .pf[data-theme="lugas"] .lg-work:last-child>a{border-bottom:1px solid var(--pf-border)}
 .pf[data-theme="lugas"] .lg-work[data-noimg]>a{grid-template-columns:minmax(0,1fr)}
-.pf[data-theme="lugas"] .lg-work__cover{border-radius:10px}
+.pf[data-theme="lugas"] .lg-work__cover{border-radius:calc(var(--pf-radius) * 5 / 7)}
 .pf[data-theme="lugas"] .lg-work__body{display:grid;gap:6px;min-width:0}
 .pf[data-theme="lugas"] .lg-work__title{font:700 var(--pf-text-lg)/1.25 var(--pf-font-heading);letter-spacing:-.01em}
 .pf[data-theme="lugas"] .lg-work>a:is(:hover,:focus-visible) .lg-work__title{text-decoration:underline;text-decoration-color:var(--pf-accent-text);text-underline-offset:4px;text-decoration-thickness:2px}

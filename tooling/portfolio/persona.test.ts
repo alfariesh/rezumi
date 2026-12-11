@@ -1,3 +1,4 @@
+import type { PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 import sharp from "sharp";
@@ -6,6 +7,13 @@ import { PORTFOLIO_THEMES } from "@rezumi/schema/portfolio/themes";
 import { localeSlug, primaryLocales } from "@rezumi/utils/locale";
 import { personas as galleryPersonas } from "../templates/personas";
 import { buildPersona, PERSONA_IDS, PERSONA_LANGS, PERSONA_LOCALES, THEME_PERSONAS } from "./persona";
+
+const BORROWED_ART: Partial<Record<PortfolioTheme, PortfolioTheme>> = {
+	sisi: "sintaks",
+	aurora: "mozaik",
+	rancang: "prima",
+	galeri: "kanvas",
+};
 
 describe("portfolio sample art", () => {
 	it.each(PORTFOLIO_THEMES)("%s resolves every WebP with its declared dimensions", async (theme) => {
@@ -30,8 +38,10 @@ describe("portfolio sample art", () => {
 
 		const covers = persona.portfolio.works?.items?.map((work) => work.cover?.key) ?? [];
 		expect(covers).toHaveLength(6);
+		// A theme without art of its own shows its persona's, whose files carry that persona's first theme's name.
+		const art = BORROWED_ART[theme] ?? theme;
 		for (const key of covers) {
-			expect(key).toContain(`/portfolio/${theme}-`);
+			expect(key).toContain(`/portfolio/${art}-`);
 		}
 
 		const pictures = persona.files.filter((file) => file.name.endsWith(".webp"));

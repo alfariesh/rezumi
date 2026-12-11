@@ -1,22 +1,35 @@
 import type { GroupItem } from "@/features/resume/editor/chrome/group-nav";
 import type { Color } from "@heroui/react";
 import type { PortfolioData } from "@rezumi/schema/portfolio/data";
-import type { PortfolioScheme, PortfolioVariantKey, PortfolioVariantValue } from "@rezumi/schema/portfolio/themes";
+import type {
+	PortfolioMenu,
+	PortfolioNavigation,
+	PortfolioScheme,
+	PortfolioTone,
+	PortfolioVariantKey,
+	PortfolioVariantValue,
+} from "@rezumi/schema/portfolio/themes";
 import type { ReactNode } from "react";
-import { CellColorPicker, Segment } from "@heroui-pro/react";
-import { Chip, ColorArea, ColorField, ColorSlider, parseColor, Radio, RadioGroup } from "@heroui/react";
+import { CellColorPicker, CellSlider, Segment } from "@heroui-pro/react";
+import { Button, Chip, ColorArea, ColorField, ColorSlider, parseColor, Radio, RadioGroup } from "@heroui/react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useId, useState } from "react";
 import { accentIsCorrected } from "@rezumi/portfolio/editor";
 import { PORTFOLIO_HERO_BACKGROUNDS } from "@rezumi/schema/portfolio/data";
 import {
+	defaultPortfolioMenu,
 	PORTFOLIO_ACCENT_IDS,
 	PORTFOLIO_ACCENTS,
 	PORTFOLIO_FONT_PAIRS,
+	PORTFOLIO_MENUS,
+	PORTFOLIO_NAVIGATIONS,
+	PORTFOLIO_RADIUS,
 	PORTFOLIO_THEME_INFO,
+	PORTFOLIO_TONES,
 	PORTFOLIO_VARIANT_KEYS,
 	themeFontPair,
+	themeRadius,
 	themeScheme,
 	themeVariant,
 } from "@rezumi/schema/portfolio/themes";
@@ -75,9 +88,35 @@ const variantLabel = (value: PortfolioVariantValue) =>
 const backgroundLabel = (kind: PortfolioData["hero"]["background"]["kind"]) =>
 	({ plain: t`Plain`, "soft-gradient": t`Soft gradient`, pattern: t`Subtle pattern`, image: t`Picture` })[kind];
 
+const toneLabel = (tone: PortfolioTone) =>
+	({
+		neutral: t`Pure gray`,
+		warm: t`Warm`,
+		cool: t`Cool`,
+		accent: t`Tinted with my color`,
+	})[tone];
+
+const navigationLabel = (navigation: PortfolioNavigation | typeof THEME_CHOICE) =>
+	({
+		theme: t`Theme's own`,
+		bar: t`Sticky bar`,
+		floating: t`Floating`,
+		dock: t`Bottom dock`,
+	})[navigation];
+
+const menuLabel = (menu: PortfolioMenu) =>
+	({
+		dropdown: t`Dropdown`,
+		drawer: t`Side drawer`,
+		sheet: t`Bottom sheet`,
+	})[menu];
+
+/** The choice that leaves a design setting to the theme: stored as no value at all. */
+const THEME_CHOICE = "theme";
+
 /**
- * Design: the theme, light or dark, the accent colour, the intro's background and effect, the fonts and each section's
- * layout.
+ * Design: the theme, light or dark, the accent colour and tint, the intro's background and effect, the fonts, the
+ * corners, the navigation's design and each section's layout.
  * Only what the theme supports is offered; every change shows in the preview at once.
  */
 export function DesignPanel() {
@@ -86,6 +125,8 @@ export function DesignPanel() {
 		{ id: "colors", icon: "palette", label: t`Colors` },
 		{ id: "intro", icon: "sparkle", label: t`Intro` },
 		{ id: "fonts", icon: "text-aa", label: t`Fonts` },
+		{ id: "shape", icon: "square", label: t`Shape` },
+		{ id: "navigation", icon: "compass", label: t`Navigation` },
 		{ id: "layouts", icon: "sliders-horizontal", label: t`Layouts` },
 		{ id: "badge", icon: "seal-check", label: t`Badge` },
 	] as const satisfies readonly GroupItem<string>[];
@@ -99,6 +140,8 @@ export function DesignPanel() {
 			<ColorsGroup />
 			<IntroGroup />
 			<FontsGroup />
+			<ShapeGroup />
+			<NavigationGroup />
 			<LayoutGroup />
 			<BadgeGroup />
 		</>
@@ -168,7 +211,7 @@ function ColorsGroup() {
 	const scheme = themeScheme(theme, design.scheme);
 	const accent = view.design.accent;
 	const corrected = (["light", "dark"] as const).some(
-		(mode) => (scheme === "auto" || scheme === mode) && accentIsCorrected(theme, accent, mode),
+		(mode) => (scheme === "auto" || scheme === mode) && accentIsCorrected(theme, accent, mode, design.tone),
 	);
 	const followsResume = design.accent.source === "resume";
 	const source = usePortfolioSource();
@@ -293,6 +336,21 @@ function ColorsGroup() {
 					<Trans>This color is hard to read as text here, so links and accent text use a deeper shade of it.</Trans>
 				</p>
 			)}
+
+			<ChoiceSelect
+				label={t`Background tint`}
+				value={design.tone ?? THEME_CHOICE}
+				options={[
+					{ id: THEME_CHOICE, label: t`Theme's own` },
+					...PORTFOLIO_TONES.map((tone) => ({ id: tone, label: toneLabel(tone) })),
+				]}
+				onChange={(tone) =>
+					editPortfolio((draft) => {
+						if (tone === THEME_CHOICE) delete draft.design.tone;
+						else draft.design.tone = tone;
+					})
+				}
+			/>
 		</PanelGroup>
 	);
 }
@@ -399,6 +457,204 @@ function FontsGroup() {
 				}
 			/>
 		</PanelGroup>
+	);
+}
+
+/** Corners (the theme's own until the slider is moved) and whether sections rise into view while scrolling. */
+function ShapeGroup() {
+	const { design, theme } = usePortfolioData();
+	const own = PORTFOLIO_THEME_INFO[theme].radius;
+	const chosen = themeRadius(design.radius);
+	const radius = chosen ?? own;
+
+	return (
+		<PanelGroup id="portfolio-design-shape" icon="square" title={<Trans>Shape</Trans>}>
+			<CellSlider
+				aria-label={t`Corner roundness`}
+				minValue={PORTFOLIO_RADIUS.min}
+				maxValue={PORTFOLIO_RADIUS.max}
+				step={PORTFOLIO_RADIUS.step}
+				value={radius}
+				onChange={(value) => {
+					const next = Array.isArray(value) ? (value[0] ?? radius) : value;
+					editPortfolio(
+						(draft) => {
+							draft.design.radius = next;
+						},
+						{ key: "design.radius" },
+					);
+				}}
+			>
+				<CellSlider.Track>
+					<CellSlider.Fill />
+					<CellSlider.Thumb />
+					<CellSlider.Label>
+						<Trans>Corner roundness</Trans>
+					</CellSlider.Label>
+					<CellSlider.Output>{chosen === null ? t`Theme's own` : t`${radius} px`}</CellSlider.Output>
+				</CellSlider.Track>
+			</CellSlider>
+			{chosen !== null && (
+				<Button
+					size="sm"
+					variant="ghost"
+					className="justify-self-start"
+					onPress={() =>
+						editPortfolio((draft) => {
+							delete draft.design.radius;
+						})
+					}
+				>
+					<Icon name="arrow-counter-clockwise" size={14} aria-hidden />
+					<Trans>Use the theme's corners</Trans>
+				</Button>
+			)}
+
+			<CellSwitchRow
+				label={<Trans>Sections appear as you scroll</Trans>}
+				isSelected={design.motion === "reveal"}
+				onChange={(on) =>
+					editPortfolio((draft) => {
+						if (on) draft.design.motion = "reveal";
+						else delete draft.design.motion;
+					})
+				}
+			/>
+		</PanelGroup>
+	);
+}
+
+/** The header's design, and how the menu opens on a phone (the dock has no menu: its links are always there). */
+function NavigationGroup() {
+	const { design } = usePortfolioData();
+	const navigation = design.navigation ?? THEME_CHOICE;
+	const menu = design.menu ?? defaultPortfolioMenu;
+	const navigationId = useId();
+	const menuId = useId();
+
+	return (
+		<PanelGroup id="portfolio-design-navigation" icon="compass" title={<Trans>Navigation</Trans>}>
+			<div className="grid gap-2">
+				<span id={navigationId} className="text-sm font-medium">
+					<Trans>Menu design</Trans>
+				</span>
+				<RadioGroup
+					aria-labelledby={navigationId}
+					orientation="horizontal"
+					value={navigation}
+					onChange={(value) =>
+						editPortfolio((draft) => {
+							const next = PORTFOLIO_NAVIGATIONS.find((id) => id === value);
+							if (next) draft.design.navigation = next;
+							else delete draft.design.navigation;
+						})
+					}
+					className="grid grid-cols-2 gap-2"
+				>
+					{([THEME_CHOICE, ...PORTFOLIO_NAVIGATIONS] as const).map((id) => (
+						<PictureChoice key={id} value={id} label={navigationLabel(id)}>
+							<NavigationPicture kind={id} />
+						</PictureChoice>
+					))}
+				</RadioGroup>
+			</div>
+
+			{navigation !== "dock" && (
+				<div className="grid gap-2">
+					<span id={menuId} className="text-sm font-medium">
+						<Trans>Menu on phones</Trans>
+					</span>
+					<RadioGroup
+						aria-labelledby={menuId}
+						orientation="horizontal"
+						value={menu}
+						onChange={(value) =>
+							editPortfolio((draft) => {
+								const next = PORTFOLIO_MENUS.find((id) => id === value);
+								if (next && next !== defaultPortfolioMenu) draft.design.menu = next;
+								else delete draft.design.menu;
+							})
+						}
+						className="grid grid-cols-3 gap-2"
+					>
+						{PORTFOLIO_MENUS.map((id) => (
+							<PictureChoice key={id} value={id} label={menuLabel(id)}>
+								<MenuPicture kind={id} />
+							</PictureChoice>
+						))}
+					</RadioGroup>
+				</div>
+			)}
+			{navigation === "dock" && (
+				<p className="px-1 text-body-xs text-muted">
+					<Trans>The dock keeps every link on screen, on phones too, so there is no menu to open.</Trans>
+				</p>
+			)}
+		</PanelGroup>
+	);
+}
+
+type PictureChoiceProps = { value: string; label: string; children: ReactNode };
+
+/** One choice shown as a small drawing with its name under it. */
+function PictureChoice({ value, label, children }: PictureChoiceProps) {
+	return (
+		<Radio value={value} className="w-full">
+			<Radio.Content
+				className={({ isSelected, isFocusVisible }) =>
+					cn(
+						"grid w-full cursor-(--cursor-interactive) justify-items-center gap-1.5 rounded-xl border border-separator p-2 text-center text-body-xs text-muted",
+						isSelected && "border-accent bg-accent/5 text-foreground ring-1 ring-accent",
+						isFocusVisible && "ring-2 ring-focus ring-offset-2 ring-offset-background",
+					)
+				}
+			>
+				{children}
+				<span>{label}</span>
+			</Radio.Content>
+		</Radio>
+	);
+}
+
+type NavigationPictureProps = { kind: PortfolioNavigation | typeof THEME_CHOICE };
+
+/** A page in miniature: lines of text, and the navigation where this design puts it. */
+function NavigationPicture({ kind }: NavigationPictureProps) {
+	return (
+		<span
+			aria-hidden
+			className="relative block h-14 w-full overflow-hidden rounded-md border border-separator bg-background"
+		>
+			<span className="absolute inset-x-3 top-6 h-1 rounded-full bg-default" />
+			<span className="absolute start-3 end-8 top-8.5 h-1 rounded-full bg-default" />
+			<span className="absolute start-3 end-5 top-11 h-1 rounded-full bg-default" />
+			{kind === THEME_CHOICE && (
+				<span className="absolute inset-x-3 top-2 flex items-center justify-between">
+					<span className="h-1 w-4 rounded-full bg-muted" />
+					<span className="h-1 w-8 rounded-full bg-default" />
+				</span>
+			)}
+			{kind === "bar" && <span className="absolute inset-x-0 top-0 h-3.5 border-b border-separator bg-accent/20" />}
+			{kind === "floating" && <span className="absolute inset-x-4 top-1.5 h-3 rounded-full bg-accent/30" />}
+			{kind === "dock" && <span className="absolute inset-x-6 bottom-1.5 h-3 rounded-full bg-accent/30" />}
+		</span>
+	);
+}
+
+type MenuPictureProps = { kind: PortfolioMenu };
+
+/** A phone in miniature with the menu open the way this choice opens it. */
+function MenuPicture({ kind }: MenuPictureProps) {
+	return (
+		<span
+			aria-hidden
+			className="relative block h-14 w-9 overflow-hidden rounded-md border border-separator bg-background"
+		>
+			<span className="absolute inset-x-1.5 top-1.5 h-1 rounded-full bg-default" />
+			{kind === "dropdown" && <span className="absolute end-1 top-3.5 h-5 w-5 rounded-sm bg-accent/30" />}
+			{kind === "drawer" && <span className="absolute inset-y-0 end-0 w-5 bg-accent/30" />}
+			{kind === "sheet" && <span className="absolute inset-x-0 bottom-0 h-6 rounded-t-md bg-accent/30" />}
+		</span>
 	);
 }
 

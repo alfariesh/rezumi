@@ -5,14 +5,13 @@
  * Container query units size the name and the stat values to their tile.
  */
 export const MOZAIK_CSS = String.raw`
-.pf[data-theme="mozaik"]{--pf-max-width:1200px;--pf-radius:26px;--pf-radius-sm:14px;--pf-hero-ground:var(--pf-surface);--pf-hero-shade:rgb(8 10 14/.7),rgb(8 10 14/.78);--mz-gap:14px;--mz-pad:clamp(18px,2.4vw,28px);--mz-rim:inset 0 0 0 1px color-mix(in oklab,var(--pf-text) 8%,transparent)}
-.pf[data-theme="mozaik"] .pf-btn{border-radius:999px}
+.pf[data-theme="mozaik"]{--pf-max-width:1200px;--pf-radius:26px;--pf-radius-xs:4px;--pf-radius-sm:14px;--pf-radius-lg:32px;--pf-radius-ctl:999px;--pf-hero-ground:var(--pf-surface);--pf-hero-shade:rgb(8 10 14/.7),rgb(8 10 14/.78);--mz-gap:14px;--mz-pad:clamp(18px,2.4vw,28px);--mz-rim:inset 0 0 0 1px color-mix(in oklab,var(--pf-text) 8%,transparent)}
 .pf[data-theme="mozaik"] .pf-btn--secondary{background:var(--pf-surface)}
 .pf[data-theme="mozaik"] .pf-btn--primary{box-shadow:var(--mz-rim)}
 .pf[data-theme="mozaik"] .pf-chip{background:var(--pf-bg)}
 .pf[data-theme="mozaik"] .pf-tags li{background:var(--pf-bg);border-color:transparent;color:var(--pf-text)}
 .pf[data-theme="mozaik"] .pf-menu>summary{background:var(--pf-surface);border-color:transparent}
-.pf[data-theme="mozaik"] .pf-menu__list{background:var(--pf-surface);border-color:transparent;border-radius:20px}
+.pf[data-theme="mozaik"] .pf-menu__list{background:var(--pf-surface);border-color:transparent;border-radius:calc(var(--pf-radius) * 10 / 13)}
 .pf[data-theme="mozaik"] .pf-menu__list a:hover{background:var(--pf-bg)}
 .pf[data-theme="mozaik"] .mz-top{padding-block:10px}
 .pf[data-theme="mozaik"] .mz-brand{gap:0}
@@ -55,13 +54,13 @@ export const MOZAIK_CSS = String.raw`
 .pf[data-theme="mozaik"] .mz-loc{grid-area:loc;container-type:inline-size;padding:0}
 .pf[data-theme="mozaik"] .mz-loc .pf-loc{height:100%;align-content:start;padding:var(--mz-pad);border:0;background:transparent}
 .pf[data-theme="mozaik"] .mz-loc .pf-loc[data-map]{padding:10px}
-.pf[data-theme="mozaik"] .mz-loc .pf-loc__map{border-radius:18px}
+.pf[data-theme="mozaik"] .mz-loc .pf-loc__map{border-radius:calc(var(--pf-radius) * 9 / 13)}
 .pf[data-theme="mozaik"] .mz-loc .pf-loc__body{padding:4px 8px 8px}
 .pf[data-theme="mozaik"] .mz-loc .pf-loc:not([data-map]) .pf-loc__body{padding:0}
 @container (min-width:520px){.pf[data-theme="mozaik"] .mz-loc .pf-loc[data-map]{grid-template-columns:minmax(0,min(420px,52%)) minmax(0,1fr);align-items:center;gap:16px}}
 .pf[data-theme="mozaik"] .mz-links{grid-area:links}
 .pf[data-theme="mozaik"] .mz-links__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px;margin:0;padding:0;list-style:none}
-.pf[data-theme="mozaik"] .mz-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 14px;border-radius:14px;background:var(--pf-bg);font-size:var(--pf-text-sm);font-weight:600;text-decoration:none;transition:background-color .15s}
+.pf[data-theme="mozaik"] .mz-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 14px;border-radius:var(--pf-radius-sm);background:var(--pf-bg);font-size:var(--pf-text-sm);font-weight:600;text-decoration:none;transition:background-color .15s}
 .pf[data-theme="mozaik"] .mz-link>span{min-width:0;overflow-wrap:anywhere}
 .pf[data-theme="mozaik"] a.mz-link:is(:hover,:focus-visible){background:var(--pf-accent-soft)}
 .pf[data-theme="mozaik"] a.mz-link .pf-icon{color:var(--pf-accent-text)}
@@ -76,7 +75,7 @@ export const MOZAIK_CSS = String.raw`
 .pf[data-theme="mozaik"] .mz-work__img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .pf[data-theme="mozaik"] .mz-work__img img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .pf[data-theme="mozaik"] .mz-work>a:is(:hover,:focus-visible) .mz-work__img img{transform:scale(1.04)}
-.pf[data-theme="mozaik"] .mz-work__cap{position:absolute;inset-inline:10px;bottom:10px;display:grid;justify-items:start;gap:6px;max-width:calc(100% - 20px);padding:12px 14px;border-radius:18px;background:var(--pf-surface);box-shadow:0 6px 20px rgb(0 0 0/.12)}
+.pf[data-theme="mozaik"] .mz-work__cap{position:absolute;inset-inline:10px;bottom:10px;display:grid;justify-items:start;gap:6px;max-width:calc(100% - 20px);padding:12px 14px;border-radius:calc(var(--pf-radius) * 9 / 13);background:var(--pf-surface);box-shadow:0 6px 20px rgb(0 0 0/.12)}
 .pf[data-theme="mozaik"] .mz-work__title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:700 var(--pf-text-sm)/1.25 var(--pf-font-heading);letter-spacing:-.005em}
 .pf[data-theme="mozaik"] .mz-works[data-variant="bento"]>li:first-child .mz-work__title{font-size:var(--pf-text-lg)}
 .pf[data-theme="mozaik"] .mz-work .pf-work-metric{max-width:100%}
@@ -90,7 +89,7 @@ export const MOZAIK_CSS = String.raw`
 .pf[data-theme="mozaik"] .mz-more>a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
 .pf[data-theme="mozaik"] .mz-works[data-variant="grid-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pf[data-theme="mozaik"] .mz-card{display:grid;align-content:start;gap:14px;height:100%;padding:10px 10px 20px;border-radius:var(--pf-radius);background:var(--pf-surface);text-decoration:none}
-.pf[data-theme="mozaik"] .mz-card .pf-cover{border-radius:18px}
+.pf[data-theme="mozaik"] .mz-card .pf-cover{border-radius:calc(var(--pf-radius) * 9 / 13)}
 .pf[data-theme="mozaik"] .mz-card .pf-cover img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .pf[data-theme="mozaik"] .mz-card:is(:hover,:focus-visible) .pf-cover img{transform:scale(1.03)}
 .pf[data-theme="mozaik"] .mz-card__body{display:grid;gap:6px;padding-inline:10px}
@@ -113,7 +112,7 @@ export const MOZAIK_CSS = String.raw`
 .pf[data-theme="mozaik"] .mz-service h3 svg{flex:none;width:22px;height:22px;color:var(--pf-accent-text)}
 .pf[data-theme="mozaik"] .mz-service p{color:var(--pf-muted);font-size:var(--pf-text-sm)}
 .pf[data-theme="mozaik"] .mz-service__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:6px}
-.pf[data-theme="mozaik"] .pf-service__price{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--pf-accent-soft);font-size:var(--pf-text-xs);font-weight:700;font-variant-numeric:tabular-nums}
+.pf[data-theme="mozaik"] .pf-service__price{display:inline-block;padding:4px 10px;border-radius:var(--pf-radius-ctl);background:var(--pf-accent-soft);font-size:var(--pf-text-xs);font-weight:700;font-variant-numeric:tabular-nums}
 .pf[data-theme="mozaik"] .pf-service__cta{display:inline-flex;align-items:center;gap:6px;color:var(--pf-accent-text);font-size:var(--pf-text-sm);font-weight:600;text-underline-offset:4px}
 
 .pf[data-theme="mozaik"] .mz-pair{display:grid;gap:var(--mz-gap);grid-template-columns:minmax(0,1fr)}
@@ -122,7 +121,7 @@ export const MOZAIK_CSS = String.raw`
 .pf[data-theme="mozaik"] .mz-quotes{margin:0;padding:0;list-style:none}
 .pf[data-theme="mozaik"] .mz-quotes[data-variant="carousel"]{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(100%,260px),min(82%,460px));gap:12px;padding-bottom:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
 .pf[data-theme="mozaik"] .mz-quotes[data-variant="cards"]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.pf[data-theme="mozaik"] .mz-quotes .pf-quote{display:grid;align-content:space-between;gap:16px;padding:20px;border-radius:20px;background:var(--pf-bg);scroll-snap-align:start}
+.pf[data-theme="mozaik"] .mz-quotes .pf-quote{display:grid;align-content:space-between;gap:16px;padding:20px;border-radius:calc(var(--pf-radius) * 10 / 13);background:var(--pf-bg);scroll-snap-align:start}
 .pf[data-theme="mozaik"] .mz-quotes blockquote{font:400 var(--pf-text-md)/1.55 var(--pf-font-body)}
 .pf[data-theme="mozaik"] .mz-quotes blockquote::before{content:"\201C";display:block;height:.55em;color:var(--pf-accent-text);font:800 2em/1 var(--pf-font-heading)}
 .pf[data-theme="mozaik"] .mz-quote__foot{display:grid;gap:10px}
@@ -131,7 +130,7 @@ export const MOZAIK_CSS = String.raw`
 .pf[data-theme="mozaik"] .mz-clients-tile .pf-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @container (min-width:620px){.pf[data-theme="mozaik"] .mz-clients-tile .pf-logos{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
 .pf[data-theme="mozaik"] .mz-clients-tile .pf-logos>li{min-width:0}
-.pf[data-theme="mozaik"] .mz-clients-tile .pf-logo{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;min-height:60px;padding:12px;border-radius:14px;background:var(--pf-bg);font-size:var(--pf-text-sm);text-align:center;overflow-wrap:anywhere}
+.pf[data-theme="mozaik"] .mz-clients-tile .pf-logo{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;min-height:60px;padding:12px;border-radius:var(--pf-radius-sm);background:var(--pf-bg);font-size:var(--pf-text-sm);text-align:center;overflow-wrap:anywhere}
 .pf[data-theme="mozaik"] .mz-clients-tile .pf-logo img{height:32px;max-width:100%}
 .pf[data-theme="mozaik"] .mz-clients-tile .pf-logo svg{width:22px;height:22px}
 
@@ -145,11 +144,11 @@ export const MOZAIK_CSS = String.raw`
 @media (max-width:900px){.pf[data-theme="mozaik"] .mz-pair[data-count="2"],.pf[data-theme="mozaik"] .mz-pair[data-count="2"][data-first="clients"],.pf[data-theme="mozaik"] .mz-cv{grid-template-columns:minmax(0,1fr)}.pf[data-theme="mozaik"] .mz-cv>[data-shape="tall"]{grid-row:auto}}
 
 .pf[data-theme="mozaik"] .mz-custom__body{display:grid;gap:18px}
-.pf[data-theme="mozaik"] .mz-custom__image{width:100%;border-radius:20px}
+.pf[data-theme="mozaik"] .mz-custom__image{width:100%;border-radius:calc(var(--pf-radius) * 10 / 13)}
 .pf[data-theme="mozaik"] .mz-custom__body .pf-prose{max-width:none}
 .pf[data-theme="mozaik"] .mz-custom__body .pf-prose>:not(ol){max-width:66ch}
 .pf[data-theme="mozaik"] .mz-custom__body .pf-prose>ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding:0;list-style:none;counter-reset:mz-step}
-.pf[data-theme="mozaik"] .mz-custom__body .pf-prose>ol>li{display:grid;align-content:start;gap:8px;margin:0;padding:18px;border-radius:20px;background:var(--pf-bg);counter-increment:mz-step}
+.pf[data-theme="mozaik"] .mz-custom__body .pf-prose>ol>li{display:grid;align-content:start;gap:8px;margin:0;padding:18px;border-radius:calc(var(--pf-radius) * 10 / 13);background:var(--pf-bg);counter-increment:mz-step}
 .pf[data-theme="mozaik"] .mz-custom__body .pf-prose>ol>li::before{content:counter(mz-step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pf-accent);color:var(--pf-on-accent);font:800 var(--pf-text-sm)/1 var(--pf-font-heading)}
 .pf[data-theme="mozaik"] .mz-custom__body .pf-btns{justify-self:start}
 .pf[data-theme="mozaik"] .mz-wide .pf-cvlist{max-width:80ch}
@@ -159,18 +158,18 @@ export const MOZAIK_CSS = String.raw`
 .pf[data-theme="mozaik"] .mz-contact__main .mz-title{max-width:22ch;margin:0}
 .pf[data-theme="mozaik"] .mz-contact__main[data-note] .mz-title{color:var(--pf-accent-text-soft);font-size:var(--pf-text-sm);font-weight:700;letter-spacing:.01em}
 .pf[data-theme="mozaik"] .mz-cta{max-width:22ch;font:800 clamp(1.5rem,1.1rem + 1.4vw,2.25rem)/1.15 var(--pf-font-heading);letter-spacing:-.03em;text-wrap:balance}
-.pf[data-theme="mozaik"] .mz-contact__main>.pf-contact-links{gap:4px;padding:16px 18px;border-radius:20px;background:var(--pf-surface)}
+.pf[data-theme="mozaik"] .mz-contact__main>.pf-contact-links{gap:4px;padding:16px 18px;border-radius:calc(var(--pf-radius) * 10 / 13);background:var(--pf-surface)}
 .pf[data-theme="mozaik"] .mz-contact__main>.pf-contact-links li{padding-block:4px}
 .pf[data-theme="mozaik"] .mz-contact__main>.pf-contact-links li+li{border-top:1px solid var(--pf-border);padding-top:8px}
 @media (min-width:901px){.pf[data-theme="mozaik"] .mz-contact__main:has(>.pf-contact-links){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(24px,4vw,56px)}.pf[data-theme="mozaik"] .mz-contact__main>.pf-contact-links{grid-column:2;grid-row:1/span 4;align-self:start}}
 
 .pf[data-theme="mozaik"] .pf-workpage{max-width:1000px}
-.pf[data-theme="mozaik"] :is(.pf-workpage__back,.pf-workpage__step){border-color:transparent;background:var(--pf-surface);border-radius:20px}
-.pf[data-theme="mozaik"] .pf-detail__hero,.pf[data-theme="mozaik"] .pf-video{border-radius:20px}
+.pf[data-theme="mozaik"] :is(.pf-workpage__back,.pf-workpage__step){border-color:transparent;background:var(--pf-surface);border-radius:calc(var(--pf-radius) * 10 / 13)}
+.pf[data-theme="mozaik"] .pf-detail__hero,.pf[data-theme="mozaik"] .pf-video{border-radius:calc(var(--pf-radius) * 10 / 13)}
 .pf[data-theme="mozaik"] .pf-gallery img,.pf[data-theme="mozaik"] .pf-zoom{border-radius:var(--pf-radius-sm)}
-.pf[data-theme="mozaik"] .pf-metrics[data-variant="kpi"] .pf-metric{border-color:transparent;border-radius:20px;background:var(--pf-bg)}
-.pf[data-theme="mozaik"] .pf-pdf,.pf[data-theme="mozaik"] .pf-link,.pf[data-theme="mozaik"] .pf-embed__open{border-color:transparent;border-radius:20px;background:var(--pf-surface)}
-.pf[data-theme="mozaik"] .pf-embed iframe{border-radius:20px}
+.pf[data-theme="mozaik"] .pf-metrics[data-variant="kpi"] .pf-metric{border-color:transparent;border-radius:calc(var(--pf-radius) * 10 / 13);background:var(--pf-bg)}
+.pf[data-theme="mozaik"] .pf-pdf,.pf[data-theme="mozaik"] .pf-link,.pf[data-theme="mozaik"] .pf-embed__open{border-color:transparent;border-radius:calc(var(--pf-radius) * 10 / 13);background:var(--pf-surface)}
+.pf[data-theme="mozaik"] .pf-embed iframe{border-radius:calc(var(--pf-radius) * 10 / 13)}
 .pf[data-theme="mozaik"] :is(.pf-link,.pf-embed__open):hover{border-color:var(--pf-border)}
 .pf[data-theme="mozaik"] .pf-link__site{background:var(--pf-bg);border-color:transparent}
 .pf[data-theme="mozaik"] .pf-pdf .pf-btn{background:var(--pf-bg)}

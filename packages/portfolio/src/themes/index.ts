@@ -2,8 +2,10 @@ import type { ThemePalette } from "../design";
 import type { FontWeight } from "@rezumi/fonts";
 import type { PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import type { ComponentType } from "react";
+import { AURORA_RENDERER } from "./aurora";
 import { BRUTAL_CSS } from "./brutal/css";
 import { BrutalPage } from "./brutal/theme";
+import { GALERI_RENDERER } from "./galeri";
 import { KANVAS_CSS } from "./kanvas/css";
 import { KanvasPage } from "./kanvas/theme";
 import { LUGAS_CSS } from "./lugas/css";
@@ -22,7 +24,9 @@ import { PAPER_CSS } from "./paper/css";
 import { PaperPage } from "./paper/theme";
 import { PRIMA_CSS } from "./prima/css";
 import { PrimaPage } from "./prima/theme";
+import { RANCANG_RENDERER } from "./rancang";
 import { SINTAKS_RENDERER } from "./sintaks";
+import { SISI_RENDERER } from "./sisi";
 import { WARTA_RENDERER } from "./warta";
 
 /** A theme as the renderer uses it: its page component, its rules, and its neutral colours per mode. */
@@ -33,6 +37,8 @@ export type ThemeRenderer = {
 	palette: ThemePalette;
 	/** Heading weights the page loads (default 700 and 800). */
 	headingWeights?: readonly FontWeight[];
+	/** Heading weights also loaded in italics, for a theme that sets titles in italics (default none). */
+	headingItalics?: readonly FontWeight[];
 	/** The name's weight, whose file is preloaded (default: the heaviest heading weight). */
 	nameWeight?: FontWeight;
 	/** `optional` keeps a very large name from reflowing the first screen when its font arrives late (default swap). */
@@ -74,6 +80,10 @@ const RENDERERS: Record<PortfolioTheme, ThemeRenderer> = {
 	// Each new theme's options live in its own folder (`themes/<id>/index.ts`), so this record needn't change again.
 	sintaks: SINTAKS_RENDERER,
 	warta: WARTA_RENDERER,
+	sisi: SISI_RENDERER,
+	aurora: AURORA_RENDERER,
+	rancang: RANCANG_RENDERER,
+	galeri: GALERI_RENDERER,
 };
 
 /** The themes with a renderer, all of them; `@rezumi/portfolio/editor` lists the same ones without loading them. */

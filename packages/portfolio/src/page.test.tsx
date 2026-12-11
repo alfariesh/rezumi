@@ -403,7 +403,8 @@ describe("renderPortfolioPage hardening", () => {
 			const { html } = render({ ...fullData, theme, design: { variants: { skills: "groups" } } }, fullTestResume());
 			expectSoundPage(html, theme);
 			const tools = /<section[^>]* id="resume-tools"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
-			expect(tools, theme).toContain('<div class="pf-skillgroups" data-variant="groups">');
+			// Each theme's own grouped skills list (Rancang's is a bill of materials), in the variant asked for.
+			expect(tools, theme).toMatch(/<(?:div class="pf-skillgroups"|ol class="rc-bom") data-variant="groups">/);
 			expect(tools, theme).toContain("<li>Figma</li><li>Sketch</li>");
 			// The section whose ID a link can't hold as it is gets a safe anchor of its own.
 			expect(html).toMatch(/id="resume-x[\da-z]+"/);

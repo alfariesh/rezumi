@@ -1,7 +1,12 @@
 import type { ThemePalette } from "../design";
-import type { PortfolioTheme } from "@rezumi/schema/portfolio/themes";
-import { readableAccent } from "@rezumi/utils/contrast";
+import type { PortfolioTheme, PortfolioTone } from "@rezumi/schema/portfolio/themes";
+import { parseColorString } from "@rezumi/utils/color";
+import { mixColors, readableAccent } from "@rezumi/utils/contrast";
+import { AURORA_PALETTE } from "./aurora/palette";
+import { GALERI_PALETTE } from "./galeri/palette";
+import { RANCANG_PALETTE } from "./rancang/palette";
 import { SINTAKS_PALETTE } from "./sintaks/palette";
+import { SISI_PALETTE } from "./sisi/palette";
 import { WARTA_PALETTE } from "./warta/palette";
 
 /**
@@ -62,4 +67,42 @@ export const THEME_PALETTES: Record<PortfolioTheme, ThemePalette> = {
 	brutal: BRUTAL_PALETTE,
 	sintaks: SINTAKS_PALETTE,
 	warta: WARTA_PALETTE,
+	sisi: SISI_PALETTE,
+	aurora: AURORA_PALETTE,
+	rancang: RANCANG_PALETTE,
+	galeri: GALERI_PALETTE,
 };
+
+/** The colour a warm or a cool tone leans toward. */
+const TONE_TINTS = { warm: "#C8803A", cool: "#3E6FD8" } as const;
+
+/** The tint's share of each neutral: enough to give the page a cast, never enough to read as a colour of its own. */
+const TONE_SHARE = { bg: 0.045, surface: 0.055, text: 0.06, muted: 0.1, border: 0.12 } as const;
+
+/** A colour without its hue: the grey of the same lightness. */
+function greyOf(colour: string): string {
+	const parsed = parseColorString(colour);
+	if (!parsed) return colour;
+	const level = Math.round(0.2126 * parsed.r + 0.7152 * parsed.g + 0.0722 * parsed.b);
+	const channel = level.toString(16).padStart(2, "0");
+	return `#${channel}${channel}${channel}`;
+}
+
+/**
+ * A theme's neutrals in the tone a person chose: pure greys (`neutral`), or every neutral leaning a little toward a
+ * warm or cool colour or toward the accent. Grey text keeps its contrast on the page and on cards. Without a tone the
+ * palette is the theme's own, unchanged.
+ */
+export function tonedPalette(palette: ThemePalette, tone: PortfolioTone | null, accent: string): ThemePalette {
+	if (!tone) return palette;
+	const tint = tone === "accent" ? accent : tone === "neutral" ? null : TONE_TINTS[tone];
+	const shift = (mode: "light" | "dark") => {
+		const own = palette[mode];
+		const keys = ["bg", "surface", "text", "muted", "border"] as const;
+		const neutrals = Object.fromEntries(
+			keys.map((key) => [key, tint ? mixColors(tint, own[key], TONE_SHARE[key]) : greyOf(own[key])]),
+		) as ThemePalette["light"];
+		return { ...neutrals, muted: readableOnNeutrals(neutrals.muted, neutrals) };
+	};
+	return { light: shift("light"), dark: shift("dark") };
+}

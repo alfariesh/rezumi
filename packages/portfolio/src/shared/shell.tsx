@@ -31,7 +31,8 @@ type NavigationProps = {
 /**
  * The page's navigation: the person's name back to the top, then links to the first sections and Contact
  * (`navSections`), which phones get in a `<details>` menu that works without the page script. On a work's page the
- * name and the links lead back to the home page and its sections (`homeLink`).
+ * name and the links lead back to the home page and its sections (`homeLink`). The header is `pf-head` in every theme:
+ * the navigation designs a person may choose (`navigation-css.ts`) restyle it from there.
  */
 export function Navigation(props: NavigationProps) {
 	const { view, messages, page } = useRender();
@@ -40,6 +41,8 @@ export function Navigation(props: NavigationProps) {
 	const links = navSections(props.sections ?? view.sections);
 	const contact = view.sections.find((section) => section.kind === "contact");
 	const hasForm = contact?.kind === "contact" && contact.contact.form;
+	// The dock keeps the name for screen readers and shows a home button in its place.
+	const dock = view.design.navigation === "dock";
 	const items = links.map((section) => (
 		<li key={section.key}>
 			<a href={target(section.anchor)}>{props.label ? props.label(section) : section.title}</a>
@@ -48,6 +51,11 @@ export function Navigation(props: NavigationProps) {
 	const nav = (
 		<nav className="pf-nav" aria-label={messages.pageNavigation}>
 			<a className={`pf-nav__brand ${props.brandClassName}`} href={onWork ? homeLink(view) : "#main"}>
+				{dock && (
+					<span className="pf-nav__home" aria-hidden="true">
+						<UiIcon name="home" />
+					</span>
+				)}
 				{props.brandMark}
 				<span>{view.basics.name}</span>
 			</a>
@@ -75,7 +83,7 @@ export function Navigation(props: NavigationProps) {
 		</nav>
 	);
 	return (
-		<header className={props.className}>
+		<header className={`pf-head ${props.className}`}>
 			{props.innerClassName ? <div className={props.innerClassName}>{nav}</div> : nav}
 		</header>
 	);
@@ -102,12 +110,16 @@ type PageShellProps = {
  * beacons send with every click.
  */
 export function PageShell({ theme, attributes, navigation, mainClassName, year, creditUrl, children }: PageShellProps) {
-	const { messages, live, page } = useRender();
+	const { view, messages, live, page } = useRender();
 	const work = page.kind === "work" ? page.work : null;
+	const { navigation: navStyle, menu, motion } = view.design;
 	return (
 		<div
 			className="pf"
 			data-theme={theme}
+			{...(navStyle !== "theme" ? { "data-nav": navStyle } : {})}
+			{...(menu !== "dropdown" ? { "data-menu": menu } : {})}
+			{...(motion !== "none" ? { "data-motion": motion } : {})}
 			{...(live ? { "data-pf-live": live.eventUrl } : {})}
 			{...(live && work ? { "data-pf-work": work.id } : {})}
 			{...attributes}

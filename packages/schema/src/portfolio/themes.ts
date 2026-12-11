@@ -2,15 +2,57 @@ import type { PortfolioStandardSection } from "./sections";
 import z from "zod";
 
 /** Lugas and Prima are free; the creative themes belong to Plus. */
-export const PORTFOLIO_THEMES = ["lugas", "prima", "kanvas", "mozaik", "paper", "brutal", "sintaks", "warta"] as const;
+export const PORTFOLIO_THEMES = [
+	"lugas",
+	"prima",
+	"kanvas",
+	"mozaik",
+	"paper",
+	"brutal",
+	"sintaks",
+	"warta",
+	"sisi",
+	"aurora",
+	"rancang",
+	"galeri",
+] as const;
 export type PortfolioTheme = (typeof PORTFOLIO_THEMES)[number];
 export const portfolioThemeSchema = z
 	.enum(PORTFOLIO_THEMES)
-	.describe("The portfolio theme: lugas, prima (free), kanvas, mozaik, paper, brutal, sintaks or warta (Plus).");
+	.describe(
+		"The portfolio theme: lugas, prima (free), kanvas, mozaik, paper, brutal, sintaks, warta, sisi, aurora, rancang or galeri (Plus).",
+	);
 export const defaultPortfolioTheme: PortfolioTheme = "lugas";
 
 export const PORTFOLIO_SCHEMES = ["light", "dark", "auto"] as const;
 export type PortfolioScheme = (typeof PORTFOLIO_SCHEMES)[number];
+
+/**
+ * How the page's navigation is drawn when the person picks one: `bar` sticks to the top across the page, `floating` is
+ * a rounded island that follows the scroll, `dock` sits at the bottom of the screen like an app's. A portfolio without
+ * a choice keeps the theme's own header.
+ */
+export const PORTFOLIO_NAVIGATIONS = ["bar", "floating", "dock"] as const;
+export type PortfolioNavigation = (typeof PORTFOLIO_NAVIGATIONS)[number];
+
+/** How the navigation's menu opens on a phone: the theme's drop-down, a drawer from the side, or a sheet from below. */
+export const PORTFOLIO_MENUS = ["dropdown", "drawer", "sheet"] as const;
+export type PortfolioMenu = (typeof PORTFOLIO_MENUS)[number];
+export const defaultPortfolioMenu: PortfolioMenu = "dropdown";
+
+/**
+ * A tint for the page's neutral colours (background, cards, borders, grey text): pure greys, a warm or a cool cast, or
+ * a trace of the accent. A portfolio without one keeps the theme's own neutrals.
+ */
+export const PORTFOLIO_TONES = ["neutral", "warm", "cool", "accent"] as const;
+export type PortfolioTone = (typeof PORTFOLIO_TONES)[number];
+
+/** Movement while scrolling: none, or sections that rise into view (only where the browser can do it without script). */
+export const PORTFOLIO_MOTIONS = ["none", "reveal"] as const;
+export type PortfolioMotion = (typeof PORTFOLIO_MOTIONS)[number];
+
+/** The corner radius a person may set, in px, for cards and pictures; buttons and small parts follow from it. */
+export const PORTFOLIO_RADIUS = { min: 0, max: 32, step: 2 } as const;
 
 /** Intro text effects (in-house, not React Bits; `02-teknis.md` section 23). `none` is no effect. */
 export const PORTFOLIO_HERO_EFFECTS = [
@@ -111,6 +153,13 @@ export const PORTFOLIO_FONT_PAIRS = {
 	"jetbrains-hanken": { label: "JetBrains Mono + Hanken Grotesk", heading: "JetBrains Mono", body: "Hanken Grotesk" },
 	"newsreader-franklin": { label: "Newsreader + Libre Franklin", heading: "Newsreader", body: "Libre Franklin" },
 	"spectral-public": { label: "Spectral + Public Sans", heading: "Spectral", body: "Public Sans" },
+	inter: { label: "Inter", heading: "Inter", body: "Inter" },
+	"fraunces-inter": { label: "Fraunces + Inter", heading: "Fraunces", body: "Inter" },
+	mona: { label: "Mona Sans", heading: "Mona Sans", body: "Mona Sans" },
+	"chakra-plex": { label: "Chakra Petch + IBM Plex Sans", heading: "Chakra Petch", body: "IBM Plex Sans" },
+	barlow: { label: "Barlow Condensed + Barlow", heading: "Barlow Condensed", body: "Barlow" },
+	"cormorant-jost": { label: "Cormorant Garamond + Jost", heading: "Cormorant Garamond", body: "Jost" },
+	"playfair-karla": { label: "Playfair Display + Karla", heading: "Playfair Display", body: "Karla" },
 } as const satisfies Record<string, FontPair>;
 export type PortfolioFontPairId = keyof typeof PORTFOLIO_FONT_PAIRS;
 export const PORTFOLIO_FONT_PAIR_IDS = Object.keys(PORTFOLIO_FONT_PAIRS) as PortfolioFontPairId[];
@@ -124,6 +173,8 @@ export type PortfolioThemeInfo = {
 	/** Free themes are open to every plan; Plus themes need a paid plan where billing applies. */
 	plan: "free" | "plus";
 	defaultScheme: Exclude<PortfolioScheme, "auto">;
+	/** The theme's own corner radius for cards, in px (`--pf-radius` in its rules), where the radius control starts. */
+	radius: number;
 	/** Used only when following a resume with no usable accent (including portfolios without a resume). */
 	fallbackAccent?: string;
 	/** A theme's own face for figures and dates; otherwise the shared IBM Plex Mono. */
@@ -148,6 +199,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Lugas",
 		plan: "free",
 		defaultScheme: "light",
+		radius: 14,
 		effects: ["fade-up", "none", "shimmer", "gradient", "typewriter", "scramble", "vector-hover"],
 		fontPairs: ["jakarta", "lora-figtree", "manrope", "dm-sans", "source-serif-sans", "atkinson"],
 		variants: {
@@ -185,6 +237,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Prima",
 		plan: "free",
 		defaultScheme: "light",
+		radius: 2,
 		effects: ["none", "fade-up", "shimmer", "typewriter"],
 		fontPairs: ["source-plex", "manrope", "caslon-public", "plex-serif-sans", "literata-work"],
 		variants: {
@@ -222,6 +275,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Kanvas",
 		plan: "plus",
 		defaultScheme: "dark",
+		radius: 4,
 		effects: ["vector-hover", "none", "fade-up", "shimmer", "gradient", "typewriter"],
 		fontPairs: ["archivo", "bodoni-work", "syne-dm", "instrument", "bricolage-dm"],
 		variants: {
@@ -259,6 +313,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Brutal",
 		plan: "plus",
 		defaultScheme: "light",
+		radius: 3,
 		fallbackAccent: "#FFD23F",
 		monoFont: "IBM Plex Mono",
 		effects: ["none", "fade-up", "typewriter", "scramble", "vector-hover"],
@@ -298,6 +353,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Paper",
 		plan: "plus",
 		defaultScheme: "light",
+		radius: 4,
 		fallbackAccent: "#F54E00",
 		monoFont: "JetBrains Mono",
 		effects: ["none", "fade-up", "shimmer", "gradient", "typewriter", "scramble", "vector-hover"],
@@ -337,6 +393,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Mozaik",
 		plan: "plus",
 		defaultScheme: "light",
+		radius: 26,
 		effects: ["gradient", "none", "fade-up", "shimmer", "typewriter", "scramble", "vector-hover"],
 		fontPairs: ["bricolage-onest", "unbounded-albert", "outfit", "sora-dm", "rethink", "redhat-albert"],
 		variants: {
@@ -374,6 +431,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Sintaks",
 		plan: "plus",
 		defaultScheme: "dark",
+		radius: 14,
 		fallbackAccent: "#22C55E",
 		monoFont: "JetBrains Mono",
 		effects: ["scramble", "none", "fade-up", "typewriter", "shimmer"],
@@ -413,6 +471,7 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 		name: "Warta",
 		plan: "plus",
 		defaultScheme: "light",
+		radius: 0,
 		fallbackAccent: "#B42318",
 		effects: ["fade-up", "none", "shimmer", "typewriter"],
 		fontPairs: ["newsreader-franklin", "spectral-public", "source-serif-sans", "caslon-public", "literata-work"],
@@ -440,6 +499,164 @@ export const PORTFOLIO_THEME_INFO: Record<PortfolioTheme, PortfolioThemeInfo> = 
 			"skills",
 			"certifications",
 			"languages",
+			"volunteer",
+			"interests",
+			"profiles",
+			"contact",
+		],
+	},
+	sisi: {
+		id: "sisi",
+		name: "Sisi",
+		plan: "plus",
+		defaultScheme: "light",
+		radius: 10,
+		fallbackAccent: "#0F766E",
+		monoFont: "Geist Mono",
+		effects: ["fade-up", "none", "shimmer", "gradient", "typewriter", "scramble"],
+		fontPairs: ["inter", "geist", "fraunces-inter", "manrope", "space-inter", "jakarta"],
+		variants: {
+			hero: ["photo-top", "photo-left", "big-name"],
+			work: ["list", "grid-2", "featured-grid"],
+			services: ["list", "cards"],
+			testimonials: ["cards", "carousel"],
+			clients: ["grayscale", "color"],
+			experience: ["timeline", "compact"],
+			education: ["compact", "timeline"],
+			skills: ["chips", "groups"],
+			metric: allMetricVariants("kpi"),
+		},
+		sectionOrder: [
+			"about",
+			"experience",
+			"work",
+			"services",
+			"testimonials",
+			"clients",
+			"education",
+			"skills",
+			"certifications",
+			"awards",
+			"languages",
+			"publications",
+			"volunteer",
+			"interests",
+			"profiles",
+			"contact",
+		],
+	},
+	aurora: {
+		id: "aurora",
+		name: "Aurora",
+		plan: "plus",
+		defaultScheme: "dark",
+		radius: 22,
+		fallbackAccent: "#8B5CF6",
+		effects: ["gradient", "none", "fade-up", "shimmer", "typewriter", "scramble"],
+		fontPairs: ["mona", "sora-dm", "outfit", "space-inter", "unbounded-albert", "instrument"],
+		variants: {
+			hero: ["photo-right", "photo-top", "big-name"],
+			work: ["featured-grid", "grid-2", "grid-3"],
+			services: ["cards", "list"],
+			testimonials: ["cards", "carousel"],
+			clients: ["grayscale", "color"],
+			experience: ["compact", "timeline"],
+			education: ["compact", "timeline"],
+			skills: ["chips", "groups"],
+			metric: allMetricVariants("kpi"),
+		},
+		sectionOrder: [
+			"about",
+			"work",
+			"services",
+			"testimonials",
+			"clients",
+			"experience",
+			"education",
+			"skills",
+			"certifications",
+			"awards",
+			"languages",
+			"publications",
+			"volunteer",
+			"interests",
+			"profiles",
+			"contact",
+		],
+	},
+	rancang: {
+		id: "rancang",
+		name: "Rancang",
+		plan: "plus",
+		defaultScheme: "dark",
+		radius: 0,
+		fallbackAccent: "#F5B83D",
+		monoFont: "IBM Plex Mono",
+		effects: ["scramble", "none", "fade-up", "typewriter", "vector-hover"],
+		fontPairs: ["chakra-plex", "space-inter", "jetbrains-hanken", "barlow", "geist"],
+		variants: {
+			hero: ["photo-right", "photo-left", "big-name"],
+			work: ["grid-2", "list", "grid-3"],
+			services: ["list", "cards"],
+			testimonials: ["cards", "carousel"],
+			clients: ["grayscale", "color"],
+			experience: ["timeline", "compact"],
+			education: ["compact", "timeline"],
+			skills: ["groups", "chips"],
+			metric: allMetricVariants("big"),
+		},
+		sectionOrder: [
+			"about",
+			"work",
+			"services",
+			"testimonials",
+			"clients",
+			"experience",
+			"education",
+			"skills",
+			"certifications",
+			"awards",
+			"languages",
+			"publications",
+			"volunteer",
+			"interests",
+			"profiles",
+			"contact",
+		],
+	},
+	galeri: {
+		id: "galeri",
+		name: "Galeri",
+		plan: "plus",
+		defaultScheme: "light",
+		radius: 0,
+		fallbackAccent: "#8A5A2B",
+		effects: ["fade-up", "none", "shimmer", "typewriter"],
+		fontPairs: ["cormorant-jost", "bodoni-work", "instrument", "playfair-karla", "fraunces-inter"],
+		variants: {
+			hero: ["big-name", "photo-left", "photo-right"],
+			work: ["featured-grid", "grid-2", "list"],
+			services: ["list", "cards"],
+			testimonials: ["cards", "carousel"],
+			clients: ["grayscale", "color"],
+			experience: ["compact", "timeline"],
+			education: ["compact", "timeline"],
+			skills: ["groups", "chips"],
+			metric: allMetricVariants("big"),
+		},
+		sectionOrder: [
+			"work",
+			"about",
+			"services",
+			"testimonials",
+			"clients",
+			"experience",
+			"education",
+			"skills",
+			"certifications",
+			"awards",
+			"languages",
+			"publications",
 			"volunteer",
 			"interests",
 			"profiles",
@@ -483,4 +700,10 @@ export function themeFontPair(theme: PortfolioTheme, stored: PortfolioFontPairId
 /** Light or dark when chosen, otherwise the theme's own mode; `auto` follows the visitor's device. */
 export function themeScheme(theme: PortfolioTheme, stored: PortfolioScheme | undefined): PortfolioScheme {
 	return stored ?? PORTFOLIO_THEME_INFO[theme].defaultScheme;
+}
+
+/** The corner radius in px: the chosen one, kept within the allowed range, otherwise null (the theme's own corners). */
+export function themeRadius(stored: number | undefined): number | null {
+	if (typeof stored !== "number" || !Number.isFinite(stored)) return null;
+	return Math.min(PORTFOLIO_RADIUS.max, Math.max(PORTFOLIO_RADIUS.min, Math.round(stored)));
 }
