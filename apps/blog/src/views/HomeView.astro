@@ -12,7 +12,7 @@ import { documentTitle } from "../lib/site-settings";
 
 type Props = HomeProps;
 
-const { locale, settings, posts, nextCursor, isPaged } = Astro.props;
+const { locale, settings, posts, nextCursor, isPaged, indexedLocales } = Astro.props;
 const t = getTranslator(locale);
 const localeLinks = Object.fromEntries(locales.map((other) => [other, homePath(other)]));
 const tools = [
@@ -29,8 +29,9 @@ const ListHeading = isPaged ? "h1" : "h2";
 	socialTitle={settings.siteTitle}
 	description={t("meta.homeDescription")}
 	path={homePath(locale)}
-	robots={isPaged ? "noindex, follow" : undefined}
+	robots={isPaged || posts.length === 0 ? "noindex, follow" : undefined}
 	localeLinks={localeLinks}
+	hreflangLocales={indexedLocales}
 >
 	{!isPaged && (
 		<section aria-labelledby="home-title" class="bg-surface">

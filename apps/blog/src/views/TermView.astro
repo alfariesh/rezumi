@@ -13,7 +13,7 @@ import { documentTitle } from "../lib/site-settings";
 
 type Props = TermProps;
 
-const { locale, settings, taxonomy, term, posts, nextCursor, isPaged, localeLinks } = Astro.props;
+const { locale, settings, taxonomy, term, posts, nextCursor, isPaged, localeLinks, indexedLocales } = Astro.props;
 const t = getTranslator(locale);
 const path = termPath(taxonomy, locale, term.slug);
 const isTopic = taxonomy === "category";
@@ -29,8 +29,9 @@ const description =
 	socialTitle={term.label}
 	description={description}
 	path={path}
-	robots={!isTopic || isPaged ? "noindex, follow" : undefined}
+	robots={!isTopic || isPaged || posts.length === 0 ? "noindex, follow" : undefined}
 	localeLinks={localeLinks}
+	hreflangLocales={indexedLocales}
 	currentTopic={isTopic ? term.slug : undefined}
 >
 	<section aria-labelledby="term-title" class="mx-auto w-full max-w-6xl px-4 pt-14 pb-10 sm:px-6 sm:pt-20 lg:px-8">
