@@ -1163,8 +1163,15 @@ msgstr "{name} никогда не печатает"
 msgid "{name} removed"
 msgstr "Удалено: {name}"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "Шаблон резюме {name}"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "{name} Предварительный просмотр шаблона резюме"
 
@@ -2968,6 +2975,10 @@ msgstr "Все жалобы"
 msgid "All statuses"
 msgstr "Все статусы"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "Все шаблоны"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "Все работы"
@@ -3941,6 +3952,10 @@ msgstr "куплено"
 msgid "Brand Designer"
 msgstr "Бренд-дизайнер"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "Навигационная цепочка"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "Разбейте резюме на привычные разделы, чтобы его можно было сегментировать."
@@ -4003,6 +4018,7 @@ msgstr "Создайте резюме, совместимое с ATS, адапт
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "Создайте свое резюме"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "Создать"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "Создайте бесплатный аккаунт и выберите в разделе «Дизайн» шаблон из своего тарифа. Меняйте оформление, сохраняя содержание."
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "Скачать PDF резюме"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "Скачать образец PDF"
 
@@ -8507,6 +8525,7 @@ msgstr "Начертания шрифта"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "Шрифты"
 
@@ -8685,6 +8704,7 @@ msgstr "Обман или мошенничество"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "Бесплатный"
 
@@ -10538,6 +10558,7 @@ msgstr "Располагайте текст горизонтально. Повё
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "Дополнительные поставщики и параметры 
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "Другие шаблоны"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "Похожие шаблоны"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "Одна спокойная колонка, крупное имя и п�
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "Один столбец"
 
@@ -13957,6 +13983,7 @@ msgstr "Простой текст с заголовками. Вставьте в
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "Тариф"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus {0} · Pro AI {1} · {2} аккаунтов"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "Тарифы Plus и Pro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "Нажмите <0>Enter</0>, чтобы открыть"
 msgid "Preview"
 msgstr "Предпросмотр"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Предварительный просмотр примера PDF-файла \"{name}\""
 
@@ -17440,6 +17468,14 @@ msgstr "Боковая панель"
 msgid "Sidebar is read after the main column"
 msgstr "Боковая панель читается после основного столбца."
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "Боковая колонка слева"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "Боковая колонка справа"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "Сторона боковой панели"
@@ -18236,6 +18272,10 @@ msgstr "Предложения от <0>models.dev</0>. Вы также може�
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "Предлагает вырезать, но никогда не удаляет самостоятельно"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "Подходит для"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "Два пункта занимают по две строки"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "Две колонки"
 

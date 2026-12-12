@@ -12,13 +12,16 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { I18nProvider as AriaI18nProvider } from "react-aria-components";
 import { renderToString } from "react-dom/server";
+import { templateLineup } from "@rezumi/schema/templates";
 import { isRTL, localeSchema, localizedPath } from "@rezumi/utils/locale";
 import { Homepage } from "./page";
+import { templates } from "@/dialogs/resume/template/data";
 import { AtsCheckerPage } from "@/features/ats-checker/page";
 import { TemplateGallery } from "@/features/templates/gallery";
+import { TemplatePage } from "@/features/templates/page";
 import { ThemeProvider } from "@/features/theme/provider";
 import { getLocaleMessages, localeRewrite } from "@/libs/locale";
-import { getAtsCheckerMeta, getHomepageMeta, getTemplatesMeta } from "@/libs/seo";
+import { getAtsCheckerMeta, getHomepageMeta, getTemplatePageMeta, getTemplatesMeta } from "@/libs/seo";
 import { Header } from "@/routes/_home/-sections/header";
 
 export const locales = localeSchema.options;
@@ -26,7 +29,30 @@ export const locales = localeSchema.options;
 /** What the build knows about the deployment; the live route reads the same from the flags. */
 export type PrerenderOptions = { portfolioEnabled: boolean };
 
-const pages = {
+type Page = {
+	path: string;
+	meta: () => { title: string; description: string };
+	render: (options: PrerenderOptions) => ReactNode;
+};
+
+/** Each template's own page, named like its address under the gallery (`resume-templates/meridian`). */
+const templatePages = Object.fromEntries(
+	templateLineup.map((id): [`resume-templates/${string}`, Page] => [
+		`resume-templates/${id}`,
+		{
+			path: `/resume-templates/${id}`,
+			meta: () => getTemplatePageMeta(templates[id].name, i18n._(templates[id].description)),
+			render: () => (
+				<>
+					<Header />
+					<TemplatePage template={id} />
+				</>
+			),
+		},
+	]),
+);
+
+const pages: Record<string, Page> = {
 	home: {
 		path: "/",
 		meta: getHomepageMeta,
@@ -53,16 +79,15 @@ const pages = {
 			</>
 		),
 	},
-} satisfies Record<
-	string,
-	{ path: string; meta: () => { title: string; description: string }; render: (options: PrerenderOptions) => ReactNode }
->;
+	...templatePages,
+};
 
-type PrerenderedPage = keyof typeof pages;
-export const prerenderedPages = Object.keys(pages) as PrerenderedPage[];
+type PrerenderedPage = string;
+export const prerenderedPages: PrerenderedPage[] = Object.keys(pages);
 
 export async function renderPage(name: PrerenderedPage, locale: Locale, options: PrerenderOptions) {
 	const page = pages[name];
+	if (!page) throw new Error(`No prerendered page "${name}"`);
 	const { messages } = await getLocaleMessages(locale);
 	i18n.loadAndActivate({ locale, messages });
 

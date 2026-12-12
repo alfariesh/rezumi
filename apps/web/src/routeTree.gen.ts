@@ -44,6 +44,7 @@ import { Route as DashboardTrashRouteImport } from "./routes/dashboard/trash";
 import { Route as DocsIndexRouteImport } from "./routes/docs/index";
 import { Route as DocsSplatRouteImport } from "./routes/docs/$";
 import { Route as HomeExtensionRemovedRouteImport } from "./routes/_home/extension.removed";
+import { Route as HomeResumeTemplatesTemplateRouteImport } from "./routes/_home/resume-templates_.$template";
 import { Route as BuilderResumeIdIndexRouteImport } from "./routes/builder/$resumeId/index";
 import { Route as BuilderLetterCoverLetterIdRouteImport } from "./routes/builder/letter/$coverLetterId";
 import { Route as BuilderPortfolioIndexRouteImport } from "./routes/builder/portfolio/index";
@@ -260,6 +261,12 @@ const HomeExtensionRemovedRoute = HomeExtensionRemovedRouteImport.update({
   path: "/extension/removed",
   getParentRoute: () => HomeRouteRoute,
 } as any);
+const HomeResumeTemplatesTemplateRoute =
+  HomeResumeTemplatesTemplateRouteImport.update({
+    id: "/resume-templates_/$template",
+    path: "/resume-templates/$template",
+    getParentRoute: () => HomeRouteRoute,
+  } as any);
 const BuilderResumeIdIndexRoute = BuilderResumeIdIndexRouteImport.update({
   id: "/",
   path: "/",
@@ -529,6 +536,7 @@ export interface FileRoutesByFullPath {
   "/docs/": typeof DocsIndexRoute;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/extension/removed": typeof HomeExtensionRemovedRoute;
+  "/resume-templates/$template": typeof HomeResumeTemplatesTemplateRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/admin/accounts": typeof DashboardAdminAccountsRoute;
   "/dashboard/admin/jobs": typeof DashboardAdminJobsRoute;
@@ -599,6 +607,7 @@ export interface FileRoutesByTo {
   "/docs": typeof DocsIndexRoute;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/extension/removed": typeof HomeExtensionRemovedRoute;
+  "/resume-templates/$template": typeof HomeResumeTemplatesTemplateRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/admin/accounts": typeof DashboardAdminAccountsRoute;
   "/dashboard/admin/jobs": typeof DashboardAdminJobsRoute;
@@ -678,6 +687,7 @@ export interface FileRoutesById {
   "/docs/": typeof DocsIndexRoute;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/_home/extension/removed": typeof HomeExtensionRemovedRoute;
+  "/_home/resume-templates_/$template": typeof HomeResumeTemplatesTemplateRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/admin/accounts": typeof DashboardAdminAccountsRoute;
   "/dashboard/admin/jobs": typeof DashboardAdminJobsRoute;
@@ -757,6 +767,7 @@ export interface FileRouteTypes {
     | "/docs/"
     | "/dashboard/settings/integrations"
     | "/extension/removed"
+    | "/resume-templates/$template"
     | "/builder/letter/$coverLetterId"
     | "/dashboard/admin/accounts"
     | "/dashboard/admin/jobs"
@@ -827,6 +838,7 @@ export interface FileRouteTypes {
     | "/docs"
     | "/dashboard/settings/integrations"
     | "/extension/removed"
+    | "/resume-templates/$template"
     | "/builder/letter/$coverLetterId"
     | "/dashboard/admin/accounts"
     | "/dashboard/admin/jobs"
@@ -905,6 +917,7 @@ export interface FileRouteTypes {
     | "/docs/"
     | "/dashboard/settings/integrations"
     | "/_home/extension/removed"
+    | "/_home/resume-templates_/$template"
     | "/builder/letter/$coverLetterId"
     | "/dashboard/admin/accounts"
     | "/dashboard/admin/jobs"
@@ -1206,6 +1219,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof HomeExtensionRemovedRouteImport;
       parentRoute: typeof HomeRouteRoute;
     };
+    "/_home/resume-templates_/$template": {
+      id: "/_home/resume-templates_/$template";
+      path: "/resume-templates/$template";
+      fullPath: "/resume-templates/$template";
+      preLoaderRoute: typeof HomeResumeTemplatesTemplateRouteImport;
+      parentRoute: typeof HomeRouteRoute;
+    };
     "/builder/$resumeId/": {
       id: "/builder/$resumeId/";
       path: "/";
@@ -1501,6 +1521,7 @@ interface HomeRouteRouteChildren {
   HomeResumeTemplatesRoute: typeof HomeResumeTemplatesRoute;
   HomeIndexRoute: typeof HomeIndexRoute;
   HomeExtensionRemovedRoute: typeof HomeExtensionRemovedRoute;
+  HomeResumeTemplatesTemplateRoute: typeof HomeResumeTemplatesTemplateRoute;
 }
 
 const HomeRouteRouteChildren: HomeRouteRouteChildren = {
@@ -1508,6 +1529,7 @@ const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeResumeTemplatesRoute: HomeResumeTemplatesRoute,
   HomeIndexRoute: HomeIndexRoute,
   HomeExtensionRemovedRoute: HomeExtensionRemovedRoute,
+  HomeResumeTemplatesTemplateRoute: HomeResumeTemplatesTemplateRoute,
 };
 
 const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(

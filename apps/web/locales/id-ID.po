@@ -1163,8 +1163,15 @@ msgstr "{name} tidak pernah mencetak"
 msgid "{name} removed"
 msgstr "{name} dihapus"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "Template CV {name}"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "Pratinjau template CV {name}"
 
@@ -2968,6 +2975,10 @@ msgstr "Semua laporan"
 msgid "All statuses"
 msgstr "Semua status"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "Semua template"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "Semua karya"
@@ -3941,6 +3952,10 @@ msgstr "dibeli"
 msgid "Brand Designer"
 msgstr "Brand Designer"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "Navigasi jejak"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "Bagi CV ke dalam bagian-bagian yang umum agar mudah dipilah perangkat lunak."
@@ -4003,6 +4018,7 @@ msgstr "Buat CV ATS gratis dan unduh PDF tanpa watermark. Sesuaikan untuk tiap l
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "Buat CV-mu"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "Buat"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "Buat akun gratis, lalu pilih template yang termasuk dalam paketmu di Desain. Ganti tata letak tanpa menulis ulang isi CV."
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "Unduh PDF CV"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "Unduh contoh PDF"
 
@@ -8507,6 +8525,7 @@ msgstr "Ketebalan font"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "Font"
 
@@ -8685,6 +8704,7 @@ msgstr "Penipuan"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "Gratis"
 
@@ -10538,6 +10558,7 @@ msgstr "Tata teks secara horizontal. Teks yang diputar sering hilang atau salah 
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "Penyedia dan opsi lainnya tersedia di <0>Pengaturan</0>. Bagian lain apl
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "Template lainnya"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "Template serupa lainnya"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "Satu kolom yang tenang, nama berukuran besar, dan karya Anda dalam dafta
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "Satu kolom"
 
@@ -13957,6 +13983,7 @@ msgstr "Teks biasa dengan judul. Tempelkan ke formulir dan catatan lamaran peker
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "Paket"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus {0} · Pro AI {1} · {2} dari semua akun"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "Plus / Pro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "Tekan <0>Enter</0> untuk membuka"
 msgid "Preview"
 msgstr "Pratinjau"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Pratinjau contoh PDF {name}"
 
@@ -17440,6 +17468,14 @@ msgstr "Bilah Sisi"
 msgid "Sidebar is read after the main column"
 msgstr "Sidebar dibaca setelah kolom utama"
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "Kolom samping di kiri"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "Kolom samping di kanan"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "Sisi bilah sisi"
@@ -18236,6 +18272,10 @@ msgstr "Saran dari <0>models.dev</0>. Anda juga dapat memasukkan ID model apa pu
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "Menyarankan pemotongan, tidak pernah menghapus sendiri"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "Cocok untuk"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "Dua poin lebih dari dua baris"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "Dua kolom"
 

@@ -46,6 +46,15 @@ export const getTemplatesMeta = () => ({
 	description: t`Preview every resume template and download sample PDFs. Free gives you 8 templates; Plus and Pro AI unlock them all, with Word and ODT.`,
 });
 
+/**
+ * A template's own page: "<Name> resume template", and the template's description (translated, one per template) as the
+ * page's description. The prerendered page and the route share them.
+ */
+export const getTemplatePageMeta = (name: string, description: string) => ({
+	title: `${t`${name} resume template`} | ${appName}`,
+	description,
+});
+
 /** A docs page's title and description. The docs are written in English, so neither is translated. */
 export const getDocsMeta = (page: { title: string; description: string }) => ({
 	title: `${page.title} | ${appName} Docs`,

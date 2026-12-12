@@ -1163,8 +1163,15 @@ msgstr "{name} no imprimeix mai"
 msgid "{name} removed"
 msgstr "S’ha suprimit {name}"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "Plantilla de currículum {name}"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "{name} Vista prèvia de la plantilla de CV"
 
@@ -2968,6 +2975,10 @@ msgstr "Totes les denúncies"
 msgid "All statuses"
 msgstr "Tots els estats"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "Totes les plantilles"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "Tota la feina"
@@ -3941,6 +3952,10 @@ msgstr "comprat"
 msgid "Brand Designer"
 msgstr "Dissenyador de marca"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "Ruta de navegació"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "Divideix el currículum en les seccions habituals perquè es pugui segmentar."
@@ -4003,6 +4018,7 @@ msgstr "Crea un currículum compatible amb ATS, adapta'l a cada feina i segueix 
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "Construeix el teu currículum"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "Crear"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "Crea un compte gratuït i tria una plantilla inclosa al pla, a Disseny. Canvia la disposició sense reescriure el contingut."
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "Baixa el currículum en PDF"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "Descarregar PDF de mostra"
 
@@ -8507,6 +8525,7 @@ msgstr "Gruixos de la lletra"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "Tipografies"
 
@@ -8685,6 +8704,7 @@ msgstr "Frau o estafa"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "Gratuït"
 
@@ -10538,6 +10558,7 @@ msgstr "Disposa el text horitzontalment. Els fragments girats sovint es perden o
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "Trobareu més proveïdors i opcions a <0>Configuració</0>. La resta de 
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "Més plantilles"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "Més plantilles com aquesta"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "Una columna senzilla amb el nom gran i una llista clara de treballs."
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "Una columna"
 
@@ -13957,6 +13983,7 @@ msgstr "Text sense format amb encapçalaments. Enganxeu als formularis i notes d
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "Pla"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus {0} · Pro AI {1} · {2} dels comptes"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "Plans Plus i Pro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "Premeu <0>Intro</0> per obrir"
 msgid "Preview"
 msgstr "Previsualització"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Previsualitza el PDF de mostra de {name}"
 
@@ -17440,6 +17468,14 @@ msgstr "Barra lateral"
 msgid "Sidebar is read after the main column"
 msgstr "La barra lateral es llegeix després de la columna principal"
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "Barra lateral a l’esquerra"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "Barra lateral a la dreta"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "Lateral de la barra lateral"
@@ -18236,6 +18272,10 @@ msgstr "Suggeriments de <0>models.dev</0>. També podeu introduir qualsevol ID d
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "Suggereix talls, mai s'elimina per si sol"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "Adequada per a"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "Dos punts ocupen dues línies cadascun"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "Dues columnes"
 

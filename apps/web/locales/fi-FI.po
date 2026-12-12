@@ -1163,8 +1163,15 @@ msgstr "{name} ei koskaan tulosta"
 msgid "{name} removed"
 msgstr "{name} poistettu"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "{name}-CV-pohja"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "{name} CV-mallin esikatselu"
 
@@ -2968,6 +2975,10 @@ msgstr "Kaikki ilmoitukset"
 msgid "All statuses"
 msgstr "Kaikki tilat"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "Kaikki pohjat"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "Kaikki työt"
@@ -3941,6 +3952,10 @@ msgstr "ostettu"
 msgid "Brand Designer"
 msgstr "Brändisuunnittelija"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "Murupolku"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "Jaa ansioluettelo tavanomaisiin osioihin, jotta se voidaan segmentoida."
@@ -4003,6 +4018,7 @@ msgstr "Luo ATS-yhteensopiva CV, räätälöi se jokaiseen työpaikkaan ja seura
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "Rakenna ansioluettelosi"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "Luo"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "Luo maksuton tili ja valitse Ulkoasu-kohdasta tilaukseesi kuuluva mallipohja. Voit vaihtaa asettelua kirjoittamatta sisältöä uudelleen."
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "Lataa ansioluettelo PDF-tiedostona"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "Lataa PDF-esimerkki"
 
@@ -8507,6 +8525,7 @@ msgstr "Fonttivahvuudet"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "Fontit"
 
@@ -8685,6 +8704,7 @@ msgstr "Petos tai huijaus"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "Maksuton"
 
@@ -10538,6 +10558,7 @@ msgstr "Aseta teksti vaakasuoraan. Käännetyt tekstijaksot jäävät usein pois
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "Lisää palveluntarjoajia ja vaihtoehtoja löytyy <0>Asetuksista</0>. Mu
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "Lisää mallipohjia"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "Lisää samanlaisia pohjia"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "Yksi rauhallinen palsta, suuri nimi ja projektit selkeänä luettelona."
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "Yksi sarake"
 
@@ -13957,6 +13983,7 @@ msgstr "Pelkkää tekstiä otsikoineen. Liitä työhakemuslomakkeisiin ja muisti
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "Tilaus"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus {0} · Pro AI {1} · {2} tileistä"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "Plus / Pro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "Paina <0>Enter</0> avataksesi"
 msgid "Preview"
 msgstr "Esikatselu"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Esikatsele {name} PDF-esimerkki"
 
@@ -17440,6 +17468,14 @@ msgstr "Sivupalkki"
 msgid "Sidebar is read after the main column"
 msgstr "Sivupalkki luetaan pääsarakkeen jälkeen"
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "Sivupalkki vasemmalla"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "Sivupalkki oikealla"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "Sivupalkin puoli"
@@ -18236,6 +18272,10 @@ msgstr "Ehdotuksia sivustolta <0>models.dev</0>. Voit myös kirjoittaa minkä ta
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "Ehdottaa leikkauksia, ei koskaan poista itsestään"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "Sopii"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "Kaksi kohtaa vie yli kaksi riviä"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "Kaksi saraketta"
 

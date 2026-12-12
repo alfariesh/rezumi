@@ -1163,8 +1163,15 @@ msgstr "{name} se nikdy netiskne"
 msgid "{name} removed"
 msgstr "Položka {name} byla odebrána"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "Šablona životopisu {name}"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "{name} Náhled šablony životopisu"
 
@@ -2968,6 +2975,10 @@ msgstr "Všechna hlášení"
 msgid "All statuses"
 msgstr "Všechny stavy"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "Všechny šablony"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "Veškerá práce"
@@ -3941,6 +3952,10 @@ msgstr "zakoupeno"
 msgid "Brand Designer"
 msgstr "Designér značky"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "Drobečková navigace"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "Rozdělte životopis do obvyklých sekcí, aby jej bylo možné segmentovat."
@@ -4003,6 +4018,7 @@ msgstr "Vytvořte životopis vhodný pro ATS, přizpůsobte ho každé pozici a 
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "Sestavte si svůj životopis"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "Vytvořit"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "Vytvořte si bezplatný účet a v části Vzhled vyberte šablonu zahrnutou ve vašem tarifu. Rozvržení můžete měnit bez přepisování obsahu."
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "Stáhnout PDF životopisu"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "Stáhněte si ukázku PDF"
 
@@ -8507,6 +8525,7 @@ msgstr "Řezy písma"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "Písma"
 
@@ -8685,6 +8704,7 @@ msgstr "Podvod"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "Zdarma"
 
@@ -10538,6 +10558,7 @@ msgstr "Uspořádejte text vodorovně. Otočené úseky bývají často vynechá
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "Další poskytovatelé a možnosti jsou v <0>Nastavení</0>. Zbytek apli
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "Další šablony"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "Další podobné šablony"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "Jeden klidný sloupec, velké jméno a přehledný seznam prací."
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "Jeden sloupec"
 
@@ -13957,6 +13983,7 @@ msgstr "Prostý text s nadpisy. Vložte do formulářů žádosti o zaměstnán�
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "Tarif"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus {0} · Pro AI {1} · {2} účtů"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "Tarify Plus a Pro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "Stisknutím klávesy <0>Enter</0> otevřete"
 msgid "Preview"
 msgstr "Náhled"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Náhled ukázky {name} PDF"
 
@@ -17440,6 +17468,14 @@ msgstr "Postranní panel"
 msgid "Sidebar is read after the main column"
 msgstr "Postranní panel se čte za hlavním sloupcem"
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "Postranní sloupec vlevo"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "Postranní sloupec vpravo"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "Strana bočního panelu"
@@ -18236,6 +18272,10 @@ msgstr "Návrhy od <0>models.dev</0>. Můžete také zadat jakékoli ID modelu."
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "Navrhuje škrty, nikdy se samo o sobě nemaže"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "Hodí se pro"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "Dva odrážkové body zabírají po dvou řádcích"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "Dva sloupce"
 

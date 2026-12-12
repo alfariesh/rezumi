@@ -75,9 +75,10 @@ export function TemplateGallery() {
 							<article key={id} id={id} className="scroll-mt-24">
 								{/* The sample's download shows over the bottom of the page on hover and focus, and always on touch. */}
 								<div className="group relative">
-									<a
-										href={sample.pdf}
-										aria-label={t`Preview ${name} sample PDF`}
+									<Link
+										to="/resume-templates/$template"
+										params={{ template: id }}
+										aria-label={t`${name} resume template`}
 										className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 									>
 										<img
@@ -93,7 +94,7 @@ export function TemplateGallery() {
 											decoding="async"
 											className="aspect-[298/420] w-full rounded-lg bg-white object-contain shadow-surface"
 										/>
-									</a>
+									</Link>
 									<span
 										aria-hidden="true"
 										className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 rounded-b-lg bg-linear-to-t from-foreground/45 to-transparent opacity-0 transition-opacity duration-quick group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
@@ -112,7 +113,13 @@ export function TemplateGallery() {
 									</a>
 								</div>
 								<Typography type="h2" className="mt-5 text-3xl">
-									{name}
+									<Link
+										to="/resume-templates/$template"
+										params={{ template: id }}
+										className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+									>
+										{name}
+									</Link>
 								</Typography>
 								<p className="mt-1 text-sm font-medium text-accent-soft-foreground">
 									{layout.columns === 1 ? t`One column` : t`Two columns`}
@@ -125,16 +132,7 @@ export function TemplateGallery() {
 					})}
 				</div>
 
-				<section aria-labelledby="layout-advice" className="my-10 border-y border-separator py-6">
-					<Typography type="h2" id="layout-advice" className="text-3xl">{t`One column or two?`}</Typography>
-					<p className="mt-3 max-w-3xl text-body text-muted">
-						{t`One-column templates give hiring software a simple top-to-bottom reading order. Two-column templates put supporting details in a sidebar and leave more room for visual hierarchy. Choose for your content, then check the exported PDF.`}
-					</p>
-					<Link to="/ats-checker" className="mt-3 inline-block text-link underline underline-offset-4">
-						{t`Check your resume’s ATS readability`}
-					</Link>
-					<p className="mt-2 text-body-sm text-muted">{t`Readability does not guarantee an interview or a particular ATS result.`}</p>
-				</section>
+				<LayoutAdvice />
 
 				<section className="mt-16 border-t border-separator pt-8" aria-labelledby="make-it-yours">
 					<Typography type="h2" id="make-it-yours">{t`Make it yours, then take it with you.`}</Typography>
@@ -145,5 +143,21 @@ export function TemplateGallery() {
 				</section>
 			</div>
 		</main>
+	);
+}
+
+/** Which layout reads best for hiring software, with a link to the ATS checker; the gallery and each template's page. */
+export function LayoutAdvice() {
+	return (
+		<section aria-labelledby="layout-advice" className="my-10 border-y border-separator py-6">
+			<Typography type="h2" id="layout-advice" className="text-3xl">{t`One column or two?`}</Typography>
+			<p className="mt-3 max-w-3xl text-body text-muted">
+				{t`One-column templates give hiring software a simple top-to-bottom reading order. Two-column templates put supporting details in a sidebar and leave more room for visual hierarchy. Choose for your content, then check the exported PDF.`}
+			</p>
+			<Link to="/ats-checker" className="mt-3 inline-block text-link underline underline-offset-4">
+				{t`Check your resume’s ATS readability`}
+			</Link>
+			<p className="mt-2 text-body-sm text-muted">{t`Readability does not guarantee an interview or a particular ATS result.`}</p>
+		</section>
 	);
 }

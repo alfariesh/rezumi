@@ -160,10 +160,17 @@ const rank = (locale: Locale) => {
 /** The public marketing pages that have an address in every language (`/de`, `/de/resume-templates`). */
 export const localizedPagePaths = ["/", "/resume-templates", "/ats-checker"] as const;
 
+/**
+ * A template's own page (`/resume-templates/meridian`), which has an address in every language too. Only the shape is
+ * checked here; the app and the server answer an unknown template with a 404.
+ */
+const TEMPLATE_PAGE = /^\/resume-templates\/[a-z]+$/;
+
 const withoutTrailingSlash = (path: string) => path.replace(/(.)\/+$/, "$1");
 
 export function isLocalizedPagePath(path: string) {
-	return (localizedPagePaths as readonly string[]).includes(withoutTrailingSlash(path));
+	const plain = withoutTrailingSlash(path);
+	return (localizedPagePaths as readonly string[]).includes(plain) || TEMPLATE_PAGE.test(plain);
 }
 
 /** A marketing page's path in a locale: "/" → "/de", "/ats-checker" → "/de/ats-checker". Other paths are unchanged. */
