@@ -30,3 +30,6 @@ export function localeFromPath(pathname: string): Locale {
 	const segment = pathname.split("/")[1];
 	return isLocale(segment) ? segment : defaultLocale;
 }
+
+/** An article's Markdown copy (src/lib/markdown.ts), for AI readers. */
+export const postMarkdownPath = (locale: Locale, slug: string) => `${postPath(locale, slug)}.md`;

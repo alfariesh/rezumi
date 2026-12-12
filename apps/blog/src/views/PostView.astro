@@ -9,7 +9,7 @@ import PostMeta from "../components/PostMeta.astro";
 import TableOfContents from "../components/TableOfContents.astro";
 import { getTranslator } from "../i18n/messages";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { absoluteUrl, categoryPath, homePath, postPath, tagPath } from "../lib/paths";
+import { absoluteUrl, categoryPath, homePath, postMarkdownPath, postPath, tagPath } from "../lib/paths";
 
 type Props = PostProps;
 
@@ -69,6 +69,7 @@ const breadcrumbs = {
 		author: authors.join(", ") || null,
 	}}
 	localeLinks={localeLinks}
+	markdownPath={isPreview ? undefined : postMarkdownPath(locale, slug)}
 	currentTopic={topic?.slug}
 	campaign={slug}
 	headerCta={cta ?? undefined}

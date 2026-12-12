@@ -32,6 +32,7 @@ After `pnpm dev:blog` has started once, EmDash regenerates `emdash-env.d.ts` fro
 | `src/components/`              | The bar, footer, cards, call-to-action panel, table of contents, icons                           |
 | `src/layouts/BaseLayout.astro` | The document: `<EmDashHead>` (SEO), theme script, hreflang for non-entry pages                   |
 | `src/lib/`                     | Pure helpers (paths, app links, dates, Portable Text, RSS), unit-tested beside them              |
+| `src/plugins/rezumi-seo.ts`    | The blog's EmDash plugin: its JSON-LD and IndexNow pings on publish                              |
 | `src/i18n/`                    | Locales and the interface copy in English and Indonesian                                         |
 | `src/styles/`                  | Tailwind + the HeroUI theme the app uses (`global.css`), article typography (`prose.css`)        |
 
@@ -51,7 +52,11 @@ The seed is applied once, at setup. On a live site, change the model in the admi
 - Pass every query's `cacheHint` to the route cache (the loaders do). EmDash purges those tags on publish; a route without them can serve stale content for up to an hour. New public routes need a rule in `astro.config.ts`.
 - Pages that can 404 or redirect do so in the route file (only pages can return a response); views only render.
 - Slugs `category`, `tag`, `search`, `rss.xml` and `id` are taken by routes; an article with one of them is unreachable.
-- SEO tags come from `<EmDashHead>` (description, canonical, Open Graph, Twitter card, BlogPosting/WebSite JSON-LD, hreflang for entries, verification tags). Do not hand-write those tags; extra structured data goes through `JsonLd.astro`. EmDash serves `/sitemap.xml`, `/sitemap-posts.xml` and `/robots.txt`.
+- SEO tags come from `<EmDashHead>` (description, canonical, Open Graph, Twitter card, hreflang for entries, verification tags). Do not hand-write those tags; extra structured data goes through `JsonLd.astro`. EmDash serves `/sitemap.xml`, `/sitemap-posts.xml` and `/robots.txt`.
+- The main JSON-LD (BlogPosting on articles, WebSite elsewhere) comes from the `rezumi-seo` plugin (`src/lib/structured-data.ts`), not EmDash's default: Rezumi, with the app's Organization `@id`, is the publisher, and a team byline ("Rezumi Team", "Tim Rezumi") is credited as that Organization; any other byline is a Person.
+- A language with no published articles has nothing to index: its home and topic pages are `noindex`, and other pages' hreflang links leave it out (`localesWithPosts` in `src/lib/loaders.ts`). Its pages still work and the language switcher still links them.
+- AI readers get `/llms.txt` (every article by language) and a Markdown copy of each article at `/<slug>.md` (`noindex`, linked from the article as `text/markdown`); see `src/lib/markdown.ts`.
+- Publishing or unpublishing an article sends the article, its language's home and feed to IndexNow (`src/lib/indexnow.ts`; the key file is in `public/`). It never runs under `astro dev`.
 - Design follows `apps/web/DESIGN.md`: HeroUI tokens and its BEM classes (`button button--primary`, `chip`), Google Sans, sentence case, no all-caps labels, the accent only for actions and the current item, icons only from `@rezumi/icons` through `Icon.astro`. Public pages ship no React; the admin is the only React on the site.
 - Interface copy goes in both catalogs of `src/i18n/messages.ts`; the test fails on a missing translation or a changed placeholder. Reuse the app's Indonesian wording (`apps/web/locales/id-ID.po`) where the same phrase exists.
 - Links into the app go through `appLink()`, which adds the reader's language and UTM attribution.

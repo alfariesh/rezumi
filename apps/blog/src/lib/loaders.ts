@@ -61,6 +61,27 @@ function listPosts(
 	});
 }
 
+/**
+ * The languages among `candidates` that have at least one published article (matching `where`, when given). A
+ * language without one has nothing to index yet: its pages are `noindex` and the others' hreflang links skip it.
+ */
+async function localesWithPosts(
+	Astro: AstroGlobal,
+	candidates: readonly Locale[],
+	where?: (locale: Locale) => Record<string, string> | undefined,
+): Promise<Locale[]> {
+	const found = await Promise.all(
+		candidates.map(async (locale) => {
+			const filter = where?.(locale);
+			const result = await listPosts(locale, { limit: 1, ...(filter ? { where: filter } : {}) });
+			if (result.error) return null;
+			cache(Astro, result.cacheHint);
+			return result.entries.length > 0 ? locale : null;
+		}),
+	);
+	return found.filter((locale): locale is Locale => locale !== null);
+}
+
 /** A term tree flattened, parents first. */
 function flattenTerms(terms: readonly TaxonomyTerm[]): TaxonomyTerm[] {
 	return terms.flatMap((term) => [term, ...flattenTerms(term.children ?? [])]);
@@ -75,6 +96,8 @@ export type HomeProps = {
 	posts: PostEntry[];
 	nextCursor: string | undefined;
 	isPaged: boolean;
+	/** The languages whose blog has articles; only those get hreflang links. */
+	indexedLocales: Locale[];
 };
 
 export async function loadHome(Astro: AstroGlobal, locale: Locale): Promise<LoadResult<HomeProps>> {
@@ -89,9 +112,24 @@ export async function loadHome(Astro: AstroGlobal, locale: Locale): Promise<Load
 	if (posts.error) throw posts.error;
 	cache(Astro, posts.cacheHint);
 
+	const others = await localesWithPosts(
+		Astro,
+		locales.filter((other) => other !== locale),
+	);
+	// A later page always has articles; the first page knows from its own query.
+	const hasOwn = Boolean(cursor) || posts.entries.length > 0;
+	const indexedLocales = locales.filter((other) => (other === locale ? hasOwn : others.includes(other)));
+
 	return {
 		type: "ok",
-		props: { locale, settings, posts: posts.entries, nextCursor: posts.nextCursor, isPaged: Boolean(cursor) },
+		props: {
+			locale,
+			settings,
+			posts: posts.entries,
+			nextCursor: posts.nextCursor,
+			isPaged: Boolean(cursor),
+			indexedLocales,
+		},
 	};
 }
 
@@ -239,6 +277,8 @@ export type TermProps = {
 	nextCursor: string | undefined;
 	isPaged: boolean;
 	localeLinks: LocaleLinks;
+	/** The languages in which this term has articles; only those get hreflang links. */
+	indexedLocales: Locale[];
 };
 
 export const termPath = (taxonomy: TermTaxonomy, locale: Locale, slug: string) =>
@@ -266,12 +306,16 @@ export async function loadTerm(
 
 	// The translation of each term shares its group; find this term's address in every language.
 	const localeLinks: LocaleLinks = {};
+	const termSlugs: Partial<Record<Locale, string>> = {};
 	for (const [other, terms] of termsByLocale) {
 		cache(Astro, terms.cacheHint);
 		const match = flattenTerms(terms.data).find((candidate) =>
 			term.translationGroup ? candidate.translationGroup === term.translationGroup : candidate.id === term.id,
 		);
-		if (match) localeLinks[other] = termPath(taxonomy, other, match.slug);
+		if (match) {
+			localeLinks[other] = termPath(taxonomy, other, match.slug);
+			termSlugs[other] = match.slug;
+		}
 	}
 
 	// A slug from another language (the fallback chain found it there): go to this language's version, or that one.
@@ -286,6 +330,21 @@ export async function loadTerm(
 	if (posts.error) throw posts.error;
 	cache(Astro, posts.cacheHint);
 
+	// Tag pages are never indexed, so only topics need to know where they have articles.
+	const others =
+		taxonomy === "tag"
+			? []
+			: await localesWithPosts(
+					Astro,
+					locales.filter((other) => other !== locale && termSlugs[other]),
+					(other) => {
+						const slug = termSlugs[other];
+						return slug ? { [taxonomy]: slug } : undefined;
+					},
+				);
+	const hasOwn = Boolean(cursor) || posts.entries.length > 0;
+	const indexedLocales = locales.filter((other) => (other === locale ? hasOwn : others.includes(other)));
+
 	return {
 		type: "ok",
 		props: {
@@ -297,6 +356,7 @@ export async function loadTerm(
 			nextCursor: posts.nextCursor,
 			isPaged: Boolean(cursor),
 			localeLinks,
+			indexedLocales,
 		},
 	};
 }

@@ -1,4 +1,5 @@
 import type { AstroUserConfig } from "astro";
+import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
 import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
@@ -21,6 +22,7 @@ type RouteRules = NonNullable<AstroUserConfig["routeRules"]>;
 const localizedRules = (prefix: string): RouteRules => ({
 	[prefix || "/"]: page("posts"),
 	[`${prefix}/[slug]`]: page("posts"),
+	[`${prefix}/[slug].md`]: page("posts"),
 	[`${prefix}/category/[slug]`]: page("posts"),
 	[`${prefix}/tag/[slug]`]: page("posts"),
 	[`${prefix}/search`]: page("posts"),
@@ -37,6 +39,7 @@ export default defineConfig({
 		"/sitemap.xml": page("posts"),
 		"/sitemap-[collection].xml": page("posts"),
 		"/robots.txt": page("emdash:settings"),
+		"/llms.txt": page("posts"),
 	},
 	i18n: { defaultLocale, locales: [...locales] },
 	image: { layout: "constrained", responsiveStyles: true },
@@ -46,6 +49,15 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
+			// The blog's structured data and IndexNow pings on publish (src/plugins/rezumi-seo.ts).
+			plugins: [
+				{
+					id: "rezumi-seo",
+					version: "1.0.0",
+					format: "native",
+					entrypoint: fileURLToPath(new URL("./src/plugins/rezumi-seo.ts", import.meta.url)),
+				},
+			],
 			// Cached pages are the same for everyone; signed-in editors get an Edit pill from a small script instead.
 			toolbar: "client",
 			admin: {

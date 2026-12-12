@@ -41,6 +41,13 @@ type Props = {
 	 * become the hreflang links (with `x-default` for the default language).
 	 */
 	localeLinks?: LocaleLinks | undefined;
+	/**
+	 * The languages this page may point search engines to (default: all). A language without articles yet is left out,
+	 * and a `noindex` page links none.
+	 */
+	hreflangLocales?: readonly Locale[] | undefined;
+	/** A plain-text copy of the page for AI readers, linked as `text/markdown`. */
+	markdownPath?: string | undefined;
 	currentTopic?: string | undefined;
 	campaign?: string | undefined;
 	headerCta?: CtaKind | undefined;
@@ -60,6 +67,8 @@ const {
 	content,
 	article,
 	localeLinks = {},
+	hreflangLocales = locales,
+	markdownPath,
 	currentTopic,
 	campaign,
 	headerCta,
@@ -88,13 +97,15 @@ const page = createPublicPageContext({
 	siteUrl: SITE_URL,
 });
 
-// Entries get their hreflang links from EmDashHead; other pages list the languages they exist in.
-const alternates = content
-	? []
-	: locales.flatMap((other) => {
-			const href = other === locale ? path : localeLinks[other];
-			return href ? [{ hreflang: other, href: absoluteUrl(href) }] : [];
-		});
+// Entries get their hreflang links from EmDashHead; other pages list the languages they exist in and have articles in.
+const indexable = !robots?.includes("noindex");
+const alternates =
+	content || !indexable || !hreflangLocales.includes(locale)
+		? []
+		: hreflangLocales.flatMap((other) => {
+				const href = other === locale ? path : localeLinks[other];
+				return href ? [{ hreflang: other, href: absoluteUrl(href) }] : [];
+			});
 const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLocale);
 ---
 
@@ -168,6 +179,7 @@ const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLo
 		<EmDashHead page={page} />
 		{alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
 		{alternates.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
+		{markdownPath && <link rel="alternate" type="text/markdown" href={absoluteUrl(markdownPath)} />}
 		<link
 			rel="alternate"
 			type="application/rss+xml"
