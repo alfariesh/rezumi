@@ -45,6 +45,7 @@ import {
 	handleWebApp,
 	isProfilePath,
 	isPublicResumePath,
+	listDocsIndex,
 	listDocsPaths,
 	readPageDates,
 	serveWebDistStatic,
@@ -243,7 +244,7 @@ export function createApp(options: AppOptions = {}) {
 	app.get("/sitemaps/:page{portfolios-[0-9]+\\.xml}", (c) =>
 		handlePortfoliosSitemap(Number(c.req.param("page").slice("portfolios-".length, -".xml".length)), client(c)),
 	);
-	app.get("/llms.txt", () => handleLlms());
+	app.get("/llms.txt", async () => handleLlms(await listDocsIndex(options.readWebFile)));
 
 	// Compresses only the web app's files and HTML shells: every route registered above answers before reaching
 	// it, so API, MCP, and upload streams are never buffered or re-encoded. Where a CDN serves the static files

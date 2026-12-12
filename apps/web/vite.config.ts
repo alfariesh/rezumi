@@ -11,7 +11,9 @@ import { devtools } from "@tanstack/devtools-vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
-import { docsPlugins } from "./src/features/docs/build";
+import { docsPlugins, loadDocsSite } from "./src/features/docs/build";
+import { docsMarkdownPath, mdxToMarkdown } from "./src/features/docs/markdown";
+import { docsPath } from "./src/features/docs/paths";
 import { publicResumeProxyPattern } from "./src/libs/dev-server-proxy";
 
 const rootPackageJsonPath = new URL("../../package.json", import.meta.url);
@@ -119,8 +121,42 @@ async function prerenderPages() {
 		fingerprint(page.path, page);
 	}
 	await writeFile(`${prerenderOutDir}/docs/pages.json`, JSON.stringify(docsPaths));
+	await writeDocsMarkdown(docsSlugs);
 	await mkdir(`${prerenderOutDir}/seo`, { recursive: true });
 	await writeFile(`${prerenderOutDir}/seo/content.json`, JSON.stringify(fingerprints));
+}
+
+/**
+ * The docs as Markdown for AI assistants (features/docs/markdown.ts): `dist/docs/<slug>.md` beside each page, every page
+ * in `dist/llms-full.txt`, and `dist-prerender/docs/llms.json` (address, title, description, group of each page), which
+ * the server lists in `/llms.txt`. Links point at the hosted app, the address the docs are written for.
+ */
+async function writeDocsMarkdown(slugs: readonly string[]) {
+	const origin = "https://rezumi.app";
+	const site = loadDocsSite(`${workspaceRoot}docs`);
+	const pages: { path: string; markdown: string; title: string; description: string; group: string }[] = [];
+	const full: string[] = [];
+	for (const slug of slugs) {
+		const meta = site.pages[slug];
+		if (!meta) continue;
+		const markdown = mdxToMarkdown(await readFile(`${site.root}/${slug}.mdx`, "utf8"), meta, site, origin);
+		const file = `${webRoot}dist${docsMarkdownPath(slug)}`;
+		await mkdir(dirname(file), { recursive: true });
+		await writeFile(file, markdown);
+		pages.push({
+			path: docsPath(slug),
+			markdown: docsMarkdownPath(slug),
+			title: meta.title,
+			description: meta.description,
+			group: meta.group,
+		});
+		full.push(`<page url="${origin}${docsPath(slug)}">\n\n${markdown}\n</page>`);
+	}
+	await writeFile(`${prerenderOutDir}/docs/llms.json`, JSON.stringify(pages));
+	await writeFile(
+		`${webRoot}dist/llms-full.txt`,
+		`# Rezumi documentation\n\n> Every page of the Rezumi docs (${origin}/docs) as Markdown, in reading order. The short index is ${origin}/llms.txt.\n\n${full.join("\n\n")}\n`,
+	);
 }
 
 // Each Phosphor icon module carries all six weights, and every page loads the ~165 icons of the Icon registry

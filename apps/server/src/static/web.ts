@@ -17,6 +17,7 @@ import {
 	isIndexedLocale,
 	isLocale,
 	isLocalizedPagePath,
+	localeSchema,
 	localeSlug,
 	localizedPath,
 	localizedUrl,
@@ -273,6 +274,12 @@ function organization(origin: string): StructuredData {
 		url: `${origin}/`,
 		contactPoint: { "@type": "ContactPoint", contactType: "support", email: "hi@rezumi.app" },
 		logo: { "@type": "ImageObject", url: `${origin}/pwa-512x512.png`, width: 512, height: 512 },
+		// Rezumi's own places elsewhere, so search engines and AI assistants tie the name to this site and not to "resume".
+		sameAs: [
+			"https://github.com/alfariesh/rezumi",
+			"https://blog.rezumi.app/",
+			"https://chromewebstore.google.com/detail/rezumi/fiogmglhgeiaaeajahbpmmehgmojbjjo",
+		],
 	};
 }
 
@@ -475,6 +482,13 @@ function savedLocale(request: Request): Locale | null {
 	return isLocale(saved) ? saved : null;
 }
 
+/** A `?locale=` value as the locale it names, whatever its case (`fi-fi` is `fi-FI`); null for anything else. */
+function requestedLocale(value: string | null): Locale | null {
+	if (value === null) return null;
+	const lower = value.toLowerCase();
+	return localeSchema.options.find((locale) => locale.toLowerCase() === lower) ?? null;
+}
+
 /** A redirect that keeps the request's query, as `Location` relative to the site. */
 function redirect(url: URL, status: 301 | 302, headers: Record<string, string> = {}) {
 	return new Response(null, {
@@ -501,9 +515,10 @@ function marketingRedirect(request: Request): Response | null {
 	const { locale: pathLocale, path } = splitLocalePath(url.pathname);
 	if (!isLocalizedPagePath(path)) return null;
 
-	const requested = url.searchParams.get("locale");
-	if (requested !== null && (isLocale(requested) || pathLocale)) {
-		const target = new URL(localizedUrl(url.href, isLocale(requested) ? requested : (pathLocale ?? defaultLocale)));
+	const raw = url.searchParams.get("locale");
+	const requested = requestedLocale(raw);
+	if (raw !== null && (requested || pathLocale)) {
+		const target = new URL(localizedUrl(url.href, requested ?? pathLocale ?? defaultLocale));
 		return redirect(target, 301);
 	}
 
@@ -612,6 +627,29 @@ export async function listDocsPaths(readFile: ReadWebFile = readWebDistFile): Pr
 	}
 }
 
+/** A docs page as `/llms.txt` lists it: its address, its Markdown copy, title, description and sidebar group. */
+export type DocsIndexEntry = { path: string; markdown: string; title: string; description: string; group: string };
+
+/** The docs pages with their Markdown copies, as the web build listed them; none for a build without them. */
+export async function listDocsIndex(readFile: ReadWebFile = readWebDistFile): Promise<DocsIndexEntry[]> {
+	try {
+		const pages: unknown = JSON.parse(await readFile(`${prerenderRoot}/docs/llms.json`));
+		if (!Array.isArray(pages)) return [];
+		return pages.filter(
+			(page): page is DocsIndexEntry =>
+				!!page &&
+				typeof page === "object" &&
+				["path", "markdown", "title", "description", "group"].every(
+					(key) => typeof (page as Record<string, unknown>)[key] === "string",
+				) &&
+				isDocsPath((page as DocsIndexEntry).path) &&
+				isDocsPath((page as DocsIndexEntry).markdown),
+		);
+	} catch {
+		return [];
+	}
+}
+
 /**
  * When each prerendered page's content last changed, by path, as `YYYY-MM-DD`: written by the deploy beside the pages
  * (tooling/seo/page-dates.ts). Empty for a build that didn't record dates (local and CI builds).
@@ -658,6 +696,9 @@ function docsStructuredData(origin: string, url: string, meta: { title: string; 
 	};
 }
 
+/** A docs page's Markdown copy (`/docs/guides/x.md`; `/docs/index.md` for /docs), written by the web build. */
+const docsMarkdownUrl = (url: string) => (url.endsWith("/docs") ? `${url}/index.md` : `${url}.md`);
+
 /**
  * A docs page: its prerendered HTML with the canonical address, social cards and structured data. An address with no
  * page (an old one that moved, or a typo) gets the app shell with a 404 status: the app redirects or says so.
@@ -680,6 +721,7 @@ async function handleDocsPage(
 	const meta = readPageMeta(page, { title: "Rezumi Docs", description: "" });
 	const markup = `
 		<link rel="canonical" href="${escapeHtml(url)}">
+		<link rel="alternate" type="text/markdown" href="${escapeHtml(docsMarkdownUrl(url))}">
 		<meta property="og:locale" content="en_US">
 		${socialMetaTags({ type: "article", title: meta.title, description: meta.description, url: escapeHtml(url), image: `${origin}/opengraph/banner.jpg` })}
 		${jsonLdScript(docsStructuredData(origin, url, meta))}
@@ -714,8 +756,9 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 	const moved = marketingRedirect(request);
 	if (moved) return moved;
 
-	// Hono drops HEAD bodies itself; returning early skips reading the shell and a public resume's DB lookup.
-	if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+	// Hono drops HEAD bodies itself; returning early skips reading the shell and a public resume's DB lookup. A docs
+	// address answers HEAD as GET would, so a removed page says 404 to link checkers too.
+	if (request.method === "HEAD" && !isDocsPath(pathname)) return new Response(null, { status: 200, headers });
 
 	const html = await readFile(indexHtmlPath);
 
