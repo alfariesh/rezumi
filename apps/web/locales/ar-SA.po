@@ -1163,8 +1163,15 @@ msgstr "{name} لا تتم الطباعة أبدًا"
 msgid "{name} removed"
 msgstr "أُزيل {name}"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "قالب السيرة الذاتية {name}"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "{name} معاينة قالب السيرة الذاتية"
 
@@ -2968,6 +2975,10 @@ msgstr "جميع البلاغات"
 msgid "All statuses"
 msgstr "جميع الحالات"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "جميع القوالب"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "جميع الأعمال"
@@ -3941,6 +3952,10 @@ msgstr "تم الشراء"
 msgid "Brand Designer"
 msgstr "مصمم هويات تجارية"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "قسّم السيرة الذاتية إلى الأقسام المعتادة لتسهيل تجزئتها."
@@ -4003,6 +4018,7 @@ msgstr "أنشئ سيرة ذاتية متوافقة مع ATS، وخصّصها ل
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "قم ببناء سيرتك الذاتية"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "إنشاء"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "أنشئ حسابًا مجانيًا واختر قالبًا تشمله باقتك من قسم التصميم. يمكنك تبديل التخطيط مع الاحتفاظ بمحتواك."
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "نزّل السيرة الذاتية بصيغة PDF"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "تحميل عينة PDF"
 
@@ -8507,6 +8525,7 @@ msgstr "أوزان الخط"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "الخطوط"
 
@@ -8685,6 +8704,7 @@ msgstr "احتيال أو خداع"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "مجاني"
 
@@ -10538,6 +10558,7 @@ msgstr "رتّب النص أفقيًا. غالبًا ما يتم إسقاط ال
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "يمكنك العثور على المزيد من مقدمي الخدما
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "المزيد من القوالب"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "قوالب أخرى مشابهة"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "عمود واحد بتصميم هادئ، مع اسم كبير وقائ�
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "عمود واحد"
 
@@ -13957,6 +13983,7 @@ msgstr "نص عادي مع العناوين. الصق في نماذج طلبات
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "الباقة"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus ‏{0} · Pro AI ‏{1} · {2} من الحسابات"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "باقتا Plus وPro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "اضغط على <0>Enter</0> لفتح"
 msgid "Preview"
 msgstr "معاينة"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "معاينة {name} نموذج PDF"
 
@@ -17440,6 +17468,14 @@ msgstr "الشريط الجانبي"
 msgid "Sidebar is read after the main column"
 msgstr "تتم قراءة الشريط الجانبي بعد العمود الرئيسي"
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "الشريط الجانبي على اليسار"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "الشريط الجانبي على اليمين"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "جانب الشريط الجانبي"
@@ -18236,6 +18272,10 @@ msgstr "اقتراحات من <0>models.dev</0>. يمكنك أيضًا إدخا�
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "يقترح القطع، ولا يحذف أبدًا من تلقاء نفسه"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "يناسب"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "تتجاوز نقطتان سطرين"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "عمودين"
 

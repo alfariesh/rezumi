@@ -20,8 +20,14 @@ vi.mock("@rezumi/api/features/portfolio/public", () => ({
 	PORTFOLIO_SITEMAP_PAGE_SIZE: 980,
 }));
 
-const { handlePagesSitemap, handlePortfoliosSitemap, handleResumesSitemap, handleSitemap, handleLlms } =
-	await import("./seo");
+const {
+	handlePagesSitemap,
+	handlePortfoliosSitemap,
+	handleResumesSitemap,
+	handleSitemap,
+	handleLlms,
+	handleTemplatesSitemap,
+} = await import("./seo");
 
 it("lists published portfolios at /<username>, on pages of their own in the sitemap index", async () => {
 	const index = await (await handleSitemap()).text();
@@ -67,6 +73,18 @@ it("lists every docs page by group, linked to its Markdown copy, and the one-fil
 	expect(text).toContain(
 		"### Start\n\n- [Introduction](https://rezumi.app/docs/index.md): Start here.\n\n### Guides\n\n- [A guide](https://rezumi.app/docs/guides/a.md)\n",
 	);
+});
+
+it("lists each template's page in every indexed language in its own sitemap, linked from the index", async () => {
+	const xml = await handleTemplatesSitemap({ "/de/resume-templates/kirana": "2026-12-12" }).text();
+	expect(xml).toContain("<loc>https://rezumi.app/resume-templates/meridian</loc>");
+	expect(xml).toContain("<loc>https://rezumi.app/de/resume-templates/kirana</loc>\n    <lastmod>2026-12-12</lastmod>");
+	expect(xml).toContain('hreflang="id" href="https://rezumi.app/id/resume-templates/kirana"');
+	expect(await (await handleSitemap()).text()).toContain("<loc>https://rezumi.app/sitemaps/templates.xml</loc>");
+});
+
+it("names every template's page for AI readers", async () => {
+	expect(await handleLlms().text()).toContain("- [Meridian](https://rezumi.app/resume-templates/meridian): Default.");
 });
 
 describe("localized sitemap", () => {

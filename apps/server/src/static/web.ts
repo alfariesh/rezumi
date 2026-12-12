@@ -6,8 +6,9 @@ import { fileURLToPath } from "node:url";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { env } from "@rezumi/env/server";
 import { jsonLdScript, socialMetaTags } from "@rezumi/pdf/web-page-document";
+import { templateSample } from "@rezumi/resume/template-sample";
 import { currencyForLocale, PLANS, toMajorUnits } from "@rezumi/schema/billing";
-import { templateLineup } from "@rezumi/schema/templates";
+import { formerTemplateSuccessor, templateLineup, templateSchema, templateSummaries } from "@rezumi/schema/templates";
 import { isAppSectionPath, RESERVED_PROFILE_SEGMENTS, RESERVED_SEGMENTS } from "@rezumi/utils/app-paths";
 import {
 	defaultLocale,
@@ -458,6 +459,7 @@ function getFallbackResponseHeaders(pathname: string) {
 	if (
 		pathname === "/" ||
 		indexableAppPaths.has(pathname) ||
+		isLocalizedPagePath(pathname) ||
 		isDocsPath(pathname) ||
 		splitLocalePath(pathname).locale !== null
 	) {
@@ -550,17 +552,19 @@ const shareImagePath = (file: string, locale: Locale) => {
 	return `/opengraph/${slug ? `${slug}/` : ""}${file}`;
 };
 
-const prerenderedPages: Record<
-	string,
-	{
-		name: string;
-		meta: { title: string; description: string };
-		/** The shared-link picture's file name; {@link shareImagePath} finds the language's own. */
-		image: string;
-		/** `description` is the page's own, in its language. */
-		structuredData: (origin: string, locale: Locale, description: string) => StructuredData;
-	}
-> = {
+type PrerenderedPage = {
+	name: string;
+	meta: { title: string; description: string };
+	/**
+	 * The shared-link picture: a banner's file name, which {@link shareImagePath} finds in the language's own folder, or
+	 * the picture's path in that language.
+	 */
+	image: string | ((locale: Locale) => string);
+	/** `description` is the page's own, in its language. */
+	structuredData: (origin: string, locale: Locale, description: string) => StructuredData;
+};
+
+const prerenderedPages: Record<string, PrerenderedPage> = {
 	"/": {
 		name: "home",
 		meta: { title: ROOT_TITLE, description: ROOT_DESCRIPTION },
@@ -589,13 +593,73 @@ const prerenderedPages: Record<
 				itemListElement: templateLineup.map((template, index) => ({
 					"@type": "ListItem",
 					position: index + 1,
-					name: template.charAt(0).toUpperCase() + template.slice(1),
-					url: `${pageUrlIn(origin, "/resume-templates", locale)}#${template}`,
+					name: templateName(template),
+					url: pageUrlIn(origin, `/resume-templates/${template}`, locale),
 				})),
 			},
 		}),
 	},
 };
+
+/** A template's display name: its id, capitalized (`meridian` → Meridian), as the apps show it. */
+const templateName = (template: string) => template.charAt(0).toUpperCase() + template.slice(1);
+
+/** A template page's address (`/resume-templates/meridian`), or null for any other page. */
+const templatePageId = (pagePath: string) => /^\/resume-templates\/([a-z]+)$/.exec(pagePath)?.[1] ?? null;
+
+/**
+ * A template's own page (`/resume-templates/<id>`, prerendered as `resume-templates/<id>/<locale>.html`): its English
+ * title and summary for a build without the prerendered file, the template's sample picture for shared links, and
+ * structured data naming the template and the way back to the gallery.
+ */
+function templatePage(template: (typeof templateLineup)[number]): PrerenderedPage {
+	const name = templateName(template);
+	return {
+		name: `resume-templates/${template}`,
+		meta: { title: `${name} resume template | Rezumi`, description: templateSummaries[template] },
+		image: (locale) => templateSample(template, locale).image,
+		structuredData: (origin, locale, description) => {
+			const url = pageUrlIn(origin, `/resume-templates/${template}`, locale);
+			return {
+				"@context": "https://schema.org",
+				"@graph": [
+					organization(origin),
+					{
+						"@type": "CreativeWork",
+						"@id": `${url}#template`,
+						name: `${name} resume template`,
+						description,
+						url,
+						image: `${origin}${templateSample(template, locale).image}`,
+						inLanguage: hreflangFor(locale),
+						isPartOf: { "@type": "CollectionPage", url: pageUrlIn(origin, "/resume-templates", locale) },
+						publisher: { "@id": `${origin}/#organization` },
+					},
+					{
+						"@type": "BreadcrumbList",
+						itemListElement: [
+							{
+								"@type": "ListItem",
+								position: 1,
+								name: "Resume templates",
+								item: pageUrlIn(origin, "/resume-templates", locale),
+							},
+							{ "@type": "ListItem", position: 2, name, item: url },
+						],
+					},
+				],
+			};
+		},
+	};
+}
+
+/** The prerendered page an address shows, if any: a marketing page or a template's own page. */
+function prerenderedPageFor(pagePath: string): PrerenderedPage | undefined {
+	const fixed = prerenderedPages[pagePath];
+	if (fixed) return fixed;
+	const parsed = templateSchema.safeParse(templatePageId(pagePath));
+	return parsed.success ? templatePage(parsed.data) : undefined;
+}
 
 export type ReadWebFile = (path: string) => Promise<string>;
 
@@ -756,6 +820,26 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 	const moved = marketingRedirect(request);
 	if (moved) return moved;
 
+	// A template page for a template that isn't in the lineup: a retired one moves to its successor's page for good, any
+	// other name is a 404 (the app shell says so).
+	const { locale: addressLocale, path: addressPath } = splitLocalePath(pathname);
+	const templateId = templatePageId(addressPath);
+	if (templateId !== null && !templateSchema.safeParse(templateId).success) {
+		const successor = formerTemplateSuccessor(templateId);
+		if (successor) {
+			const target = new URL(
+				localizedPath(`/resume-templates/${successor}`, addressLocale ?? defaultLocale),
+				request.url,
+			);
+			target.search = requestUrl.search;
+			return redirect(target, 301);
+		}
+		const missingHeaders = { ...headers, "X-Robots-Tag": "noindex, follow" };
+		if (request.method === "HEAD") return new Response(null, { status: 404, headers: missingHeaders });
+		const shell = await readFile(indexHtmlPath);
+		return htmlResponse(shell, missingHeaders, shell, 404, analytics);
+	}
+
 	// Hono drops HEAD bodies itself; returning early skips reading the shell and a public resume's DB lookup. A docs
 	// address answers HEAD as GET would, so a removed page says 404 to link checkers too.
 	if (request.method === "HEAD" && !isDocsPath(pathname)) return new Response(null, { status: 200, headers });
@@ -765,7 +849,7 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 	if (isDocsPath(pathname)) return handleDocsPage(pathname, html, headers, readFile, analytics);
 
 	const { locale: pathLocale, path: pagePath } = splitLocalePath(pathname);
-	const prerendered = prerenderedPages[pagePath];
+	const prerendered = prerenderedPageFor(pagePath);
 	if (prerendered) {
 		const locale = pathLocale ?? defaultLocale;
 		const origin = new URL(env.APP_URL).origin;
@@ -778,7 +862,7 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 			pageUrl: new URL(pagePath, env.APP_URL).toString(),
 			locale,
 			...meta,
-			imageUrl: `${origin}${shareImagePath(prerendered.image, locale)}`,
+			imageUrl: `${origin}${typeof prerendered.image === "string" ? shareImagePath(prerendered.image, locale) : prerendered.image(locale)}`,
 			structuredData: prerendered.structuredData(origin, locale, unescapeHtml(meta.description)),
 		});
 

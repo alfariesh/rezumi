@@ -39,6 +39,7 @@ import {
 	handleResumesSitemap,
 	handleRobots,
 	handleSitemap,
+	handleTemplatesSitemap,
 } from "../static/seo";
 import { handleUpload } from "../static/uploads";
 import {
@@ -238,6 +239,7 @@ export function createApp(options: AppOptions = {}) {
 		]);
 		return handlePagesSitemap(docsPaths, dates);
 	});
+	app.get("/sitemaps/templates.xml", async () => handleTemplatesSitemap(await readPageDates(options.readWebFile)));
 	app.get("/sitemaps/:page{resumes-[0-9]+\\.xml}", (c) =>
 		handleResumesSitemap(Number(c.req.param("page").slice("resumes-".length, -".xml".length))),
 	);

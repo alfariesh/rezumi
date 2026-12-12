@@ -1,7 +1,7 @@
 import type { DocsIndexEntry } from "./web";
 import { env } from "@rezumi/env/server";
 import { publicResumeUrl } from "@rezumi/resume/sharing";
-import { templateLineup } from "@rezumi/schema/templates";
+import { templateLineup, templateSummaries } from "@rezumi/schema/templates";
 import { getLocaleAlternates } from "@rezumi/utils/locale";
 
 export const CONTEXT7_ASK_URL = "https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac";
@@ -75,6 +75,7 @@ export async function handleSitemap() {
 	const portfolioPages = Math.ceil((await countIndexablePortfolios().catch(() => 0)) / PORTFOLIO_SITEMAP_PAGE_SIZE);
 	const sitemaps = [
 		`${baseUrl}/sitemaps/pages.xml`,
+		`${baseUrl}/sitemaps/templates.xml`,
 		...Array.from({ length: pages }, (_, page) => `${baseUrl}/sitemaps/resumes-${page + 1}.xml`),
 		...Array.from({ length: portfolioPages }, (_, page) => `${baseUrl}/sitemaps/portfolios-${page + 1}.xml`),
 	];
@@ -90,13 +91,16 @@ export async function handleSitemap() {
  * gives the day a page's content last changed, by path (`/de/ats-checker`), as the deploy recorded it
  * (tooling/seo/page-dates.ts); a page it doesn't know has no date.
  */
-export function handlePagesSitemap(docsPaths: string[] = [], lastmod: Record<string, string> = {}) {
-	const baseUrl = appUrl();
+/**
+ * `<url>` entries for pages with an address in every language: each address once, dated when the deploy recorded its
+ * last change, with the same set of hreflang alternates.
+ */
+function localizedUrlEntries(baseUrl: string, paths: readonly string[], lastmod: Record<string, string>) {
 	const lastmodLine = (href: string) => {
 		const date = lastmod[new URL(href).pathname];
 		return date ? [`    <lastmod>${escapeXml(date)}</lastmod>`] : [];
 	};
-	const urls = sitemapPaths.flatMap((path) => {
+	return paths.flatMap((path) => {
 		const languages = getLocaleAlternates(`${baseUrl}${path}`);
 		const alternates = languages.map(
 			({ hreflang, href }) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`,
@@ -106,15 +110,26 @@ export function handlePagesSitemap(docsPaths: string[] = [], lastmod: Record<str
 			["  <url>", `    <loc>${escapeXml(href)}</loc>`, ...lastmodLine(href), ...alternates, "  </url>"].join("\n"),
 		);
 	});
+}
+
+const LOCALIZED_URLSET =
+	'urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"';
+
+/** `/sitemaps/templates.xml`: each template's own page, in every language listed to search engines. */
+export function handleTemplatesSitemap(lastmod: Record<string, string> = {}) {
+	const paths = templateLineup.map((template) => `/resume-templates/${template}`);
+	return xmlResponse(LOCALIZED_URLSET, localizedUrlEntries(appUrl(), paths, lastmod));
+}
+
+export function handlePagesSitemap(docsPaths: string[] = [], lastmod: Record<string, string> = {}) {
+	const baseUrl = appUrl();
+	const urls = localizedUrlEntries(baseUrl, sitemapPaths, lastmod);
 	const docs = docsPaths.map((path) => {
 		const date = lastmod[path];
 		const loc = `<loc>${escapeXml(`${baseUrl}${path}`)}</loc>`;
 		return date ? `  <url>${loc}<lastmod>${escapeXml(date)}</lastmod></url>` : `  <url>${loc}</url>`;
 	});
-	return xmlResponse(
-		'urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"',
-		[...urls, ...docs],
-	);
+	return xmlResponse(LOCALIZED_URLSET, [...urls, ...docs]);
 }
 
 /** `/sitemaps/resumes-<n>.xml`: one page of resumes listed in search engines. */
@@ -206,6 +221,15 @@ export function handleLlms(docsPages: DocsIndexEntry[] = []) {
 		"- AI: credits included with Pro AI, or the user's own API key on any plan (OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama and others). Nothing is sent to an AI service without one of them.",
 		"- Also includes: cover letters, a job application tracker, version history, passkeys and two-factor authentication.",
 		"- Languages: the interface is available in more than 50 languages.",
+		"",
+		"## Templates",
+		"",
+		"Each template has its own page with a sample in several languages, its layout, fonts and the plan that includes it.",
+		"",
+		...templateLineup.map(
+			(template) =>
+				`- [${template.charAt(0).toUpperCase() + template.slice(1)}](${baseUrl}/resume-templates/${template}): ${templateSummaries[template]}`,
+		),
 		"",
 		"## Documentation",
 		"",

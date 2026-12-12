@@ -1163,8 +1163,15 @@ msgstr "{name} 从不打印"
 msgid "{name} removed"
 msgstr "已移除 {name}"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "{name} 简历模板"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "{name} 简历模板预览"
 
@@ -2968,6 +2975,10 @@ msgstr "全部举报"
 msgid "All statuses"
 msgstr "全部状态"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "全部模板"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "全部作品"
@@ -3941,6 +3952,10 @@ msgstr "已购买"
 msgid "Brand Designer"
 msgstr "品牌设计师"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "面包屑导航"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "把简历拆分成常见的几个部分，方便系统进行分段。"
@@ -4003,6 +4018,7 @@ msgstr "制作适配 ATS 的简历，针对每个职位进行定制，并跟踪�
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "建立你的简历"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "创建"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "创建免费账号后，在“设计”中选择套餐包含的模板。切换版式时无需重写内容。"
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "下载 PDF 简历"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "下载样本 PDF"
 
@@ -8507,6 +8525,7 @@ msgstr "字体粗细"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "字体"
 
@@ -8685,6 +8704,7 @@ msgstr "欺诈或诈骗"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "免费"
 
@@ -10538,6 +10558,7 @@ msgstr "将文字水平排列。旋转的文字段落常常会丢失或错位。
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "更多提供程序和选项位于 <0>设置</0> 中。该应用程序的
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "更多模板"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "更多类似模板"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "清爽的单栏、大号姓名和清晰的作品列表。"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "一栏"
 
@@ -13957,6 +13983,7 @@ msgstr "带标题的纯文本。粘贴到工作申请表和注释中。"
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "套餐"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus {0} · Pro AI {1} · 占账号总数的 {2}"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "Plus / Pro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "按<0>Enter 键</0>打开"
 msgid "Preview"
 msgstr "预览"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "预览 {name} 示例 PDF"
 
@@ -17440,6 +17468,14 @@ msgstr "侧边栏"
 msgid "Sidebar is read after the main column"
 msgstr "侧边栏在主栏之后阅读"
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "侧栏在左侧"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "侧栏在右侧"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "侧边栏侧"
@@ -18236,6 +18272,10 @@ msgstr "来自 <0>models.dev</0> 的建议。你也可以输入任意模型 ID�
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "建议剪切，切勿自行删除"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "适合"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "有两个项目符号条目超过两行"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "两列"
 

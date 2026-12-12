@@ -59,6 +59,18 @@ describe("locale paths", () => {
 		expect(localizedPath("/docs/guides", "de-DE")).toBe("/docs/guides");
 	});
 
+	it("gives each template's page an address in every language", () => {
+		expect(localizedPath("/resume-templates/meridian", "de-DE")).toBe("/de/resume-templates/meridian");
+		expect(localizedPath("/resume-templates/meridian/", "en-US")).toBe("/resume-templates/meridian");
+		expect(splitLocalePath("/id/resume-templates/kirana")).toEqual({
+			locale: "id-ID",
+			path: "/resume-templates/kirana",
+		});
+		// Deeper paths and other characters aren't a template's page.
+		expect(localizedPath("/resume-templates/meridian/x", "de-DE")).toBe("/resume-templates/meridian/x");
+		expect(localizedPath("/resume-templates/Meridian", "de-DE")).toBe("/resume-templates/Meridian");
+	});
+
 	it("reads a language prefix only before a marketing page", () => {
 		expect(splitLocalePath("/id")).toEqual({ locale: "id-ID", path: "/" });
 		expect(splitLocalePath("/id/")).toEqual({ locale: "id-ID", path: "/" });

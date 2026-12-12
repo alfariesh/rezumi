@@ -1163,8 +1163,15 @@ msgstr "{name} udskriver aldrig"
 msgid "{name} removed"
 msgstr "{name} blev fjernet"
 
+#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
+#: src/libs/seo.ts
+msgid "{name} resume template"
+msgstr "{name} CV-skabelon"
+
 #: src/features/homepage/templates.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "{name} resume template preview"
 msgstr "{name} forhåndsvisning af CV-skabelon"
 
@@ -2968,6 +2975,10 @@ msgstr "Alle anmeldelser"
 msgid "All statuses"
 msgstr "Alle statusser"
 
+#: src/features/templates/page.tsx
+msgid "All templates"
+msgstr "Alle skabeloner"
+
 #: src/features/portfolio/page-text.ts
 msgid "All work"
 msgstr "Alle projekter"
@@ -3941,6 +3952,10 @@ msgstr "købt"
 msgid "Brand Designer"
 msgstr "Branddesigner"
 
+#: src/features/templates/page.tsx
+msgid "Breadcrumb"
+msgstr "Brødkrummesti"
+
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
 msgstr "Del CV'et op i de sædvanlige afsnit, så det kan segmenteres."
@@ -4003,6 +4018,7 @@ msgstr "Lav et ATS-venligt CV, tilpas det til hvert job og følg hver ansøgning
 #: src/features/docs/header.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Build your resume"
 msgstr "Byg dit CV"
 
@@ -6270,6 +6286,7 @@ msgid "Create"
 msgstr "Opret"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Create a free account, then choose a template included in your plan in Design. Switch layouts without rewriting your content."
 msgstr "Opret en gratis konto, og vælg en skabelon fra dit abonnement under Design. Skift layout uden at skrive indholdet om."
 
@@ -7209,6 +7226,7 @@ msgid "Download resume PDF"
 msgstr "Download CV som PDF"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Download sample PDF"
 msgstr "Download eksempel PDF"
 
@@ -8507,6 +8525,7 @@ msgstr "Skriftvægte"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/design-panel.tsx
+#: src/features/templates/page.tsx
 msgid "Fonts"
 msgstr "Skrifttyper"
 
@@ -8685,6 +8704,7 @@ msgstr "Svindel eller bedrageri"
 #: src/features/homepage/theme-preview.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Free"
 msgstr "Gratis"
 
@@ -10538,6 +10558,7 @@ msgstr "Læg teksten vandret. Roterede tekstforløb bliver ofte droppet eller fe
 #: src/features/ats-checker/messages.ts
 #: src/features/portfolio/blocks/images-block.tsx
 #: src/features/resume/editor/check/issues.ts
+#: src/features/templates/page.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11553,6 +11574,10 @@ msgstr "Flere udbydere og muligheder findes under <0>Indstillinger</0>. Resten a
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
 msgstr "Flere skabeloner"
+
+#: src/features/templates/page.tsx
+msgid "More templates like this"
+msgstr "Flere skabeloner som denne"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -12907,6 +12932,7 @@ msgstr "En rolig kolonne med stort navn og projekterne på en overskuelig liste.
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "One column"
 msgstr "En kolonne"
 
@@ -13957,6 +13983,7 @@ msgstr "Almindelig tekst med overskrifter. Indsæt i jobansøgningsskemaer og no
 #: src/features/billing/payment-history.tsx
 #: src/features/billing/plan-page.tsx
 #: src/features/settings/settings-section.tsx
+#: src/features/templates/page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Plan"
 msgstr "Abonnement"
@@ -14039,6 +14066,7 @@ msgid "Plus {0} · Pro AI {1} · {2} of accounts"
 msgstr "Plus {0} · Pro AI {1} · {2} af alle konti"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Plus / Pro AI"
 msgstr "Plus / Pro AI"
 
@@ -14328,7 +14356,7 @@ msgstr "Tryk på <0>Enter</0> for at åbne"
 msgid "Preview"
 msgstr "Forhåndsvisning"
 
-#: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Se eksempel på {name}-eksempel-PDF"
 
@@ -17440,6 +17468,14 @@ msgstr "Sidebjælke"
 msgid "Sidebar is read after the main column"
 msgstr "Sidebjælke læses efter hovedspalten"
 
+#: src/features/templates/page.tsx
+msgid "Sidebar on the left"
+msgstr "Sidebjælke til venstre"
+
+#: src/features/templates/page.tsx
+msgid "Sidebar on the right"
+msgstr "Sidebjælke til højre"
+
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Sidebar side"
 msgstr "Placering af sidepanel"
@@ -18236,6 +18272,10 @@ msgstr "Forslag fra <0>models.dev</0>. Du kan også indtaste ethvert model-id."
 #: src/features/assistant/assistant-panel.tsx
 msgid "Suggests cuts, never deletes on its own"
 msgstr "Foreslår nedskæringer, sletter aldrig af sig selv"
+
+#: src/features/templates/page.tsx
+msgid "Suits"
+msgstr "Passer til"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
@@ -20551,6 +20591,7 @@ msgstr "To punkter fylder mere end to linjer"
 #: src/features/resume/editor/design/template-card.tsx
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
+#: src/features/templates/page.tsx
 msgid "Two columns"
 msgstr "To kolonner"
 

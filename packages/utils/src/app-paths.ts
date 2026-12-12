@@ -33,6 +33,8 @@ export const RESERVED_PROFILE_SEGMENTS: ReadonlySet<string> = new Set<string>([
 	"robots.txt",
 	"sitemap.xml",
 	"llms.txt",
+	// Written by the web build beside the app's files (the docs as one Markdown file).
+	"llms-full.txt",
 	"schema.json",
 	"openapi.json",
 	"_prerender",
@@ -46,6 +48,10 @@ export const RESERVED_PROFILE_SEGMENTS: ReadonlySet<string> = new Set<string>([
 	"pwa-192x192.png",
 	"pwa-512x512.png",
 	"third-party-notices.txt",
+	// IndexNow's key file, which search engines fetch to confirm the site's submissions (tooling/seo/indexnow.ts).
+	"a3d5cb3ad4e725d124750090a43281b5.txt",
+	// Cloudflare's response headers for the static files; never served, but a file at the root all the same.
+	"_headers",
 ]);
 
 /** Whether `pathname` is in one of the signed-in app's sections. */

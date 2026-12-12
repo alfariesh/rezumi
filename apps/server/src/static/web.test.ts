@@ -127,6 +127,64 @@ describe("web app fallback classification", () => {
 			expect(response.headers.get("Set-Cookie")).toBeNull();
 		});
 
+		describe("a template's own page", () => {
+			beforeEach(() => {
+				vi.mocked(fs.readFile).mockImplementation((path) => {
+					const match = String(path).match(/dist-prerender\/resume-templates\/([a-z]+)\/(.+)\.html$/);
+					const body = match ? `${match[1]} ${match[2]}` : "shell";
+					return Promise.resolve(
+						`<html><head><title>Kirana | Rezumi</title><meta name="description" content="Soft sidebar."></head><body><div id="app">${body}</div></body></html>`,
+					);
+				});
+			});
+
+			it("serves each language's prerendered page with its address, alternates and the template's own picture", async () => {
+				const response = await handleWebApp(new Request("https://example.com/de/resume-templates/kirana"));
+				const html = await response.text();
+
+				expect(response.status).toBe(200);
+				expect(html).toContain('<div id="app">kirana de-DE</div>');
+				expect(html).toContain('<link rel="canonical" href="https://rezumi.app/de/resume-templates/kirana">');
+				expect(html).toContain(
+					'<link rel="alternate" hreflang="en" href="https://rezumi.app/resume-templates/kirana">',
+				);
+				expect(html).toContain('<meta property="og:image" content="https://rezumi.app/templates/jpg/de/kirana.jpg">');
+				const data = structuredData(html);
+				expect(data["@graph"][1]).toMatchObject({
+					"@type": "CreativeWork",
+					name: "Kirana resume template",
+					description: "Soft sidebar.",
+					url: "https://rezumi.app/de/resume-templates/kirana",
+					inLanguage: "de",
+				});
+				expect(data["@graph"][2].itemListElement[0]).toMatchObject({
+					item: "https://rezumi.app/de/resume-templates",
+				});
+			});
+
+			it("answers a name that isn't a template with the app shell, a 404 and noindex", async () => {
+				for (const path of ["/resume-templates/nope", "/id/resume-templates/nope"]) {
+					const response = await handleWebApp(new Request(`https://rezumi.app${path}`));
+					expect(response.status).toBe(404);
+					expect(response.headers.get("X-Robots-Tag")).toBe("noindex, follow");
+					const head = await handleWebApp(new Request(`https://rezumi.app${path}`, { method: "HEAD" }));
+					expect(head.status).toBe(404);
+				}
+			});
+
+			it("moves a retired template's page to its successor's for good, in the same language", async () => {
+				const response = await handleWebApp(new Request("https://rezumi.app/id/resume-templates/onyx?ref=x"));
+				expect(response.status).toBe(301);
+				expect(response.headers.get("Location")).toBe("/id/resume-templates/meridian?ref=x");
+			});
+
+			it("lists every template's page in the gallery's structured data", async () => {
+				const html = await (await handleWebApp(new Request("https://rezumi.app/resume-templates"))).text();
+				const items = structuredData(html).mainEntity.itemListElement;
+				expect(items[0]).toMatchObject({ name: "Meridian", url: "https://rezumi.app/resume-templates/meridian" });
+			});
+		});
+
 		it("prices the Indonesian page's structured data in Rupiah, in its own language and address", async () => {
 			const indonesian = structuredData(await (await handleWebApp(new Request("https://rezumi.app/id"))).text());
 			const app = indonesian["@graph"][2];
