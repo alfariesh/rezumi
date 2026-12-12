@@ -1,3 +1,4 @@
+import type { DocsIndexEntry } from "./web";
 import { env } from "@rezumi/env/server";
 import { publicResumeUrl } from "@rezumi/resume/sharing";
 import { templateLineup } from "@rezumi/schema/templates";
@@ -154,7 +155,22 @@ export async function handlePortfoliosSitemap(page: number, trustedClient?: stri
 	);
 }
 
-export function handleLlms() {
+/** The docs pages by sidebar group, each linked to its Markdown copy, for `/llms.txt`. */
+function docsIndexLines(baseUrl: string, pages: DocsIndexEntry[]) {
+	const groups = new Map<string, DocsIndexEntry[]>();
+	for (const page of pages) groups.set(page.group, [...(groups.get(page.group) ?? []), page]);
+	return [...groups].flatMap(([group, entries]) => [
+		"",
+		`### ${group}`,
+		"",
+		...entries.map(
+			(page) => `- [${page.title}](${baseUrl}${page.markdown})${page.description ? `: ${page.description}` : ""}`,
+		),
+	]);
+}
+
+/** `/llms.txt`: what Rezumi is, its facts and prices, and every docs page; `docsPages` comes from the web build. */
+export function handleLlms(docsPages: DocsIndexEntry[] = []) {
 	const baseUrl = appUrl();
 	const body = [
 		"# Rezumi",
@@ -200,6 +216,16 @@ export function handleLlms() {
 		`- [MCP server guide](${docsUrl()}/guides/using-the-mcp-server): connect any MCP client to ${baseUrl}/mcp with OAuth or an API key.`,
 		`- [Agent skills](${docsUrl()}/guides/using-agent-skills): eight job-search skills, also listed at ${baseUrl}/.well-known/agent-skills/index.json.`,
 		`- [Integrations](${baseUrl}/.well-known/integrations.json): every API and MCP surface with its authentication.`,
+		...(docsPages.length > 0
+			? [
+					`- [All docs in one file](${baseUrl}/llms-full.txt): every page below as Markdown.`,
+					"",
+					"## Docs pages",
+					"",
+					"Each link is the page's Markdown copy; the same address without `.md` is the web page.",
+					...docsIndexLines(baseUrl, docsPages),
+				]
+			: []),
 		"",
 	].join("\n");
 

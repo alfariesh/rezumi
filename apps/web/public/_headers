@@ -1,0 +1,30 @@
+# Response headers for files Cloudflare serves straight from the static assets (wrangler.jsonc), before the Worker.
+#
+# The sample PDFs of the template gallery show up in Google for template searches, and a visitor who opens one never
+# sees Rezumi. Each points search engines at its language's gallery page instead (a canonical Link header, the only
+# way a PDF can say it), so that page collects the ranking and the visit lands where the templates can be used.
+# The addresses are the hosted app's: this file only takes effect on the Cloudflare deployment.
+
+/templates/pdf/:name
+  Link: <https://rezumi.app/resume-templates>; rel="canonical"
+
+/templates/pdf/de/:name
+  Link: <https://rezumi.app/de/resume-templates>; rel="canonical"
+
+/templates/pdf/en-gb/:name
+  Link: <https://rezumi.app/en-gb/resume-templates>; rel="canonical"
+
+/templates/pdf/es/:name
+  Link: <https://rezumi.app/es/resume-templates>; rel="canonical"
+
+/templates/pdf/fr/:name
+  Link: <https://rezumi.app/fr/resume-templates>; rel="canonical"
+
+/templates/pdf/id/:name
+  Link: <https://rezumi.app/id/resume-templates>; rel="canonical"
+
+/templates/pdf/ms/:name
+  Link: <https://rezumi.app/ms/resume-templates>; rel="canonical"
+
+/templates/pdf/pt-br/:name
+  Link: <https://rezumi.app/pt-br/resume-templates>; rel="canonical"

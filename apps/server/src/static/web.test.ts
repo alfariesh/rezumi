@@ -32,7 +32,8 @@ vi.mock("@rezumi/utils/locale", async (importOriginal) => {
 	return { ...actual, isIndexedLocale: (locale: Locale) => locale !== "ne-NP" && actual.isIndexedLocale(locale) };
 });
 
-const { handleWebApp, isProfilePath, isPublicResumePath, listDocsPaths, readPageDates } = await import("./web");
+const { handleWebApp, isProfilePath, isPublicResumePath, listDocsIndex, listDocsPaths, readPageDates } =
+	await import("./web");
 
 const searchLink =
 	'<https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac>; rel="search"; type="text/plain"; title="Search rezumi.app"';
@@ -161,6 +162,9 @@ describe("web app fallback classification", () => {
 			["/ats-checker?locale=sr-SP", "/sr/ats-checker"],
 			["/de?locale=id-ID", "/id"],
 			["/de?locale=nonsense", "/de"],
+			// Crawlers found these spelled in lower case; they name the same language.
+			["/?locale=fi-fi", "/fi"],
+			["/resume-templates?locale=PT-br", "/pt-br/resume-templates"],
 			["/id/", "/id"],
 			["/id/resume-templates/", "/id/resume-templates"],
 		])("moves the old or untidy address %s to %s for good", async (from, to) => {
@@ -356,6 +360,14 @@ describe("public docs", () => {
 				return Promise.resolve(page("Editor overview | Rezumi Docs", "Panels &amp; modes."));
 			if (file.endsWith("dist-prerender/docs/pages.json"))
 				return Promise.resolve('["/docs","/docs/guides/editor-overview","/elsewhere",3]');
+			if (file.endsWith("dist-prerender/docs/llms.json"))
+				return Promise.resolve(
+					JSON.stringify([
+						{ path: "/docs", markdown: "/docs/index.md", title: "Introduction", description: "Start.", group: "Start" },
+						{ path: "/elsewhere", markdown: "/x.md", title: "Out", description: "", group: "Start" },
+						{ path: "/docs/a", title: "No markdown" },
+					]),
+				);
 			if (file.endsWith("dist/index.html")) return Promise.resolve("<html><head></head><body>app</body></html>");
 			return Promise.reject(new Error(`ENOENT ${file}`));
 		});
@@ -386,6 +398,31 @@ describe("public docs", () => {
 			expect(data["@graph"][1]).toMatchObject({ "@type": "TechArticle", headline, url: canonical, inLanguage: "en" });
 		},
 	);
+
+	it.each([
+		["/docs", "https://rezumi.app/docs/index.md"],
+		["/docs/guides/editor-overview", "https://rezumi.app/docs/guides/editor-overview.md"],
+	])("points %s at its Markdown copy for AI readers", async (path, markdown) => {
+		const html = await (await handleWebApp(new Request(`https://rezumi.app${path}`))).text();
+		expect(html).toContain(`<link rel="alternate" type="text/markdown" href="${markdown}">`);
+	});
+
+	it("answers HEAD for a missing docs page with the same 404 as GET", async () => {
+		const missing = await handleWebApp(
+			new Request("https://rezumi.app/docs/self-hosting/migration", { method: "HEAD" }),
+		);
+		expect(missing.status).toBe(404);
+		const found = await handleWebApp(new Request("https://rezumi.app/docs/guides/editor-overview", { method: "HEAD" }));
+		expect(found.status).toBe(200);
+	});
+
+	it("lists the docs pages with their Markdown copies for llms.txt, dropping anything outside the docs", async () => {
+		expect(await listDocsIndex()).toEqual([
+			{ path: "/docs", markdown: "/docs/index.md", title: "Introduction", description: "Start.", group: "Start" },
+		]);
+		vi.mocked(fs.readFile).mockRejectedValue(new Error("ENOENT"));
+		expect(await listDocsIndex()).toEqual([]);
+	});
 
 	it("decodes the page's escaped description for the structured data", async () => {
 		const html = await (await handleWebApp(new Request("https://rezumi.app/docs/guides/editor-overview"))).text();

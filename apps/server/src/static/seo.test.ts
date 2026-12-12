@@ -57,6 +57,18 @@ it("publishes Context7 Ask after the llms title and summary", async () => {
 	);
 });
 
+it("lists every docs page by group, linked to its Markdown copy, and the one-file copy, once the build has them", async () => {
+	expect(await handleLlms().text()).not.toContain("## Docs pages");
+	const text = await handleLlms([
+		{ path: "/docs", markdown: "/docs/index.md", title: "Introduction", description: "Start here.", group: "Start" },
+		{ path: "/docs/guides/a", markdown: "/docs/guides/a.md", title: "A guide", description: "", group: "Guides" },
+	]).text();
+	expect(text).toContain("- [All docs in one file](https://rezumi.app/llms-full.txt)");
+	expect(text).toContain(
+		"### Start\n\n- [Introduction](https://rezumi.app/docs/index.md): Start here.\n\n### Guides\n\n- [A guide](https://rezumi.app/docs/guides/a.md)\n",
+	);
+});
+
 describe("localized sitemap", () => {
 	it("gives every localized public page its own entry with reciprocal alternates", async () => {
 		const response = handlePagesSitemap();
