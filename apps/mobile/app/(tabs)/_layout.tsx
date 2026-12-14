@@ -11,7 +11,6 @@ import {
 } from "react-native-safe-area-context";
 import { usePortfolioEnabled } from "@/features/home/queries";
 import { routes } from "@/routes";
-import { BannerAbove } from "@/shell/app-banner";
 import {
 	AppDrawerMenu,
 	PhoneTabBridge,
@@ -61,34 +60,32 @@ export default function TabsLayout() {
 	);
 	const stripFrame = { paddingTop: insets.top, paddingStart: insets.left, paddingEnd: insets.right };
 	const sections = (
-		<BannerAbove value={offline}>
-			<KeyboardFrame behavior="padding" automaticOffset style={fill}>
-				<SafeAreaView edges={tablet || keyboard ? ["left", "right"] : ["left", "right", "bottom"]} style={fill}>
-					<CoachPanel>
-						<SafeAreaProvider>
-							<Tabs
-								tabBar={(props) => (tablet ? <AppSidebar {...props} /> : <PhoneTabBridge {...props} />)}
-								screenOptions={{
-									animation: "fade",
-									transitionSpec: {
-										animation: "timing",
-										config: { duration: reduced ? 0 : motion.quick, easing: tabEase },
-									},
-									headerShown: false,
-									tabBarPosition: tablet ? "left" : "bottom",
-								}}
-							>
-								<Tabs.Screen name="home" options={{ title: t`Home` }} />
-								<Tabs.Screen name="documents" options={{ title: t`Documents` }} />
-								<Tabs.Screen name="applications" options={{ title: t`Applications` }} />
-								<Tabs.Screen name="portfolio" options={{ title: t`Portfolio`, ...(portfolio ? {} : { href: null }) }} />
-								<Tabs.Screen name="profile" options={{ title: t`Profile` }} />
-							</Tabs>
-						</SafeAreaProvider>
-					</CoachPanel>
-				</SafeAreaView>
-			</KeyboardFrame>
-		</BannerAbove>
+		<KeyboardFrame behavior="padding" automaticOffset style={fill}>
+			<SafeAreaView edges={tablet || keyboard ? ["left", "right"] : ["left", "right", "bottom"]} style={fill}>
+				<CoachPanel>
+					<SafeAreaProvider>
+						<Tabs
+							tabBar={(props) => (tablet ? <AppSidebar {...props} /> : <PhoneTabBridge {...props} />)}
+							screenOptions={{
+								animation: "fade",
+								transitionSpec: {
+									animation: "timing",
+									config: { duration: reduced ? 0 : motion.quick, easing: tabEase },
+								},
+								headerShown: false,
+								tabBarPosition: tablet ? "left" : "bottom",
+							}}
+						>
+							<Tabs.Screen name="home" options={{ title: t`Home` }} />
+							<Tabs.Screen name="documents" options={{ title: t`Documents` }} />
+							<Tabs.Screen name="applications" options={{ title: t`Applications` }} />
+							<Tabs.Screen name="portfolio" options={{ title: t`Portfolio`, ...(portfolio ? {} : { href: null }) }} />
+							<Tabs.Screen name="profile" options={{ title: t`Profile` }} />
+						</Tabs>
+					</SafeAreaProvider>
+				</CoachPanel>
+			</SafeAreaView>
+		</KeyboardFrame>
 	);
 
 	return (

@@ -158,11 +158,9 @@ describe("entries and sections from the Profile", () => {
 		expect(sectionParts(source, "summary")).toEqual([{ kind: "summary" }]);
 	});
 
-	it("doesn't offer a Profile entry the resume keeps in a custom section", () => {
-		const source = profile();
-		source.sections.experience.push(job("job-2", "Kopi Studio", "Barista"));
+	// job-1 moved out of Experience into a custom section keeps its Profile id.
+	const withMovedJob = (): ResumeData => {
 		const data = resumeDataFromProfile(profile());
-		// job-1 moved out of Experience into a custom section keeps its Profile id.
 		const [moved] = data.sections.experience.items.splice(0, 1);
 		data.customSections.push({
 			id: "custom-1",
@@ -176,8 +174,33 @@ describe("entries and sections from the Profile", () => {
 			startOnNewPage: false,
 			items: [moved],
 		} as never);
+		return data;
+	};
 
-		expect(missingFromProfile(data, source, "experience")).toEqual(["job-2"]);
+	it("doesn't offer a Profile entry the resume keeps in a custom section", () => {
+		const source = profile();
+		source.sections.experience.push(job("job-2", "Kopi Studio", "Barista"));
+
+		expect(missingFromProfile(withMovedJob(), source, "experience")).toEqual(["job-2"]);
+	});
+
+	it("brings a whole section over without the entries kept in a custom section", () => {
+		const source = profile();
+		source.sections.experience.push(job("job-2", "Kopi Studio", "Barista"));
+		const data = withMovedJob();
+
+		expect(sectionsFromProfile(source, ["experience"], data)).toEqual([{ type: "experience", count: 1 }]);
+		const edit = takeProfilePartsEdit(data, source, sectionParts(source, "experience"));
+		const next = produce(data, (draft) => edit?.(draft));
+		expect(next.sections.experience.items.map((item) => item.id)).toEqual(["job-2"]);
+		expect(next.customSections[0]?.items.map((item) => item.id)).toEqual(["job-1"]);
+	});
+
+	it("has nothing to bring over when every entry of the section was moved", () => {
+		const data = withMovedJob();
+
+		expect(sectionsFromProfile(profile(), ["experience"], data)).toEqual([]);
+		expect(takeProfilePartsEdit(data, profile(), sectionParts(profile(), "experience"))).toBeNull();
 	});
 });
 

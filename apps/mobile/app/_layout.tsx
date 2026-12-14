@@ -11,6 +11,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { HeroUINativeProvider } from "heroui-native";
 import { useEffect, useMemo, useState } from "react";
+import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -23,6 +24,7 @@ import { i18n, initI18n } from "@/i18n";
 import { ErrorBoundary } from "@/shell/error-boundary";
 import { PermissionPrimerHost } from "@/shell/permissions";
 import {
+	EmptyState,
 	ToastBridge,
 	WindowSafeAreaProvider,
 	toastBottomOffset,
@@ -31,11 +33,13 @@ import {
 	useThemeColor,
 	useToastBarHeight,
 } from "@/ui";
-import { EmptyState, Screen, Toaster } from "@/ui-legacy";
 import { fontAssets } from "@/ui/fonts";
 import { initTheme } from "@/ui/theme";
 
 void SplashScreen.preventAutoHideAsync();
+
+// Gesture handler's root takes no className.
+const fill = { flex: 1 };
 
 // React Navigation's chrome (stack headers, native tab bar) in the design system's colors and Google Sans.
 function useNavigationTheme() {
@@ -67,14 +71,15 @@ type CrashScreenProps = { onRetry: () => void };
 function CrashScreen({ onRetry }: CrashScreenProps) {
 	const { t } = useLingui();
 	return (
-		<Screen scroll={false} edges={["top", "bottom"]} contentStyle={{ flex: 1, justifyContent: "center" }}>
+		<View className="flex-1 justify-center bg-background px-4" testID="crash-screen">
 			<EmptyState
+				kind="page"
 				icon="warning-circle"
 				title={t`This screen stopped working`}
-				message={t`Try again, or restart the app.`}
+				description={t`Try again, or restart the app.`}
 				action={{ label: t`Try again`, onPress: onRetry }}
 			/>
-		</Screen>
+		</View>
 	);
 }
 
@@ -121,8 +126,8 @@ function RootStack() {
 
 type UiProviderProps = { children: ReactNode };
 
-// HeroUI's toast region clears the bottom bar that shows (the editor's pane bar; the legacy Toaster reads the same
-// height), so an Undo toast never covers its buttons. Only this wrapper re-renders when the height changes.
+// HeroUI's toast region clears the bottom bar that shows (the editor's pane bar), so an Undo toast never covers its
+// buttons. Only this wrapper re-renders when the height changes.
 function UiProvider({ children }: UiProviderProps) {
 	const bar = useToastBarHeight();
 	const config = useMemo(
@@ -155,7 +160,7 @@ function RootLayout() {
 	if (!loaded) return null;
 
 	return (
-		<GestureHandlerRootView style={{ flex: 1 }}>
+		<GestureHandlerRootView style={fill}>
 			<UiProvider>
 				<SafeAreaProvider>
 					<WindowSafeAreaProvider>
@@ -167,7 +172,6 @@ function RootLayout() {
 											<RootStack />
 											<SessionGate />
 										</ErrorBoundary>
-										<Toaster />
 										<ToastBridge />
 										<PermissionPrimerHost />
 									</TrueSheetProvider>

@@ -5,7 +5,6 @@ import type { CareerField, Template } from "@rezumi/schema/templates";
 import type { WritableDraft } from "immer";
 import { defaultResumeData } from "@rezumi/schema/resume/default";
 import { templateCareerFields, templateLayouts, templateLineup } from "@rezumi/schema/templates";
-import { contrastOnWhite } from "@rezumi/utils/color";
 import { buildMarkdown } from "./markdown";
 
 type Data = ResumeData | WritableDraft<ResumeData>;
@@ -219,19 +218,6 @@ export function readableShade(hex: string, background = "#FFFFFF"): string {
 		channels = channels.map((channel) => (lighten ? channel + (255 - channel) * 0.1 : channel * 0.93));
 	}
 	return contrastOver("#000000", background) >= contrastOver("#FFFFFF", background) ? "#000000" : "#FFFFFF";
-}
-
-/** The same hue, darkened step by step until it reads on white (at least 4.6:1). */
-export function darkenForWhite(hex: string): string {
-	const value = Number.parseInt(HEX.exec(hex.trim())?.[1] ?? "000000", 16);
-	let channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255];
-	for (let step = 0; step < 40; step++) {
-		const candidate =
-			`#${channels.map((channel) => Math.round(channel).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
-		if (contrastOnWhite(candidate) >= 4.6) return candidate;
-		channels = channels.map((channel) => channel * 0.93);
-	}
-	return "#333333";
 }
 
 export type FitState = { density: DensityId | null; margins: MarginId | null; size: number };

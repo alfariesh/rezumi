@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 import { installDevelopmentSession } from "../../src/auth/session";
 import { resumeFieldFocus, useResumeStore } from "../../src/draft";
-import { Banner, Button, TextField } from "../../src/ui-legacy";
+import { Alert, Button, Input, Label, TextField } from "../../src/ui";
 import { runParity } from "./device";
 import { runReviewChecks } from "./review";
 
@@ -84,37 +84,43 @@ export function DevelopmentTools({ id, origin, fullParity }: DevelopmentToolsPro
 	}, [id, origin, fullParity]);
 	return (
 		<>
-			<Banner
-				tone={status === "failed" ? "danger" : "info"}
-				message={
-					status === "checking"
-						? t`Checking preview resources…`
-						: status === "passed"
-							? t`Preview review checks passed`
-							: t`Preview review checks failed`
-				}
-			/>
+			<Alert status={status === "failed" ? "danger" : "accent"}>
+				<Alert.Indicator />
+				<Alert.Content>
+					<Alert.Title>
+						{status === "checking"
+							? t`Checking preview resources…`
+							: status === "passed"
+								? t`Preview review checks passed`
+								: t`Preview review checks failed`}
+					</Alert.Title>
+				</Alert.Content>
+			</Alert>
 			{status === "passed" && draft.data ? (
 				<>
-					<TextField
-						label={t`Draft name`}
-						value={draft.data.basics.name}
-						onChangeText={(name) =>
-							draft.update(
-								(value) => {
-									value.basics.name = name;
-								},
-								{ coalesceKey: "basics.name" },
-							)
-						}
-						{...resumeFieldFocus}
-					/>
+					<TextField>
+						<Label>{t`Draft name`}</Label>
+						<Input
+							value={draft.data.basics.name}
+							accessibilityLabel={t`Draft name`}
+							onChangeText={(name) =>
+								draft.update(
+									(value) => {
+										value.basics.name = name;
+									},
+									{ coalesceKey: "basics.name" },
+								)
+							}
+							{...resumeFieldFocus}
+						/>
+					</TextField>
 					<Button
-						label={draft.canUndo ? t`Undo draft edit` : t`Edit draft`}
 						onPress={() => {
 							void editDraft();
 						}}
-					/>
+					>
+						{draft.canUndo ? t`Undo draft edit` : t`Edit draft`}
+					</Button>
 				</>
 			) : null}
 		</>

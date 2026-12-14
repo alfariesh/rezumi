@@ -41,7 +41,7 @@ export function useToastBarHeight(): number {
 
 /**
  * The toasts' distance from the bottom edge: 12 pt above a bottom bar while one shows, otherwise HeroUI's own default
- * above the home indicator. HeroUI's region and the legacy Toaster both use it, so the two never sit apart.
+ * above the home indicator.
  */
 export function toastBottomOffset(bar: number, safeBottom: number): number {
 	return bar > 0 ? bar + 12 : safeBottom + (Platform.OS === "ios" ? 6 : 12);
