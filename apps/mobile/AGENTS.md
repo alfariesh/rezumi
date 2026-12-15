@@ -99,9 +99,9 @@ Prerequisites: Xcode with an iOS simulator runtime, CocoaPods, Docker (Postgres)
   (`src/api`, `src/auth`, `src/draft`, `src/linking`, `src/i18n`, `src/preview`) is kept: change it carefully and with
   tests.
 - No business rules in the app: shared logic goes to workspace packages (`02-teknis.md` 5). Never copy from `apps/web`.
-- Styling through `@/ui` components and `className` tokens (HeroUI Native + Uniwind, `DESIGN.md`); never `@/ui-legacy`
-  in a rebuilt file. `src/design-guard.test.ts` fails a file outside `src/design-guard.legacy.json` that holds a hex
-  color, a `style={{…}}` literal or a legacy import; remove a screen from that list when you rebuild it.
+- Styling through `@/ui` components and `className` tokens (HeroUI Native + Uniwind, `DESIGN.md`). The old
+  `ui-legacy` layer was deleted in Phase 15; `src/design-guard.test.ts` fails any screen, route or shell file that
+  holds a hex color, a `style={{…}}` literal or a `ui-legacy` import, with no exception list.
   `Platform.OS` only in `src/ui` and `src/shell` (and permission prompts).
 - Data through `useQuery` with oRPC query options. The `QueryClient` (`src/api/query-client.ts`) refetches on
   foreground (`focusManager` ↔ `AppState`), pauses offline (`onlineManager` ↔ `expo-network`), retries network and 5xx

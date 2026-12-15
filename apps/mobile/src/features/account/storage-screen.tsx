@@ -3,23 +3,17 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Directory, File, Paths } from "expo-file-system";
 import { useState } from "react";
 import { SettingsPage } from "./layout";
+import { exportedFiles } from "./temporary-files";
 import { clearStoredThumbnails } from "@/features/documents/thumbnail-store";
 import { PREVIEW_FONT_CACHE, clearPreviewFontCache } from "@/preview/resources";
 import { ConfirmDialog, EmptyState, ListRow, ListSection, showToast } from "@/ui";
 
 const previewCaches = new Set(["document-thumbnails-v1", "template-thumbnails-v1", PREVIEW_FONT_CACHE]);
-const exportDirectories = /^(?:resume-export|portfolio-export)-\d+$/;
-const exportFiles = /^(?:rezumi-\d+\.json|pipeline-flow-\d+\.png|rezumi-sample\.pdf)$/;
 
-function cacheEntries() {
-	return Paths.cache
-		.list()
-		.filter((entry) =>
-			entry instanceof Directory
-				? previewCaches.has(entry.name) || exportDirectories.test(entry.name)
-				: exportFiles.test(entry.name),
-		);
-}
+const cacheEntries = () => [
+	...Paths.cache.list().filter((entry) => entry instanceof Directory && previewCaches.has(entry.name)),
+	...exportedFiles(),
+];
 
 function bytesOf(entry: Directory | File): number {
 	if (entry instanceof File) return entry.exists ? (entry.size ?? 0) : 0;

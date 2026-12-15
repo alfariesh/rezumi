@@ -294,6 +294,9 @@ describe.skipIf(!databaseURL)("native app sign-in with PostgreSQL", () => {
 					.getSetCookie()
 					.some((value) => value.includes("session_token=") && !value.includes("session_token=;")),
 			).toBe(false);
+			const withoutNonce = await post("sign-in/social", { provider, idToken: { token: forged } });
+			expect(withoutNonce.status).toBe(400);
+			await expect(withoutNonce.json()).resolves.toMatchObject({ code: "NONCE_REQUIRED" });
 		}
 	}, 30_000);
 });

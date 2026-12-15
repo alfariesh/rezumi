@@ -54,7 +54,7 @@ apps/mobile/
   src/
     api/ auth/ draft/ linking/ i18n/ preview/     mesin inti (dipertahankan)
     ui/                   design system baru (HeroUI Native + token)   ← Phase 02
-    ui-legacy/            primitif lama selama migrasi; dihapus di Phase 15
+    (ui-legacy/)          primitif lama selama migrasi; sudah dihapus di Phase 15
     shell/                tab, bar atas, sidebar tablet, lembar Coach   ← Phase 03
     features/<area>/      layar, komponen, hook; tanpa aturan bisnis
   modules/                pdf-pages, key-commands (dipertahankan)
@@ -485,3 +485,14 @@ Belum: web `style-groups.tsx` masih memakai `darkenForWhite` dengan asumsi kerta
 - App settings mengatur tema, bahasa, zona waktu, notifikasi lokal per jenis, penyedia AI, MCP, cache dan lisensi. Menonaktifkan satu jenis pengingat membatalkan pengingat jenis itu pada perangkat. AI data sharing dapat memblokir operasi baru pada perangkat dan mencabut persetujuan briefing terjadwal dari server. Membersihkan cache menyisakan draf offline.
 - Search memakai daftar virtual dan menelusuri dokumen, lamaran, percakapan dan halaman. `Ask Coach` menyiapkan draf tanpa pengiriman otomatis. Ulasan toko kini muncul dari halaman utama tab baru. Bahasa Indonesia lengkap dan katalog dipakai bersama dengan ekspor surat; pengecekan arah Arab mencakup unit test pengaturan React Native.
 - `settings.yaml` lolos pemeriksaan sintaks Maestro. Screenshot, alur Maestro di perangkat dan pemeriksaan visual RTL masih tertunda. Android ditunda pemilik. Build iOS memerlukan sedikitnya 15 GiB ruang kosong sesuai `apps/mobile/AGENTS.md`.
+
+## Phase 15 — Pengerasan (dimulai 2026-12-15)
+
+- **Langkah 1 selesai:** `src/ui-legacy`, `shell/app-banner`, Toaster lama dan daftar pengecualian penjaga dihapus. `src/design-guard.test.ts` memindai semua layar dan menolak impor `ui-legacy`. Offline tetap ditandai `shell/offline-strip.tsx`.
+- **Langkah 8, tinjauan keamanan baca-saja atas app dan masuk asli:** tidak ada temuan tinggi. Yang diperbaiki:
+  - Keluar akun membatalkan semua pengingat, menarik yang sudah tampil (nama perusahaan dan peran terlihat di layar kunci), dan menghapus ekspor serta salinan pemilih berkas, gambar dan rekaman (`features/account/temporary-files.ts`). Tiap pengingat menyimpan akun pemiliknya (`data.account`): masuk dengan akun lain menghapus pengingat akun sebelumnya, dan ketukan pengingat akun lain diabaikan. Saluran Android memakai `lockscreenVisibility: PRIVATE`.
+  - Android `allowBackup: false`: draf dan edit Profil di SQLite tidak ikut cadangan Google Drive. Perlu build native baru.
+  - Kunci API yang sedang ditampilkan disembunyikan lagi saat app meninggalkan layar depan.
+  - Server menolak `/sign-in/social` dan `/link-social` yang membawa ID token tanpa `nonce` (`NONCE_REQUIRED`). Better Auth hanya membandingkan nonce bila dikirim; app selalu mengirimnya, web masuk lewat pengalihan tanpa ID token.
+- **Diterima, tidak diubah:** `FLAG_SECURE`/`expo-screen-capture` belum dipasang (modul native baru; tangkapan layar sengaja oleh pengguna tetap bisa). Log di `shell/error-boundary.tsx` dibiarkan: React Native sendiri sudah mencatat galat yang sama di build rilis, jadi menutupnya tidak mengurangi apa pun.
+- **Belum:** langkah 2–7 dan 9–12 (performa, offline, aksesibilitas, bentuk perangkat, siklus hidup, izin, Maestro di CI, pemantauan, build uji).

@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { View } from "react-native";
+import { AppState, View } from "react-native";
 import {
 	loadModelSuggestions,
 	modelsDevProviderIds,
@@ -136,6 +136,13 @@ function ProviderForm({ saved, onClose, onReady }: ProviderFormProps) {
 	const [pending, setPending] = useState(false);
 	const [failure, setFailure] = useState<string | null>(null);
 	const [reveal, setReveal] = useState(false);
+	// A shown key is hidden again when the app leaves the foreground, so it isn't left on screen or in the app switcher.
+	useEffect(() => {
+		const subscription = AppState.addEventListener("change", (state) => {
+			if (state !== "active") setReveal(false);
+		});
+		return () => subscription.remove();
+	}, []);
 	const [confirmDelete, setConfirmDelete] = useState(false);
 	const [modelFocused, setModelFocused] = useState(false);
 	const catalogId = modelsDevProviderIds[provider];
