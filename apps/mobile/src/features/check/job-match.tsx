@@ -54,7 +54,7 @@ export function JobMatchTab(props: JobMatchTabProps) {
 	);
 
 	if (applicationId && linked.isPending) return <Skeleton variant="none" className="h-40 w-full rounded-2xl" />;
-	if (applicationId && linked.isError)
+	if (applicationId && linked.isError && !linked.data)
 		return (
 			<EmptyState
 				kind="page"

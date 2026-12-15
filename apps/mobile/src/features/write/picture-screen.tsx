@@ -56,7 +56,7 @@ export function PictureSettings() {
 		<ColorField
 			label={label}
 			value={picture[key]}
-			placeholder="#000000"
+			placeholder={t`Default`}
 			invalidLabel={t`Enter a color like #1a73e8.`}
 			isDisabled={locked}
 			onChange={(text) => {

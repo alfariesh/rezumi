@@ -42,7 +42,7 @@ export function ZoneList({ editor }: ZoneListProps) {
 						accessibilityLabel={t`Search time zones`}
 						autoCorrect={false}
 					/>
-					<SearchField.ClearButton />
+					<SearchField.ClearButton accessibilityLabel={t`Clear search`} />
 				</SearchField.Group>
 			</SearchField>
 			{matches.length === 0 ? (

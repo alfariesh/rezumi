@@ -64,9 +64,29 @@ msgstr "„{value}“ nie je obyčajná adresa ako name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "„{value}“ začína po dnešku. Skontrolujte rok alebo ho označte ako aktuálny."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Pridať práce} one {Pridať # prácu} few {Pridať # práce} many {Pridať # práce} other {Pridať # prác}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {Pridané do profilu. Tieto práce už v portfóliu máte.} one {Pridané do profilu a # práca do portfólia.} few {Pridané do profilu a # práce do portfólia.} many {Pridané do profilu a # práce do portfólia.} other {Pridané do profilu a # prác do portfólia.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# strana} few {# strany} many {# strany} other {# strán}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# obrázok sa nepodarilo skopírovať. Práce sa uložili bez neho.} few {# obrázky sa nepodarilo skopírovať. Práce sa uložili bez nich.} many {# obrázka sa nepodarilo skopírovať. Práce sa uložili bez nich.} other {# obrázkov sa nepodarilo skopírovať. Práce sa uložili bez nich.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# uložená ponuka} few {# uložené ponuky} many {# uloženej ponuky} other {# uložených ponúk}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {V portfóliu máte # prácu zo svojho webu.} few {V portfóliu máte # práce zo svojho webu.} many {V portfóliu máte # práce zo svojho webu.} other {V portfóliu máte # prác zo svojho webu.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {Pridaná # práca z vášho webu.} few {Pridané # práce z vášho webu.} many {Pridaných # práce z vášho webu.} other {Pridaných # prác z vášho webu.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {A # práca do portfólia} few {A # práce do portfólia} many {A # práce do portfólia} other {A # prác do portfólia}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {Za deň #} other {Na # dní}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {Našla sa # stránka o vašej práci} few {Našli sa # stránky o vašej práci} many {Našlo sa # stránky o vašej práci} other {Našlo sa # stránok o vašej práci}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -286,23 +331,23 @@ msgstr ""
 #. placeholder {1}: TRIAL_CREDITS.validDays
 #: src/features/account/plan-screen.tsx
 msgid "{0} come with your first use of Rezumi AI, valid for {1} days."
-msgstr ""
+msgstr "Pri prvom použití Rezumi AI získate {0} s platnosťou {1} dní."
 
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "{0} didn't answer in time. Try again in a moment."
-msgstr ""
+msgstr "{0} neodpovedal včas. Skúste to o chvíľu."
 
 #. placeholder {0}: company.size
 #: src/features/jobs/listing-detail.tsx
 msgid "{0} employees"
-msgstr ""
+msgstr "{0} zamestnancov"
 
 #. placeholder {0}: creditCount(credits.nextExpiry.credits)
 #. placeholder {1}: formatDate(credits.nextExpiry.at)
 #: src/features/account/plan-screen.tsx
 msgid "{0} expire on {1}"
-msgstr ""
+msgstr "Platnosť {0} uplynie {1}"
 
 #. placeholder {0}: draft.time
 #. placeholder {1}: draft.timezone
@@ -344,7 +389,7 @@ msgstr ""
 #. placeholder {0}: face.weight
 #: src/features/design/uploaded-fonts.tsx
 msgid "{0} italic"
-msgstr ""
+msgstr "{0} kurzívou"
 
 #. placeholder {0}: i18n.number(bytes.data / 1024, { maximumFractionDigits: 1 })
 #: src/features/account/storage-screen.tsx
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "o {0} viac"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} z celkového počtu {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -477,7 +528,7 @@ msgstr "{count, plural, one {# stĺpec} few {# stĺpce} other {# stĺpcov}}"
 #: src/features/billing/ai-source.ts
 #: src/features/billing/credits.ts
 msgid "{count, plural, one {# credit} other {# credits}}"
-msgstr ""
+msgstr "{count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditov}}"
 
 #: src/features/write/add-section.tsx
 #: src/features/write/section-row.tsx
@@ -494,11 +545,11 @@ msgstr ""
 
 #: src/features/jobs/jobs-header.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
-msgstr ""
+msgstr "{count, plural, one {# pracovná ponuka} few {# pracovné ponuky} many {# pracovnej ponuky} other {# pracovných ponúk}}"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
-msgstr ""
+msgstr "{count, plural, one {Vybrané: #} few {Vybrané: #} many {Vybrané: #} other {Vybrané: #}}"
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "{count, plural, one {Apply # change} other {Apply # changes}}"
@@ -679,7 +730,7 @@ msgstr ""
 #. placeholder {0}: keys.length
 #: src/features/onboarding/source-review.tsx
 msgid "{kept} of {0}"
-msgstr ""
+msgstr "{kept} z celkového počtu {0}"
 
 #: src/features/applications/detail/interviews.tsx
 #: src/features/applications/next-step.ts
@@ -712,7 +763,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "{left, plural, one {# left, expires on {expires}} other {# left, expires on {expires}}}"
-msgstr ""
+msgstr "{left, plural, one {Zostáva #, platnosť vyprší {expires}} few {Zostávajú #, platnosť vyprší {expires}} many {Zostáva #, platnosť vyprší {expires}} other {Zostáva #, platnosť vyprší {expires}}}"
 
 #. placeholder {0}: quota.max
 #. placeholder {1}: quota.max
@@ -766,7 +817,7 @@ msgstr "{minutes} min"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{missing} missing"
-msgstr ""
+msgstr "Chýba {missing}"
 
 #: src/features/check/messages.ts
 msgid "{name} added to page 1"
@@ -799,7 +850,7 @@ msgstr "{name} sa nikdy netlačí"
 
 #: src/features/applications/detail/contacts.tsx
 msgid "{name} removed"
-msgstr ""
+msgstr "Položka {name} odstránená"
 
 #: src/features/check/messages.ts
 msgid "{name} sits in the sidebar"
@@ -807,11 +858,11 @@ msgstr "{name} sedí na bočnom paneli"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style"
-msgstr ""
+msgstr "Štýl {name}"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style applied"
-msgstr ""
+msgstr "Použitý štýl {name}"
 
 #: src/features/check/messages.ts
 msgid "{name} uses one column"
@@ -837,7 +888,7 @@ msgstr "{open, plural, one {# vec na preskúmanie.} other {# veci na preskúmani
 
 #: src/features/write/profile-link.tsx
 msgid "{others, plural, one {Saved to your Profile. # other resume was updated too.} other {Saved to your Profile. # other resumes were updated too.}}"
-msgstr ""
+msgstr "{others, plural, one {Uložené do profilu. Aktualizoval sa aj # ďalší životopis.} few {Uložené do profilu. Aktualizovali sa aj # ďalšie životopisy.} many {Uložené do profilu. Aktualizovaných aj # ďalšieho životopisu.} other {Uložené do profilu. Aktualizovalo sa aj # ďalších životopisov.}}"
 
 #: src/features/letters/write.tsx
 msgid "{pairingName} type"
@@ -845,7 +896,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{partial} partly"
-msgstr ""
+msgstr "{partial} čiastočne"
 
 #: src/features/check/issues-tab.tsx
 msgid "{passed} of {total}"
@@ -859,20 +910,24 @@ msgstr "{passedRules} z {totalRules} skontroluje úspešne."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# navrhnutá úprava na tejto strane · nič sa nezmení, kým ju neprijmete} few {# navrhnuté úpravy na tejto strane · nič sa nezmení, kým ich neprijmete} other {# navrhnutých úprav na tejto strane · nič sa nezmení, kým ich neprijmete}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
-msgstr ""
+msgstr "{range} mesačne"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a year"
-msgstr ""
+msgstr "{range} ročne"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} an hour"
-msgstr ""
+msgstr "{range} za hodinu"
 
 #: src/features/design/gallery-filters.tsx
 msgid "{shown} of {listed} shown"
@@ -896,7 +951,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{supported} supported"
-msgstr ""
+msgstr "Podporované: {supported}"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "{supported} supported · {partial} partly · {missing} missing"
@@ -1045,7 +1100,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
-msgstr ""
+msgstr "Záznam CAA na tejto doméne blokuje certifikát HTTPS. Odstráňte záznam alebo povoľte certifikačnú autoritu a skontrolujte to znova."
 
 #: src/features/check/messages.ts
 msgid "A city and country let roles be matched to where you are."
@@ -1073,7 +1128,7 @@ msgstr "Dátum sa neprečíta"
 
 #: src/features/share/custom-domain.tsx
 msgid "A domain without www needs a DNS provider that allows it"
-msgstr ""
+msgstr "Doména bez www vyžaduje poskytovateľa DNS, ktorý ju podporuje"
 
 #: src/features/profile/stories-reader.tsx
 #: src/features/profile/stories.tsx
@@ -1098,7 +1153,7 @@ msgstr "Medzera nie je problém. Ak chcete, pridajte jednoriadkové vysvetlenie;
 
 #: src/features/career/schedule-fields.tsx
 msgid "A job title works best, such as “Product designer”."
-msgstr ""
+msgstr "Najlepšie funguje názov pozície, napríklad „Produktový dizajnér“."
 
 #: src/features/check/messages.ts
 msgid "A link isn't a full address"
@@ -1118,7 +1173,7 @@ msgstr "Názor modelky, nie verdikt. Môže to byť nesprávne."
 
 #: src/features/documents/library-states.tsx
 msgid "A new letter takes its sender details and design from your latest resume."
-msgstr ""
+msgstr "Nový list preberá údaje odosielateľa a dizajn z najnovšieho životopisu."
 
 #: src/features/ats-checker/messages.ts
 msgid "A numeric date reads differently in different countries."
@@ -1184,7 +1239,7 @@ msgstr "O tejto aplikácii"
 #. placeholder {0}: company.name
 #: src/features/jobs/listing-detail.tsx
 msgid "About {0}"
-msgstr ""
+msgstr "O {0}"
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "About 90 seconds when spoken"
@@ -1192,7 +1247,7 @@ msgstr "Asi 90 sekúnd nahlas"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "About me"
-msgstr ""
+msgstr "O mne"
 
 #: src/features/account/help-screen.tsx
 msgid "About Rezumi"
@@ -1200,16 +1255,16 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "About the job"
-msgstr ""
+msgstr "O pozícii"
 
 #. Template gallery filter: research, teaching and scholarships
 #: src/features/design/preset-names.ts
 msgid "Academic"
-msgstr ""
+msgstr "Akademický"
 
 #: src/features/design/entries-group.tsx
 msgid "Accent"
-msgstr ""
+msgstr "Zvýraznenie"
 
 #: src/features/design/color-group.tsx
 msgid "Accent color"
@@ -1255,22 +1310,26 @@ msgstr ""
 msgid "Action"
 msgstr "Akcia"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Active"
 msgstr "Aktívne"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active cover letters"
-msgstr ""
+msgstr "Aktívne sprievodné listy"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active resumes"
-msgstr ""
+msgstr "Aktívne životopisy"
 
 #. placeholder {0}: formatDate(end)
 #: src/features/billing/plan-card.tsx
 msgid "Active until {0}"
-msgstr ""
+msgstr "Aktívne do {0}"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Activity"
@@ -1304,7 +1363,7 @@ msgstr "Pridať fakt"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a label"
-msgstr ""
+msgstr "Pridať popisok"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a link"
@@ -1352,7 +1411,7 @@ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Add a role to look for."
-msgstr ""
+msgstr "Pridajte pozíciu, ktorú chcete hľadať."
 
 #: src/features/profile/preferences.tsx
 msgid "Add a role, then Return"
@@ -1399,7 +1458,7 @@ msgstr "Pridať poskytovateľa AI"
 #. placeholder {0}: missing.length
 #: src/features/write/add-row.tsx
 msgid "Add all ({0})"
-msgstr ""
+msgstr "Pridať všetko ({0})"
 
 #: src/features/entries/text-fields.tsx
 msgid "Add an @ and the domain, like name@example.com"
@@ -1432,7 +1491,7 @@ msgstr "Pridajte pohovor, aby ste ho mohli naplánovať"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Add any of these and we'll fill in your Profile. You check everything before it's saved."
-msgstr ""
+msgstr "Pridajte čokoľvek z ponuky a my doplníme váš profil. Pred uložením si všetko skontrolujete."
 
 #: src/features/profile/bring-screen.tsx
 msgid "Add any of these and we'll find what your Profile is missing. You check everything before it's added."
@@ -1444,7 +1503,7 @@ msgstr "Pridať ocenenie"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add block"
-msgstr ""
+msgstr "Pridať blok"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add blocks to show what you did and what changed."
@@ -1494,7 +1553,7 @@ msgstr "Pridajte skúsenosti"
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
 msgid "Add fact"
-msgstr ""
+msgstr "Pridať údaj"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
@@ -1502,7 +1561,7 @@ msgstr "Pridajte čísla tam, kde ich máte: objemy, percentá, časové rámce,
 
 #: src/features/write/add-row.tsx
 msgid "Add from Profile"
-msgstr ""
+msgstr "Pridať z profilu"
 
 #: src/features/entries/fields.ts
 msgid "Add interest"
@@ -1543,7 +1602,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures"
-msgstr ""
+msgstr "Pridať obrázky"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures to this work"
@@ -1593,7 +1652,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Add testimonial"
-msgstr ""
+msgstr "Pridať referenciu"
 
 #: src/features/entries/fields.ts
 msgid "Add text"
@@ -1613,7 +1672,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Add the roles you want"
-msgstr ""
+msgstr "Pridajte pozície, o ktoré máte záujem"
 
 #: src/features/share/custom-domain.tsx
 msgid "Add these records where you manage the domain, then check. Changes can take a few hours to reach everyone."
@@ -1653,7 +1712,11 @@ msgstr "Pred uložením doplňte, čo sa stalo."
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Add work"
-msgstr ""
+msgstr "Pridať prácu"
+
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Profil na LinkedIn pridajte do poľa LinkedIn."
 
 #: src/features/check/messages.ts
 msgid "Add your name"
@@ -1661,7 +1724,7 @@ msgstr "Pridajte svoje meno"
 
 #: src/features/onboarding/messages.ts
 msgid "Add your own AI connection in Settings, or choose Rezumi AI."
-msgstr ""
+msgstr "Pridajte vlastné pripojenie k umelej inteligencii v nastaveniach alebo vyberte Rezumi AI."
 
 #: src/features/assistant/provider.tsx
 msgid "Add your own connection to start a conversation."
@@ -1669,7 +1732,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Added by Rezumi"
-msgstr ""
+msgstr "Pridané službou Rezumi"
 
 #: src/features/profile/facts-labels.ts
 #: src/features/workspace/fit/requirement-card.tsx
@@ -1730,7 +1793,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Adds your own public projects."
-msgstr ""
+msgstr "Pridá vaše verejné projekty."
 
 #: src/features/design/design-pane.tsx
 msgid "Advanced"
@@ -1775,7 +1838,7 @@ msgstr "V porovnaní s vašimi požiadavkami"
 #. Icon picker category: artificial intelligence
 #: src/features/design/preset-names.ts
 msgid "AI"
-msgstr ""
+msgstr "Umelá inteligencia"
 
 #: src/features/account/ai-screen.tsx
 #: src/features/account/preferences-screen.tsx
@@ -1854,7 +1917,7 @@ msgstr ""
 
 #: src/features/check/writing-tab.tsx
 msgid "AI review"
-msgstr ""
+msgstr "Kontrola umelou inteligenciou"
 
 #: src/features/assistant/provider.tsx
 msgid "AI settings"
@@ -1887,15 +1950,15 @@ msgstr "Všetky žiadosti"
 
 #: src/features/design/icon-picker.tsx
 msgid "All categories"
-msgstr ""
+msgstr "Všetky kategórie"
 
 #: src/features/home/recent-documents.tsx
 msgid "All documents"
-msgstr ""
+msgstr "Všetky dokumenty"
 
 #: src/features/design/gallery-filters.tsx
 msgid "All fields"
-msgstr ""
+msgstr "Všetky odbory"
 
 #: src/features/account/plan-screen.tsx
 msgid "All portfolio intro effects"
@@ -1911,7 +1974,7 @@ msgstr "Všetky značky"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "All work"
-msgstr ""
+msgstr "Všetka práca"
 
 #: src/features/applications/list/list-states.tsx
 msgid "All your applications are closed"
@@ -1945,6 +2008,10 @@ msgstr "Už pokryté:"
 msgid "Already have an account? Sign in"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Už v portfóliu"
+
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
 msgstr "Skontrolujte tiež exportovaný PDF"
@@ -1964,7 +2031,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Also filtered by: {list}"
-msgstr ""
+msgstr "Ďalšie filtre: {list}"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -2021,7 +2088,7 @@ msgstr "Spôsob odpovede"
 
 #: src/features/billing/credits.ts
 msgid "Answer draft"
-msgstr ""
+msgstr "Návrh odpovede"
 
 #: src/features/assistant/messages.tsx
 msgid "Answer in your own words"
@@ -2044,7 +2111,7 @@ msgstr "Ľubovoľné"
 #: src/features/jobs/filters-sheet.tsx
 msgctxt "Job search filter: any work arrangement"
 msgid "Any"
-msgstr ""
+msgstr "Ľubovoľné"
 
 #: src/features/design/type-group.tsx
 msgid "Any font, with its weights and sizes"
@@ -2052,7 +2119,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Any level"
-msgstr ""
+msgstr "Ľubovoľná úroveň"
 
 #: src/features/portfolio/publish.tsx
 msgid "Anyone with the link can open your published portfolio."
@@ -2075,7 +2142,7 @@ msgstr "Kdekoľvek"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Anywhere in the country"
-msgstr ""
+msgstr "Kdekoľvek v krajine"
 
 #: src/features/account/api-keys.tsx
 #: src/features/billing/plan-alert.ts
@@ -2084,7 +2151,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "API and MCP for other apps"
-msgstr ""
+msgstr "API a MCP pre iné aplikácie"
 
 #: src/features/ai/provider-editor.tsx
 msgid "API key"
@@ -2101,7 +2168,7 @@ msgstr "Klávesy API"
 #: src/features/account/preferences-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "App settings"
-msgstr ""
+msgstr "Nastavenia aplikácie"
 
 #: src/features/account/help-screen.tsx
 msgid "App version"
@@ -2443,13 +2510,13 @@ msgstr "Ocenenia"
 msgid "Azerbaijani"
 msgstr "Azerbajdžančina"
 
-#: app/(auth)/server.tsx
 #: src/features/auth/frame.tsx
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2509,6 +2576,10 @@ msgstr "Opiera sa o"
 msgid "Background color"
 msgstr "Farba pozadia"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Záložný kód"
@@ -2520,12 +2591,12 @@ msgstr "Vyvážený"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a tinted background behind the header"
 msgid "Band"
-msgstr ""
+msgstr "Pás"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
-msgstr ""
+msgstr "Lišta"
 
 #: src/features/offers/cells.ts
 msgid "Base salary"
@@ -2562,6 +2633,10 @@ msgstr "Pred odoslaním"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance a Dribbble sa zatiaľ nedajú načítať. Použite adresu vlastného webu alebo pridajte práce do portfólia neskôr."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2618,7 +2693,7 @@ msgstr "Bonus"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Bonus and equity depend on conditions, and equity value is uncertain for both. Read the original offer documents before comparing totals."
-msgstr ""
+msgstr "Bonus a podiel vo firme závisia od podmienok. Hodnota podielu je pri oboch ponukách neistá. Pred porovnaním celkovej odmeny si prečítajte pôvodné ponuky."
 
 #: src/features/write/picture-screen.tsx
 msgid "Border color"
@@ -2630,11 +2705,19 @@ msgstr "Šírka okraja"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Both are optional. They help the coach find roles that fit you."
-msgstr ""
+msgstr "Obe odpovede sú nepovinné. Pomôžu koučovi nájsť vhodné pozície."
 
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Obe ponuky pokrývajú všetko, čo sa tu porovnáva."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2684,7 +2767,7 @@ msgstr ""
 #: src/features/profile/bring-screen.tsx
 #: src/features/profile/career.tsx
 msgid "Bring what you have"
-msgstr ""
+msgstr "Využite to, čo už máte"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Bring your LinkedIn or an old resume, pick a template, and download a clean PDF."
@@ -2700,7 +2783,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Buildings"
-msgstr ""
+msgstr "Budovy"
 
 #: src/features/account/locale-names.ts
 msgid "Bulgarian"
@@ -2726,12 +2809,12 @@ msgstr "Bordová"
 
 #: src/features/design/preset-names.ts
 msgid "Business"
-msgstr ""
+msgstr "Podnikanie"
 
 #: src/features/portfolio/card.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Business card"
-msgstr ""
+msgstr "Vizitka"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Button label"
@@ -2763,14 +2846,10 @@ msgstr "Kalendár"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Calendar view"
-msgstr ""
+msgstr "Zobrazenie kalendára"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -2804,7 +2883,6 @@ msgstr ""
 #: src/features/profile/stories.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 #: src/linking/open.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Cancel"
 msgstr "Zrušiť"
 
@@ -2822,7 +2900,7 @@ msgstr ""
 
 #: src/features/profile/profile-screen.tsx
 msgid "Career"
-msgstr ""
+msgstr "Kariéra"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Carousel"
@@ -2900,7 +2978,7 @@ msgstr "Zmeny sa nepodarilo uložiť. Pred pokračovaním to skúste znova."
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Changes made here stay in this resume."
-msgstr ""
+msgstr "Zmeny vykonané tu platia iba v tomto životopise."
 
 #: src/features/design/page-group.tsx
 msgid "Changes section titles and date words only, not your content."
@@ -2916,7 +2994,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Charts and dashboards"
-msgstr ""
+msgstr "Grafy a prehľady"
 
 #: app/builder/[id]/_layout.tsx
 msgctxt "Editor mode"
@@ -2947,7 +3025,7 @@ msgstr "Skontrolovať DNS"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Check each requirement against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "Porovnajte každú požiadavku s údajmi a príbehmi v profile. Prípadné medzery ukazujú, kde chýbajú dôkazy o schopnostiach."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Check every claim, date and result against your experience."
@@ -3001,7 +3079,7 @@ msgstr "Skontrolujte zobrazenia"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Check what we found"
-msgstr ""
+msgstr "Skontrolujte, čo sme našli"
 
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/applications/list/list-states.tsx
@@ -3046,7 +3124,7 @@ msgstr "Kontrola {name}"
 
 #: src/features/workspace/working.ts
 msgid "Checking against your Profile"
-msgstr ""
+msgstr "Porovnáva sa s vaším profilom"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Checking layout and content"
@@ -3087,12 +3165,12 @@ msgstr "Čínština (tradičná)"
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet-pages.tsx
 msgid "Chips"
-msgstr ""
+msgstr "Štítky"
 
 #: src/features/offers/offer-header.tsx
 #: src/features/onboarding/source-fields.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Vybrať"
 
 #: src/features/applications/interview/when-fields.tsx
 msgid "Choose a date"
@@ -3182,10 +3260,6 @@ msgstr ""
 msgid "Choose a time"
 msgstr "Vyberte si čas"
 
-#: src/draft/conflict-sheet.tsx
-msgid "Choose a version to continue. Back will not close this sheet."
-msgstr "Ak chcete pokračovať, vyberte verziu. Späť tento hárok nezatvorí."
-
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Vyberte súbor WebM, MP4, MP3, WAV alebo Ogg s veľkosťou do 2 MB."
@@ -3212,7 +3286,7 @@ msgstr ""
 
 #: src/features/billing/plan-alert.ts
 msgid "Choose any of the fonts in Design instead."
-msgstr ""
+msgstr "Vyberte niektoré z písiem v časti Dizajn."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Choose background picture"
@@ -3245,7 +3319,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Choose pictures"
-msgstr ""
+msgstr "Vybrať obrázky"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Choose preview picture"
@@ -3277,15 +3351,15 @@ msgstr "Kruh"
 
 #: src/features/onboarding/questions.tsx
 msgid "Cities or countries. Leave it empty for anywhere."
-msgstr ""
+msgstr "Mestá alebo krajiny. Ak vám na mieste nezáleží, nechajte pole prázdne."
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "City"
-msgstr ""
+msgstr "Zoznam miest"
 
 #: src/features/career/schedule-fields.tsx
 msgid "City (optional)"
-msgstr ""
+msgstr "Mesto (nepovinné)"
 
 #: src/features/applications/interview/zone-list.tsx
 msgid "City or region"
@@ -3329,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Vymazať filtre"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Vymazať vyhľadávanie"
 
@@ -3362,7 +3451,7 @@ msgstr "Vymaže svoje záznamy; oddiel zostáva. Môžete vrátiť späť."
 
 #: src/features/portfolio/statistics.tsx
 msgid "Clicks"
-msgstr ""
+msgstr "Kliknutia"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Client name"
@@ -3370,7 +3459,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Clients"
-msgstr ""
+msgstr "Klienti"
 
 #: src/features/account/preferences-screen.tsx
 #: src/features/account/profile.tsx
@@ -3503,7 +3592,7 @@ msgstr "Kouč"
 
 #: src/features/profile/preferences.tsx
 msgid "Coach memory"
-msgstr ""
+msgstr "Pamäť kouča"
 
 #: src/features/auth/two-factor-screen.tsx
 msgid "Codes look like a1b2c-d3e4f."
@@ -3521,7 +3610,7 @@ msgstr "Farba"
 #: src/features/design/advanced-group.tsx
 #: src/features/design/colors-screen.tsx
 msgid "Colors and levels"
-msgstr ""
+msgstr "Farby a úrovne"
 
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet.tsx
@@ -3544,7 +3633,7 @@ msgstr "Kompaktný"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Compact"
-msgstr ""
+msgstr "Kompaktné"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Compact number"
@@ -3585,7 +3674,7 @@ msgstr "Skomprimujte alebo odstráňte veľké obrázky, aby bolo nahrávanie r�
 
 #: src/features/portfolio/statistics.tsx
 msgid "Computers"
-msgstr ""
+msgstr "Počítače"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Confirm applied"
@@ -3609,7 +3698,11 @@ msgstr "Pred pridaním nového pohovoru potvrďte čas s {contact}."
 
 #: src/features/onboarding/messages.ts
 msgid "Confirm this is your own profile."
-msgstr ""
+msgstr "Potvrďte, že je to váš profil."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Potvrďte, že je to váš web."
 
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
@@ -3653,7 +3746,7 @@ msgstr "Pripojené · {milliseconds} ms"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your portfolio."
-msgstr ""
+msgstr "Pripojené. Vaša doména otvorí portfólio."
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -3665,7 +3758,7 @@ msgstr "Spájame súvislosti"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connection progress"
-msgstr ""
+msgstr "Priebeh pripojenia"
 
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/publish.tsx
@@ -3674,7 +3767,7 @@ msgstr "Kontaktovať"
 
 #: src/features/account/help-screen.tsx
 msgid "Contact & complaints"
-msgstr ""
+msgstr "Kontakt a sťažnosti"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/messages.ts
@@ -3683,7 +3776,7 @@ msgstr "Kontaktné údaje"
 
 #: src/features/design/icons-group.tsx
 msgid "Contact line"
-msgstr ""
+msgstr "Riadok s kontaktmi"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contact note"
@@ -3745,7 +3838,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contract"
-msgstr ""
+msgstr "Zmluva"
 
 #. placeholder {0}: ratio.toFixed(1)
 #: src/features/design/color-group.tsx
@@ -3776,6 +3869,10 @@ msgstr "Konverzácie sa nepodarilo načítať."
 #: src/features/workspace/working.ts
 msgid "Cooking"
 msgstr "Varíme"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
@@ -3839,8 +3936,18 @@ msgstr "Skopírujte text z exportovaného súboru a prečítajte si ho celý; op
 msgid "Copy transcript"
 msgstr "Skopírujte prepis"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Kopírujú sa obrázky {0} z {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -3862,7 +3969,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Correction by Rezumi"
-msgstr ""
+msgstr "Oprava od Rezumi"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Couldn't add the block. Try again."
@@ -3917,7 +4024,6 @@ msgid "Couldn't complete the request. Check your connection and try again."
 msgstr "Žiadosť sa nepodarilo dokončiť. Skontrolujte pripojenie a skúste to znova."
 
 #: src/features/documents/queries.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Couldn't complete this action. Try again."
 msgstr "Túto akciu sa nepodarilo dokončiť. Skúste to znova."
 
@@ -3939,7 +4045,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't copy the photo. You can add one later in your Profile."
-msgstr ""
+msgstr "Fotku sa nepodarilo skopírovať. Neskôr ju môžete pridať vo svojom profile."
 
 #: src/features/offers/open-questions.tsx
 msgid "Couldn't copy the questions. Try again."
@@ -3955,7 +4061,7 @@ msgstr "List sa nepodarilo vytvoriť. Skúste to znova."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't create the resume. Try again."
-msgstr ""
+msgstr "Životopis sa nepodarilo vytvoriť. Skúste to znova."
 
 #: src/features/workspace/saved/saved-part.tsx
 msgid "Couldn't delete it. It's back in Saved."
@@ -3971,7 +4077,7 @@ msgstr "Pohovor sa nepodarilo odstrániť. Skúste to znova."
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Couldn't delete this job alert. Try again."
-msgstr ""
+msgstr "Upozornenie na pracovné ponuky sa nepodarilo odstrániť. Skúste to znova."
 
 #: src/features/home/home-screen.tsx
 msgid "Couldn't delete this schedule. Try again."
@@ -4190,7 +4296,7 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Couldn't move the interview. Try again."
-msgstr ""
+msgstr "Pohovor sa nepodarilo presunúť. Skúste to znova."
 
 #: src/features/account/notification-settings.tsx
 msgid "Couldn't open system settings."
@@ -4253,7 +4359,7 @@ msgstr "„{0}“ sa nepodarilo prečítať. Zadajte dátumy, aby sa jednotne zo
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "Couldn't read {0}. Try again."
-msgstr ""
+msgstr "Zdroj {0} sa nepodarilo načítať. Skúste to znova."
 
 #: src/features/ats-checker/check.ts
 #: src/features/ats-checker/checker.tsx
@@ -4351,7 +4457,7 @@ msgstr "Túto zmenu sa nepodarilo uložiť. Položka bola obnovená; skúste to 
 #: src/features/workspace/debrief/review-card.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "Couldn't save that to your Profile. Try again."
-msgstr ""
+msgstr "Údaj sa nepodarilo uložiť do profilu. Skúste to znova."
 
 #: src/features/check/save-posting-sheet.tsx
 msgid "Couldn't save the application. Try again."
@@ -4375,7 +4481,7 @@ msgstr "Popis pozície sa nepodarilo uložiť. Skúste to znova."
 
 #: src/features/applications/error.ts
 msgid "Couldn't save the job. Your details are still here. Try again."
-msgstr ""
+msgstr "Pracovnú ponuku sa nepodarilo uložiť. Vaše údaje sú stále tu. Skúste to znova."
 
 #: src/features/applications/detail/notes.tsx
 msgid "Couldn't save the notes. Your text is still here."
@@ -4395,7 +4501,7 @@ msgstr "Časové pásmo sa nepodarilo uložiť. Skúste to znova."
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save this resume first, so nothing was sent. Try again."
-msgstr ""
+msgstr "Životopis sa nepodarilo uložiť, preto sa nič neodoslalo. Skúste to znova."
 
 #: src/features/home/new-roles.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -4403,11 +4509,11 @@ msgstr "Túto pozíciu sa nepodarilo uložiť do Žiadostí. Skúste to znova."
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save to your Profile. Try again."
-msgstr ""
+msgstr "Uloženie do profilu sa nepodarilo. Skúste to znova."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your answers. You can add them later in Profile → Preferences."
-msgstr ""
+msgstr "Odpovede sa nepodarilo uložiť. Neskôr ich môžete pridať v časti Profil → Predvoľby."
 
 #: src/features/letters/write.tsx
 msgid "Couldn't save your changes, so drafting didn't start. Nothing on the page changed."
@@ -4427,17 +4533,29 @@ msgstr "Zmeny sa nepodarilo uložiť. Vaše úpravy sú stále na tomto zariaden
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Predvoľby sa nepodarilo uložiť. Váš koncept je stále tu."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Profil sa nepodarilo uložiť, práce sa preto nepridali. Skúste to znova."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
-msgstr ""
+msgstr "Profil sa nepodarilo uložiť, takže táto obrazovka by sa znova otvorila. Skúste to znova."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile. Try again."
-msgstr ""
+msgstr "Profil sa nepodarilo uložiť. Skúste to znova."
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Práce sa nepodarilo uložiť. Skontrolujte pripojenie a skúste to znova z portfólia."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Práce sa nepodarilo uložiť. Skúste to znova z portfólia."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4560,7 +4678,7 @@ msgstr "Súbor sa nepodarilo nahrať. Skúste to znova."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Couldn't upload the font. Try again."
-msgstr ""
+msgstr "Písmo sa nepodarilo nahrať. Skúste to znova."
 
 #: src/features/account/profile.tsx
 #: src/features/entries/photo-field.tsx
@@ -4598,7 +4716,7 @@ msgstr "krajiny"
 #: src/features/career/schedule-fields.tsx
 #: src/features/jobs/filters-sheet.tsx
 msgid "Country"
-msgstr ""
+msgstr "Krajina"
 
 #: src/features/applications/insights/insights-cards.tsx
 msgid "Counts every application that reached each stage, including ones now closed."
@@ -4607,6 +4725,10 @@ msgstr "Počíta každú žiadosť o prácu, ktorá dosiahla každú fázu, vrá
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Vyplniť"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -4625,7 +4747,7 @@ msgstr "Sprievodný list — {0}"
 
 #: src/features/billing/credits.ts
 msgid "Cover letter draft"
-msgstr ""
+msgstr "Návrh sprievodného listu"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "Cover letter file"
@@ -4653,7 +4775,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Create my resume"
-msgstr ""
+msgstr "Vytvoriť životopis"
 
 #: src/features/documents/new-copy.tsx
 msgid "Create or import a resume first, then return to copy it for this job."
@@ -4662,7 +4784,7 @@ msgstr "Najprv vytvorte alebo importujte životopis, potom sa vráťte a skopír
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Create portfolio"
-msgstr ""
+msgstr "Vytvoriť portfólio"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Create work from link"
@@ -4670,7 +4792,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Create your portfolio"
-msgstr ""
+msgstr "Vytvoriť portfólio"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -4697,7 +4819,7 @@ msgstr ""
 #. Template gallery filter: creative jobs such as design and writing
 #: src/features/design/preset-names.ts
 msgid "Creative"
-msgstr ""
+msgstr "Kreatívne"
 
 #: src/features/account/plan-screen.tsx
 msgid "Credit history"
@@ -4714,7 +4836,7 @@ msgstr "Mena"
 
 #: src/features/entries/rich-text-toolbar.tsx
 msgid "Current"
-msgstr ""
+msgstr "Aktuálne"
 
 #: src/features/design/type-group.tsx
 #: src/features/letters/design.tsx
@@ -4732,7 +4854,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Custom domains aren't available here."
-msgstr ""
+msgstr "Vlastné domény tu nie sú dostupné."
 
 #: src/features/write/add-section.tsx
 msgid "Custom section"
@@ -4765,7 +4887,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily numbers"
-msgstr ""
+msgstr "Denné štatistiky"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily views"
@@ -4818,12 +4940,12 @@ msgstr "Dátum"
 
 #: src/features/design/preset-names.ts
 msgid "Date and time"
-msgstr ""
+msgstr "Dátum a čas"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Date column"
-msgstr ""
+msgstr "Stĺpec s dátumami"
 
 #: src/features/design/advanced-group.tsx
 msgid "Date format"
@@ -4849,7 +4971,7 @@ msgstr "Dátumy sa nebudú čítať"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Day"
-msgstr ""
+msgstr "Deň"
 
 #: src/features/share/letter.ts
 msgid "Dear {name},"
@@ -4896,6 +5018,7 @@ msgid "Decrease vertical spacing"
 msgstr ""
 
 #: src/features/ai/provider-list.tsx
+#: src/features/write/picture-screen.tsx
 msgid "Default"
 msgstr "Predvolené"
 
@@ -4981,7 +5104,7 @@ msgstr "Odstráňte to. Skryté kľúčové slová sa považujú za zámerný po
 
 #: src/features/portfolio/inbox.tsx
 msgid "Delete message"
-msgstr ""
+msgstr "Odstrániť správu"
 
 #: src/features/design/layout-screen.tsx
 msgid "Delete page"
@@ -4989,7 +5112,7 @@ msgstr "Odstrániť stranu"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete portfolio"
-msgstr ""
+msgstr "Odstrániť portfólio"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Delete provider"
@@ -5035,7 +5158,7 @@ msgstr "Odstrániť verziu"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete your portfolio?"
-msgstr ""
+msgstr "Odstrániť vaše portfólio?"
 
 #: src/features/applications/detail/detail-header.tsx
 #: src/features/applications/list/bulk-bar.tsx
@@ -5105,7 +5228,7 @@ msgstr "Dizajn bol resetovaný na predvolené hodnoty"
 
 #: src/features/portfolio/preview.tsx
 msgid "Desktop"
-msgstr ""
+msgstr "Počítač"
 
 #. placeholder {0}: index + 1
 #: src/features/entries/custom-fields.tsx
@@ -5118,7 +5241,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Detailed portfolio statistics"
-msgstr ""
+msgstr "Podrobné štatistiky portfólia"
 
 #: src/features/applications/detail/facts.tsx
 #: src/features/documents/document-menu.tsx
@@ -5133,7 +5256,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Devices"
-msgstr ""
+msgstr "Zariadenia"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Didn't land"
@@ -5154,7 +5277,7 @@ msgstr "Iné výplatné obdobie, neporovnáva sa"
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Differs from your Profile"
-msgstr ""
+msgstr "Líši sa od profilu"
 
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -5165,12 +5288,7 @@ msgstr ""
 msgid "Discard"
 msgstr "Zahodiť"
 
-#: src/ui-legacy/overlays.tsx
-msgid "Discard changes"
-msgstr "Zahodiť zmeny"
-
 #: src/features/career/schedule-sheet.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Discard changes?"
 msgstr "Zahodiť zmeny?"
 
@@ -5199,21 +5317,20 @@ msgstr "Odpojiť"
 #. placeholder {0}: current.hostname
 #: src/features/share/custom-domain.tsx
 msgid "Disconnect {0}?"
-msgstr ""
+msgstr "Odpojiť {0}?"
 
 #: src/features/letters/write.tsx
 #: src/features/write/write-header.tsx
-#: src/ui-legacy/layout.tsx
 msgid "Dismiss"
 msgstr "Zavrieť"
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS is right. HTTPS is being set up, which usually takes a few minutes."
-msgstr ""
+msgstr "DNS je správne. Nastavuje sa HTTPS, zvyčajne to trvá niekoľko minút."
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS points to Rezumi"
-msgstr ""
+msgstr "DNS smeruje na Rezumi"
 
 #: src/features/account/help-screen.tsx
 msgid "Docs"
@@ -5225,7 +5342,7 @@ msgstr "Ponuka dokumentov"
 
 #: src/shell/builder-chrome/top-bar.tsx
 msgid "Document name"
-msgstr ""
+msgstr "Názov dokumentu"
 
 #: src/features/documents/document-menu.tsx
 msgid "Document options"
@@ -5245,7 +5362,7 @@ msgstr "Dokumenty pre túto prácu"
 
 #: src/features/account/plan-screen.tsx
 msgid "Documents in Trash don't count."
-msgstr ""
+msgstr "Dokumenty v koši sa nepočítajú."
 
 #: src/features/documents/segment-header.tsx
 msgid "Documents sections"
@@ -5346,7 +5463,7 @@ msgstr "Koncept · používa iba pracovnú ponuku"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your Profile"
-msgstr ""
+msgstr "Návrh · iba z profilu"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your resume"
@@ -5378,7 +5495,7 @@ msgstr "Návrh z pracovnej ponuky"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your Profile"
-msgstr ""
+msgstr "Návrh podľa profilu"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your resume"
@@ -5449,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Vynechajte zámená a začnite slovesom. Je to zvyklosť na väčšine trhov."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -5473,7 +5594,7 @@ msgstr "„{0}“ bol duplikovaný"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Duration"
-msgstr ""
+msgstr "Trvanie"
 
 #: src/features/account/locale-names.ts
 msgid "Dutch"
@@ -5489,7 +5610,7 @@ msgstr ""
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "Každá požiadavka v ponuke sa porovná s údajmi a príbehmi v profile. Prípadné medzery ukazujú, kde chýbajú dôkazy o schopnostiach."
 
 #: src/features/entries/photo-field.tsx
 msgid "Each resume decides whether to show it."
@@ -5497,7 +5618,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Each run looks for jobs that appeared since the last one. New ones wait in Home for your review; applications and documents are never created for you."
-msgstr ""
+msgstr "Pri každom vyhľadávaní sa hľadajú ponuky od poslednej kontroly. Nové ponuky si môžete pozrieť na stránke Domov. Žiadosti ani dokumenty za vás nevytvárame."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Each send starts fresh with this message and selected files. Previous conversation history stays here."
@@ -5546,7 +5667,7 @@ msgstr "Upraviť rozhovor"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Edit job alert"
-msgstr ""
+msgstr "Upraviť upozornenie na ponuky"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Edit link"
@@ -5559,7 +5680,7 @@ msgstr "Upraviť poznámku"
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Edit portfolio"
-msgstr ""
+msgstr "Upraviť portfólio"
 
 #: src/features/workspace/apply/answer-menu.tsx
 msgid "Edit question"
@@ -5571,7 +5692,7 @@ msgstr "Upraviť naplánovanú úlohu"
 
 #: src/features/profile/stories.tsx
 msgid "Edit story"
-msgstr ""
+msgstr "Upraviť príbeh"
 
 #: src/features/check/messages.ts
 msgid "Edit the email"
@@ -5655,7 +5776,7 @@ msgstr "Pošlite e-mail náborovému pracovníkovi"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Embed"
-msgstr ""
+msgstr "Vložený obsah"
 
 #: src/features/ats-checker/messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
@@ -5692,7 +5813,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Enter a domain such as resume.example.com."
-msgstr ""
+msgstr "Zadajte doménu, napríklad resume.example.com."
 
 #: src/features/profile/preferences.tsx
 msgid "Enter a full amount, such as 95000. Your previous amount is unchanged."
@@ -5700,7 +5821,7 @@ msgstr "Zadajte celú sumu, napríklad 95000. Predchádzajúca suma sa nezmenila
 
 #: src/features/onboarding/messages.ts
 msgid "Enter a GitHub username, like octocat."
-msgstr ""
+msgstr "Zadajte používateľské meno na GitHub, napríklad octocat."
 
 #: src/features/account/profile.tsx
 msgid "Enter a name, up to 64 characters."
@@ -5762,11 +5883,11 @@ msgstr "Zadajte heslo."
 
 #: src/features/onboarding/messages.ts
 msgid "Enter your site's address, like yourname.com."
-msgstr ""
+msgstr "Zadajte adresu svojho webu, napríklad yourname.com."
 
 #: src/features/design/design-pane.tsx
 msgid "Entries"
-msgstr ""
+msgstr "Položky"
 
 #: src/features/entries/entry-editor.tsx
 msgid "Entry"
@@ -5779,7 +5900,7 @@ msgstr "Záznam bol odstránený"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Entry level"
-msgstr ""
+msgstr "Začiatočnícka pozícia"
 
 #: src/features/write/entry-sheet.tsx
 msgid "Entry options"
@@ -5819,7 +5940,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Every template"
-msgstr ""
+msgstr "Všetky šablóny"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
@@ -5832,7 +5953,7 @@ msgstr "Všetko, čo tréner napísal pre {company}, najnovšie ako prvé."
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Executive"
-msgstr ""
+msgstr "Manažérsky"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx
@@ -5852,15 +5973,15 @@ msgstr "Skúsenosti"
 
 #: src/features/design/entries-group.tsx
 msgid "Experience, Education and more"
-msgstr ""
+msgstr "Prax, vzdelanie a ďalšie"
 
 #: src/features/billing/credits.ts
 msgid "Expired on {expires}"
-msgstr ""
+msgstr "Platnosť uplynula {expires}"
 
 #: src/features/billing/credits.ts
 msgid "Expires on {expires}"
-msgstr ""
+msgstr "Platnosť uplynie {expires}"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Export a smaller PDF and check it again, or start a blank resume and fix these there."
@@ -5889,7 +6010,7 @@ msgstr "Extrahované zo PDF na stránke · poradie čítania"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Eyebrow"
-msgstr ""
+msgstr "Nadtitulok"
 
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
@@ -5935,7 +6056,7 @@ msgstr ""
 
 #: src/features/design/gallery-filters.tsx
 msgid "Field of work"
-msgstr ""
+msgstr "Odbor"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "File attached"
@@ -6015,26 +6136,26 @@ msgstr "Filtrovať podľa značky"
 #: src/features/jobs/filters-sheet.tsx
 #: src/features/jobs/search-bar.tsx
 msgid "Filters"
-msgstr ""
+msgstr "Filtre"
 
 #. The job search filters button with the place searched
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place}"
-msgstr ""
+msgstr "Filtre · {place}"
 
 #. The job search filters button: the place searched and how many other filters are set
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place} ({filters})"
-msgstr ""
+msgstr "Filtre · {place} ({filters})"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Filters ({filters})"
-msgstr ""
+msgstr "Filtre ({filters})"
 
 #. Template gallery filter: finance, banking, law and consulting jobs
 #: src/features/design/preset-names.ts
 msgid "Finance"
-msgstr ""
+msgstr "Financie"
 
 #: src/features/portfolio/create.tsx
 msgid "Find a resume"
@@ -6046,15 +6167,19 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Find jobs that fit"
-msgstr ""
+msgstr "Nájsť vhodné pozície"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Nájsť moje práce"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
-msgstr ""
+msgstr "Nájsť čísla"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -6078,7 +6203,7 @@ msgstr "Fínčina"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "First resume"
-msgstr ""
+msgstr "Prvý životopis"
 
 #: src/features/career/schedule-fields.tsx
 msgid "First run"
@@ -6101,7 +6226,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Fitness"
-msgstr ""
+msgstr "Kondícia"
 
 #: src/preview/page-parts.tsx
 msgid "Fits the page to the width"
@@ -6126,6 +6251,10 @@ msgstr "Opravte ich v editore"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Sploštite formulár, aby bol text súčasťou strany."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6171,7 +6300,7 @@ msgstr ""
 
 #: src/features/design/type-group.tsx
 msgid "Font"
-msgstr ""
+msgstr "Písmo"
 
 #: src/features/design/typography-screen.tsx
 msgid "Font family"
@@ -6179,7 +6308,7 @@ msgstr "Písmo"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Font limit reached"
-msgstr ""
+msgstr "Dosiahnutý limit písiem"
 
 #: src/features/letters/design.tsx
 msgid "Font pairing"
@@ -6199,7 +6328,7 @@ msgstr "Hrúbky písma"
 
 #: src/features/design/preset-names.ts
 msgid "Food and drink"
-msgstr ""
+msgstr "Jedlo a nápoje"
 
 #: src/features/letters/write.tsx
 msgid "For"
@@ -6227,7 +6356,7 @@ msgstr "Napríklad: „{name}: Urobil som ... v ... v roku 2024 a viedlo to k ..
 
 #: src/features/onboarding/questions.tsx
 msgid "For example: Product designer, Data analyst."
-msgstr ""
+msgstr "Napríklad: produktový dizajnér, dátový analytik."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -6288,11 +6417,11 @@ msgstr "Nájdené včera"
 
 #: src/features/onboarding/messages.ts
 msgid "Found: {list}"
-msgstr ""
+msgstr "Nájdené: {list}"
 
 #: src/features/billing/plan.ts
 msgid "Free"
-msgstr ""
+msgstr "Zadarmo"
 
 #: src/features/auth/create-account-screen.tsx
 msgid "Free to start. You can add a photo, username and more later."
@@ -6301,7 +6430,7 @@ msgstr ""
 #. A recent job search that opens again today without counting
 #: src/features/jobs/recent-searches.tsx
 msgid "Free today"
-msgstr ""
+msgstr "Dnes zadarmo"
 
 #: src/features/design/page-group.tsx
 #: src/features/letters/design.tsx
@@ -6310,7 +6439,7 @@ msgstr "Voľný tvar"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Freelance"
-msgstr ""
+msgstr "Na voľnej nohe"
 
 #: src/features/account/locale-names.ts
 msgid "French"
@@ -6319,7 +6448,7 @@ msgstr "Francúzština"
 #. Template gallery filter: a first job or internship
 #: src/features/design/preset-names.ts
 msgid "Fresh graduate"
-msgstr ""
+msgstr "Čerstvý absolvent"
 
 #: src/features/letters/write.tsx
 msgid "From"
@@ -6329,7 +6458,7 @@ msgstr "Od"
 #. placeholder {1}: formatDate(next.endsAt)
 #: src/features/billing/plan-card.tsx
 msgid "From {0} until {1}"
-msgstr ""
+msgstr "Od {0} do {1}"
 
 #: src/features/profile/facts-labels.ts
 msgid "From a debrief"
@@ -6349,7 +6478,7 @@ msgstr "od asistenta alebo API"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your account"
-msgstr ""
+msgstr "Z vášho účtu"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your cover letter"
@@ -6361,7 +6490,7 @@ msgstr "Z vašich skúseností"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your GitHub sign-in."
-msgstr ""
+msgstr "Z prihlásenia cez GitHub."
 
 #: src/features/profile/facts-labels.ts
 msgid "From your message"
@@ -6369,11 +6498,11 @@ msgstr "Z vašej správy"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "From your preferences:"
-msgstr ""
+msgstr "Z vašich predvolieb:"
 
 #: src/features/write/add-section.tsx
 msgid "From your Profile"
-msgstr ""
+msgstr "Z vášho profilu"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your resume"
@@ -6401,11 +6530,11 @@ msgstr "Plná šírka"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Full-time"
-msgstr ""
+msgstr "Plný úväzok"
 
 #: src/features/design/preset-names.ts
 msgid "Games and sports"
-msgstr ""
+msgstr "Hry a šport"
 
 #: src/features/portfolio/create.tsx
 msgid "Generate draft"
@@ -6413,7 +6542,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Gentle fade-in"
-msgstr ""
+msgstr "Jemné zobrazenie"
 
 #: src/features/account/locale-names.ts
 msgid "German"
@@ -6433,11 +6562,11 @@ msgstr "„Získať spätnú väzbu“ odošle otázku, vašu odpoveď, tento in
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Get job alerts"
-msgstr ""
+msgstr "Dostávať upozornenia"
 
 #: src/features/home/new-roles.tsx
 msgid "Get new jobs for your search here every morning"
-msgstr ""
+msgstr "Každé ráno tu nájdete nové ponuky z vyhľadávania"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Get started"
@@ -6450,7 +6579,7 @@ msgstr "Zdĺhavý. Skúste „Kratšie“ alebo vystrihnite najmenej konkrétny 
 #. Icon picker category: the Git version control tool
 #: src/features/design/preset-names.ts
 msgid "Git"
-msgstr ""
+msgstr "Systém Git"
 
 #: src/features/auth/welcome-screen.tsx
 msgid "GitHub"
@@ -6458,7 +6587,7 @@ msgstr "GitHub"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "GitHub username"
-msgstr ""
+msgstr "Používateľské meno na GitHub"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
@@ -6479,7 +6608,7 @@ msgstr "Prejsť na…"
 #. Template gallery filter: civil service and state-owned companies (Indonesian: Pemerintahan & BUMN)
 #: src/features/design/preset-names.ts
 msgid "Government & state-owned"
-msgstr ""
+msgstr "Verejná správa a štátne podniky"
 
 #: src/features/entries/fields.ts
 msgid "Grade"
@@ -6526,7 +6655,7 @@ msgstr "Máte už životopis?"
 
 #: src/features/design/entries-group.tsx
 msgid "Header layout"
-msgstr ""
+msgstr "Rozloženie hlavičky"
 
 #: src/features/design/typography-screen.tsx
 msgctxt "Headings or Titles (H1, H2, H3, H4, H5, H6)"
@@ -6559,7 +6688,7 @@ msgstr "Titulok"
 
 #: src/features/design/preset-names.ts
 msgid "Health"
-msgstr ""
+msgstr "Zdravie"
 
 #: src/features/workspace/practice/hear-it.tsx
 msgid "Hear it"
@@ -6567,7 +6696,7 @@ msgstr "Vypočuť"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Heard back"
-msgstr ""
+msgstr "Prišla odpoveď"
 
 #: src/features/account/locale-names.ts
 msgid "Hebrew"
@@ -6576,7 +6705,7 @@ msgstr "Hebrejčina"
 #: src/features/account/help-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Help & legal"
-msgstr ""
+msgstr "Pomoc a právne informácie"
 
 #: src/features/assistant/coach.tsx
 msgid "Help me turn an accomplishment into a Situation, Task, Action, Result and Reflection story."
@@ -6589,13 +6718,14 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Skryté"
 
 #. placeholder {0}: listing.title
 #: src/features/jobs/use-listing-actions.ts
 msgid "Hidden {0}. It won't show in your results again."
-msgstr ""
+msgstr "Ponuka {0} bola skrytá. Vo výsledkoch sa už nezobrazí."
 
 #: src/features/home/new-roles.tsx
 msgid "Hidden from New roles"
@@ -6633,6 +6763,11 @@ msgstr ""
 msgid "Hide contact details"
 msgstr "Skryť kontaktné údaje"
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Skryť podrobnosti o {0}"
+
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
 msgid "Hide from page"
@@ -6660,7 +6795,7 @@ msgstr "Skryť fotografiu"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Hide this job"
-msgstr ""
+msgstr "Skryť túto ponuku"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Hide this work"
@@ -6763,7 +6898,7 @@ msgstr "Ako dobre sa hodím k tejto úlohe?"
 
 #: src/features/share/custom-domain.tsx
 msgid "HTTPS certificate"
-msgstr ""
+msgstr "Certifikát HTTPS"
 
 #: src/features/account/locale-names.ts
 msgid "Hungarian"
@@ -6771,7 +6906,7 @@ msgstr "Maďarčina"
 
 #: src/features/jobs/format.ts
 msgid "Hybrid"
-msgstr ""
+msgstr "Hybridné"
 
 #: src/features/design/typography-screen.tsx
 msgid "Hyphenation"
@@ -6796,7 +6931,7 @@ msgstr "Ikona"
 
 #: src/features/design/icon-picker.tsx
 msgid "Icon category"
-msgstr ""
+msgstr "Kategória ikony"
 
 #: src/features/entries/entry-fields.tsx
 msgid "Icon color"
@@ -6804,7 +6939,7 @@ msgstr "Farba ikony"
 
 #: src/features/design/icons-group.tsx
 msgid "Icon style"
-msgstr ""
+msgstr "Štýl ikon"
 
 #: src/features/write/section-menu.tsx
 msgid "Icon…"
@@ -6812,7 +6947,7 @@ msgstr "Ikona…"
 
 #: src/features/design/design-pane.tsx
 msgid "Icons"
-msgstr ""
+msgstr "Ikony"
 
 #: src/features/auth/forgot-password-screen.tsx
 msgid "If {sentTo} has a Rezumi account, a link to choose a new password is on its way. It works for one hour."
@@ -6832,7 +6967,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "If your DNS is on Cloudflare, set the CNAME record to DNS only (grey cloud)."
-msgstr ""
+msgstr "Ak máte DNS v Cloudflare, nastavte záznam CNAME na režim iba DNS (sivý obláčik)."
 
 #: src/features/check/issue-card.tsx
 msgid "Ignore"
@@ -6866,17 +7001,21 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Importovať z vášho webu"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Importujte ho"
 
 #: src/features/documents/library-states.tsx
 msgid "Import the resume you have, or start a new one from your Profile."
-msgstr ""
+msgstr "Importujte existujúci životopis alebo vytvorte nový z profilu."
 
 #: src/features/billing/credits.ts
 msgid "Import with AI"
-msgstr ""
+msgstr "Importovať pomocou umelej inteligencie"
 
 #: src/features/documents/new-import.tsx
 #: src/features/history/format.ts
@@ -6895,6 +7034,11 @@ msgstr "Importuje sa"
 msgid "Importing it into your new resume…"
 msgstr "Importuje sa do vášho nového životopisu…"
 
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Import vlastného webu načíta až jedenásť stránok. Ich text sa odošle umelej inteligencii a obrázky prác, ktoré si ponecháte, sa skopírujú do úložiska portfólia."
+
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
 msgstr "Funkcia „Zlepšiť sa“ potrebuje poskytovateľa AI. Pripojte ho a pokračujte."
@@ -6911,7 +7055,7 @@ msgstr "Zlepšuje sa…"
 #: src/features/billing/credits.ts
 #: src/features/share/custom-domain.tsx
 msgid "In progress"
-msgstr ""
+msgstr "Prebieha"
 
 #: src/features/design/template-card.tsx
 msgid "In use"
@@ -6919,7 +7063,7 @@ msgstr ""
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "In your Profile"
-msgstr ""
+msgstr "Vo vašom profile"
 
 #: src/features/portfolio/inbox.tsx
 #: src/features/portfolio/overview.tsx
@@ -6928,11 +7072,11 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Include jobs that don't list pay"
-msgstr ""
+msgstr "Zahrnúť ponuky bez uvedenej mzdy"
 
 #: src/features/account/plan-screen.tsx
 msgid "Included"
-msgstr ""
+msgstr "Zahrnuté"
 
 #: src/features/write/picture-screen.tsx
 msgid "Increase {label}"
@@ -7007,7 +7151,7 @@ msgstr "Záujmy"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Internship"
-msgstr ""
+msgstr "Stáž"
 
 #: src/features/applications/calendar/month-grid.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -7032,15 +7176,15 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview moved to {when}"
-msgstr ""
+msgstr "Pohovor presunutý na {when}"
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview now ends at {endTime}"
-msgstr ""
+msgstr "Pohovor sa teraz končí o {endTime}"
 
 #: src/features/billing/credits.ts
 msgid "Interview practice"
-msgstr ""
+msgstr "Nácvik pohovoru"
 
 #: src/features/account/ai-privacy-screen.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -7082,11 +7226,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro"
-msgstr ""
+msgstr "Úvod"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro background"
-msgstr ""
+msgstr "Pozadie úvodu"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro buttons"
@@ -7094,7 +7238,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro effect"
-msgstr ""
+msgstr "Efekt úvodu"
 
 #: src/features/offers/open-questions.tsx
 msgid "Is equity part of the offer?"
@@ -7111,7 +7255,7 @@ msgstr "Je k dispozícii rozpočet na vzdelávanie?"
 #. Icon picker category: Islamic symbols such as mosques
 #: src/features/design/preset-names.ts
 msgid "Islam"
-msgstr ""
+msgstr "Islám"
 
 #. placeholder {0}: issue.number
 #: src/features/check/parser-view.tsx
@@ -7162,7 +7306,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "It starts with your Profile. You can switch templates any time."
-msgstr ""
+msgstr "Začnite svojím profilom. Šablónu môžete kedykoľvek zmeniť."
 
 #: src/features/documents/purge-dialog.tsx
 msgid "It will be deleted for good and can't be restored."
@@ -7224,28 +7368,28 @@ msgstr "JavaScript"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/home/needs-you.tsx
 msgid "Job alert"
-msgstr ""
+msgstr "Upozornenie na ponuky"
 
 #: src/features/career/schedule-fields.tsx
 msgctxt "Short schedule kind in a segmented choice"
 msgid "Job alert"
-msgstr ""
+msgstr "Upozornenie na ponuky"
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Job alert deleted"
-msgstr ""
+msgstr "Upozornenie na ponuky odstránené"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert on"
-msgstr ""
+msgstr "Upozornenie na ponuky zapnuté"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert paused"
-msgstr ""
+msgstr "Upozornenie na ponuky pozastavené"
 
 #: src/features/career/schedule-fields.tsx
 msgid "Job alerts aren't available on this server yet."
-msgstr ""
+msgstr "Upozornenia na pracovné ponuky zatiaľ na tomto serveri nie sú dostupné."
 
 #: src/features/applications/detail/posting.tsx
 #: src/features/applications/save-review.tsx
@@ -7254,7 +7398,7 @@ msgstr "Popis práce"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Job details"
-msgstr ""
+msgstr "Podrobnosti o pozícii"
 
 #: src/features/check/check-pane.tsx
 msgid "Job match"
@@ -7279,7 +7423,7 @@ msgstr "Hľadanie práce sa nepodarilo dosiahnuť. Skúste to znova alebo prilep
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Job search isn't available here yet"
-msgstr ""
+msgstr "Hľadanie práce tu ešte nie je dostupné"
 
 #: src/features/applications/error.ts
 msgid "Job search isn't configured on this server. Paste a posting link instead."
@@ -7301,11 +7445,11 @@ msgstr "Pracovné miesta"
 #: src/features/jobs/jobs-screen.tsx
 msgctxt "Job listings to search"
 msgid "Jobs"
-msgstr ""
+msgstr "Pracovné ponuky"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Jobs couldn't be loaded. Try again in a moment."
-msgstr ""
+msgstr "Pracovné ponuky sa nepodarilo načítať. Skúste to o chvíľu."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -7315,7 +7459,7 @@ msgstr "JSON"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Junior"
-msgstr ""
+msgstr "Juniorská úroveň"
 
 #: src/features/account/locale-names.ts
 msgid "Kannada"
@@ -7356,7 +7500,6 @@ msgstr ""
 #: src/features/career/schedule-sheet.tsx
 #: src/features/profile/stories.tsx
 #: src/shell/unsaved-changes.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Keep editing"
 msgstr "Pokračovať v úpravách"
 
@@ -7405,6 +7548,7 @@ msgstr ""
 msgid "Keep mine"
 msgstr "Nechaj si moje"
 
+#: src/draft/conflict-sheet.tsx
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/profile/conflict-sheet.tsx
 msgid "Keep my changes"
@@ -7524,7 +7668,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Label, e.g. Languages"
-msgstr ""
+msgstr "Popisok, napríklad Jazyky"
 
 #: src/features/write/picture-screen.tsx
 msgid "Landscape"
@@ -7558,12 +7702,12 @@ msgstr "Väčší text"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 2 weeks"
-msgstr ""
+msgstr "Posledné 2 týždne"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 30 days"
-msgstr ""
+msgstr "Za posledných 30 dní"
 
 #: src/features/share/custom-domain.tsx
 msgid "Last checked {lastChecked} ago"
@@ -7572,7 +7716,7 @@ msgstr "Naposledy skontrolované pred {lastChecked}"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last day"
-msgstr ""
+msgstr "Posledný deň"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -7582,7 +7726,7 @@ msgstr "Naposledy upravené"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last week"
-msgstr ""
+msgstr "Posledný týždeň"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Later"
@@ -7599,7 +7743,7 @@ msgstr "Lotyština"
 #. Icon picker category: legal and justice icons
 #: src/features/design/preset-names.ts
 msgid "Law"
-msgstr ""
+msgstr "Právo"
 
 #: src/features/ats-checker/messages.ts
 msgid "Lay the text out horizontally. Rotated runs are often dropped or misplaced."
@@ -7616,7 +7760,7 @@ msgstr "Rozloženie"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Lead"
-msgstr ""
+msgstr "Vedúci"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Leads with why you fit"
@@ -7840,11 +7984,11 @@ msgstr "LinkedIn"
 
 #: src/features/onboarding/messages.ts
 msgid "LinkedIn import isn't available right now. Add your LinkedIn export or a resume file instead."
-msgstr ""
+msgstr "Import z LinkedIn teraz nie je dostupný. Pridajte export z LinkedIn alebo súbor so životopisom."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "LinkedIn profile link"
-msgstr ""
+msgstr "Odkaz na profil na LinkedIn"
 
 #: src/features/applications/detail/facts.tsx
 msgid "LinkedIn, a referral…"
@@ -7865,7 +8009,7 @@ msgstr "Vypíšte nástroje a technológie, ktoré používate. Náboroví praco
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Listings come from job data providers and may change. The original posting is the one to apply through."
-msgstr ""
+msgstr "Inzeráty pochádzajú od poskytovateľov pracovných ponúk a môžu sa meniť. Reagujte cez pôvodný inzerát."
 
 #: src/features/account/locale-names.ts
 msgid "Lithuanian"
@@ -7885,11 +8029,11 @@ msgstr "Dostupné na {url}"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Living gradient"
-msgstr ""
+msgstr "Pohyblivý farebný prechod"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Load more"
-msgstr ""
+msgstr "Načítať ďalšie"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Load more messages"
@@ -7929,7 +8073,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Loading jobs"
-msgstr ""
+msgstr "Načítavajú sa pracovné ponuky"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Loading model suggestions… You can also enter any model ID."
@@ -7954,7 +8098,7 @@ msgstr "Načítavajú sa poskytovatelia…"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Loading recent job searches"
-msgstr ""
+msgstr "Načítavajú sa nedávne vyhľadávania práce"
 
 #: src/preview/page.tsx
 msgid "Loading resume…"
@@ -8007,7 +8151,7 @@ msgstr "Lokalita"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Location card"
-msgstr ""
+msgstr "Karta s polohou"
 
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
@@ -8029,7 +8173,7 @@ msgstr "Zamknuté. Ak chcete upraviť, odomknite."
 #. Icon picker category: brand and network logos
 #: src/features/design/preset-names.ts
 msgid "Logos"
-msgstr ""
+msgstr "Logá"
 
 #: src/features/design/icons-group.tsx
 msgid "Logos beside the tools a skill names, such as React, Python or Figma. The words always print."
@@ -8125,11 +8269,11 @@ msgstr "Mnohé odrážky začínajú rovnakou frázou."
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Many postings don't list pay, especially outside the US, and few say whether they sponsor a visa."
-msgstr ""
+msgstr "V mnohých inzerátoch chýba mzda, najmä mimo USA. Len máloktoré uvádzajú podporu pri získaní víz."
 
 #: src/features/design/preset-names.ts
 msgid "Maps and places"
-msgstr ""
+msgstr "Mapy a miesta"
 
 #: src/features/entries/dates-field.tsx
 msgid "Mar 2022"
@@ -8223,7 +8367,7 @@ msgstr "Priraďte tento pracovný inzerát"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Matches {matched} of {total} skills"
-msgstr ""
+msgstr "Zhoda pri {matched} z {total} zručností"
 
 #: src/features/letters/write.tsx
 msgid "Matches the resume ({summary})."
@@ -8244,7 +8388,7 @@ msgstr "Server MCP"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Median to first reply"
-msgstr ""
+msgstr "Medián času do prvej odpovede"
 
 #: src/features/check/writing-tab.tsx
 msgid "Medium"
@@ -8253,6 +8397,14 @@ msgstr "Stredná"
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
 msgid "Meets: {0}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
 msgstr ""
 
 #: src/features/portfolio/inbox.tsx
@@ -8282,12 +8434,12 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Metrics"
-msgstr ""
+msgstr "Ukazovatele"
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Mid level"
-msgstr ""
+msgstr "Stredne pokročilá úroveň"
 
 #: src/features/profile/preferences.tsx
 msgid "Minimum base salary"
@@ -8295,7 +8447,7 @@ msgstr "Minimálny základný plat"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Minimum yearly pay"
-msgstr ""
+msgstr "Minimálna ročná mzda"
 
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
@@ -8329,7 +8481,7 @@ msgstr "Model: {label}"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Month"
-msgstr ""
+msgstr "Mesiac"
 
 #: src/features/applications/save-review.tsx
 msgid "More details"
@@ -8342,7 +8494,7 @@ msgstr "Viac formátov na stiahnutie"
 #. placeholder {0}: listing.title
 #: src/features/jobs/listing-card.tsx
 msgid "More for {0}"
-msgstr ""
+msgstr "Viac pre {0}"
 
 #: src/features/entries/entry-fields.tsx
 msgid "More options"
@@ -8354,7 +8506,7 @@ msgstr "Osobnejšie"
 
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
-msgstr ""
+msgstr "Ďalšie šablóny"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -8387,7 +8539,7 @@ msgstr "Väčšina záznamov nemá dátumy."
 
 #: src/features/onboarding/messages.ts
 msgid "Most of this profile is private, so little came in."
-msgstr ""
+msgstr "Väčšina tohto profilu je súkromná, takže sa načítalo málo údajov."
 
 #: src/features/letters/write.tsx
 msgid "Most recruiters read 180–320 words. The shaded band shows the range."
@@ -8443,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8454,9 +8607,17 @@ msgstr "Presuňte sa nadol"
 msgid "Move it to the main column"
 msgstr "Presuňte ho do hlavného stĺpca"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Presuňte skutočný obsah do tela strany; niektorý softvér okraje ignoruje."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8499,6 +8660,7 @@ msgstr "Presunúť do…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8529,7 +8691,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Music and video"
-msgstr ""
+msgstr "Hudba a video"
 
 #: src/features/account/profile.tsx
 #: src/features/ai/provider-editor.tsx
@@ -8609,6 +8771,10 @@ msgstr ""
 msgid "Native & fonts"
 msgstr "Natívne súčasti a písma"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
 msgstr "Vyžaduje pozornosť"
@@ -8666,7 +8832,7 @@ msgstr "Nový rozhovor"
 
 #: src/features/documents/library-states.tsx
 msgid "New cover letter"
-msgstr ""
+msgstr "Nový sprievodný list"
 
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-document-screen.tsx
@@ -8677,7 +8843,7 @@ msgstr "Nový dokument"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "New job alert"
-msgstr ""
+msgstr "Nové upozornenie na ponuky"
 
 #: src/features/documents/new-choices.tsx
 msgid "New letter"
@@ -8696,7 +8862,7 @@ msgstr "Nové heslo"
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-choices.tsx
 msgid "New resume"
-msgstr ""
+msgstr "Nový životopis"
 
 #: src/features/profile/details.tsx
 msgid "New resumes, letters and your portfolio start from these details."
@@ -8712,11 +8878,11 @@ msgstr "Nová naplánovaná úloha"
 
 #: src/features/jobs/search-problem.tsx
 msgid "New searches are limited right now. Results you already opened stay available."
-msgstr ""
+msgstr "Nové vyhľadávania sú teraz obmedzené. Výsledky, ktoré ste už otvorili, sú stále dostupné."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "New searches are limited right now. These are results saved earlier; try again tomorrow."
-msgstr ""
+msgstr "Nové vyhľadávania sú teraz obmedzené. Zobrazujú sa skoršie uložené výsledky. Skúste to zajtra."
 
 #: src/features/write/entry-actions.tsx
 msgid "New section"
@@ -8724,7 +8890,7 @@ msgstr "Nová sekcia"
 
 #: src/features/profile/stories.tsx
 msgid "New story"
-msgstr ""
+msgstr "Nový príbeh"
 
 #: src/features/assistant/conversation.tsx
 msgid "New suggested edits"
@@ -8745,11 +8911,11 @@ msgstr ""
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Next"
-msgstr ""
+msgstr "Ďalej"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next day"
-msgstr ""
+msgstr "Ďalší deň"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next days"
@@ -8838,7 +9004,7 @@ msgstr "Netreba nič meniť. Už je v etape {stage}."
 
 #: src/features/applications/detail/contacts.tsx
 msgid "No contacts yet"
-msgstr ""
+msgstr "Zatiaľ žiadne kontakty"
 
 #: src/features/ats-checker/messages.ts
 msgid "No conventional section headings were found."
@@ -8859,7 +9025,7 @@ msgstr "Nenašli sa žiadne krajiny."
 
 #: src/features/account/plan-screen.tsx
 msgid "No credit activity yet."
-msgstr ""
+msgstr "Zatiaľ žiadne pohyby kreditov."
 
 #: src/features/share/custom-domain.tsx
 msgid "No custom domain connected."
@@ -8887,7 +9053,7 @@ msgstr "Nebola nájdená sekcia vzdelania."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "No effect"
-msgstr ""
+msgstr "Bez efektu"
 
 #: src/features/check/messages.ts
 msgid "No email address"
@@ -8899,7 +9065,7 @@ msgstr "Nebola nájdená žiadna e-mailová adresa."
 
 #: src/features/billing/plan-card.tsx
 msgid "No end date"
-msgstr ""
+msgstr "Bez dátumu ukončenia"
 
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "No evidence yet"
@@ -8915,7 +9081,7 @@ msgstr "Zatiaľ žiadne fakty na prepojenie. Pridajte ich vo Faktoch."
 
 #: src/features/profile/facts.tsx
 msgid "No facts yet"
-msgstr ""
+msgstr "Zatiaľ žiadne údaje"
 
 #: src/features/design/typography-screen.tsx
 msgid "No font matches “{query}”."
@@ -8924,7 +9090,7 @@ msgstr ""
 #: src/features/design/icon-picker.tsx
 #: src/features/entries/icon-picker.tsx
 msgid "No icon"
-msgstr ""
+msgstr "Bez ikony"
 
 #. placeholder {0}: query.trim()
 #: src/features/design/icon-picker.tsx
@@ -8942,7 +9108,7 @@ msgstr "Zatiaľ bez práce"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "No jobs match yet."
-msgstr ""
+msgstr "Zatiaľ žiadne zodpovedajúce ponuky."
 
 #: src/features/account/api-keys.tsx
 msgid "No keys yet."
@@ -8958,7 +9124,7 @@ msgstr "Žiadne jazykové zhody."
 
 #: src/features/documents/library-states.tsx
 msgid "No letters yet"
-msgstr ""
+msgstr "Zatiaľ žiadne listy"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8986,15 +9152,15 @@ msgstr ""
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again today at {clock}."
-msgstr ""
+msgstr "Žiadne nové pozície. Upozornenie ich skontroluje znova dnes o {clock}."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again tomorrow at {clock}."
-msgstr ""
+msgstr "Žiadne nové pozície. Upozornenie ich skontroluje znova zajtra o {clock}."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert is paused."
-msgstr ""
+msgstr "Žiadne nové pozície. Upozornenie na ponuky je pozastavené."
 
 #: src/features/offers/offers-screen.tsx
 msgid "No offers to compare yet"
@@ -9010,7 +9176,7 @@ msgstr "Nebolo nájdené žiadne telefónne číslo."
 
 #: src/features/onboarding/source-review.tsx
 msgid "No photo"
-msgstr ""
+msgstr "Bez fotky"
 
 #: src/features/write/basics-screen.tsx
 msgid "No photo. Most ATS ignore photos; some regions expect one."
@@ -9022,7 +9188,7 @@ msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "No public repositories of your own, so no projects came in."
-msgstr ""
+msgstr "Nenašli sa vaše vlastné verejné repozitáre, takže sa nepridali žiadne projekty."
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "No replies yet"
@@ -9042,7 +9208,7 @@ msgstr ""
 
 #: src/features/documents/library-states.tsx
 msgid "No resumes yet"
-msgstr ""
+msgstr "Zatiaľ žiadne životopisy"
 
 #: src/auth/messages.ts
 msgid "No Rezumi server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
@@ -9050,15 +9216,15 @@ msgstr "Na tejto adrese neodpovedal žiadny server Rezumi. Skontrolujte pravopis
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another cover letter"
-msgstr ""
+msgstr "Dosiahnutý limit sprievodných listov"
 
 #: src/features/career/schedule-body.tsx
 msgid "No room for another job alert"
-msgstr ""
+msgstr "Dosiahnutý limit upozornení na ponuky"
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another resume"
-msgstr ""
+msgstr "Dosiahnutý limit životopisov"
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "No scheduled AI approvals."
@@ -9120,7 +9286,7 @@ msgstr ""
 
 #: src/features/offers/cells.ts
 msgid "No time given"
-msgstr ""
+msgstr "Žiadny udelený čas"
 
 #. placeholder {0}: query.trim()
 #: src/features/applications/interview/zone-list.tsx
@@ -9151,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Nebola nájdená sekcia pracovných skúseností."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Na tomto webe sme nenašli žiadne práce."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Na tomto webe sme nenašli žiadne práce. Pridajte ich po jednej alebo skúste inú adresu."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9161,7 +9335,7 @@ msgstr "žiadne"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent"
 msgid "None"
-msgstr ""
+msgstr "Žiadne"
 
 #: src/features/workspace/practice/answer-panel.tsx
 msgid "None of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). Add one, or type your answer."
@@ -9195,11 +9369,11 @@ msgstr "Zatiaľ nie je pripojená. Pridajte jej záznamy DNS tam, kde spravujete
 
 #: src/features/billing/ai-source.ts
 msgid "Not enough Rezumi AI credits"
-msgstr ""
+msgstr "Nedostatok kreditov Rezumi AI"
 
 #: src/features/onboarding/messages.ts
 msgid "Not enough Rezumi AI credits to read it."
-msgstr ""
+msgstr "Na načítanie nie je dosť kreditov Rezumi AI."
 
 #: src/features/profile/career.tsx
 msgid "Not finished: add the main detail."
@@ -9225,7 +9399,7 @@ msgstr ""
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Not in your Profile yet"
-msgstr ""
+msgstr "Zatiaľ nie je v profile"
 
 #: src/features/check/job-match.tsx
 msgid "Not in your resume · add only if true"
@@ -9233,7 +9407,7 @@ msgstr "Nie vo svojom životopise · pridajte iba ak je to pravda"
 
 #: src/features/account/plan-screen.tsx
 msgid "Not included"
-msgstr ""
+msgstr "Nezahrnuté"
 
 #: src/features/assistant/messages.tsx
 #: src/features/onboarding/onboarding-screen.tsx
@@ -9293,7 +9467,7 @@ msgstr "Poznámky"
 
 #: src/features/design/preset-names.ts
 msgid "Notes and tasks"
-msgstr ""
+msgstr "Poznámky a úlohy"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
@@ -9309,7 +9483,7 @@ msgstr "Nič neoznačuje pozíciu ako prebiehajúcu."
 
 #: src/features/documents/library-states.tsx
 msgid "Nothing matches “{query}”"
-msgstr ""
+msgstr "Výrazu „{query}“ nič nezodpovedá"
 
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/career/schedule-fields.tsx
@@ -9323,7 +9497,7 @@ msgstr "Týmto filtrom sa nič nezhoduje"
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Nothing new to add"
-msgstr ""
+msgstr "Nič nové na pridanie"
 
 #: src/features/applications/calendar/agenda-list.tsx
 msgid "Nothing on this day."
@@ -9343,7 +9517,7 @@ msgstr "Zatiaľ nič naplánované."
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing to add from here."
-msgstr ""
+msgstr "Odtiaľto nie je čo pridať."
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "Nothing to apply"
@@ -9367,7 +9541,7 @@ msgstr "Niet čo hodnotiť."
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing was found at that address. Check it and try again."
-msgstr ""
+msgstr "Na tejto adrese sa nič nenašlo. Skontrolujte ju a skúste to znova."
 
 #: src/features/profile/preferences.tsx
 msgid "Notice period (weeks)"
@@ -9390,7 +9564,7 @@ msgstr "Teraz"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number"
-msgstr ""
+msgstr "Číslo"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number format"
@@ -9441,7 +9615,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Offers visa sponsorship"
-msgstr ""
+msgstr "Ponúka podporu pri získaní víz"
 
 #: src/features/onboarding/questions.tsx
 #: src/features/profile/preferences.tsx
@@ -9469,10 +9643,6 @@ msgstr ""
 msgid "Offline. Changes are waiting to save."
 msgstr ""
 
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Offline. Úpravy sa uložia do tohto zariadenia a po opätovnom pripojení sa synchronizujú."
-
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
 msgid "OK"
@@ -9489,7 +9659,7 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "On-site"
-msgstr ""
+msgstr "Na pracovisku"
 
 #: src/features/share/link.tsx
 msgid "On. Anyone with the link can see your web page."
@@ -9512,7 +9682,7 @@ msgstr "Jeden stĺpec"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "One line"
-msgstr ""
+msgstr "Jeden riadok"
 
 #. Helper note explaining the keep-together limitation
 #: src/features/design/section-move-sheet.tsx
@@ -9597,7 +9767,7 @@ msgstr "Otvorte žiadosť o zamestnanie"
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/offers/offers-screen.tsx
 msgid "Open applications"
-msgstr ""
+msgstr "Otvoriť žiadosti"
 
 #: src/features/home/needs-you.tsx
 msgid "Open briefing"
@@ -9637,7 +9807,7 @@ msgstr ""
 
 #: src/features/portfolio/create.tsx
 msgid "Open portfolio"
-msgstr ""
+msgstr "Otvoriť portfólio"
 
 #: src/shell/app-drawer.tsx
 msgid "Open Profile"
@@ -9677,7 +9847,7 @@ msgstr "Otvorte súbor v Word a najskôr ho uložte ako .docx."
 #: src/features/applications/detail/posting.tsx
 #: src/features/workspace/context-column.tsx
 msgid "Open the posting"
-msgstr ""
+msgstr "Otvoriť pracovnú ponuku"
 
 #: src/features/home/new-roles.tsx
 msgid "Open the schedule"
@@ -9685,7 +9855,7 @@ msgstr "Otvoriť naplánovanú úlohu"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Open to work"
-msgstr ""
+msgstr "Otvorený pracovným ponukám"
 
 #: src/features/share/link.tsx
 msgid "Open web page"
@@ -9837,7 +10007,7 @@ msgstr ""
 
 #: src/features/onboarding/source-review.tsx
 msgid "Other details"
-msgstr ""
+msgstr "Ďalšie podrobnosti"
 
 #. placeholder {0}: others.length
 #: src/features/assistant/threads.tsx
@@ -9850,7 +10020,7 @@ msgstr "Neaktuálne: text sa odvtedy zmenil."
 
 #: src/features/design/preset-names.ts
 msgid "Outer space"
-msgstr ""
+msgstr "Vesmír"
 
 #: src/features/account/help-screen.tsx
 msgid "Over-the-air update"
@@ -9858,7 +10028,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Ownership proven"
-msgstr ""
+msgstr "Vlastníctvo overené"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -9964,7 +10134,7 @@ msgstr "odsek {n}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Part-time"
-msgstr ""
+msgstr "Čiastočný úväzok"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Partly"
@@ -10017,7 +10187,7 @@ msgstr "Prilepiť pracovný inzerát…"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Paste a link"
-msgstr ""
+msgstr "Vložte odkaz"
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste a message from {company}"
@@ -10025,7 +10195,7 @@ msgstr "Prilepte správu od {company}"
 
 #: src/features/offers/offer-header.tsx
 msgid "Paste an offer into an application's Messages section."
-msgstr ""
+msgstr "Vložte ponuku do sekcie Správy pri žiadosti."
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste the email or message, without the signature."
@@ -10045,7 +10215,7 @@ msgstr "Prilepte svoj kľúč"
 
 #: src/features/onboarding/messages.ts
 msgid "Paste your profile link, like linkedin.com/in/your-name."
-msgstr ""
+msgstr "Vložte odkaz na profil, napríklad linkedin.com/in/your-name."
 
 #: src/features/check/posting.tsx
 msgid "Pasted posting"
@@ -10066,12 +10236,12 @@ msgstr "Pozastavené naplánované úlohy si ponechajú nastavenia."
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year"
-msgstr ""
+msgstr "Mzda od {pay} ročne"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year, or not listed"
-msgstr ""
+msgstr "Mzda od {pay} ročne alebo neuvedená"
 
 #: src/features/profile/preferences.tsx
 msgid "Pay period"
@@ -10079,7 +10249,7 @@ msgstr "Výplatné obdobie"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "PDF"
-msgstr ""
+msgstr "Súbor PDF"
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -10100,7 +10270,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "PDF, Word, a LinkedIn export or a Rezumi file"
-msgstr ""
+msgstr "PDF, Word, export z LinkedIn alebo súbor Rezumi"
 
 #: src/features/documents/new-choices.tsx
 msgid "PDF, Word, Rezumi, JSON Resume or LinkedIn export. We fill in every section and flag anything we're unsure of. Up to 10 MB."
@@ -10110,7 +10280,7 @@ msgstr ""
 #: src/features/design/preset-names.ts
 #: src/features/workspace/context-column.tsx
 msgid "People"
-msgstr ""
+msgstr "Ľudia"
 
 #: src/features/profile/preferences.tsx
 msgid "Per hour"
@@ -10122,7 +10292,7 @@ msgstr "Za mesiac"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Per work"
-msgstr ""
+msgstr "Podľa práce"
 
 #: src/features/profile/preferences.tsx
 msgid "Per year"
@@ -10138,7 +10308,7 @@ msgstr "Perzština"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Personal website"
-msgstr ""
+msgstr "Osobný web"
 
 #: src/features/entries/basics-form.tsx
 #: src/features/entries/fields.ts
@@ -10154,7 +10324,7 @@ msgstr "Telefón (voliteľné)"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Phones"
-msgstr ""
+msgstr "Telefóny"
 
 #: src/features/entries/photo-field.tsx
 #: src/features/onboarding/source-review.tsx
@@ -10178,7 +10348,7 @@ msgstr "Foto na stránke."
 
 #: src/features/design/preset-names.ts
 msgid "Photos and cameras"
-msgstr ""
+msgstr "Fotografie a fotoaparáty"
 
 #: src/features/entries/dates-field.tsx
 msgid "Pick {label}"
@@ -10194,7 +10364,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Pick a look for your first resume"
-msgstr ""
+msgstr "Vyberte vzhľad prvého životopisu"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
@@ -10226,7 +10396,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Pictures"
-msgstr ""
+msgstr "Obrázky"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "Obrázky sa kopírujú do úložiska portfólia a zaberajú v ňom miesto."
 
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
@@ -10238,7 +10412,7 @@ msgstr "Priebeh procesu"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Plain"
-msgstr ""
+msgstr "Jednoduchý"
 
 #: src/features/workspace/apply/share-answers.tsx
 msgid "Plain text (.txt)"
@@ -10252,7 +10426,7 @@ msgstr "Obyčajný text s nadpismi. Vložte do formulárov žiadostí o zamestna
 #: src/features/account/plan-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Plan"
-msgstr ""
+msgstr "Plán"
 
 #: src/features/workspace/prepare/plan.tsx
 msgid "Plan again"
@@ -10272,7 +10446,7 @@ msgstr "Plánujeme váš týždeň"
 
 #: src/features/account/plan-screen.tsx
 msgid "Plans don't apply to your account yet, so everything is open."
-msgstr ""
+msgstr "Na váš účet sa plány zatiaľ nevzťahujú, takže máte dostupné všetko."
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "Play recording"
@@ -10299,7 +10473,7 @@ msgstr "Dolaďujeme"
 #: src/features/search/search-screen.tsx
 #: src/shell/app-tabs.tsx
 msgid "Portfolio"
-msgstr ""
+msgstr "Moje portfólio"
 
 #: src/features/portfolio/editor/assistant.tsx
 #: src/features/portfolio/editor/screen.tsx
@@ -10325,7 +10499,7 @@ msgstr ""
 
 #: src/features/portfolio/preview.tsx
 msgid "Portfolio preview"
-msgstr ""
+msgstr "Náhľad portfólia"
 
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
@@ -10352,7 +10526,7 @@ msgstr "Pozícia"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Posted"
-msgstr ""
+msgstr "Zverejnené"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10361,19 +10535,19 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 2 weeks"
-msgstr ""
+msgstr "Zverejnené za posledné 2 týždne"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 30 days"
-msgstr ""
+msgstr "Zverejnené za posledných 30 dní"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last day"
-msgstr ""
+msgstr "Zverejnené za posledný deň"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last week"
-msgstr ""
+msgstr "Zverejnené za posledný týždeň"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10398,13 +10572,13 @@ msgstr "Inzerát"
 #: src/features/applications/board/board-card.tsx
 #: src/features/applications/list/list-row.tsx
 msgid "Posting closed"
-msgstr ""
+msgstr "Ponuka uzavretá"
 
 #. The employer took down the job posting of this application, on that date
 #. placeholder {0}: date(application.postingClosedAt)
 #: src/features/applications/detail/detail-header.tsx
 msgid "Posting closed {0}"
-msgstr ""
+msgstr "Ponuka uzavretá {0}"
 
 #: src/features/check/posting.tsx
 msgid "Posting from the linked application"
@@ -10417,7 +10591,7 @@ msgstr ""
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms"
-msgstr ""
+msgstr "Podmienky ponuky"
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms in your resume"
@@ -10507,16 +10681,12 @@ msgstr "Doteraz"
 
 #: src/features/design/preset-names.ts
 msgid "Presentations"
-msgstr ""
-
-#: src/ui-legacy/overlays.tsx
-msgid "Press and hold"
-msgstr "Stlačte a podržte"
+msgstr "Prezentácie"
 
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Preview"
-msgstr ""
+msgstr "Náhľad"
 
 #: src/features/portfolio/preview.tsx
 msgid "Preview size"
@@ -10541,7 +10711,7 @@ msgstr ""
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous day"
-msgstr ""
+msgstr "Predchádzajúci deň"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous days"
@@ -10612,11 +10782,11 @@ msgstr "Súkromné. Vidíte to len vy."
 
 #: src/features/billing/credits.ts
 msgid "Pro AI credits"
-msgstr ""
+msgstr "Kredity Pro AI"
 
 #: src/features/entries/basics-form.tsx
 msgid "Product designer"
-msgstr ""
+msgstr "Produktový dizajnér"
 
 #: src/features/design/preset-names.ts
 msgid "Professional"
@@ -10669,7 +10839,7 @@ msgstr "Profily"
 
 #: src/features/design/preset-names.ts
 msgid "Programming"
-msgstr ""
+msgstr "Programovanie"
 
 #: src/features/design/colors-screen.tsx
 msgid "Progress bar"
@@ -10743,7 +10913,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Published"
-msgstr ""
+msgstr "Zverejnené"
 
 #: src/features/entries/fields.ts
 msgid "Publisher"
@@ -10752,6 +10922,10 @@ msgstr "Vydavateľ"
 #: src/features/portfolio/overview.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Publishing settings"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
 msgstr ""
 
 #: src/features/ats-checker/messages.ts
@@ -10793,7 +10967,7 @@ msgstr "Otázka odstránená"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Questions"
-msgstr ""
+msgstr "Otázky"
 
 #: src/features/offers/open-questions.tsx
 msgid "Questions copied"
@@ -10806,7 +10980,7 @@ msgstr "Otázky, ktoré položiť"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Quote"
-msgstr ""
+msgstr "Citát"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Rating"
@@ -10882,8 +11056,12 @@ msgid "Read the resume"
 msgstr "Prečítal životopis"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Načítanie pomocou umelej inteligencie: úvodná stránka a najviac desať stránok o vašej práci."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
-msgstr ""
+msgstr "Načítanie pomocou umelej inteligencie. Prevezme sa iba obsah stránky."
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10904,7 +11082,7 @@ msgstr "Čítanie súboru a hľadanie sekcií…"
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading the file…"
-msgstr ""
+msgstr "Načítava sa súbor…"
 
 #: src/features/workspace/working.ts
 msgid "Reading the message"
@@ -10938,9 +11116,19 @@ msgstr "Čítanie tohto súboru pomocou AI vyžaduje testovaného poskytovateľa
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Načítava sa práca {0} z {1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Čítame vašu odpoveď"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Načítavajú sa vaše údaje…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10948,12 +11136,16 @@ msgstr "Čítame vaše poznámky"
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
-msgstr ""
+msgstr "Načítava sa váš profil…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Načítava sa váš web…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Reading…"
-msgstr ""
+msgstr "Načítava sa…"
 
 #: src/features/ats-checker/checker.tsx
 #: src/features/check/score-card.tsx
@@ -10976,15 +11168,15 @@ msgstr "Z pamäti"
 
 #: src/features/home/recent-documents.tsx
 msgid "Recent documents"
-msgstr ""
+msgstr "Nedávne dokumenty"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent job searches"
-msgstr ""
+msgstr "Nedávne vyhľadávania práce"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent searches"
-msgstr ""
+msgstr "Nedávne vyhľadávania"
 
 #: src/features/letters/write.tsx
 msgid "Recipient"
@@ -11067,7 +11259,7 @@ msgstr "Obnoviť brífing ráno v deň pohovoru"
 
 #: src/features/account/help-screen.tsx
 msgid "Refund policy"
-msgstr ""
+msgstr "Podmienky vrátenia peňazí"
 
 #: src/features/workspace/prepare/soon.tsx
 msgid "Rehearse aloud"
@@ -11141,12 +11333,12 @@ msgstr "Na diaľku"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote anywhere"
-msgstr ""
+msgstr "Na diaľku odkiaľkoľvek"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote in this country"
-msgstr ""
+msgstr "Na diaľku v tejto krajine"
 
 #: src/features/design/uploaded-fonts.tsx
 #: src/features/portfolio/editor/fields.tsx
@@ -11166,7 +11358,7 @@ msgstr "Odstráňte {0}"
 #. placeholder {0}: search.criteria.query
 #: src/features/jobs/recent-searches.tsx
 msgid "Remove {0} from recent searches"
-msgstr ""
+msgstr "Odstrániť {0} z nedávnych vyhľadávaní"
 
 #: src/features/assistant/messages.tsx
 #: src/features/profile/search-regions-field.tsx
@@ -11208,7 +11400,7 @@ msgstr "Odstrániť súbor"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Remove label"
-msgstr ""
+msgstr "Odstrániť popisok"
 
 #: src/features/portfolio/publish.tsx
 #: src/features/share/web-page.tsx
@@ -11299,7 +11491,7 @@ msgstr "Znovu otvorte"
 
 #: src/features/write/entry-row.tsx
 msgid "Reorder {name}"
-msgstr ""
+msgstr "Zmeniť poradie: {name}"
 
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/section-row.tsx
@@ -11340,7 +11532,7 @@ msgstr "Nahradí „{current}“ v žiadosti."
 
 #: src/features/portfolio/preview.tsx
 msgid "Replay intro"
-msgstr ""
+msgstr "Prehrať úvod znova"
 
 #: src/features/workspace/working.ts
 msgid "Reply"
@@ -11348,7 +11540,7 @@ msgstr "Odpoveď"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Reply by email"
-msgstr ""
+msgstr "Odpovedať e-mailom"
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "Reply copied"
@@ -11491,11 +11683,11 @@ msgstr "Strana životopisu {0}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Resume PDF"
-msgstr ""
+msgstr "Životopis v PDF"
 
 #: src/features/billing/credits.ts
 msgid "Resume review"
-msgstr ""
+msgstr "Kontrola životopisu"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Resume sent"
@@ -11503,7 +11695,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Resume tailoring"
-msgstr ""
+msgstr "Prispôsobenie životopisu"
 
 #: src/features/portfolio/publish.tsx
 msgid "Resume unavailable"
@@ -11584,7 +11776,7 @@ msgstr "Skúste uložiť znova"
 
 #: src/features/billing/credits.ts
 msgid "Returned: no usable result"
-msgstr ""
+msgstr "Vrátené: výsledok sa nedá použiť"
 
 #: src/features/assistant/page-marks.tsx
 #: src/features/home/needs-you.tsx
@@ -11610,7 +11802,7 @@ msgstr "Posúdiť moju odpoveď"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Review my answer sends the question, what you said, this posting and your Profile to {providerName}."
-msgstr ""
+msgstr "Voľba Zhodnotiť odpoveď odošle otázku, vašu odpoveď, tento inzerát a profil poskytovateľovi {providerName}."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Review required form answers and remove unsupported claims."
@@ -11634,7 +11826,7 @@ msgstr "Skontrolujte vybraný životopis a sprievodný list v ich editoroch."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Review what we found"
-msgstr ""
+msgstr "Prejdite si, čo sme našli"
 
 #: src/features/check/writing-tab.tsx
 msgid "Review writing"
@@ -11666,7 +11858,7 @@ msgstr "Prepísanie prijaté"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Rewrite with AI"
-msgstr ""
+msgstr "Prepísať pomocou umelej inteligencie"
 
 #. placeholder {0}: CREDIT_COSTS["coach-turn"]
 #. placeholder {1}: providers.balance
@@ -11676,11 +11868,11 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Rezumi AI credits"
-msgstr ""
+msgstr "Kredity Rezumi AI"
 
 #: src/features/onboarding/messages.ts
 msgid "Rezumi AI isn't available right now. Use your own AI connection, or add a resume file instead."
-msgstr ""
+msgstr "Rezumi AI teraz nie je dostupné. Použite vlastné pripojenie k umelej inteligencii alebo pridajte súbor so životopisom."
 
 #. placeholder {0}: creditCount(CREDIT_COSTS[action])
 #. placeholder {1}: creditCount(balance)
@@ -11705,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -11742,7 +11934,7 @@ msgstr "Rola osoby {0}"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Role or keywords"
-msgstr ""
+msgstr "Pozícia alebo kľúčové slová"
 
 #: src/features/entries/fields.ts
 msgid "Roles"
@@ -11750,7 +11942,7 @@ msgstr "Pozície"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Roles you're looking for"
-msgstr ""
+msgstr "Pozície, ktoré hľadáte"
 
 #: src/features/account/locale-names.ts
 msgid "Romanian"
@@ -11770,16 +11962,16 @@ msgstr "Otáčanie nie je podporované vykresľovaním PDF."
 
 #: src/features/design/icons-group.tsx
 msgid "Rounded"
-msgstr ""
+msgstr "Zaoblené"
 
 #: src/features/design/entries-group.tsx
 msgid "Row order"
-msgstr ""
+msgstr "Poradie riadkov"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a line under the header"
 msgid "Rule"
-msgstr ""
+msgstr "Linka"
 
 #: src/features/check/writing-tab.tsx
 msgid "Run again"
@@ -11890,7 +12082,7 @@ msgstr "Uložiť zmeny"
 #: src/features/applications/detail/contacts.tsx
 #: src/features/portfolio/editor/content.tsx
 msgid "Save contact"
-msgstr ""
+msgstr "Uložiť kontakt"
 
 #: src/features/portfolio/publish.tsx
 msgid "Save contact button"
@@ -11910,7 +12102,7 @@ msgstr "Uložiť pohovor"
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save it to your Profile to use it in new resumes, letters and your portfolio."
-msgstr ""
+msgstr "Uložte to do profilu, aby ste to mohli používať v nových životopisoch, listoch a portfóliu."
 
 #: src/features/applications/save-sheet.tsx
 msgid "Save job"
@@ -11973,7 +12165,7 @@ msgstr "Uložiť tieto podmienky ponuky na porovnanie"
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Save this story to your Profile?"
-msgstr ""
+msgstr "Uložiť tento príbeh do profilu?"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Save title"
@@ -11981,7 +12173,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Save to my Profile"
-msgstr ""
+msgstr "Uložiť do profilu"
 
 #: src/features/portfolio/create.tsx
 msgid "Save to portfolio"
@@ -11992,7 +12184,7 @@ msgstr ""
 #: src/features/write/entry-sheet.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save to Profile"
-msgstr ""
+msgstr "Uložiť do profilu"
 
 #: src/features/check/posting.tsx
 msgid "Save to the application"
@@ -12067,19 +12259,23 @@ msgstr "Uložené do Uložených · Nácvik"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Saved to your Profile as a fact"
-msgstr ""
+msgstr "Uložené do profilu ako údaj"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "Saved to your Profile, private to this application."
-msgstr ""
+msgstr "Uložené do profilu, súkromne pre túto žiadosť."
 
 #: src/features/write/profile-link.tsx
 msgid "Saved to your Profile."
-msgstr ""
+msgstr "Uložené do profilu."
 
 #: src/features/profile/save-note.tsx
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Ukladajú sa vaše práce…"
 
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -12145,7 +12341,7 @@ msgstr "Škola"
 
 #: src/features/design/preset-names.ts
 msgid "Science and technology"
-msgstr ""
+msgstr "Veda a technika"
 
 #: src/features/applications/stages.ts
 msgid "Screening"
@@ -12167,11 +12363,11 @@ msgstr "Hľadať"
 #: src/features/jobs/search-bar.tsx
 msgctxt "Button that runs a job search"
 msgid "Search"
-msgstr ""
+msgstr "Hľadať"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Search again"
-msgstr ""
+msgstr "Hľadať znova"
 
 #: src/features/applications/list/list-toolbar.tsx
 #: src/features/career/schedule-body.tsx
@@ -12195,7 +12391,7 @@ msgstr "Vyhľadávanie zahŕňa tituly, značky a prepojené žiadosti o zamestn
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Search current openings from company careers sites and job boards, then track the ones you like."
-msgstr ""
+msgstr "Vyhľadajte aktuálne ponuky na kariérnych stránkach firiem a pracovných portáloch a sledujte tie, ktoré vás zaujmú."
 
 #: src/features/documents/library-toolbar.tsx
 msgid "Search documents"
@@ -12260,7 +12456,7 @@ msgstr "Hľadané výrazy idú do vašej služby webového vyhľadávania."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Search the web"
-msgstr ""
+msgstr "Hľadať na webe"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Search themes"
@@ -12296,15 +12492,19 @@ msgstr "Nadpisy sekcií"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Section title"
-msgstr ""
+msgstr "Názov sekcie"
 
 #: src/features/design/icons-group.tsx
 msgid "Section titles"
-msgstr ""
+msgstr "Názvy sekcií"
 
 #: src/features/ats-checker/messages.ts
 msgid "Sections"
 msgstr "Sekcie"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
 
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
@@ -12316,7 +12516,7 @@ msgstr "Sekcie používajú nadpisy, ktoré systémy rozpoznajú, a pracovné sk
 
 #: src/features/design/preset-names.ts
 msgid "Security"
-msgstr ""
+msgstr "Zabezpečenie"
 
 #: src/features/account/account-screen.tsx
 msgid "Security settings open in the browser. You may need to sign in there."
@@ -12344,17 +12544,13 @@ msgstr "Vyberte záznam na stránke {0}"
 msgid "Select entry {0}"
 msgstr "Vyberte položku {0}"
 
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr ""
-
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
 msgstr "Vybraný záznam"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "Selection"
-msgstr ""
+msgstr "Výber"
 
 #: src/features/applications/list/list-row.tsx
 msgid "Selects or clears this application"
@@ -12405,7 +12601,7 @@ msgstr ""
 
 #: src/features/career/schedule-body.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile (details, career, and the facts and stories that are switched on), to this connection. Your provider may charge for it."
-msgstr ""
+msgstr "Odošle ponuku, poznámky a dokumenty tejto žiadosti aj váš profil (údaje, kariéru a zapnuté údaje a príbehy) cez toto pripojenie. Poskytovateľ vám môže účtovať poplatok."
 
 #: src/features/workspace/ai-notice.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile if switched on, to {label}."
@@ -12414,7 +12610,7 @@ msgstr ""
 #. placeholder {0}: connection.defaultProvider?.label ?? ""
 #: src/features/jobs/listing-fit.tsx
 msgid "Sends this job's posting and your Profile (details, and the facts and stories that are switched on) to {0}."
-msgstr ""
+msgstr "Odošle pracovnú ponuku a váš profil (údaje a zapnuté údaje a príbehy) poskytovateľovi {0}."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Sends this letter and the posting to {provider}, only when you tap send."
@@ -12453,12 +12649,12 @@ msgstr "Odošle text vášho životopisu iba na {0} · {1} s vaším kľúčom."
 #. placeholder {0}: provider.label
 #: src/features/check/writing-tab.tsx
 msgid "Sends your resume's text only to {0}."
-msgstr ""
+msgstr "Odošle iba text životopisu poskytovateľovi {0}."
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Senior"
-msgstr ""
+msgstr "Seniorská úroveň"
 
 #: src/features/history/format.ts
 #: src/features/letters/share.tsx
@@ -12502,7 +12698,7 @@ msgstr "Adresa servera"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Services"
-msgstr ""
+msgstr "Služby"
 
 #: src/features/applications/detail/next-step-card.tsx
 msgid "Set a follow-up…"
@@ -12519,7 +12715,7 @@ msgstr "Pri exporte nastavte jazyk dokumentu."
 
 #: src/features/home/new-roles.tsx
 msgid "Set up a job alert"
-msgstr ""
+msgstr "Nastaviť upozornenie na ponuky"
 
 #: src/features/ai/provider-editor.tsx
 #: src/features/entries/improve.tsx
@@ -12562,6 +12758,10 @@ msgstr "Farba tieňa"
 #: src/features/write/picture-screen.tsx
 msgid "Shadow width"
 msgstr "Šírka tieňa"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
 
 #: app/builder/[id]/share.tsx
 msgid "Share"
@@ -12627,7 +12827,7 @@ msgstr "Zdieľanie"
 
 #: src/features/design/icons-group.tsx
 msgid "Sharp"
-msgstr ""
+msgstr "Ostré"
 
 #: src/features/workspace/working.ts
 msgid "Sharpening the opening"
@@ -12635,7 +12835,7 @@ msgstr "Brúsime úvod"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Shimmer"
-msgstr ""
+msgstr "Trblietanie"
 
 #: src/features/letters/write.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -12647,7 +12847,7 @@ msgstr "Krátke a zdvorilé pre náborového pracovníka"
 
 #: src/features/share/web-page.tsx
 msgid "Short link"
-msgstr ""
+msgstr "Krátky odkaz"
 
 #: src/features/share/web-page.tsx
 msgid "Short link · opens your portfolio"
@@ -12659,7 +12859,7 @@ msgstr "Krátky odkaz a doména"
 
 #: src/features/billing/credits.ts
 msgid "Short text help"
-msgstr ""
+msgstr "Pomoc s krátkym textom"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Shorten questions to 2,000 characters and answers to 6,000 characters before marking this applied."
@@ -12720,6 +12920,11 @@ msgstr "Zobrazte uzavreté žiadosti o prácu a pozrite si svoje minulé hľadan
 #: src/features/portfolio/editor/content.tsx
 msgid "Show contact form"
 msgstr ""
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Zobraziť podrobnosti o {0}"
 
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
@@ -12817,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12835,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -12996,7 +13205,7 @@ msgstr "Zručnosti"
 
 #: src/features/design/icons-group.tsx
 msgid "Skills, interests and profiles"
-msgstr ""
+msgstr "Zručnosti, záujmy a profily"
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/onboarding/intro-screen.tsx
@@ -13007,7 +13216,7 @@ msgstr "Preskočiť"
 
 #: src/features/assistant/messages.tsx
 msgid "Skipped"
-msgstr ""
+msgstr "Preskočené"
 
 #: src/features/account/locale-names.ts
 msgid "Slovak"
@@ -13035,7 +13244,7 @@ msgstr "Menší text"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Soft gradient"
-msgstr ""
+msgstr "Jemný farebný prechod"
 
 #: src/features/check/messages.ts
 msgid "Some application systems ask for one before you can apply."
@@ -13062,6 +13271,10 @@ msgstr "Niektoré glyfy nemajú mimo tohto súboru žiadny význam."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Niektoré riadky sú uložené mimo poradia čítania."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Niektoré stránky o vašej práci sa nepodarilo načítať. Ostatné sa prevzali."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13094,7 +13307,7 @@ msgstr "Časť textu je otočená."
 
 #: src/features/profile/facts-add.tsx
 msgid "Something true you can support, such as “I mentored two associate PMs in 2025”."
-msgstr ""
+msgstr "Pravdivý údaj, ktorý viete doložiť, napríklad „V roku 2025 som mentoroval dvoch začínajúcich produktových manažérov“."
 
 #: src/features/auth/errors.ts
 msgid "Something went wrong on the server. Try again in a moment."
@@ -13178,7 +13391,7 @@ msgstr "Štvorec"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Stacked"
-msgstr ""
+msgstr "Pod sebou"
 
 #: src/features/applications/save-review.tsx
 msgid "Stage"
@@ -13194,7 +13407,7 @@ msgstr "Etapy"
 
 #: src/features/design/icons-group.tsx
 msgid "Standard"
-msgstr ""
+msgstr "Štandardné"
 
 #: src/features/entries/dates-field.tsx
 msgid "Start"
@@ -13227,7 +13440,7 @@ msgstr "Začnite každú konkrétnym slovesom: vybudoval, viedol, znížil, migr
 
 #: src/features/write/add-section.tsx
 msgid "Start empty"
-msgstr ""
+msgstr "Začať s prázdnou prácou"
 
 #: src/features/documents/new-copy.tsx
 msgid "Start from"
@@ -13244,7 +13457,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Start from scratch"
-msgstr ""
+msgstr "Začať od začiatku"
 
 #: src/features/write/section-menu.tsx
 msgid "Start on a new page"
@@ -13261,7 +13474,7 @@ msgstr "Začnite životopis svojím menom na samostatnom riadku."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your Profile."
-msgstr ""
+msgstr "Začnite písať alebo pripravte návrh z toho, čo už vieme: z ponuky firmy {company} a vášho profilu."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your resume."
@@ -13273,7 +13486,7 @@ msgstr "Začnite písať alebo navrhujte z toho, čo poznáme: z ponuky práce {
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your Profile."
-msgstr ""
+msgstr "Začnite písať alebo pripravte návrh z vášho profilu."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your resume."
@@ -13281,7 +13494,7 @@ msgstr "Začnite písať alebo píšte z toho, čo poznáme: zo svojho životopi
 
 #: src/features/letters/write.tsx
 msgid "Start typing. To draft one, fill in your Profile, or link a resume or an application."
-msgstr ""
+msgstr "Začnite písať. Na vytvorenie návrhu vyplňte profil alebo pripojte životopis či žiadosť."
 
 #: src/features/portfolio/create.tsx
 msgid "Start with"
@@ -13309,7 +13522,7 @@ msgstr "Začaté"
 
 #: src/features/documents/new-choices.tsx
 msgid "Starts from your Profile. Change anything for this resume."
-msgstr ""
+msgstr "Prevezme údaje z profilu. Pre tento životopis môžete čokoľvek zmeniť."
 
 #. placeholder {0}: draft.lead === "24h" ? 24 : 2
 #: src/features/career/schedule-body.tsx
@@ -13345,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13416,11 +13633,11 @@ msgstr "Silnejšie sloveso"
 
 #: src/features/design/template-group.tsx
 msgid "Style in use"
-msgstr ""
+msgstr "Použitý štýl"
 
 #: src/features/billing/plan-alert.ts
 msgid "Styles you already saved keep working. Design covers templates, fonts, colors and spacing."
-msgstr ""
+msgstr "Uložené štýly budú ďalej fungovať. V časti Dizajn nastavíte šablóny, písma, farby a medzery."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Submit through the employer's application page yourself."
@@ -13437,7 +13654,7 @@ msgstr "Úspech po 90 dňoch · ďalší krok"
 #. Icon picker category: the icons resumes use most
 #: src/features/design/preset-names.ts
 msgid "Suggested"
-msgstr ""
+msgstr "Navrhnuté"
 
 #. placeholder {0}: proposal.text
 #: src/features/workspace/apply/answer-diff.tsx
@@ -13481,11 +13698,11 @@ msgstr ""
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with company"
-msgstr ""
+msgstr "Vymeniť riadky: najprv firma"
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with position"
-msgstr ""
+msgstr "Vymeniť riadky: najprv pozícia"
 
 #: src/features/ats-checker/messages.ts
 msgid "Swap the start and end dates."
@@ -13538,7 +13755,7 @@ msgstr "Systémy hľadajú sekciu skúseností. Projekty alebo dobrovoľníctvo 
 
 #: src/features/portfolio/statistics.tsx
 msgid "Tablets"
-msgstr ""
+msgstr "Tablety"
 
 #: src/features/applications/list/list-menus.tsx
 msgid "Tag: {tag}"
@@ -13571,7 +13788,7 @@ msgstr "Značky…"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Tailor resume"
-msgstr ""
+msgstr "Prispôsobiť životopis"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Tailor to the {company} posting"
@@ -13596,16 +13813,16 @@ msgstr "Fotografujte"
 
 #: src/features/billing/credits.ts
 msgid "Taken away on {at}"
-msgstr ""
+msgstr "Odobraté {at}"
 
 #. placeholder {0}: formatDate(entry.revokedAt)
 #: src/features/billing/credits.ts
 msgid "Taken back on {0}"
-msgstr ""
+msgstr "Vzaté späť {0}"
 
 #: src/features/portfolio/overview.tsx
 msgid "Taken down"
-msgstr ""
+msgstr "Stiahnuté z webu"
 
 #: src/features/documents/new-choices.tsx
 msgid "Takes its sender details and design from your latest resume."
@@ -13637,16 +13854,16 @@ msgstr "Modrozelená"
 
 #: src/features/design/preset-names.ts
 msgid "Teams and structure"
-msgstr ""
+msgstr "Tímy a štruktúra"
 
 #. Template gallery filter: technology jobs
 #: src/features/design/preset-names.ts
 msgid "Tech"
-msgstr ""
+msgstr "Technológie"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Tech scramble"
-msgstr ""
+msgstr "Preskakujúce znaky"
 
 #: src/features/applications/stages.ts
 msgid "Technical"
@@ -13722,7 +13939,7 @@ msgstr "Test"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Testimonials"
-msgstr ""
+msgstr "Referencie"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Testing the connection…"
@@ -13786,7 +14003,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Text, e.g. Indonesian"
-msgstr ""
+msgstr "Text, napr. indonézština"
 
 #: src/features/account/locale-names.ts
 msgid "Thai"
@@ -13803,7 +14020,7 @@ msgstr ""
 #: src/features/jobs/recent-searches.tsx
 #: src/features/jobs/use-listing-actions.ts
 msgid "That didn't save. Try again."
-msgstr ""
+msgstr "Uloženie sa nepodarilo. Skúste to znova."
 
 #: src/features/auth/errors.ts
 msgid "That email and password don't match. Try again, or reset your password."
@@ -13823,7 +14040,7 @@ msgstr "Ten odkaz sa nedal prečítať. Namiesto toho prilepte text pracovnej po
 
 #: src/features/onboarding/messages.ts
 msgid "That profile wasn't found, or it isn't public. Check the link."
-msgstr ""
+msgstr "Profil sa nenašiel alebo nie je verejný. Skontrolujte odkaz."
 
 #: src/features/ai/error.ts
 msgid "That provider setup isn't valid. Check the key, model and base URL."
@@ -13875,7 +14092,7 @@ msgstr "Kontroly sú mechanické. To vyžaduje jazykový model, ako môže čita
 
 #: src/features/applications/error.ts
 msgid "The chosen resume or letter is no longer available. Choose another one, or None."
-msgstr ""
+msgstr "Vybraný životopis alebo list už nie je dostupný. Vyberte iný alebo možnosť Žiadne."
 
 #: src/features/profile/facts-detail.tsx
 msgid "The coach and your documents can use this fact."
@@ -13911,15 +14128,19 @@ msgstr "Aktuálny stav sa najprv uloží ako „Pred obnovením“."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The description couldn't be loaded."
-msgstr ""
+msgstr "Opis sa nepodarilo načítať."
 
 #: src/features/applications/save-sheet.tsx
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
-msgstr ""
+msgstr "Doména sa počas kontroly zmenila. Skontrolujte ju znova."
 
 #: src/features/ats-checker/checker.tsx
 msgid "The editor opens on Check, which checks the imported resume again."
@@ -13955,7 +14176,7 @@ msgstr "Za menom nasleduje pozdrav."
 
 #: src/features/share/custom-domain.tsx
 msgid "The HTTPS certificate couldn't be issued. Make sure the DNS records are still there, then check again."
-msgstr ""
+msgstr "Certifikát HTTPS sa nepodarilo vydať. Skontrolujte, či sú záznamy DNS stále na mieste, a skúste to znova."
 
 #: src/features/design/icons-group.tsx
 msgid "The icons you pick, and network logos such as LinkedIn and GitHub."
@@ -14007,11 +14228,15 @@ msgstr "Originál zostáva v histórii."
 
 #: src/features/onboarding/messages.ts
 msgid "The page is long, so only its first part was read."
-msgstr ""
+msgstr "Stránka je dlhá, načítala sa len prvá časť."
 
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "Strany sú obrázky bez textu za nimi."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "Text stránok sa odošle umelej inteligencii. Obrázky pridaných prác sa skopírujú do úložiska portfólia."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14033,7 +14258,7 @@ msgstr "Poskytovateľ neodpovedal. Skontrolujte kľúč, model a základňu URL.
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The provider has no description for this job. The original posting has the details."
-msgstr ""
+msgstr "Poskytovateľ k tejto ponuke nemá opis. Podrobnosti nájdete v pôvodnom inzeráte."
 
 #: src/features/applications/list/choices.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."
@@ -14133,10 +14358,14 @@ msgstr "Verzie, ktoré ste odoslali, sú uložené v časti Uložené. Úpravy t
 msgid "Theme"
 msgstr "Téma"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
+
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
 msgid "Then {0}"
-msgstr ""
+msgstr "Potom {0}"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "There are no remaining projects to import."
@@ -14156,11 +14385,11 @@ msgstr "Chýba súhrnný odsek."
 
 #: src/features/onboarding/messages.ts
 msgid "There's no GitHub account with that username."
-msgstr ""
+msgstr "Účet GitHub s týmto používateľským menom neexistuje."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "These are results saved earlier. Fresh ones couldn't be loaded just now."
-msgstr ""
+msgstr "Zobrazujú sa skôr uložené výsledky. Nové sa teraz nepodarilo načítať."
 
 #: src/features/workspace/apply/apply-part.tsx
 msgid "These are the answers saved when you applied."
@@ -14259,19 +14488,19 @@ msgstr "Tento dokument už nie je k dispozícii. Obnovte a skúste to znova."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain can't be connected. Try a subdomain such as www."
-msgstr ""
+msgstr "Túto doménu nemožno pripojiť. Skúste subdoménu, napríklad www."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain has been blocked and can't be connected. Contact support if you think that's wrong."
-msgstr ""
+msgstr "Doména je zablokovaná a nemožno ju pripojiť. Ak si myslíte, že ide o chybu, kontaktujte podporu."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain needs your attention. See what's below."
-msgstr ""
+msgstr "Doména vyžaduje vašu pozornosť. Podrobnosti nájdete nižšie."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain no longer points to Rezumi. Put its CNAME record back, then check again."
-msgstr ""
+msgstr "Doména už nesmeruje na Rezumi. Obnovte záznam CNAME a skontrolujte ho znova."
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -14347,7 +14576,7 @@ msgstr "Tento súbor je väčší, než akceptuje mnoho prihlasovacích formulá
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This file isn't a font Rezumi can read. Upload a TTF or OTF file."
-msgstr ""
+msgstr "Toto nie je súbor písma, ktorý Rezumi dokáže načítať. Nahrajte TTF alebo OTF."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -14363,11 +14592,11 @@ msgstr "Veľkosť tohto súboru sa nepodarilo prečítať. Vyberte iné PDF."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This font's licence doesn't allow embedding it in documents, so it can't be used in a PDF."
-msgstr ""
+msgstr "Licencia písma neumožňuje vloženie do dokumentov, preto ho nemožno použiť v PDF."
 
 #: src/features/onboarding/read-file.ts
 msgid "This is a cover letter. Add a resume or a LinkedIn export instead."
-msgstr ""
+msgstr "Toto je sprievodný list. Pridajte životopis alebo export z LinkedIn."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is a PDF Portfolio: the visible page is only a cover."
@@ -14379,19 +14608,31 @@ msgstr "Toto je formulár XFA, takže väčšina softvéru prečíta iba prázdn
 
 #: src/features/onboarding/source-fields.tsx
 msgid "This is my own profile"
-msgstr ""
+msgstr "Toto je môj profil"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "Toto je môj web"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "Toto je môj web. Pridajte do portfólia aj moje práce."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "Toto nie je bežná veľkosť strany pre životopis."
 
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
+
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
-msgstr ""
+msgstr "Táto funkcia nie je dostupná pre váš účet."
 
 #: src/features/jobs/use-listing-actions.ts
 msgid "This job couldn't be tracked. Try again."
-msgstr ""
+msgstr "Ponuku sa nepodarilo pridať medzi sledované. Skúste to znova."
 
 #: src/features/onboarding/read-file.ts
 msgid "This JSON isn't a resume Rezumi can read."
@@ -14428,7 +14669,7 @@ msgstr "Tento list si ponechá svojho adresáta tak, ako je napísaný."
 
 #: src/features/letters/write.tsx
 msgid "This letter only"
-msgstr ""
+msgstr "Iba tento list"
 
 #: src/features/auth/reset-password-screen.tsx
 msgid "This link has expired"
@@ -14440,11 +14681,11 @@ msgstr "Tento odkaz otvorí {server}. Ak chcete pokračovať, prihláste sa tam.
 
 #: src/features/jobs/search-problem.tsx
 msgid "This list can't be continued. Search again to see more jobs."
-msgstr ""
+msgstr "V tomto zozname nemožno pokračovať. Spustite vyhľadávanie znova, aby sa zobrazili ďalšie ponuky."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "This listing isn't available anymore. The original posting may still have the details."
-msgstr ""
+msgstr "Inzerát už nie je dostupný. Podrobnosti môžu byť stále v pôvodnej ponuke."
 
 #: src/features/ats-checker/checker.tsx
 msgid "This measures how faithfully software can extract this file's text. It does not predict whether an application will be rejected, and no tool can."
@@ -14591,6 +14832,10 @@ msgstr "Tento server používa http. Aplikácia potrebuje https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Platnosť tohto pokusu o prihlásenie vypršala alebo už bol použitý. Prihláste sa znova."
@@ -14634,6 +14879,10 @@ msgstr "Toto používateľské meno je už obsadené."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "Toto nebolo uložené. Váš text je uložený v tomto zariadení."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Tento import webu už nie je uložený. Na pridanie prác importujte web znova."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14684,6 +14933,10 @@ msgstr "Časové pásmo"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "Časujeme plán"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -14760,11 +15013,11 @@ msgstr "Príliš veľa žiadostí. Skúste to znova neskôr."
 
 #: src/features/jobs/search-problem.tsx
 msgid "Too many searches in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "Priveľa vyhľadávaní za krátky čas. Počkajte minútu a skúste to znova."
 
 #: src/features/onboarding/messages.ts
 msgid "Too many tries in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "Priveľa pokusov za krátky čas. Počkajte minútu a skúste to znova."
 
 #: src/features/auth/errors.ts
 msgid "Too many wrong codes. Wait a few minutes, then sign in again."
@@ -14785,16 +15038,16 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/design/icons-group.tsx
 msgid "Tool logos in skills"
-msgstr ""
+msgstr "Logá nástrojov pri zručnostiach"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Totals aren't added up on purpose."
-msgstr ""
+msgstr "Súčty sa zámerne nesčítavajú."
 
 #. Save a job listing to the person's applications
 #: src/features/jobs/listing-detail.tsx
 msgid "Track"
-msgstr ""
+msgstr "Sledovať"
 
 #: src/features/documents/new-choices.tsx
 msgid "Track an application from a link or the posting's text."
@@ -14810,20 +15063,20 @@ msgstr "Sledovať v Žiadostiach"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Track this job to add evidence and questions in its workspace. The check goes with it."
-msgstr ""
+msgstr "Pridajte ponuku medzi sledované, aby ste v jej pracovnom priestore mohli pridať podklady a otázky. Prenesie sa aj kontrola."
 
 #. A job listing saved to the person's applications
 #. A job listing saved to the person's applications
 #: src/features/jobs/listing-card.tsx
 #: src/features/jobs/listing-detail.tsx
 msgid "Tracked"
-msgstr ""
+msgstr "Sledované"
 
 #. placeholder {0}: listing.title
 #. placeholder {1}: listing.company.name
 #: src/features/jobs/use-listing-actions.ts
 msgid "Tracking {0} at {1}"
-msgstr ""
+msgstr "Sledujete: {0} vo firme {1}"
 
 #: src/features/design/preset-names.ts
 msgid "Traditional"
@@ -14871,7 +15124,7 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/billing/credits.ts
 msgid "Trial credits"
-msgstr ""
+msgstr "Skúšobné kredity"
 
 #: src/features/workspace/working.ts
 msgid "Trimming words"
@@ -14887,7 +15140,7 @@ msgstr "Skúste {suggestion}"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Try a longer posting window, fewer filters or other words. For local job boards, save jobs with the browser extension."
-msgstr ""
+msgstr "Skúste dlhšie obdobie zverejnenia, menej filtrov alebo iné slová. Ponuky z miestnych pracovných portálov ukladajte pomocou rozšírenia prehliadača."
 
 #: app/_layout.tsx
 #: app/(auth)/server.tsx
@@ -14936,7 +15189,7 @@ msgstr ""
 
 #: src/features/profile/facts.tsx
 msgid "Try another word or type."
-msgstr ""
+msgstr "Skúste iné slovo alebo typ."
 
 #: src/features/applications/list/list-states.tsx
 msgid "Try other words, or clear the filters."
@@ -14995,7 +15248,7 @@ msgstr "Dva stĺpce"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Two quick questions"
-msgstr ""
+msgstr "Dve krátke otázky"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Two stories"
@@ -15026,7 +15279,7 @@ msgstr "písané"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Typewriter"
-msgstr ""
+msgstr "Písací stroj"
 
 #: src/features/design/advanced-group.tsx
 #: src/features/design/typography-screen.tsx
@@ -15070,7 +15323,6 @@ msgstr "Podčiarknite odkazy"
 #: src/features/write/profile-marker-sheet.tsx
 #: src/shell/builder-chrome/draft-chrome.tsx
 #: src/shell/builder-chrome/top-bar.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Undo"
 msgstr "Späť"
 
@@ -15120,11 +15372,11 @@ msgstr "Nepomenovaný kľúč"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish"
-msgstr ""
+msgstr "Zrušiť zverejnenie"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish your portfolio?"
-msgstr ""
+msgstr "Zrušiť zverejnenie portfólia?"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Unread"
@@ -15137,7 +15389,7 @@ msgstr "Nesynchronizované na tomto zariadení"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Untick anything you'd rather leave out. You can change it all later in your Profile."
-msgstr ""
+msgstr "Zrušte začiarknutie pri položkách, ktoré chcete vynechať. Neskôr môžete všetko zmeniť vo svojom profile."
 
 #: src/features/profile/career.tsx
 #: src/features/write/add-row.tsx
@@ -15165,7 +15417,7 @@ msgstr "Resumé bez názvu"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Untitled work"
-msgstr ""
+msgstr "Práca bez názvu"
 
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Up to 2 minutes · 2 MB maximum."
@@ -15203,15 +15455,15 @@ msgstr "Nahrajte PDF a pozrite si text, ktorý vytiahne systém sledovania žiad
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
-msgstr ""
+msgstr "Nahrajte jeden súbor TTF alebo OTF. Webové písma (WOFF, WOFF2) a kolekcie písiem (TTC) nemožno použiť."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload font"
-msgstr ""
+msgstr "Nahrať písmo"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload TTF or OTF files you have the right to use, one file per weight or style. Anyone who opens a shared link to this document can download them."
-msgstr ""
+msgstr "Nahrajte súbory TTF alebo OTF, ktoré máte právo používať, jeden súbor na každú hrúbku alebo štýl. Stiahnuť si ich môže každý, kto otvorí zdieľaný odkaz na dokument."
 
 #: src/features/account/profile.tsx
 msgid "Uploading photo…"
@@ -15223,7 +15475,7 @@ msgstr ""
 
 #: src/features/entries/photo-field.tsx
 msgid "Uploading…"
-msgstr ""
+msgstr "Nahráva sa…"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -15253,7 +15505,7 @@ msgstr "Použite okraje {minimum} bodov"
 
 #: src/features/design/template-group.tsx
 msgid "Use {name} style"
-msgstr ""
+msgstr "Použiť štýl {name}"
 
 #: src/features/check/messages.ts
 msgid "Use {url}"
@@ -15399,7 +15651,7 @@ msgstr "Použite jednoduché nadpisy ako „Experience“, „Education“ a „
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Use Profile's"
-msgstr ""
+msgstr "Použiť verziu z profilu"
 
 #: src/api/ai-consent.ts
 msgid "Use Rezumi AI?"
@@ -15447,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Použite štandardný nadpis"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Použiť druhú verziu"
@@ -15477,7 +15733,7 @@ msgstr "použité: {used}"
 
 #: src/features/billing/credits.ts
 msgid "Used on {at}"
-msgstr ""
+msgstr "Použité {at}"
 
 #: src/features/profile/preferences.tsx
 msgid "Used to check roles and offers. Each is a number, so the coach can compare without guessing."
@@ -15491,7 +15747,7 @@ msgstr "Používateľské meno"
 #. A recent job search that counts toward today's searches when opened
 #: src/features/jobs/recent-searches.tsx
 msgid "Uses 1 search"
-msgstr ""
+msgstr "Spotrebuje 1 vyhľadávanie"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Uses facts from your resume"
@@ -15511,7 +15767,7 @@ msgstr "Používa šablónu a dizajn vášho životopisu a prispôsobí sa každ
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Using your Profile's version."
-msgstr ""
+msgstr "Používa sa verzia z profilu."
 
 #: src/features/account/locale-names.ts
 msgid "Uzbek"
@@ -15536,7 +15792,7 @@ msgstr "Obmieňajte začiatky viet, aby sekcia nepôsobila ako šablóna."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Vector outline"
-msgstr ""
+msgstr "Vektorový obrys"
 
 #: src/features/offers/cells.ts
 msgid "Verbal offer"
@@ -15606,15 +15862,15 @@ msgstr "Pre takýto počet strán sa podarilo obnoviť veľmi málo textu."
 
 #: src/features/jobs/format.ts
 msgid "via {name}"
-msgstr ""
+msgstr "cez {name}"
 
 #: src/features/jobs/format.ts
 msgid "via the company's careers site"
-msgstr ""
+msgstr "cez kariérny web firmy"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Video"
-msgstr ""
+msgstr "Videozáznam"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "Video link, office address or phone number"
@@ -15630,7 +15886,7 @@ msgstr "Zobraziť žiadosť o zamestnanie"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "View original"
-msgstr ""
+msgstr "Zobraziť originál"
 
 #: src/features/applications/detail/detail-header.tsx
 msgid "View posting"
@@ -15649,7 +15905,7 @@ msgstr "Zobrazenie {0} · len na čítanie"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Views"
-msgstr ""
+msgstr "Zobrazenia"
 
 #: src/features/share/link.tsx
 msgid "views · 30 days"
@@ -15662,7 +15918,7 @@ msgstr "Násilie alebo zneužívanie"
 #: src/features/jobs/format.ts
 #: src/features/jobs/listing-card.tsx
 msgid "Visa sponsorship"
-msgstr ""
+msgstr "Podpora pri získaní víz"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Visit sources"
@@ -15720,7 +15976,7 @@ msgstr "Dobrovoľníctvo"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Volunteering"
-msgstr ""
+msgstr "Dobrovoľníctvo"
 
 #: src/features/share/custom-domain.tsx
 msgid "Waiting"
@@ -15729,7 +15985,7 @@ msgstr ""
 #. placeholder {0}: waitingFor.join(", ")
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Waiting for {0}…"
-msgstr ""
+msgstr "Čaká sa na {0}…"
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Waiting for connection"
@@ -15743,26 +15999,34 @@ msgstr "Čaká na vás"
 msgid "Waiting to hear back"
 msgstr "Čakám na spätnú väzbu"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
-msgstr ""
+msgstr "Teraz nemôžeme nastaviť ďalšie domény. Problém je na našej strane. Po vyriešení sa vaša doména pripojí automaticky."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "Po pokračovaní načítame iba to, čo sem pridáte: účty GitHub cez GitHub a weby pomocou umelej inteligencie. Do profilu sa nič nepridá bez vašej kontroly."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "Po pokračovaní načítame iba to, čo sem pridáte: profily LinkedIn cez treg alebo Apify, účty GitHub cez GitHub a weby pomocou umelej inteligencie. Do profilu sa nič nepridá bez vašej kontroly."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "Po pokračovaní načítame iba to, čo sem pridáte. Do profilu sa nič nepridá bez vašej kontroly."
 
 #. placeholder {0}: dates.raw
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Prečítali sme „{0}“. Vyberte mesiac, aby sa dátum jednotne zoraďoval a tlačil."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Načítame vašu úvodnú stránku a najviac desať stránok o vašej práci a ukážeme vám, čo sme našli. Vyberiete si, čo sa pridá."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -15883,7 +16147,7 @@ msgstr "Čo je pre vás dôležité"
 
 #: src/features/onboarding/questions.tsx
 msgid "What roles are you aiming for?"
-msgstr ""
+msgstr "O aké pozície máte záujem?"
 
 #: src/features/entries/improve.tsx
 msgid "What should change?"
@@ -15899,7 +16163,7 @@ msgstr "Na čom by sme mali pracovať?"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "What they ask for"
-msgstr ""
+msgstr "Čo požadujú"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "What they asked you to prepare"
@@ -15951,7 +16215,7 @@ msgstr "Čo hľadáte"
 
 #: src/features/account/plan-screen.tsx
 msgid "What's included"
-msgstr ""
+msgstr "Čo je zahrnuté"
 
 #: src/features/check/writing-tab.tsx
 msgid "What's working"
@@ -15963,7 +16227,7 @@ msgstr ""
 
 #: src/features/billing/plan-card.tsx
 msgid "When a plan ends, nothing is locked or deleted: every document stays open to edit, share and download as a PDF."
-msgstr ""
+msgstr "Po skončení plánu sa nič nezamkne ani neodstráni. Každý dokument môžete ďalej upravovať, zdieľať a sťahovať ako PDF."
 
 #: src/features/offers/open-questions.tsx
 msgid "When do they need your answer?"
@@ -15979,7 +16243,7 @@ msgstr "Odkiaľ pochádzajú žiadosti"
 
 #: src/features/onboarding/questions.tsx
 msgid "Where do you want to work?"
-msgstr ""
+msgstr "Kde chcete pracovať?"
 
 #: src/features/design/icons-group.tsx
 msgid "Where icons show"
@@ -16015,7 +16279,7 @@ msgstr "Aké ďalšie benefity k tomu patria, napríklad dôchodkové sporenie a
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "While we read your details"
-msgstr ""
+msgstr "Kým načítavame vaše údaje"
 
 #: src/features/applications/interview/people-field.tsx
 msgid "Who you'll meet"
@@ -16074,7 +16338,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Word and ODT downloads"
-msgstr ""
+msgstr "Sťahovanie vo formátoch Word a ODT"
 
 #: src/features/documents/new-choices.tsx
 msgid "Word files need an AI provider. PDFs are read from their text layer."
@@ -16091,7 +16355,7 @@ msgstr "Pri extrahovaní textu sa slová spájajú dokopy."
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/editor/screen.tsx
 msgid "Work"
-msgstr ""
+msgstr "Práca"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work actions"
@@ -16107,7 +16371,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Work arrangement"
-msgstr ""
+msgstr "Spôsob práce"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work cover"
@@ -16129,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Práce boli pridané do portfólia. Portfólio nie je zverejnené, takže ich zatiaľ nikto nevidí."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Práce boli pridané do zverejneného portfólia a hneď sa v ňom zobrazia."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Práce z vášho webu"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Práce sa pridajú do nového nezverejneného portfólia. O zverejnení rozhodujete vy."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Funguje bez AI aj bez nového prieskumu"
@@ -16144,7 +16424,7 @@ msgstr "Stojí za otázku"
 #. placeholder {0}: fit.ask.person
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking {0}:"
-msgstr ""
+msgstr "Oplatí sa opýtať {0}:"
 
 #: src/features/workspace/fit/worth-asking.tsx
 msgid "Worth asking {person}"
@@ -16152,7 +16432,7 @@ msgstr "Oplatí sa opýtať {person}"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking:"
-msgstr ""
+msgstr "Oplatí sa opýtať:"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -16173,7 +16453,7 @@ msgstr "Zapíšte si, na čo sa pýtali, kým to máte v čerstvej pamäti. Kou�
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Write draft"
-msgstr ""
+msgstr "Napísať návrh"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
@@ -16209,7 +16489,7 @@ msgstr "Napíšte, čo ste urobili."
 
 #: src/features/workspace/apply/answer-card.tsx
 msgid "Write your answer, or draft one from your Profile."
-msgstr ""
+msgstr "Napíšte odpoveď alebo vytvorte návrh z profilu."
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/check-pane.tsx
@@ -16220,6 +16500,10 @@ msgstr "Text"
 #: src/features/account/providers-screen.tsx
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Pomoc s písaním, prispôsobené návrhy a asistent. Predvolený poskytovateľ sa použije všade, kde nevyberiete iného. Vaše kľúče zostávajú šifrované."
+
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Spisujú sa vaše práce…"
 
 #: src/features/offers/cells.ts
 msgid "Written offer"
@@ -16275,11 +16559,15 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "You can still save jobs from a link, from pasted text, or with the browser extension."
-msgstr ""
+msgstr "Pracovné ponuky môžete stále ukladať z odkazu, vloženého textu alebo pomocou rozšírenia prehliadača."
 
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "Prihlásenie ste zrušili skôr, než sa dokončilo."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Každú prácu si pred uložením skontrolujete."
 
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
@@ -16307,10 +16595,6 @@ msgstr ""
 msgid "You have no resumes yet."
 msgstr ""
 
-#: src/ui-legacy/overlays.tsx
-msgid "You have unsaved changes."
-msgstr "Máte neuložené zmeny."
-
 #: src/features/offers/open-questions.tsx
 msgid "You said: “{said}” Ask before deciding."
 msgstr "Povedali ste: „{said}“ Pred rozhodnutím sa opýtajte."
@@ -16319,9 +16603,11 @@ msgstr "Povedali ste: „{said}“ Pred rozhodnutím sa opýtajte."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Povedali ste: „{said}“ Pred rozhodnutím sa opýtajte oboch spoločností."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
-msgstr ""
+msgstr "Zdá sa, že ste offline. Skontrolujte pripojenie a skúste to znova."
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "You send it from your own email."
@@ -16350,6 +16636,7 @@ msgstr "Prezeráte si uloženú verziu. Nedá sa upravovať."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16392,6 +16679,10 @@ msgstr "Ste offline. História vyžaduje pripojenie. „Stiahnuť PDF“ funguje
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Ste offline. Problémy a Pracovná zhoda stále fungujú; znova sa pripojte pre kontroly Text a PDF."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Ste offline. Zdieľanie vyžaduje pripojenie."
@@ -16414,21 +16705,25 @@ msgstr "Ste offline. Skúste to znova, keď sa znova pripojíte."
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Dnešný limit importu webov ste vyčerpali. Skúste to zajtra."
+
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
-msgstr ""
+msgstr "Dosiahli ste denný limit vyhľadávania. Skôr otvorené výsledky zostanú dostupné. Skúste to zajtra."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used this as often as you can today. Try again tomorrow."
-msgstr ""
+msgstr "Vyčerpali ste dnešný limit použitia. Skúste to zajtra."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export."
-msgstr ""
+msgstr "Vyčerpali ste dnešný limit importov z LinkedIn. Skúste to zajtra alebo pridajte export z LinkedIn."
 
 #: src/features/onboarding/messages.ts
 msgid "Your account"
-msgstr ""
+msgstr "Váš účet"
 
 #: src/features/portfolio/publish.tsx
 msgid "Your address follows your username or connected domain."
@@ -16497,15 +16792,15 @@ msgstr "Vaše dátumy sú zapísané niekoľkými rôznymi spôsobmi."
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/onboarding/source-review.tsx
 msgid "Your details"
-msgstr ""
+msgstr "Vaše údaje"
 
 #: src/features/letters/write.tsx
 msgid "Your details from"
-msgstr ""
+msgstr "Zdroj vašich údajov"
 
 #: src/features/letters/write.tsx
 msgid "Your details were copied into the letter. Edit them here."
-msgstr ""
+msgstr "Vaše údaje sa skopírovali do listu. Tu ich môžete upraviť."
 
 #: src/features/documents/new-import.tsx
 msgid "Your document was saved. Review it in the editor."
@@ -16517,15 +16812,15 @@ msgstr "Vaša doména"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain now goes to your Rezumi address"
-msgstr ""
+msgstr "Doména teraz smeruje na vašu adresu v Rezumi"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops opening your page right away. To connect it again, its DNS is checked and HTTPS is set up again, which can take a while."
-msgstr ""
+msgstr "Doména hneď prestane otvárať vašu stránku. Pri opätovnom pripojení sa skontroluje DNS a znova nastaví HTTPS. Môže to chvíľu trvať."
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops working on {until}"
-msgstr ""
+msgstr "Doména prestane fungovať {until}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your email address is broken across pieces of text."
@@ -16540,9 +16835,18 @@ msgstr "Váš e-mail, telefón, poloha a ďalšie údaje z hlavičky, ako aj tel
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Prvý import webu je zadarmo."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Prvý import webu je zadarmo. Každú prácu pred uložením skontrolujete."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
-msgstr ""
+msgstr "Vaša zhoda s pozíciou"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Your focus"
@@ -16550,7 +16854,7 @@ msgstr "Vaše zameranie"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Your fonts"
-msgstr ""
+msgstr "Vaše písma"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your headings look the same as your body text."
@@ -16572,6 +16876,10 @@ msgstr "Váš jazyk je uložený. Reštartujte Rezumi, aby ste použili nové ro
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Posledné zmeny ešte nie sú uložené, preto sa práce nepridali. Po uložení to skúste znova."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16596,11 +16904,11 @@ msgstr "Tvoje meno"
 #. placeholder {0}: resumeName ?? t`the resume`
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow “{0}”."
-msgstr ""
+msgstr "Meno a kontaktné údaje sa preberajú z „{0}“."
 
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow your Profile."
-msgstr ""
+msgstr "Meno a kontaktné údaje sa preberajú z profilu."
 
 #: src/features/check/messages.ts
 msgid "Your name is missing"
@@ -16625,7 +16933,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Your own fonts"
-msgstr ""
+msgstr "Vlastné písma"
 
 #: src/features/billing/plan-alert.ts
 msgid "Your own fonts aren't available"
@@ -16642,7 +16950,7 @@ msgstr ""
 #: src/features/billing/plan-alert.ts
 #: src/features/share/custom-domain.tsx
 msgid "Your page keeps its address on Rezumi."
-msgstr ""
+msgstr "Vaša stránka si ponechá adresu v Rezumi."
 
 #: src/features/portfolio/publish.tsx
 msgid "Your page, uploads and messages will be permanently deleted."
@@ -16654,7 +16962,11 @@ msgstr "Vaše telefónne číslo je zapísané v neobvyklom tvare."
 
 #: src/features/billing/plan-card.tsx
 msgid "Your plan"
-msgstr ""
+msgstr "Váš plán"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Tieto práce už máte v portfóliu."
 
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
@@ -16680,19 +16992,23 @@ msgstr ""
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "Úložisko portfólia je plné, takže niektoré práce sa uložili bez obrázkov."
+
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
 msgstr "vaše preferencie"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "your Profile"
-msgstr ""
+msgstr "váš profil"
 
 #: src/features/letters/write.tsx
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Your Profile"
-msgstr ""
+msgstr "Váš profil"
 
 #: src/features/profile/bring-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read."
@@ -16700,7 +17016,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read. Fill it in any time."
-msgstr ""
+msgstr "Nájdené údaje už v profile máte alebo sa zdroje nedali načítať. Profil môžete kedykoľvek doplniť."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile can't take this part as it is. Check it and try again."
@@ -16712,7 +17028,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Your Profile changed since this check. Checking again uses AI again."
-msgstr ""
+msgstr "Profil sa od kontroly zmenil. Opakovaná kontrola znova použije umelú inteligenciu."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile changed somewhere else. Try again."
@@ -16724,11 +17040,11 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile doesn't mention these skills yet. Add the ones you have to your Profile, and matches show here."
-msgstr ""
+msgstr "Profil zatiaľ tieto zručnosti neuvádza. Pridajte tie, ktoré ovládate, a tu sa zobrazia zhody."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile mentions {matched} of the {total} main skills this job names. A word match, without AI: check your fit for a closer look."
-msgstr ""
+msgstr "Profil uvádza {matched} z {total} hlavných zručností z ponuky. Je to zhoda slov bez umelej inteligencie. Podrobnosti získate kontrolou zhody s pozíciou."
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Your Profile or the posting changed since this check. Checking again uses AI again."
@@ -16736,7 +17052,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile was changed somewhere else. Check what's new, then save again."
-msgstr ""
+msgstr "Váš profil sa zmenil inde. Skontrolujte novinky a uložte ho znova."
 
 #: src/features/profile/conflict-sheet.tsx
 msgid "Your Profile was saved on another device or on the web while you were editing here. Your changes are still on this device. Choose which version to keep."
@@ -16830,9 +17146,13 @@ msgstr "Váš krátky odkaz a vlastná doména otvárajú tento životopis."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "Váš krátky odkaz a vlastná doména ukazujú, že tento životopis nie je zdieľaný, kým ho znova nezverejníte."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Na vašom webe je viac prác, než zvládne jeden import. Ostatné pridajte v portfóliu."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
-msgstr ""
+msgstr "Vaše zdroje"
 
 #: src/features/assistant/coach.tsx
 msgid "your stories"
@@ -16856,9 +17176,10 @@ msgid "Your two-minute introduction"
 msgstr "Vaše dvojminútové predstavenie"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
-msgstr ""
+msgstr "Váš web"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx

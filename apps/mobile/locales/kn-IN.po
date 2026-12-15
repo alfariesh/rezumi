@@ -64,9 +64,29 @@ msgstr "“{value}” ಎಂಬುದು name@example.com ನಂತಹ ಸರಳ
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "\"{value}\" ಇಂದಿನ ನಂತರ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ವರ್ಷವನ್ನು ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಪ್ರಸ್ತುತ ಎಂದು ಗುರುತಿಸಿ."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {ಕೆಲಸಗಳನ್ನು ಸೇರಿಸಿ} one {# ಕೆಲಸ ಸೇರಿಸಿ} other {# ಕೆಲಸಗಳನ್ನು ಸೇರಿಸಿ}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {ಪ್ರೊಫೈಲ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ. ಕೆಲಸಗಳು ಈಗಾಗಲೇ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿವೆ.} one {ಪ್ರೊಫೈಲ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ. ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗೆ # ಕೆಲಸವೂ ಸೇರಿದೆ.} other {ಪ್ರೊಫೈಲ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ. ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗೆ # ಕೆಲಸಗಳೂ ಸೇರಿವೆ.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# ಪುಟ} other {# ಪುಟಗಳು}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# ಚಿತ್ರ} other {# ಚಿತ್ರಗಳು}} ನಕಲಾಗಲಿಲ್ಲ. ಕೆಲಸಗಳನ್ನು ಚಿತ್ರಗಳಿಲ್ಲದೆ ಉಳಿಸಲಾಗಿದೆ."
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# ಉಳಿಸಿದ ಆಫರ್} other {# ಉಳಿಸಿದ ಆಫರ್‌ಗಳು}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "ನಿಮ್ಮ ಸೈಟ್‌ನಿಂದ ಬಂದ {0, plural, one {# ಕೆಲಸ} other {# ಕೆಲಸಗಳು}} ನಿಮ್ಮ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿವೆ."
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "ನಿಮ್ಮ ಸೈಟ್‌ನಿಂದ {0, plural, one {# ಕೆಲಸ ಸೇರಿದೆ.} other {# ಕೆಲಸಗಳು ಸೇರಿವೆ.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗೆ ಇನ್ನೂ {0, plural, one {# ಕೆಲಸ} other {# ಕೆಲಸಗಳು}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {# ದಿನಕ್ಕೆ} other {# ದಿನಗಳವರೆಗೆ}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "ನಿಮ್ಮ ಕೆಲಸದ ಬಗ್ಗೆ {0, plural, one {# ಪುಟ ಸಿಕ್ಕಿತು} other {# ಪುಟಗಳು ಸಿಕ್ಕಿವೆ}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -286,23 +331,23 @@ msgstr ""
 #. placeholder {1}: TRIAL_CREDITS.validDays
 #: src/features/account/plan-screen.tsx
 msgid "{0} come with your first use of Rezumi AI, valid for {1} days."
-msgstr ""
+msgstr "Rezumi AI ಮೊದಲ ಬಾರಿ ಬಳಸಿದಾಗ {0} ಸಿಗುತ್ತವೆ. {1} ದಿನಗಳವರೆಗೆ ಮಾನ್ಯ."
 
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "{0} didn't answer in time. Try again in a moment."
-msgstr ""
+msgstr "{0} ಸಮಯಕ್ಕೆ ಉತ್ತರಿಸಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #. placeholder {0}: company.size
 #: src/features/jobs/listing-detail.tsx
 msgid "{0} employees"
-msgstr ""
+msgstr "{0} ಉದ್ಯೋಗಿಗಳು"
 
 #. placeholder {0}: creditCount(credits.nextExpiry.credits)
 #. placeholder {1}: formatDate(credits.nextExpiry.at)
 #: src/features/account/plan-screen.tsx
 msgid "{0} expire on {1}"
-msgstr ""
+msgstr "{0} ಗಡುವು {1} ರಂದು ಮುಗಿಯುತ್ತದೆ"
 
 #. placeholder {0}: draft.time
 #. placeholder {1}: draft.timezone
@@ -344,7 +389,7 @@ msgstr ""
 #. placeholder {0}: face.weight
 #: src/features/design/uploaded-fonts.tsx
 msgid "{0} italic"
-msgstr ""
+msgstr "{0} ಇಟಾಲಿಕ್"
 
 #. placeholder {0}: i18n.number(bytes.data / 1024, { maximumFractionDigits: 1 })
 #: src/features/account/storage-screen.tsx
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} ಹೆಚ್ಚು"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{1} ರಲ್ಲಿ {0}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -477,7 +528,7 @@ msgstr "{count, plural, one {# ಕಾಲಮ್} other {# ಕಾಲಮ್‌ಗ�
 #: src/features/billing/ai-source.ts
 #: src/features/billing/credits.ts
 msgid "{count, plural, one {# credit} other {# credits}}"
-msgstr ""
+msgstr "{count, plural, one {# ಕ್ರೆಡಿಟ್} other {# ಕ್ರೆಡಿಟ್‌ಗಳು}}"
 
 #: src/features/write/add-section.tsx
 #: src/features/write/section-row.tsx
@@ -494,11 +545,11 @@ msgstr ""
 
 #: src/features/jobs/jobs-header.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
-msgstr ""
+msgstr "{count, plural, one {# ಉದ್ಯೋಗ} other {# ಉದ್ಯೋಗಗಳು}}"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
-msgstr ""
+msgstr "{count, plural, one {# ಆಯ್ಕೆಯಾಗಿದೆ} other {# ಆಯ್ಕೆಯಾಗಿವೆ}}"
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "{count, plural, one {Apply # change} other {Apply # changes}}"
@@ -679,7 +730,7 @@ msgstr ""
 #. placeholder {0}: keys.length
 #: src/features/onboarding/source-review.tsx
 msgid "{kept} of {0}"
-msgstr ""
+msgstr "{0} ರಲ್ಲಿ {kept}"
 
 #: src/features/applications/detail/interviews.tsx
 #: src/features/applications/next-step.ts
@@ -712,7 +763,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "{left, plural, one {# left, expires on {expires}} other {# left, expires on {expires}}}"
-msgstr ""
+msgstr "{left, plural, one {# ಉಳಿದಿದೆ} other {# ಉಳಿದಿವೆ}}, ಗಡುವು {expires} ರಂದು ಮುಗಿಯುತ್ತದೆ"
 
 #. placeholder {0}: quota.max
 #. placeholder {1}: quota.max
@@ -766,7 +817,7 @@ msgstr "{minutes} ನಿಮಿಷ"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{missing} missing"
-msgstr ""
+msgstr "{missing} ಕಾಣೆಯಾಗಿವೆ"
 
 #: src/features/check/messages.ts
 msgid "{name} added to page 1"
@@ -799,7 +850,7 @@ msgstr "{name} ಎಂದಿಗೂ ಮುದ್ರಿಸುವುದಿಲ್ಲ"
 
 #: src/features/applications/detail/contacts.tsx
 msgid "{name} removed"
-msgstr ""
+msgstr "{name} ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
 
 #: src/features/check/messages.ts
 msgid "{name} sits in the sidebar"
@@ -807,11 +858,11 @@ msgstr "{name} ಸೈಡ್‌ಬಾರ್‌ನಲ್ಲಿ ಇರುತ್ತ�
 
 #: src/features/design/template-group.tsx
 msgid "{name} style"
-msgstr ""
+msgstr "{name} ಶೈಲಿ"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style applied"
-msgstr ""
+msgstr "{name} ಶೈಲಿ ಅನ್ವಯಿಸಲಾಗಿದೆ"
 
 #: src/features/check/messages.ts
 msgid "{name} uses one column"
@@ -837,7 +888,7 @@ msgstr "{open, plural, one {ಪರಿಶೀಲಿಸಲು # ವಿಷಯ.} othe
 
 #: src/features/write/profile-link.tsx
 msgid "{others, plural, one {Saved to your Profile. # other resume was updated too.} other {Saved to your Profile. # other resumes were updated too.}}"
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಲಾಗಿದೆ. ಇನ್ನೂ {others, plural, one {# ರೆಸ್ಯೂಮ್ ನವೀಕರಿಸಲಾಗಿದೆ.} other {# ರೆಸ್ಯೂಮ್‌ಗಳು ನವೀಕರಿಸಿವೆ.}}"
 
 #: src/features/letters/write.tsx
 msgid "{pairingName} type"
@@ -845,7 +896,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{partial} partly"
-msgstr ""
+msgstr "{partial} ಭಾಗಶಃ"
 
 #: src/features/check/issues-tab.tsx
 msgid "{passed} of {total}"
@@ -859,20 +910,24 @@ msgstr "{passedRules} ಆಫ್ {totalRules} ಚೆಕ್ ಪಾಸ್."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {ಈ ಪುಟದಲ್ಲಿ # ಪ್ರಸ್ತಾವಿತ ಸಂಪಾದನೆ · ನೀವು ಒಪ್ಪಿಕೊಳ್ಳುವವರೆಗೆ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ} other {ಈ ಪುಟದಲ್ಲಿ # ಪ್ರಸ್ತಾವಿತ ಸಂಪಾದನೆಗಳು · ನೀವು ಒಪ್ಪಿಕೊಳ್ಳುವವರೆಗೆ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
-msgstr ""
+msgstr "ತಿಂಗಳಿಗೆ {range}"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a year"
-msgstr ""
+msgstr "ವರ್ಷಕ್ಕೆ {range}"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} an hour"
-msgstr ""
+msgstr "ಗಂಟೆಗೆ {range}"
 
 #: src/features/design/gallery-filters.tsx
 msgid "{shown} of {listed} shown"
@@ -896,7 +951,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{supported} supported"
-msgstr ""
+msgstr "{supported} ಬೆಂಬಲಿತ"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "{supported} supported · {partial} partly · {missing} missing"
@@ -1045,7 +1100,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
-msgstr ""
+msgstr "ಈ ಡೊಮೇನ್‌ನ CAA ದಾಖಲೆ HTTPS ಪ್ರಮಾಣಪತ್ರವನ್ನು ತಡೆಯುತ್ತಿದೆ. ದಾಖಲೆ ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಪ್ರಮಾಣಪತ್ರ ಪ್ರಾಧಿಕಾರಕ್ಕೆ ಅನುಮತಿ ನೀಡಿ. ನಂತರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ."
 
 #: src/features/check/messages.ts
 msgid "A city and country let roles be matched to where you are."
@@ -1073,7 +1128,7 @@ msgstr "ದಿನಾಂಕವನ್ನು ಓದಲಾಗುವುದಿಲ್�
 
 #: src/features/share/custom-domain.tsx
 msgid "A domain without www needs a DNS provider that allows it"
-msgstr ""
+msgstr "www ಇಲ್ಲದ ಡೊಮೇನ್‌ಗೆ ಅದನ್ನು ಅನುಮತಿಸುವ DNS ಪೂರೈಕೆದಾರರು ಬೇಕು"
 
 #: src/features/profile/stories-reader.tsx
 #: src/features/profile/stories.tsx
@@ -1098,7 +1153,7 @@ msgstr "ಅಂತರವು ಸಮಸ್ಯೆಯಲ್ಲ. ಬಯಸಿದರೆ
 
 #: src/features/career/schedule-fields.tsx
 msgid "A job title works best, such as “Product designer”."
-msgstr ""
+msgstr "“ಉತ್ಪನ್ನ ವಿನ್ಯಾಸಕ” ಎಂಬಂತಹ ಹುದ್ದೆಯ ಹೆಸರು ಉತ್ತಮ."
 
 #: src/features/check/messages.ts
 msgid "A link isn't a full address"
@@ -1118,7 +1173,7 @@ msgstr "ಮಾದರಿಯ ಅಭಿಪ್ರಾಯ, ತೀರ್ಪು ಅಲ�
 
 #: src/features/documents/library-states.tsx
 msgid "A new letter takes its sender details and design from your latest resume."
-msgstr ""
+msgstr "ಹೊಸ ಲೆಟರ್‌ಗೆ ಕಳುಹಿಸುವವರ ವಿವರ ಮತ್ತು ವಿನ್ಯಾಸ ಇತ್ತೀಚಿನ ರೆಸ್ಯೂಮ್‌ನಿಂದ ಬರುತ್ತವೆ."
 
 #: src/features/ats-checker/messages.ts
 msgid "A numeric date reads differently in different countries."
@@ -1184,7 +1239,7 @@ msgstr "ಈ ಅಪ್ಲಿಕೇಶನ್ ಬಗ್ಗೆ"
 #. placeholder {0}: company.name
 #: src/features/jobs/listing-detail.tsx
 msgid "About {0}"
-msgstr ""
+msgstr "{0} ಬಗ್ಗೆ"
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "About 90 seconds when spoken"
@@ -1192,7 +1247,7 @@ msgstr "ಮಾತನಾಡಿದಾಗ ಸುಮಾರು 90 ಸೆಕೆಂಡ�
 
 #: src/features/portfolio/editor/content.tsx
 msgid "About me"
-msgstr ""
+msgstr "ನನ್ನ ಬಗ್ಗೆ"
 
 #: src/features/account/help-screen.tsx
 msgid "About Rezumi"
@@ -1200,16 +1255,16 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "About the job"
-msgstr ""
+msgstr "ಉದ್ಯೋಗದ ಬಗ್ಗೆ"
 
 #. Template gallery filter: research, teaching and scholarships
 #: src/features/design/preset-names.ts
 msgid "Academic"
-msgstr ""
+msgstr "ಶೈಕ್ಷಣಿಕ"
 
 #: src/features/design/entries-group.tsx
 msgid "Accent"
-msgstr ""
+msgstr "ಮುಖ್ಯ ಬಣ್ಣ"
 
 #: src/features/design/color-group.tsx
 msgid "Accent color"
@@ -1255,22 +1310,26 @@ msgstr ""
 msgid "Action"
 msgstr "ಕ್ರಮ"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Active"
 msgstr "ಸಕ್ರಿಯ"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active cover letters"
-msgstr ""
+msgstr "ಸಕ್ರಿಯ ಕವರ್ ಲೆಟರ್‌ಗಳು"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active resumes"
-msgstr ""
+msgstr "ಸಕ್ರಿಯ ರೆಸ್ಯೂಮ್‌ಗಳು"
 
 #. placeholder {0}: formatDate(end)
 #: src/features/billing/plan-card.tsx
 msgid "Active until {0}"
-msgstr ""
+msgstr "{0} ವರೆಗೆ ಸಕ್ರಿಯ"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Activity"
@@ -1304,7 +1363,7 @@ msgstr "ಸಂಗತಿ ಸೇರಿಸಿ"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a label"
-msgstr ""
+msgstr "ಲೇಬಲ್ ಸೇರಿಸಿ"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a link"
@@ -1352,7 +1411,7 @@ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Add a role to look for."
-msgstr ""
+msgstr "ಹುಡುಕಲು ಹುದ್ದೆ ಸೇರಿಸಿ."
 
 #: src/features/profile/preferences.tsx
 msgid "Add a role, then Return"
@@ -1399,7 +1458,7 @@ msgstr "AI ಪೂರೈಕೆದಾರರನ್ನು ಸೇರಿಸಿ"
 #. placeholder {0}: missing.length
 #: src/features/write/add-row.tsx
 msgid "Add all ({0})"
-msgstr ""
+msgstr "ಎಲ್ಲ ಸೇರಿಸಿ ({0})"
 
 #: src/features/entries/text-fields.tsx
 msgid "Add an @ and the domain, like name@example.com"
@@ -1432,7 +1491,7 @@ msgstr "ಯೋಜನೆ ಮಾಡಲು ಸಂದರ್ಶನವನ್ನು ಸ
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Add any of these and we'll fill in your Profile. You check everything before it's saved."
-msgstr ""
+msgstr "ಇವುಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ಸೇರಿಸಿ. ನಾವು ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ತುಂಬುತ್ತೇವೆ. ಉಳಿಸುವ ಮೊದಲು ಎಲ್ಲವನ್ನೂ ನೀವು ಪರಿಶೀಲಿಸುತ್ತೀರಿ."
 
 #: src/features/profile/bring-screen.tsx
 msgid "Add any of these and we'll find what your Profile is missing. You check everything before it's added."
@@ -1444,7 +1503,7 @@ msgstr "ಪ್ರಶಸ್ತಿ ಸೇರಿಸಿ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add block"
-msgstr ""
+msgstr "ಬ್ಲಾಕ್ ಸೇರಿಸಿ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add blocks to show what you did and what changed."
@@ -1494,7 +1553,7 @@ msgstr "ಅನುಭವವನ್ನು ಸೇರಿಸಿ"
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
 msgid "Add fact"
-msgstr ""
+msgstr "ಸಂಗತಿ ಸೇರಿಸಿ"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
@@ -1502,7 +1561,7 @@ msgstr "ಸಾಧ್ಯವಿರುವಲ್ಲಿ ಅಂಕಿ-ಅಂಶಗಳ�
 
 #: src/features/write/add-row.tsx
 msgid "Add from Profile"
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ನಿಂದ ಸೇರಿಸಿ"
 
 #: src/features/entries/fields.ts
 msgid "Add interest"
@@ -1543,7 +1602,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures"
-msgstr ""
+msgstr "ಚಿತ್ರಗಳನ್ನು ಸೇರಿಸಿ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures to this work"
@@ -1593,7 +1652,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Add testimonial"
-msgstr ""
+msgstr "ಪ್ರಶಂಸಾಪತ್ರ ಸೇರಿಸಿ"
 
 #: src/features/entries/fields.ts
 msgid "Add text"
@@ -1613,7 +1672,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Add the roles you want"
-msgstr ""
+msgstr "ನಿಮಗೆ ಬೇಕಾದ ಹುದ್ದೆಗಳನ್ನು ಸೇರಿಸಿ"
 
 #: src/features/share/custom-domain.tsx
 msgid "Add these records where you manage the domain, then check. Changes can take a few hours to reach everyone."
@@ -1653,7 +1712,11 @@ msgstr "ಉಳಿಸುವ ಮೊದಲು ಏನಾಯಿತು ಎಂಬುದ
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Add work"
-msgstr ""
+msgstr "ಕೆಲಸ ಸೇರಿಸಿ"
+
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "ನಿಮ್ಮ LinkedIn ಪ್ರೊಫೈಲ್ ಅನ್ನು ಅದರ LinkedIn ಕ್ಷೇತ್ರದಲ್ಲಿ ಸೇರಿಸಿ."
 
 #: src/features/check/messages.ts
 msgid "Add your name"
@@ -1661,7 +1724,7 @@ msgstr "ನಿಮ್ಮ ಹೆಸರನ್ನು ಸೇರಿಸಿ"
 
 #: src/features/onboarding/messages.ts
 msgid "Add your own AI connection in Settings, or choose Rezumi AI."
-msgstr ""
+msgstr "ಸೆಟ್ಟಿಂಗ್ಸಗಳಲ್ಲಿ ನಿಮ್ಮದೇ ಎಐ ಸಂಪರ್ಕ ಸೇರಿಸಿ ಅಥವಾ Rezumi AI ಆರಿಸಿ."
 
 #: src/features/assistant/provider.tsx
 msgid "Add your own connection to start a conversation."
@@ -1669,7 +1732,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Added by Rezumi"
-msgstr ""
+msgstr "Rezumi ಸೇರಿಸಿದೆ"
 
 #: src/features/profile/facts-labels.ts
 #: src/features/workspace/fit/requirement-card.tsx
@@ -1730,7 +1793,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Adds your own public projects."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಸ್ವಂತ ಸಾರ್ವಜನಿಕ ಯೋಜನೆಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ."
 
 #: src/features/design/design-pane.tsx
 msgid "Advanced"
@@ -1775,7 +1838,7 @@ msgstr "ನಿಮ್ಮ ಅವಶ್ಯಕತೆಗಳಿಗೆ ಹೋಲಿಸ�
 #. Icon picker category: artificial intelligence
 #: src/features/design/preset-names.ts
 msgid "AI"
-msgstr ""
+msgstr "ಎಐ"
 
 #: src/features/account/ai-screen.tsx
 #: src/features/account/preferences-screen.tsx
@@ -1854,7 +1917,7 @@ msgstr ""
 
 #: src/features/check/writing-tab.tsx
 msgid "AI review"
-msgstr ""
+msgstr "ಎಐ ಪರಿಶೀಲನೆ"
 
 #: src/features/assistant/provider.tsx
 msgid "AI settings"
@@ -1887,15 +1950,15 @@ msgstr "ಎಲ್ಲಾ ಅರ್ಜಿಗಳು"
 
 #: src/features/design/icon-picker.tsx
 msgid "All categories"
-msgstr ""
+msgstr "ಎಲ್ಲ ವರ್ಗಗಳು"
 
 #: src/features/home/recent-documents.tsx
 msgid "All documents"
-msgstr ""
+msgstr "ಎಲ್ಲ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು"
 
 #: src/features/design/gallery-filters.tsx
 msgid "All fields"
-msgstr ""
+msgstr "ಎಲ್ಲ ಕ್ಷೇತ್ರಗಳು"
 
 #: src/features/account/plan-screen.tsx
 msgid "All portfolio intro effects"
@@ -1911,7 +1974,7 @@ msgstr "ಎಲ್ಲಾ ಟ್ಯಾಗ್‌ಗಳು"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "All work"
-msgstr ""
+msgstr "ಎಲ್ಲ ಕೆಲಸ"
 
 #: src/features/applications/list/list-states.tsx
 msgid "All your applications are closed"
@@ -1945,6 +2008,10 @@ msgstr "ಈಗಾಗಲೇ ಸೇರಿಸಲಾಗಿದೆ:"
 msgid "Already have an account? Sign in"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "ಈಗಾಗಲೇ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿದೆ"
+
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
 msgstr "ರಫ್ತು ಮಾಡಲಾದ PDF ಅನ್ನು ಸಹ ಪರಿಶೀಲಿಸಿ"
@@ -1964,7 +2031,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Also filtered by: {list}"
-msgstr ""
+msgstr "ಹೆಚ್ಚುವರಿ ಫಿಲ್ಟರ್: {list}"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -2021,7 +2088,7 @@ msgstr "ಉತ್ತರಿಸುವ ವಿಧಾನ"
 
 #: src/features/billing/credits.ts
 msgid "Answer draft"
-msgstr ""
+msgstr "ಉತ್ತರದ ಕರಡು"
 
 #: src/features/assistant/messages.tsx
 msgid "Answer in your own words"
@@ -2044,7 +2111,7 @@ msgstr "ಯಾವುದಾದರೂ"
 #: src/features/jobs/filters-sheet.tsx
 msgctxt "Job search filter: any work arrangement"
 msgid "Any"
-msgstr ""
+msgstr "ಯಾವುದಾದರೂ"
 
 #: src/features/design/type-group.tsx
 msgid "Any font, with its weights and sizes"
@@ -2052,7 +2119,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Any level"
-msgstr ""
+msgstr "ಯಾವುದೇ ಮಟ್ಟ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Anyone with the link can open your published portfolio."
@@ -2075,7 +2142,7 @@ msgstr "ಎಲ್ಲಿಯಾದರೂ"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Anywhere in the country"
-msgstr ""
+msgstr "ದೇಶದಲ್ಲಿ ಎಲ್ಲಿಯಾದರೂ"
 
 #: src/features/account/api-keys.tsx
 #: src/features/billing/plan-alert.ts
@@ -2084,7 +2151,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "API and MCP for other apps"
-msgstr ""
+msgstr "ಬೇರೆ ಆ್ಯಪ್‌ಗಳಿಗಾಗಿ API ಮತ್ತು MCP"
 
 #: src/features/ai/provider-editor.tsx
 msgid "API key"
@@ -2101,7 +2168,7 @@ msgstr "API ಕೀಗಳು"
 #: src/features/account/preferences-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "App settings"
-msgstr ""
+msgstr "ಆ್ಯಪ್ ಸೆಟ್ಟಿಂಗ್ಸಗಳು"
 
 #: src/features/account/help-screen.tsx
 msgid "App version"
@@ -2443,13 +2510,13 @@ msgstr "ಪ್ರಶಸ್ತಿಗಳು"
 msgid "Azerbaijani"
 msgstr "ಅಜರ್‌ಬೈಜಾನಿ"
 
-#: app/(auth)/server.tsx
 #: src/features/auth/frame.tsx
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2509,6 +2576,10 @@ msgstr "ಇದರ ಬೆಂಬಲ"
 msgid "Background color"
 msgstr "ಹಿನ್ನೆಲೆ ಬಣ್ಣ"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "ಬ್ಯಾಕಪ್ ಕೋಡ್"
@@ -2520,12 +2591,12 @@ msgstr "ಸಮತೋಲಿತ"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a tinted background behind the header"
 msgid "Band"
-msgstr ""
+msgstr "ಪಟ್ಟಿ"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
-msgstr ""
+msgstr "ಪಟ್ಟಿ"
 
 #: src/features/offers/cells.ts
 msgid "Base salary"
@@ -2562,6 +2633,10 @@ msgstr "ಸಲ್ಲಿಸುವ ಮೊದಲು"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance ಮತ್ತು Dribbble ಇನ್ನೂ ಓದಲಾಗುವುದಿಲ್ಲ. ನಿಮ್ಮದೇ ಸೈಟ್ ವಿಳಾಸ ಬಳಸಿ ಅಥವಾ ನಂತರ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿ ಕೆಲಸ ಸೇರಿಸಿ."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2618,7 +2693,7 @@ msgstr "ಬೋನಸ್"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Bonus and equity depend on conditions, and equity value is uncertain for both. Read the original offer documents before comparing totals."
-msgstr ""
+msgstr "ಬೋನಸ್ ಮತ್ತು ಷೇರುಗಳು ಷರತ್ತುಗಳನ್ನು ಅವಲಂಬಿಸಿವೆ. ಎರಡೂ ಆಫರ್‌ಗಳ ಷೇರು ಮೌಲ್ಯ ಖಚಿತವಿಲ್ಲ. ಮೊತ್ತಗಳನ್ನು ಹೋಲಿಸುವ ಮುನ್ನ ಮೂಲ ಆಫರ್ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಓದಿ."
 
 #: src/features/write/picture-screen.tsx
 msgid "Border color"
@@ -2630,11 +2705,19 @@ msgstr "ಅಂಚಿನ ಅಗಲ"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Both are optional. They help the coach find roles that fit you."
-msgstr ""
+msgstr "ಎರಡೂ ಐಚ್ಛಿಕ. ನಿಮಗೆ ಸೂಕ್ತ ಹುದ್ದೆಗಳನ್ನು ಹುಡುಕಲು ಕೋಚ್‌ಗೆ ನೆರವಾಗುತ್ತವೆ."
 
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "ಇಲ್ಲಿ ಹೋಲಿಸಿದ ಎಲ್ಲವನ್ನೂ ಎರಡೂ ಆಫರ್‌ಗಳು ಒಳಗೊಂಡಿವೆ."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2684,7 +2767,7 @@ msgstr ""
 #: src/features/profile/bring-screen.tsx
 #: src/features/profile/career.tsx
 msgid "Bring what you have"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಬಳಿ ಇರುವುದನ್ನು ಸೇರಿಸಿ"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Bring your LinkedIn or an old resume, pick a template, and download a clean PDF."
@@ -2700,7 +2783,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Buildings"
-msgstr ""
+msgstr "ಕಟ್ಟಡಗಳು"
 
 #: src/features/account/locale-names.ts
 msgid "Bulgarian"
@@ -2726,12 +2809,12 @@ msgstr "ಬರ್ಗಂಡಿ"
 
 #: src/features/design/preset-names.ts
 msgid "Business"
-msgstr ""
+msgstr "ವ್ಯಾಪಾರ"
 
 #: src/features/portfolio/card.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Business card"
-msgstr ""
+msgstr "ವ್ಯಾಪಾರ ಕಾರ್ಡ್"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Button label"
@@ -2763,14 +2846,10 @@ msgstr "ಕ್ಯಾಲೆಂಡರ್"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Calendar view"
-msgstr ""
+msgstr "ಕ್ಯಾಲೆಂಡರ್ ನೋಟ"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -2804,7 +2883,6 @@ msgstr ""
 #: src/features/profile/stories.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 #: src/linking/open.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Cancel"
 msgstr "ರದ್ದು ಮಾಡಿ"
 
@@ -2822,7 +2900,7 @@ msgstr ""
 
 #: src/features/profile/profile-screen.tsx
 msgid "Career"
-msgstr ""
+msgstr "ವೃತ್ತಿಜೀವನ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Carousel"
@@ -2900,7 +2978,7 @@ msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ�
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Changes made here stay in this resume."
-msgstr ""
+msgstr "ಇಲ್ಲಿ ಮಾಡಿದ ಬದಲಾವಣೆಗಳು ಈ ರೆಸ್ಯೂಮ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ."
 
 #: src/features/design/page-group.tsx
 msgid "Changes section titles and date words only, not your content."
@@ -2916,7 +2994,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Charts and dashboards"
-msgstr ""
+msgstr "ಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು"
 
 #: app/builder/[id]/_layout.tsx
 msgctxt "Editor mode"
@@ -2947,7 +3025,7 @@ msgstr "DNS ಪರಿಶೀಲಿಸಿ"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Check each requirement against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "ಪ್ರತಿ ಅವಶ್ಯಕತೆಯನ್ನು ಪ್ರೊಫೈಲ್‌ನ ಸಂಗತಿ ಮತ್ತು ಅನುಭವಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ. ಅಂತರವಿದ್ದರೆ ಆಧಾರ ಇಲ್ಲವೆಂದು ತೋರಿಸುತ್ತದೆ. ಸಾಮರ್ಥ್ಯ ಇಲ್ಲವೆಂದು ನಿರ್ಣಯಿಸುವುದಿಲ್ಲ."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Check every claim, date and result against your experience."
@@ -3001,7 +3079,7 @@ msgstr "ವೀಕ್ಷಣೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Check what we found"
-msgstr ""
+msgstr "ನಾವು ಕಂಡದ್ದನ್ನು ಪರಿಶೀಲಿಸಿ"
 
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/applications/list/list-states.tsx
@@ -3046,7 +3124,7 @@ msgstr "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ {name}"
 
 #: src/features/workspace/working.ts
 msgid "Checking against your Profile"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತಿದೆ"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Checking layout and content"
@@ -3087,12 +3165,12 @@ msgstr "ಚೈನೀಸ್ (ಸಾಂಪ್ರದಾಯಿಕ)"
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet-pages.tsx
 msgid "Chips"
-msgstr ""
+msgstr "ಸಣ್ಣ ಟ್ಯಾಗ್‌ಗಳು"
 
 #: src/features/offers/offer-header.tsx
 #: src/features/onboarding/source-fields.tsx
 msgid "Choose"
-msgstr ""
+msgstr "ಆರಿಸಿ"
 
 #: src/features/applications/interview/when-fields.tsx
 msgid "Choose a date"
@@ -3182,10 +3260,6 @@ msgstr ""
 msgid "Choose a time"
 msgstr "ಸಮಯವನ್ನು ಆರಿಸಿ"
 
-#: src/draft/conflict-sheet.tsx
-msgid "Choose a version to continue. Back will not close this sheet."
-msgstr "ಮುಂದುವರಿಸಲು ಆವೃತ್ತಿಯನ್ನು ಆರಿಸಿ. ಹಿಂದೆ ಬಟನ್ ಈ ಫಲಕವನ್ನು ಮುಚ್ಚುವುದಿಲ್ಲ."
-
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "2 MB ವರೆಗಿನ WebM, MP4, MP3, WAV ಅಥವಾ Ogg ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ."
@@ -3212,7 +3286,7 @@ msgstr ""
 
 #: src/features/billing/plan-alert.ts
 msgid "Choose any of the fonts in Design instead."
-msgstr ""
+msgstr "ಬದಲಾಗಿ ವಿನ್ಯಾಸದಲ್ಲಿರುವ ಯಾವುದೇ ಫಾಂಟ್ ಆರಿಸಿ."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Choose background picture"
@@ -3245,7 +3319,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Choose pictures"
-msgstr ""
+msgstr "ಚಿತ್ರಗಳನ್ನು ಆರಿಸಿ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Choose preview picture"
@@ -3277,15 +3351,15 @@ msgstr "ವೃತ್ತ"
 
 #: src/features/onboarding/questions.tsx
 msgid "Cities or countries. Leave it empty for anywhere."
-msgstr ""
+msgstr "ನಗರಗಳು ಅಥವಾ ದೇಶಗಳು. ಯಾವುದೇ ಜಾಗ ಸರಿಯಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ."
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "City"
-msgstr ""
+msgstr "ನಗರ"
 
 #: src/features/career/schedule-fields.tsx
 msgid "City (optional)"
-msgstr ""
+msgstr "ನಗರ (ಐಚ್ಛಿಕ)"
 
 #: src/features/applications/interview/zone-list.tsx
 msgid "City or region"
@@ -3329,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
@@ -3362,7 +3451,7 @@ msgstr "ಅದರ ನಮೂದುಗಳನ್ನು ತೆರವುಗೊಳಿ�
 
 #: src/features/portfolio/statistics.tsx
 msgid "Clicks"
-msgstr ""
+msgstr "ಕ್ಲಿಕ್‌ಗಳು"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Client name"
@@ -3370,7 +3459,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Clients"
-msgstr ""
+msgstr "ಗ್ರಾಹಕರು"
 
 #: src/features/account/preferences-screen.tsx
 #: src/features/account/profile.tsx
@@ -3503,7 +3592,7 @@ msgstr "ಕೋಚ್"
 
 #: src/features/profile/preferences.tsx
 msgid "Coach memory"
-msgstr ""
+msgstr "ಕೋಚ್ ನೆನಪು"
 
 #: src/features/auth/two-factor-screen.tsx
 msgid "Codes look like a1b2c-d3e4f."
@@ -3521,7 +3610,7 @@ msgstr "ಬಣ್ಣ"
 #: src/features/design/advanced-group.tsx
 #: src/features/design/colors-screen.tsx
 msgid "Colors and levels"
-msgstr ""
+msgstr "ಬಣ್ಣಗಳು ಮತ್ತು ಮಟ್ಟಗಳು"
 
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet.tsx
@@ -3544,7 +3633,7 @@ msgstr "ಕಾಂಪ್ಯಾಕ್ಟ್"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Compact"
-msgstr ""
+msgstr "ಸಾಂದ್ರ ವಿನ್ಯಾಸ"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Compact number"
@@ -3585,7 +3674,7 @@ msgstr "ಅಪ್‌ಲೋಡ್‌ಗಳನ್ನು ವೇಗವಾಗಿಡ�
 
 #: src/features/portfolio/statistics.tsx
 msgid "Computers"
-msgstr ""
+msgstr "ಕಂಪ್ಯೂಟರ್‌ಗಳು"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Confirm applied"
@@ -3609,7 +3698,11 @@ msgstr "ಹೊಸ ಸಂದರ್ಶನವನ್ನು ಸೇರಿಸುವ ಮ
 
 #: src/features/onboarding/messages.ts
 msgid "Confirm this is your own profile."
-msgstr ""
+msgstr "ಇದು ನಿಮ್ಮದೇ ಪ್ರೊಫೈಲ್ ಎಂದು ದೃಢೀಕರಿಸಿ."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "ಇದು ನಿಮ್ಮದೇ ಸೈಟ್ ಎಂದು ದೃಢೀಕರಿಸಿ."
 
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
@@ -3653,7 +3746,7 @@ msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ · {milliseconds} ms"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your portfolio."
-msgstr ""
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಡೊಮೇನ್ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ತೆರೆಯುತ್ತದೆ."
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -3665,7 +3758,7 @@ msgstr "ಚುಕ್ಕೆಗಳನ್ನು ಜೋಡಿಸಲಾಗುತ್�
 
 #: src/features/share/custom-domain.tsx
 msgid "Connection progress"
-msgstr ""
+msgstr "ಸಂಪರ್ಕದ ಪ್ರಗತಿ"
 
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/publish.tsx
@@ -3674,7 +3767,7 @@ msgstr "ಸಂಪರ್ಕಿಸಿ"
 
 #: src/features/account/help-screen.tsx
 msgid "Contact & complaints"
-msgstr ""
+msgstr "ಸಂಪರ್ಕ ಮತ್ತು ದೂರುಗಳು"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/messages.ts
@@ -3683,7 +3776,7 @@ msgstr "ಸಂಪರ್ಕ ವಿವರಗಳು"
 
 #: src/features/design/icons-group.tsx
 msgid "Contact line"
-msgstr ""
+msgstr "ಸಂಪರ್ಕ ಸಾಲು"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contact note"
@@ -3745,7 +3838,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contract"
-msgstr ""
+msgstr "ಒಪ್ಪಂದ"
 
 #. placeholder {0}: ratio.toFixed(1)
 #: src/features/design/color-group.tsx
@@ -3776,6 +3869,10 @@ msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸ
 #: src/features/workspace/working.ts
 msgid "Cooking"
 msgstr "ಅಡುಗೆ ನಡೆಯುತ್ತಿದೆ"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
@@ -3839,8 +3936,18 @@ msgstr "ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ನ�
 msgid "Copy transcript"
 msgstr "ಪ್ರತಿಲೇಖನವನ್ನು ನಕಲಿಸಿ"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "{1} ರಲ್ಲಿ {0} ಚಿತ್ರಗಳನ್ನು ನಕಲಿಸಲಾಗುತ್ತಿದೆ…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -3862,7 +3969,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Correction by Rezumi"
-msgstr ""
+msgstr "Rezumi ಮಾಡಿದ ತಿದ್ದುಪಡಿ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Couldn't add the block. Try again."
@@ -3917,7 +4024,6 @@ msgid "Couldn't complete the request. Check your connection and try again."
 msgstr "ವಿನಂತಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/documents/queries.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Couldn't complete this action. Try again."
 msgstr "ಈ ಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
@@ -3939,7 +4045,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't copy the photo. You can add one later in your Profile."
-msgstr ""
+msgstr "ಫೋಟೊ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಂತರ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಸೇರಿಸಬಹುದು."
 
 #: src/features/offers/open-questions.tsx
 msgid "Couldn't copy the questions. Try again."
@@ -3955,7 +4061,7 @@ msgstr "ಪತ್ರವನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗ�
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't create the resume. Try again."
-msgstr ""
+msgstr "ರೆಸ್ಯೂಮ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/workspace/saved/saved-part.tsx
 msgid "Couldn't delete it. It's back in Saved."
@@ -3971,7 +4077,7 @@ msgstr "ಸಂದರ್ಶನವನ್ನು ಅಳಿಸಲು ಸಾಧ್ಯ�
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Couldn't delete this job alert. Try again."
-msgstr ""
+msgstr "ಈ ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆಯನ್ನು ಅಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/home/home-screen.tsx
 msgid "Couldn't delete this schedule. Try again."
@@ -4190,7 +4296,7 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Couldn't move the interview. Try again."
-msgstr ""
+msgstr "ಸಂದರ್ಶನವನ್ನು ಸರಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/account/notification-settings.tsx
 msgid "Couldn't open system settings."
@@ -4253,7 +4359,7 @@ msgstr "“{0}” ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಿ�
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "Couldn't read {0}. Try again."
-msgstr ""
+msgstr "{0} ಓದಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/ats-checker/check.ts
 #: src/features/ats-checker/checker.tsx
@@ -4351,7 +4457,7 @@ msgstr "ಆ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಸಾಧ್
 #: src/features/workspace/debrief/review-card.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "Couldn't save that to your Profile. Try again."
-msgstr ""
+msgstr "ಅದನ್ನು ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/check/save-posting-sheet.tsx
 msgid "Couldn't save the application. Try again."
@@ -4375,7 +4481,7 @@ msgstr "ಉದ್ಯೋಗ ವಿವರಣೆಯನ್ನು ಉಳಿಸಲು 
 
 #: src/features/applications/error.ts
 msgid "Couldn't save the job. Your details are still here. Try again."
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ವಿವರಗಳು ಇಲ್ಲೇ ಇವೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/applications/detail/notes.tsx
 msgid "Couldn't save the notes. Your text is still here."
@@ -4395,7 +4501,7 @@ msgstr "ಸಮಯ ವಲಯವನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವ
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save this resume first, so nothing was sent. Try again."
-msgstr ""
+msgstr "ಮೊದಲು ರೆಸ್ಯೂಮ್ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/home/new-roles.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -4403,11 +4509,11 @@ msgstr "ಈ ಹುದ್ದೆಯನ್ನು ಅರ್ಜಿಗಳಿಗೆ ಉ
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save to your Profile. Try again."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your answers. You can add them later in Profile → Preferences."
-msgstr ""
+msgstr "ಉತ್ತರಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಂತರ ಪ್ರೊಫೈಲ್ → ಆದ್ಯತೆಗಳಲ್ಲಿ ಸೇರಿಸಬಹುದು."
 
 #: src/features/letters/write.tsx
 msgid "Couldn't save your changes, so drafting didn't start. Nothing on the page changed."
@@ -4427,17 +4533,29 @@ msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲ�
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "ನಿಮ್ಮ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಡ್ರಾಫ್ಟ್ ಇನ್ನೂ ಇಲ್ಲಿದೆ."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "ಪ್ರೊಫೈಲ್ ಉಳಿಸಲು ಆಗದ ಕಾರಣ ಕೆಲಸಗಳನ್ನು ಸೇರಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಆದ್ದರಿಂದ ಇದು ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile. Try again."
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "ಕೆಲಸಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಿಂದ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "ಕೆಲಸಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಿಂದ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4560,7 +4678,7 @@ msgstr "ಫೈಲ್ ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು �
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Couldn't upload the font. Try again."
-msgstr ""
+msgstr "ಫಾಂಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/account/profile.tsx
 #: src/features/entries/photo-field.tsx
@@ -4598,7 +4716,7 @@ msgstr "ದೇಶಗಳು"
 #: src/features/career/schedule-fields.tsx
 #: src/features/jobs/filters-sheet.tsx
 msgid "Country"
-msgstr ""
+msgstr "ದೇಶ"
 
 #: src/features/applications/insights/insights-cards.tsx
 msgid "Counts every application that reached each stage, including ones now closed."
@@ -4607,6 +4725,10 @@ msgstr "ಈಗ ಮುಚ್ಚಿರುವವುಗಳನ್ನು ಒಳಗೊ�
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "ಚೌಕಟ್ಟು ತುಂಬಿಸಿ"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -4625,7 +4747,7 @@ msgstr "ಕವರ್ ಲೆಟರ್ - {0}"
 
 #: src/features/billing/credits.ts
 msgid "Cover letter draft"
-msgstr ""
+msgstr "ಕವರ್ ಲೆಟರ್ ಕರಡು"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "Cover letter file"
@@ -4653,7 +4775,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Create my resume"
-msgstr ""
+msgstr "ನನ್ನ ರೆಸ್ಯೂಮ್ ರಚಿಸಿ"
 
 #: src/features/documents/new-copy.tsx
 msgid "Create or import a resume first, then return to copy it for this job."
@@ -4662,7 +4784,7 @@ msgstr "ಮೊದಲು ರೆಸ್ಯೂಮ್ ಅನ್ನು ರಚಿಸಿ
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Create portfolio"
-msgstr ""
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ರಚಿಸಿ"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Create work from link"
@@ -4670,7 +4792,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Create your portfolio"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ರಚಿಸಿ"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -4697,7 +4819,7 @@ msgstr ""
 #. Template gallery filter: creative jobs such as design and writing
 #: src/features/design/preset-names.ts
 msgid "Creative"
-msgstr ""
+msgstr "ಸೃಜನಶೀಲ"
 
 #: src/features/account/plan-screen.tsx
 msgid "Credit history"
@@ -4714,7 +4836,7 @@ msgstr "ಕರೆನ್ಸಿ"
 
 #: src/features/entries/rich-text-toolbar.tsx
 msgid "Current"
-msgstr ""
+msgstr "ಪ್ರಸ್ತುತ"
 
 #: src/features/design/type-group.tsx
 #: src/features/letters/design.tsx
@@ -4732,7 +4854,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Custom domains aren't available here."
-msgstr ""
+msgstr "ಸ್ವಂತ ಡೊಮೇನ್‌ಗಳು ಇಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ."
 
 #: src/features/write/add-section.tsx
 msgid "Custom section"
@@ -4765,7 +4887,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily numbers"
-msgstr ""
+msgstr "ದೈನಂದಿನ ಅಂಕಿಅಂಶಗಳು"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily views"
@@ -4818,12 +4940,12 @@ msgstr "ದಿನಾಂಕ"
 
 #: src/features/design/preset-names.ts
 msgid "Date and time"
-msgstr ""
+msgstr "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Date column"
-msgstr ""
+msgstr "ದಿನಾಂಕ ಕಾಲಮ್"
 
 #: src/features/design/advanced-group.tsx
 msgid "Date format"
@@ -4849,7 +4971,7 @@ msgstr "ದಿನಾಂಕಗಳನ್ನು ಓದಲಾಗುವುದಿಲ�
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Day"
-msgstr ""
+msgstr "ದಿನ"
 
 #: src/features/share/letter.ts
 msgid "Dear {name},"
@@ -4896,6 +5018,7 @@ msgid "Decrease vertical spacing"
 msgstr ""
 
 #: src/features/ai/provider-list.tsx
+#: src/features/write/picture-screen.tsx
 msgid "Default"
 msgstr "ಡೀಫಾಲ್ಟ್"
 
@@ -4981,7 +5104,7 @@ msgstr "ಅದನ್ನು ಅಳಿಸಿ. ಗುಪ್ತ ಕೀವರ್ಡ�
 
 #: src/features/portfolio/inbox.tsx
 msgid "Delete message"
-msgstr ""
+msgstr "ಸಂದೇಶ ಅಳಿಸಿ"
 
 #: src/features/design/layout-screen.tsx
 msgid "Delete page"
@@ -4989,7 +5112,7 @@ msgstr "ಪುಟವನ್ನು ಅಳಿಸಿ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete portfolio"
-msgstr ""
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಅಳಿಸಿ"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Delete provider"
@@ -5035,7 +5158,7 @@ msgstr "ಆವೃತ್ತಿಯನ್ನು ಅಳಿಸಿ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete your portfolio?"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಅಳಿಸಬೇಕೇ?"
 
 #: src/features/applications/detail/detail-header.tsx
 #: src/features/applications/list/bulk-bar.tsx
@@ -5105,7 +5228,7 @@ msgstr "ವಿನ್ಯಾಸವನ್ನು ಡೀಫಾಲ್ಟ್‌ಗೆ �
 
 #: src/features/portfolio/preview.tsx
 msgid "Desktop"
-msgstr ""
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್"
 
 #. placeholder {0}: index + 1
 #: src/features/entries/custom-fields.tsx
@@ -5118,7 +5241,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Detailed portfolio statistics"
-msgstr ""
+msgstr "ವಿವರವಾದ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಅಂಕಿಅಂಶಗಳು"
 
 #: src/features/applications/detail/facts.tsx
 #: src/features/documents/document-menu.tsx
@@ -5133,7 +5256,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Devices"
-msgstr ""
+msgstr "ಸಾಧನಗಳು"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Didn't land"
@@ -5154,7 +5277,7 @@ msgstr "ಬೇರೆ ವೇತನ ಅವಧಿ, ಹೋಲಿಸಲಾಗಿಲ�
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Differs from your Profile"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ಗಿಂತ ಭಿನ್ನ"
 
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -5165,12 +5288,7 @@ msgstr ""
 msgid "Discard"
 msgstr "ತಿರಸ್ಕರಿಸು"
 
-#: src/ui-legacy/overlays.tsx
-msgid "Discard changes"
-msgstr "ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಿ"
-
 #: src/features/career/schedule-sheet.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Discard changes?"
 msgstr "ಬದಲಾವಣೆಗಳನ್ನು ತಿರಸ್ಕರಿಸುವುದೇ?"
 
@@ -5199,21 +5317,20 @@ msgstr "ಡಿಸ್ಕನೆಕ್ಟ್ ಮಾಡಿ"
 #. placeholder {0}: current.hostname
 #: src/features/share/custom-domain.tsx
 msgid "Disconnect {0}?"
-msgstr ""
+msgstr "{0} ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಬೇಕೇ?"
 
 #: src/features/letters/write.tsx
 #: src/features/write/write-header.tsx
-#: src/ui-legacy/layout.tsx
 msgid "Dismiss"
 msgstr "ವಜಾಗೊಳಿಸಿ"
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS is right. HTTPS is being set up, which usually takes a few minutes."
-msgstr ""
+msgstr "DNS ಸರಿಯಾಗಿದೆ. HTTPS ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ. ಸಾಮಾನ್ಯವಾಗಿ ಕೆಲ ನಿಮಿಷ ಹಿಡಿಯುತ್ತದೆ."
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS points to Rezumi"
-msgstr ""
+msgstr "DNS Rezumi ಕಡೆ ತೋರಿಸುತ್ತದೆ"
 
 #: src/features/account/help-screen.tsx
 msgid "Docs"
@@ -5225,7 +5342,7 @@ msgstr "ಡಾಕ್ಯುಮೆಂಟ್ ಮೆನು"
 
 #: src/shell/builder-chrome/top-bar.tsx
 msgid "Document name"
-msgstr ""
+msgstr "ಡಾಕ್ಯುಮೆಂಟ್ ಹೆಸರು"
 
 #: src/features/documents/document-menu.tsx
 msgid "Document options"
@@ -5245,7 +5362,7 @@ msgstr "ಈ ಕೆಲಸಕ್ಕಾಗಿ ದಾಖಲೆಗಳು"
 
 #: src/features/account/plan-screen.tsx
 msgid "Documents in Trash don't count."
-msgstr ""
+msgstr "ಕಸದ ಬುಟ್ಟಿಯಲ್ಲಿರುವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಎಣಿಸುವುದಿಲ್ಲ."
 
 #: src/features/documents/segment-header.tsx
 msgid "Documents sections"
@@ -5346,7 +5463,7 @@ msgstr "ಡ್ರಾಫ್ಟ್ · ಉದ್ಯೋಗ ಪೋಸ್ಟ್ ಅನ
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your Profile"
-msgstr ""
+msgstr "ಕರಡು · ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾತ್ರ ಬಳಸುತ್ತದೆ"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your resume"
@@ -5378,7 +5495,7 @@ msgstr "ಕೆಲಸದ ಪೋಸ್ಟ್‌ನಿಂದ ಡ್ರಾಫ್ಟ�
 
 #: src/features/letters/write.tsx
 msgid "Draft from your Profile"
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ನಿಂದ ಕರಡು ರಚಿಸಿ"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your resume"
@@ -5449,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "ಸರ್ವನಾಮಗಳನ್ನು ಕೈಬಿಟ್ಟು ಕ್ರಿಯಾಪದದಿಂದ ಪ್ರಾರಂಭಿಸಿ. ಇದು ಹೆಚ್ಚಿನ ಮಾರುಕಟ್ಟೆಗಳಲ್ಲಿ ರೂಢಿ."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -5473,7 +5594,7 @@ msgstr "“{0}” ನಕಲು ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Duration"
-msgstr ""
+msgstr "ಅವಧಿ"
 
 #: src/features/account/locale-names.ts
 msgid "Dutch"
@@ -5489,7 +5610,7 @@ msgstr ""
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "ಪೋಸ್ಟಿಂಗ್‌ನ ಪ್ರತಿ ಅವಶ್ಯಕತೆಯನ್ನು ಪ್ರೊಫೈಲ್‌ನ ಸಂಗತಿ ಮತ್ತು ಅನುಭವಗಳಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೆ. ಅಂತರವಿದ್ದರೆ ಆಧಾರ ಇಲ್ಲವೆಂದು ತೋರಿಸುತ್ತದೆ. ಸಾಮರ್ಥ್ಯ ಇಲ್ಲವೆಂದು ನಿರ್ಣಯಿಸುವುದಿಲ್ಲ."
 
 #: src/features/entries/photo-field.tsx
 msgid "Each resume decides whether to show it."
@@ -5497,7 +5618,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Each run looks for jobs that appeared since the last one. New ones wait in Home for your review; applications and documents are never created for you."
-msgstr ""
+msgstr "ಪ್ರತಿ ಹುಡುಕಾಟ ಹಿಂದಿನದಾದ ಮೇಲೆ ಬಂದ ಉದ್ಯೋಗಗಳನ್ನು ಹುಡುಕುತ್ತದೆ. ಹೊಸವು ನಿಮ್ಮ ಪರಿಶೀಲನೆಗಾಗಿ ಮುಖಪುಟದಲ್ಲಿ ಕಾಯುತ್ತವೆ. ನಿಮಗಾಗಿ ಅರ್ಜಿ ಅಥವಾ ಡಾಕ್ಯುಮೆಂಟ್ ರಚಿಸುವುದಿಲ್ಲ."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Each send starts fresh with this message and selected files. Previous conversation history stays here."
@@ -5546,7 +5667,7 @@ msgstr "ಸಂದರ್ಶನವನ್ನು ಸಂಪಾದಿಸಿ"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Edit job alert"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ ಸಂಪಾದಿಸಿ"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Edit link"
@@ -5559,7 +5680,7 @@ msgstr "ಟಿಪ್ಪಣಿ ಸಂಪಾದಿಸಿ"
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Edit portfolio"
-msgstr ""
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಸಂಪಾದಿಸಿ"
 
 #: src/features/workspace/apply/answer-menu.tsx
 msgid "Edit question"
@@ -5571,7 +5692,7 @@ msgstr "ವೇಳಾಪಟ್ಟಿಯನ್ನು ಸಂಪಾದಿಸಿ"
 
 #: src/features/profile/stories.tsx
 msgid "Edit story"
-msgstr ""
+msgstr "ಕಥೆ ಸಂಪಾದಿಸಿ"
 
 #: src/features/check/messages.ts
 msgid "Edit the email"
@@ -5655,7 +5776,7 @@ msgstr "ನೇಮಕಾತಿ ಮಾಡುವವರಿಗೆ ಇಮೇಲ್ ಮ
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Embed"
-msgstr ""
+msgstr "ಎಂಬೆಡ್"
 
 #: src/features/ats-checker/messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
@@ -5692,7 +5813,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Enter a domain such as resume.example.com."
-msgstr ""
+msgstr "resume.example.com ನಂತಹ ಡೊಮೇನ್ ನಮೂದಿಸಿ."
 
 #: src/features/profile/preferences.tsx
 msgid "Enter a full amount, such as 95000. Your previous amount is unchanged."
@@ -5700,7 +5821,7 @@ msgstr "95000 ನಂತಹ ಪೂರ್ಣ ಮೊತ್ತವನ್ನು ನಮ
 
 #: src/features/onboarding/messages.ts
 msgid "Enter a GitHub username, like octocat."
-msgstr ""
+msgstr "octocat ನಂತಹ GitHub ಬಳಕೆದಾರಹೆಸರು ನಮೂದಿಸಿ."
 
 #: src/features/account/profile.tsx
 msgid "Enter a name, up to 64 characters."
@@ -5762,11 +5883,11 @@ msgstr "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ."
 
 #: src/features/onboarding/messages.ts
 msgid "Enter your site's address, like yourname.com."
-msgstr ""
+msgstr "yourname.com ನಂತಹ ನಿಮ್ಮ ಸೈಟ್ ವಿಳಾಸ ನಮೂದಿಸಿ."
 
 #: src/features/design/design-pane.tsx
 msgid "Entries"
-msgstr ""
+msgstr "ನಮೂದುಗಳು"
 
 #: src/features/entries/entry-editor.tsx
 msgid "Entry"
@@ -5779,7 +5900,7 @@ msgstr "ಪ್ರವೇಶವನ್ನು ಅಳಿಸಲಾಗಿದೆ"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Entry level"
-msgstr ""
+msgstr "ಆರಂಭಿಕ ಹಂತ"
 
 #: src/features/write/entry-sheet.tsx
 msgid "Entry options"
@@ -5819,7 +5940,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Every template"
-msgstr ""
+msgstr "ಪ್ರತಿ ಟೆಂಪ್ಲೇಟ್"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
@@ -5832,7 +5953,7 @@ msgstr "ವೃತ್ತಿ ಸಲಹೆಗಾರರು {company} ಗಾಗಿ �
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Executive"
-msgstr ""
+msgstr "ಕಾರ್ಯನಿರ್ವಾಹಕ"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx
@@ -5852,15 +5973,15 @@ msgstr "ಅನುಭವ"
 
 #: src/features/design/entries-group.tsx
 msgid "Experience, Education and more"
-msgstr ""
+msgstr "ಅನುಭವ, ಶಿಕ್ಷಣ ಮತ್ತು ಇನ್ನಷ್ಟು"
 
 #: src/features/billing/credits.ts
 msgid "Expired on {expires}"
-msgstr ""
+msgstr "{expires} ರಂದು ಗಡುವು ಮುಗಿಯಿತು"
 
 #: src/features/billing/credits.ts
 msgid "Expires on {expires}"
-msgstr ""
+msgstr "{expires} ರಂದು ಗಡುವು ಮುಗಿಯುತ್ತದೆ"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Export a smaller PDF and check it again, or start a blank resume and fix these there."
@@ -5889,7 +6010,7 @@ msgstr "ಪುಟದಲ್ಲಿ PDF ನಿಂದ ಹೊರತೆಗೆಯಲಾ
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Eyebrow"
-msgstr ""
+msgstr "ಶೀರ್ಷಿಕೆಯ ಮೇಲಿನ ಸಣ್ಣ ಸಾಲು"
 
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
@@ -5935,7 +6056,7 @@ msgstr ""
 
 #: src/features/design/gallery-filters.tsx
 msgid "Field of work"
-msgstr ""
+msgstr "ಕೆಲಸದ ಕ್ಷೇತ್ರ"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "File attached"
@@ -6015,26 +6136,26 @@ msgstr "ಟ್ಯಾಗ್ ಮೂಲಕ ಫಿಲ್ಟರ್ ಮಾಡಿ"
 #: src/features/jobs/filters-sheet.tsx
 #: src/features/jobs/search-bar.tsx
 msgid "Filters"
-msgstr ""
+msgstr "ಫಿಲ್ಟರ್‌ಗಳು"
 
 #. The job search filters button with the place searched
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place}"
-msgstr ""
+msgstr "ಫಿಲ್ಟರ್‌ಗಳು · {place}"
 
 #. The job search filters button: the place searched and how many other filters are set
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place} ({filters})"
-msgstr ""
+msgstr "ಫಿಲ್ಟರ್‌ಗಳು · {place} ({filters})"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Filters ({filters})"
-msgstr ""
+msgstr "ಫಿಲ್ಟರ್‌ಗಳು ({filters})"
 
 #. Template gallery filter: finance, banking, law and consulting jobs
 #: src/features/design/preset-names.ts
 msgid "Finance"
-msgstr ""
+msgstr "ಹಣಕಾಸು"
 
 #: src/features/portfolio/create.tsx
 msgid "Find a resume"
@@ -6046,15 +6167,19 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Find jobs that fit"
-msgstr ""
+msgstr "ಹೊಂದುವ ಉದ್ಯೋಗಗಳನ್ನು ಹುಡುಕಿ"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "ನನ್ನ ಕೆಲಸಗಳನ್ನು ಹುಡುಕಿ"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
-msgstr ""
+msgstr "ಅಂಕಿಗಳನ್ನು ಹುಡುಕಿ"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -6078,7 +6203,7 @@ msgstr "ಫಿನ್ನಿಷ್"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "First resume"
-msgstr ""
+msgstr "ಮೊದಲ ರೆಸ್ಯೂಮ್"
 
 #: src/features/career/schedule-fields.tsx
 msgid "First run"
@@ -6101,7 +6226,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Fitness"
-msgstr ""
+msgstr "ದೇಹದಾರ್ಢ್ಯ"
 
 #: src/preview/page-parts.tsx
 msgid "Fits the page to the width"
@@ -6126,6 +6251,10 @@ msgstr "ಸಂಪಾದಕದಲ್ಲಿ ಇವುಗಳನ್ನು ಸರಿ�
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "ಪಠ್ಯವು ಪುಟದ ಭಾಗವಾಗುವಂತೆ ಫಾರ್ಮ್ ಅನ್ನು ಫ್ಲಾಟನ್ ಮಾಡಿ."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6171,7 +6300,7 @@ msgstr ""
 
 #: src/features/design/type-group.tsx
 msgid "Font"
-msgstr ""
+msgstr "ಫಾಂಟ್"
 
 #: src/features/design/typography-screen.tsx
 msgid "Font family"
@@ -6179,7 +6308,7 @@ msgstr "ಫಾಂಟ್ ಕುಟುಂಬ"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Font limit reached"
-msgstr ""
+msgstr "ಫಾಂಟ್ ಮಿತಿ ತಲುಪಿದೆ"
 
 #: src/features/letters/design.tsx
 msgid "Font pairing"
@@ -6199,7 +6328,7 @@ msgstr "ಫಾಂಟ್ ತೂಕಗಳು"
 
 #: src/features/design/preset-names.ts
 msgid "Food and drink"
-msgstr ""
+msgstr "ಆಹಾರ ಮತ್ತು ಪಾನೀಯ"
 
 #: src/features/letters/write.tsx
 msgid "For"
@@ -6227,7 +6356,7 @@ msgstr "ಉದಾಹರಣೆಗೆ: \"{name}: ನಾನು 2024 ರಲ್ಲಿ
 
 #: src/features/onboarding/questions.tsx
 msgid "For example: Product designer, Data analyst."
-msgstr ""
+msgstr "ಉದಾಹರಣೆಗೆ: ಉತ್ಪನ್ನ ವಿನ್ಯಾಸಕ, ಡೇಟಾ ವಿಶ್ಲೇಷಕ."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -6288,11 +6417,11 @@ msgstr "ನಿನ್ನೆ ಕಂಡುಬಂದಿದೆ"
 
 #: src/features/onboarding/messages.ts
 msgid "Found: {list}"
-msgstr ""
+msgstr "ಸಿಕ್ಕಿದ್ದು: {list}"
 
 #: src/features/billing/plan.ts
 msgid "Free"
-msgstr ""
+msgstr "ಉಚಿತ"
 
 #: src/features/auth/create-account-screen.tsx
 msgid "Free to start. You can add a photo, username and more later."
@@ -6301,7 +6430,7 @@ msgstr ""
 #. A recent job search that opens again today without counting
 #: src/features/jobs/recent-searches.tsx
 msgid "Free today"
-msgstr ""
+msgstr "ಇಂದು ಉಚಿತ"
 
 #: src/features/design/page-group.tsx
 #: src/features/letters/design.tsx
@@ -6310,7 +6439,7 @@ msgstr "ಮುಕ್ತ-ರೂಪ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Freelance"
-msgstr ""
+msgstr "ಸ್ವತಂತ್ರ ಕೆಲಸ"
 
 #: src/features/account/locale-names.ts
 msgid "French"
@@ -6319,7 +6448,7 @@ msgstr "ಫ್ರೆಂಚ್"
 #. Template gallery filter: a first job or internship
 #: src/features/design/preset-names.ts
 msgid "Fresh graduate"
-msgstr ""
+msgstr "ಹೊಸ ಪದವೀಧರ"
 
 #: src/features/letters/write.tsx
 msgid "From"
@@ -6329,7 +6458,7 @@ msgstr "ಇಂದ"
 #. placeholder {1}: formatDate(next.endsAt)
 #: src/features/billing/plan-card.tsx
 msgid "From {0} until {1}"
-msgstr ""
+msgstr "{0} ರಿಂದ {1} ವರೆಗೆ"
 
 #: src/features/profile/facts-labels.ts
 msgid "From a debrief"
@@ -6349,7 +6478,7 @@ msgstr "ಸಹಾಯಕ ಅಥವಾ API ನಿಂದ"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your account"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಖಾತೆಯಿಂದ"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your cover letter"
@@ -6361,7 +6490,7 @@ msgstr "ನಿಮ್ಮ ಅನುಭವದ ನಮೂದುಗಳಿಂದ"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your GitHub sign-in."
-msgstr ""
+msgstr "ನಿಮ್ಮ GitHub ಸೈನ್ ಇನ್‌ನಿಂದ."
 
 #: src/features/profile/facts-labels.ts
 msgid "From your message"
@@ -6369,11 +6498,11 @@ msgstr "ನಿಮ್ಮ ಸಂದೇಶದಿಂದ"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "From your preferences:"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಆದ್ಯತೆಗಳಿಂದ:"
 
 #: src/features/write/add-section.tsx
 msgid "From your Profile"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಿಂದ"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your resume"
@@ -6401,11 +6530,11 @@ msgstr "ಪೂರ್ಣ ಅಗಲ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Full-time"
-msgstr ""
+msgstr "ಪೂರ್ಣಾವಧಿ"
 
 #: src/features/design/preset-names.ts
 msgid "Games and sports"
-msgstr ""
+msgstr "ಆಟಗಳು ಮತ್ತು ಕ್ರೀಡೆ"
 
 #: src/features/portfolio/create.tsx
 msgid "Generate draft"
@@ -6413,7 +6542,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Gentle fade-in"
-msgstr ""
+msgstr "ಮೆಲ್ಲಗೆ ಕಾಣಿಸಿಕೊಳ್ಳುವುದು"
 
 #: src/features/account/locale-names.ts
 msgid "German"
@@ -6433,11 +6562,11 @@ msgstr "“ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯಿರಿ” ಪ್ರ�
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Get job alerts"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ ಪಡೆಯಿರಿ"
 
 #: src/features/home/new-roles.tsx
 msgid "Get new jobs for your search here every morning"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ಹೊಸ ಉದ್ಯೋಗಗಳನ್ನು ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಇಲ್ಲಿ ಪಡೆಯಿರಿ"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Get started"
@@ -6450,7 +6579,7 @@ msgstr "ಉದ್ದವಾಗುತ್ತಿದೆ. \"ಕಡಿಮೆ\" ಪ್�
 #. Icon picker category: the Git version control tool
 #: src/features/design/preset-names.ts
 msgid "Git"
-msgstr ""
+msgstr "Git ಆವೃತ್ತಿ ಇತಿಹಾಸ"
 
 #: src/features/auth/welcome-screen.tsx
 msgid "GitHub"
@@ -6458,7 +6587,7 @@ msgstr "GitHub"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "GitHub username"
-msgstr ""
+msgstr "GitHub ಬಳಕೆದಾರಹೆಸರು"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
@@ -6479,7 +6608,7 @@ msgstr "… ಗೆ ಹೋಗಿ"
 #. Template gallery filter: civil service and state-owned companies (Indonesian: Pemerintahan & BUMN)
 #: src/features/design/preset-names.ts
 msgid "Government & state-owned"
-msgstr ""
+msgstr "ಸರ್ಕಾರ ಮತ್ತು ಸರ್ಕಾರಿ ಸ್ವಾಮ್ಯದ ಸಂಸ್ಥೆಗಳು"
 
 #: src/features/entries/fields.ts
 msgid "Grade"
@@ -6526,7 +6655,7 @@ msgstr "ಈಗಾಗಲೇ ರೆಸ್ಯೂಮ್ ಹೊಂದಿರುವಿ�
 
 #: src/features/design/entries-group.tsx
 msgid "Header layout"
-msgstr ""
+msgstr "ಹೆಡರ್ ವಿನ್ಯಾಸ"
 
 #: src/features/design/typography-screen.tsx
 msgctxt "Headings or Titles (H1, H2, H3, H4, H5, H6)"
@@ -6559,7 +6688,7 @@ msgstr "ಶೀರ್ಷಿಕೆ"
 
 #: src/features/design/preset-names.ts
 msgid "Health"
-msgstr ""
+msgstr "ಆರೋಗ್ಯ"
 
 #: src/features/workspace/practice/hear-it.tsx
 msgid "Hear it"
@@ -6567,7 +6696,7 @@ msgstr "ಆಲಿಸಿ"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Heard back"
-msgstr ""
+msgstr "ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ"
 
 #: src/features/account/locale-names.ts
 msgid "Hebrew"
@@ -6576,7 +6705,7 @@ msgstr "ಹೀಬ್ರೂ"
 #: src/features/account/help-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Help & legal"
-msgstr ""
+msgstr "ಸಹಾಯ ಮತ್ತು ಕಾನೂನು ಮಾಹಿತಿ"
 
 #: src/features/assistant/coach.tsx
 msgid "Help me turn an accomplishment into a Situation, Task, Action, Result and Reflection story."
@@ -6589,13 +6718,14 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "ಮರೆಮಾಡಲಾಗಿದೆ"
 
 #. placeholder {0}: listing.title
 #: src/features/jobs/use-listing-actions.ts
 msgid "Hidden {0}. It won't show in your results again."
-msgstr ""
+msgstr "{0} ಮರೆಮಾಡಲಾಗಿದೆ. ನಿಮ್ಮ ಫಲಿತಾಂಶಗಳಲ್ಲಿ ಮತ್ತೆ ಕಾಣುವುದಿಲ್ಲ."
 
 #: src/features/home/new-roles.tsx
 msgid "Hidden from New roles"
@@ -6633,6 +6763,11 @@ msgstr ""
 msgid "Hide contact details"
 msgstr "ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ"
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "{0} ವಿವರ ಮರೆಮಾಡಿ"
+
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
 msgid "Hide from page"
@@ -6660,7 +6795,7 @@ msgstr "ಫೋಟೋವನ್ನು ಮರೆಮಾಡಿ"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Hide this job"
-msgstr ""
+msgstr "ಈ ಉದ್ಯೋಗ ಮರೆಮಾಡಿ"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Hide this work"
@@ -6763,7 +6898,7 @@ msgstr "ನಾನು ಈ ಪಾತ್ರಕ್ಕೆ ಎಷ್ಟು ಚೆನ�
 
 #: src/features/share/custom-domain.tsx
 msgid "HTTPS certificate"
-msgstr ""
+msgstr "HTTPS ಪ್ರಮಾಣಪತ್ರ"
 
 #: src/features/account/locale-names.ts
 msgid "Hungarian"
@@ -6771,7 +6906,7 @@ msgstr "ಹಂಗೇರಿಯನ್"
 
 #: src/features/jobs/format.ts
 msgid "Hybrid"
-msgstr ""
+msgstr "ಮಿಶ್ರ"
 
 #: src/features/design/typography-screen.tsx
 msgid "Hyphenation"
@@ -6796,7 +6931,7 @@ msgstr "ಐಕಾನ್"
 
 #: src/features/design/icon-picker.tsx
 msgid "Icon category"
-msgstr ""
+msgstr "ಐಕಾನ್ ವರ್ಗ"
 
 #: src/features/entries/entry-fields.tsx
 msgid "Icon color"
@@ -6804,7 +6939,7 @@ msgstr "ಐಕಾನ್ ಬಣ್ಣ"
 
 #: src/features/design/icons-group.tsx
 msgid "Icon style"
-msgstr ""
+msgstr "ಐಕಾನ್ ಶೈಲಿ"
 
 #: src/features/write/section-menu.tsx
 msgid "Icon…"
@@ -6812,7 +6947,7 @@ msgstr "ಐಕಾನ್..."
 
 #: src/features/design/design-pane.tsx
 msgid "Icons"
-msgstr ""
+msgstr "ಐಕಾನ್‌ಗಳು"
 
 #: src/features/auth/forgot-password-screen.tsx
 msgid "If {sentTo} has a Rezumi account, a link to choose a new password is on its way. It works for one hour."
@@ -6832,7 +6967,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "If your DNS is on Cloudflare, set the CNAME record to DNS only (grey cloud)."
-msgstr ""
+msgstr "ನಿಮ್ಮ DNS Cloudflare ನಲ್ಲಿದ್ದರೆ CNAME ದಾಖಲೆಯನ್ನು DNS only (ಬೂದು ಮೋಡ) ಗೆ ಹೊಂದಿಸಿ."
 
 #: src/features/check/issue-card.tsx
 msgid "Ignore"
@@ -6866,17 +7001,21 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ನಿಂದ ಆಮದು ಮಾಡಿ"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "ಅದನ್ನು ಆಮದು ಮಾಡಿಕೊಳ್ಳಿ"
 
 #: src/features/documents/library-states.tsx
 msgid "Import the resume you have, or start a new one from your Profile."
-msgstr ""
+msgstr "ಬಳಿಯಿರುವ ರೆಸ್ಯೂಮ್ ಆಮದು ಮಾಡಿ ಅಥವಾ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಹೊಸದನ್ನು ಆರಂಭಿಸಿ."
 
 #: src/features/billing/credits.ts
 msgid "Import with AI"
-msgstr ""
+msgstr "ಎಐ ಮೂಲಕ ಆಮದು ಮಾಡಿ"
 
 #: src/features/documents/new-import.tsx
 #: src/features/history/format.ts
@@ -6895,6 +7034,11 @@ msgstr "ಆಮದು ಮಾಡಿಕೊಳ್ಳುತ್ತಿದೆ"
 msgid "Importing it into your new resume…"
 msgstr "ಅದನ್ನು ನಿಮ್ಮ ಹೊಸ ರೆಸ್ಯೂಮೆಗೆ ಆಮದು ಮಾಡಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ..."
 
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "ನಿಮ್ಮದೇ ಸೈಟ್ ಆಮದು ಮಾಡುವಾಗ ಗರಿಷ್ಠ ಹನ್ನೊಂದು ಪುಟಗಳನ್ನು ಓದಲಾಗುತ್ತದೆ. ಅವುಗಳ ಪಠ್ಯ ಎಐಗೆ ಹೋಗುತ್ತದೆ. ಉಳಿಸಲು ಆರಿಸಿದ ಕೆಲಸಗಳ ಚಿತ್ರಗಳು ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಸಂಗ್ರಹಕ್ಕೆ ನಕಲಾಗುತ್ತವೆ."
+
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
 msgstr "ಸುಧಾರಿಸಲು AI ಪೂರೈಕೆದಾರರ ಅಗತ್ಯವಿದೆ. ಮುಂದುವರಿಸಲು ಒಂದನ್ನು ಸಂಪರ್ಕಿಸಿ."
@@ -6911,7 +7055,7 @@ msgstr "ಸುಧಾರಿಸುತ್ತಿದೆ..."
 #: src/features/billing/credits.ts
 #: src/features/share/custom-domain.tsx
 msgid "In progress"
-msgstr ""
+msgstr "ಪ್ರಗತಿಯಲ್ಲಿದೆ"
 
 #: src/features/design/template-card.tsx
 msgid "In use"
@@ -6919,7 +7063,7 @@ msgstr ""
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "In your Profile"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ"
 
 #: src/features/portfolio/inbox.tsx
 #: src/features/portfolio/overview.tsx
@@ -6928,11 +7072,11 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Include jobs that don't list pay"
-msgstr ""
+msgstr "ಸಂಬಳ ತಿಳಿಸದ ಉದ್ಯೋಗಗಳನ್ನೂ ಸೇರಿಸಿ"
 
 #: src/features/account/plan-screen.tsx
 msgid "Included"
-msgstr ""
+msgstr "ಸೇರಿದೆ"
 
 #: src/features/write/picture-screen.tsx
 msgid "Increase {label}"
@@ -7007,7 +7151,7 @@ msgstr "ಆಸಕ್ತಿಗಳು"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Internship"
-msgstr ""
+msgstr "ಇಂಟರ್ನ್‌ಶಿಪ್"
 
 #: src/features/applications/calendar/month-grid.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -7032,15 +7176,15 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview moved to {when}"
-msgstr ""
+msgstr "ಸಂದರ್ಶನವನ್ನು {when} ಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ"
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview now ends at {endTime}"
-msgstr ""
+msgstr "ಸಂದರ್ಶನ ಈಗ {endTime} ಕ್ಕೆ ಮುಗಿಯುತ್ತದೆ"
 
 #: src/features/billing/credits.ts
 msgid "Interview practice"
-msgstr ""
+msgstr "ಸಂದರ್ಶನ ಅಭ್ಯಾಸ"
 
 #: src/features/account/ai-privacy-screen.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -7082,11 +7226,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro"
-msgstr ""
+msgstr "ಪರಿಚಯ"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro background"
-msgstr ""
+msgstr "ಪರಿಚಯದ ಹಿನ್ನೆಲೆ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro buttons"
@@ -7094,7 +7238,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro effect"
-msgstr ""
+msgstr "ಪರಿಚಯದ ಪರಿಣಾಮ"
 
 #: src/features/offers/open-questions.tsx
 msgid "Is equity part of the offer?"
@@ -7111,7 +7255,7 @@ msgstr "ಕಲಿಕೆಯ ಬಜೆಟ್ ಇದೆಯೇ?"
 #. Icon picker category: Islamic symbols such as mosques
 #: src/features/design/preset-names.ts
 msgid "Islam"
-msgstr ""
+msgstr "ಇಸ್ಲಾಂ"
 
 #. placeholder {0}: issue.number
 #: src/features/check/parser-view.tsx
@@ -7162,7 +7306,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "It starts with your Profile. You can switch templates any time."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಆರಂಭವಾಗುತ್ತದೆ. ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಬಹುದು."
 
 #: src/features/documents/purge-dialog.tsx
 msgid "It will be deleted for good and can't be restored."
@@ -7224,28 +7368,28 @@ msgstr "JavaScript"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/home/needs-you.tsx
 msgid "Job alert"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ"
 
 #: src/features/career/schedule-fields.tsx
 msgctxt "Short schedule kind in a segmented choice"
 msgid "Job alert"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ"
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Job alert deleted"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ ಅಳಿಸಲಾಗಿದೆ"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert on"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ ಆನ್ ಆಗಿದೆ"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert paused"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆಗೆ ವಿರಾಮ"
 
 #: src/features/career/schedule-fields.tsx
 msgid "Job alerts aren't available on this server yet."
-msgstr ""
+msgstr "ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ."
 
 #: src/features/applications/detail/posting.tsx
 #: src/features/applications/save-review.tsx
@@ -7254,7 +7398,7 @@ msgstr "ಉದ್ಯೋಗ ವಿವರಣೆ"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Job details"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ವಿವರಗಳು"
 
 #: src/features/check/check-pane.tsx
 msgid "Job match"
@@ -7279,7 +7423,7 @@ msgstr "ಉದ್ಯೋಗ ಹುಡುಕಾಟವನ್ನು ತಲುಪಲ�
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Job search isn't available here yet"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಹುಡುಕಾಟ ಇಲ್ಲಿ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ"
 
 #: src/features/applications/error.ts
 msgid "Job search isn't configured on this server. Paste a posting link instead."
@@ -7301,11 +7445,11 @@ msgstr "ಉದ್ಯೋಗಗಳು"
 #: src/features/jobs/jobs-screen.tsx
 msgctxt "Job listings to search"
 msgid "Jobs"
-msgstr ""
+msgstr "ಉದ್ಯೋಗಗಳು"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Jobs couldn't be loaded. Try again in a moment."
-msgstr ""
+msgstr "ಉದ್ಯೋಗಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -7315,7 +7459,7 @@ msgstr "JSON"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Junior"
-msgstr ""
+msgstr "ಕಿರಿಯ ಹಂತ"
 
 #: src/features/account/locale-names.ts
 msgid "Kannada"
@@ -7356,7 +7500,6 @@ msgstr ""
 #: src/features/career/schedule-sheet.tsx
 #: src/features/profile/stories.tsx
 #: src/shell/unsaved-changes.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Keep editing"
 msgstr "ಸಂಪಾದನೆ ಮುಂದುವರಿಸಿ"
 
@@ -7405,6 +7548,7 @@ msgstr ""
 msgid "Keep mine"
 msgstr "ನನ್ನದನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ"
 
+#: src/draft/conflict-sheet.tsx
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/profile/conflict-sheet.tsx
 msgid "Keep my changes"
@@ -7524,7 +7668,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Label, e.g. Languages"
-msgstr ""
+msgstr "ಲೇಬಲ್, ಉದಾ. ಭಾಷೆಗಳು"
 
 #: src/features/write/picture-screen.tsx
 msgid "Landscape"
@@ -7558,12 +7702,12 @@ msgstr "ದೊಡ್ಡ ಪಠ್ಯ"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 2 weeks"
-msgstr ""
+msgstr "ಕಳೆದ 2 ವಾರಗಳು"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 30 days"
-msgstr ""
+msgstr "ಕಳೆದ 30 ದಿನಗಳು"
 
 #: src/features/share/custom-domain.tsx
 msgid "Last checked {lastChecked} ago"
@@ -7572,7 +7716,7 @@ msgstr "ಕೊನೆಯ ಪರಿಶೀಲನೆ {lastChecked} ಹಿಂದೆ"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last day"
-msgstr ""
+msgstr "ಕಳೆದ ದಿನ"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -7582,7 +7726,7 @@ msgstr "ಕೊನೆಯದಾಗಿ ಸಂಪಾದಿಸಲಾಗಿದೆ"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last week"
-msgstr ""
+msgstr "ಕಳೆದ ವಾರ"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Later"
@@ -7599,7 +7743,7 @@ msgstr "ಲಾಟ್ವಿಯನ್"
 #. Icon picker category: legal and justice icons
 #: src/features/design/preset-names.ts
 msgid "Law"
-msgstr ""
+msgstr "ಕಾನೂನು"
 
 #: src/features/ats-checker/messages.ts
 msgid "Lay the text out horizontally. Rotated runs are often dropped or misplaced."
@@ -7616,7 +7760,7 @@ msgstr "ಲೇಔಟ್‌"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Lead"
-msgstr ""
+msgstr "ಪ್ರಮುಖ"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Leads with why you fit"
@@ -7840,11 +7984,11 @@ msgstr "LinkedIn"
 
 #: src/features/onboarding/messages.ts
 msgid "LinkedIn import isn't available right now. Add your LinkedIn export or a resume file instead."
-msgstr ""
+msgstr "LinkedIn ಆಮದು ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಬದಲಾಗಿ LinkedIn ರಫ್ತು ಅಥವಾ ರೆಸ್ಯೂಮ್ ಫೈಲ್ ಸೇರಿಸಿ."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "LinkedIn profile link"
-msgstr ""
+msgstr "LinkedIn ಪ್ರೊಫೈಲ್ ಲಿಂಕ್"
 
 #: src/features/applications/detail/facts.tsx
 msgid "LinkedIn, a referral…"
@@ -7865,7 +8009,7 @@ msgstr "ನೀವು ಬಳಸುವ ಪರಿಕರಗಳು ಮತ್ತು �
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Listings come from job data providers and may change. The original posting is the one to apply through."
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್‌ಗಳು ಉದ್ಯೋಗ ಡೇಟಾ ಪೂರೈಕೆದಾರರಿಂದ ಬರುತ್ತವೆ ಮತ್ತು ಬದಲಾಗಬಹುದು. ಮೂಲ ಪೋಸ್ಟಿಂಗ್ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ."
 
 #: src/features/account/locale-names.ts
 msgid "Lithuanian"
@@ -7885,11 +8029,11 @@ msgstr "{url} ನಲ್ಲಿ ಲೈವ್"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Living gradient"
-msgstr ""
+msgstr "ಚಲಿಸುವ ಬಣ್ಣದ ಇಳಿಜಾರು"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Load more"
-msgstr ""
+msgstr "ಇನ್ನಷ್ಟು ಲೋಡ್ ಮಾಡಿ"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Load more messages"
@@ -7929,7 +8073,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Loading jobs"
-msgstr ""
+msgstr "ಉದ್ಯೋಗಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Loading model suggestions… You can also enter any model ID."
@@ -7954,7 +8098,7 @@ msgstr "ಪೂರೈಕೆದಾರರನ್ನು ಲೋಡ್ ಮಾಡಲಾ�
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Loading recent job searches"
-msgstr ""
+msgstr "ಇತ್ತೀಚಿನ ಉದ್ಯೋಗ ಹುಡುಕಾಟಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ"
 
 #: src/preview/page.tsx
 msgid "Loading resume…"
@@ -8007,7 +8151,7 @@ msgstr "ಸ್ಥಳ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Location card"
-msgstr ""
+msgstr "ಸ್ಥಳದ ಕಾರ್ಡ್"
 
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
@@ -8029,7 +8173,7 @@ msgstr "ಲಾಕ್ ಮಾಡಲಾಗಿದೆ. ಸಂಪಾದಿಸಲು �
 #. Icon picker category: brand and network logos
 #: src/features/design/preset-names.ts
 msgid "Logos"
-msgstr ""
+msgstr "ಲೋಗೊಗಳು"
 
 #: src/features/design/icons-group.tsx
 msgid "Logos beside the tools a skill names, such as React, Python or Figma. The words always print."
@@ -8125,11 +8269,11 @@ msgstr "ಅನೇಕ ಬುಲೆಟ್‌ಗಳು ಒಂದೇ ಪದಗುಚ
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Many postings don't list pay, especially outside the US, and few say whether they sponsor a visa."
-msgstr ""
+msgstr "ಹಲವು ಪೋಸ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸಂಬಳ ನಮೂದಿಸಿರುವುದಿಲ್ಲ, ಅದರಲ್ಲೂ ಅಮೆರಿಕದ ಹೊರಗೆ. ವೀಸಾ ಪ್ರಾಯೋಜಿಸುತ್ತಾರೆಯೇ ಎಂಬುದನ್ನು ಕೆಲವೇ ಪೋಸ್ಟಿಂಗ್‌ಗಳು ಹೇಳುತ್ತವೆ."
 
 #: src/features/design/preset-names.ts
 msgid "Maps and places"
-msgstr ""
+msgstr "ನಕ್ಷೆಗಳು ಮತ್ತು ಸ್ಥಳಗಳು"
 
 #: src/features/entries/dates-field.tsx
 msgid "Mar 2022"
@@ -8223,7 +8367,7 @@ msgstr "ಈ ಉದ್ಯೋಗ ಪೋಸ್ಟ್ ಅನ್ನು ಹೊಂದ�
 
 #: src/features/jobs/listing-card.tsx
 msgid "Matches {matched} of {total} skills"
-msgstr ""
+msgstr "{total} ರಲ್ಲಿ {matched} ಕೌಶಲ್ಯಗಳು ಹೊಂದುತ್ತವೆ"
 
 #: src/features/letters/write.tsx
 msgid "Matches the resume ({summary})."
@@ -8244,7 +8388,7 @@ msgstr "MCP ಸರ್ವರ್"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Median to first reply"
-msgstr ""
+msgstr "ಮೊದಲ ಉತ್ತರದವರೆಗಿನ ಮಧ್ಯಕ ಸಮಯ"
 
 #: src/features/check/writing-tab.tsx
 msgid "Medium"
@@ -8253,6 +8397,14 @@ msgstr "ಮಧ್ಯಮ"
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
 msgid "Meets: {0}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
 msgstr ""
 
 #: src/features/portfolio/inbox.tsx
@@ -8282,12 +8434,12 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Metrics"
-msgstr ""
+msgstr "ಮಾಪಕಗಳು"
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Mid level"
-msgstr ""
+msgstr "ಮಧ್ಯಮ ಹಂತ"
 
 #: src/features/profile/preferences.tsx
 msgid "Minimum base salary"
@@ -8295,7 +8447,7 @@ msgstr "ಕನಿಷ್ಠ ಮೂಲ ವೇತನ"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Minimum yearly pay"
-msgstr ""
+msgstr "ಕನಿಷ್ಠ ವಾರ್ಷಿಕ ಸಂಬಳ"
 
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
@@ -8329,7 +8481,7 @@ msgstr "ಮಾದರಿ: {label}"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Month"
-msgstr ""
+msgstr "ತಿಂಗಳು"
 
 #: src/features/applications/save-review.tsx
 msgid "More details"
@@ -8342,7 +8494,7 @@ msgstr "ಇನ್ನಷ್ಟು ಡೌನ್‌ಲೋಡ್ ಫಾರ್ಮ್�
 #. placeholder {0}: listing.title
 #: src/features/jobs/listing-card.tsx
 msgid "More for {0}"
-msgstr ""
+msgstr "{0} ಗಾಗಿ ಇನ್ನಷ್ಟು"
 
 #: src/features/entries/entry-fields.tsx
 msgid "More options"
@@ -8354,7 +8506,7 @@ msgstr "ಹೆಚ್ಚು ವೈಯಕ್ತಿಕ"
 
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
-msgstr ""
+msgstr "ಇನ್ನಷ್ಟು ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -8387,7 +8539,7 @@ msgstr "ಹೆಚ್ಚಿನ ನಮೂದುಗಳಲ್ಲಿ ದಿನಾಂ�
 
 #: src/features/onboarding/messages.ts
 msgid "Most of this profile is private, so little came in."
-msgstr ""
+msgstr "ಈ ಪ್ರೊಫೈಲ್‌ನ ಹೆಚ್ಚಿನ ಭಾಗ ಖಾಸಗಿಯಾಗಿರುವುದರಿಂದ ಸ್ವಲ್ಪ ಮಾಹಿತಿಯಷ್ಟೇ ಬಂದಿದೆ."
 
 #: src/features/letters/write.tsx
 msgid "Most recruiters read 180–320 words. The shaded band shows the range."
@@ -8443,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8454,9 +8607,17 @@ msgstr "ಕೆಳಗೆ ಸರಿಸಿ"
 msgid "Move it to the main column"
 msgstr "ಅದನ್ನು ಮುಖ್ಯ ಕಾಲಮ್‌ಗೆ ಸರಿಸಿ"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "ನೈಜ ವಿಷಯವನ್ನು ಪುಟದ ಮುಖ್ಯಭಾಗಕ್ಕೆ ಸರಿಸಿ; ಕೆಲವು ಸಾಫ್ಟ್‌ವೇರ್‌ಗಳು ಅಂಚುಗಳನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತವೆ."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8499,6 +8660,7 @@ msgstr "ಇದಕ್ಕೆ ಸರಿಸಿ..."
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8529,7 +8691,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Music and video"
-msgstr ""
+msgstr "ಸಂಗೀತ ಮತ್ತು ವೀಡಿಯೊ"
 
 #: src/features/account/profile.tsx
 #: src/features/ai/provider-editor.tsx
@@ -8609,6 +8771,10 @@ msgstr ""
 msgid "Native & fonts"
 msgstr "ನೇಟಿವ್ ಕೋಡ್ ಮತ್ತು ಫಾಂಟ್‌ಗಳು"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
 msgstr "ಗಮನ ಬೇಕು"
@@ -8666,7 +8832,7 @@ msgstr "ಹೊಸ ಸಂಭಾಷಣೆ"
 
 #: src/features/documents/library-states.tsx
 msgid "New cover letter"
-msgstr ""
+msgstr "ಹೊಸ ಕವರ್ ಲೆಟರ್"
 
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-document-screen.tsx
@@ -8677,7 +8843,7 @@ msgstr "ಹೊಸ ಡಾಕ್ಯುಮೆಂಟ್"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "New job alert"
-msgstr ""
+msgstr "ಹೊಸ ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ"
 
 #: src/features/documents/new-choices.tsx
 msgid "New letter"
@@ -8696,7 +8862,7 @@ msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್"
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-choices.tsx
 msgid "New resume"
-msgstr ""
+msgstr "ಹೊಸ ರೆಸ್ಯೂಮ್"
 
 #: src/features/profile/details.tsx
 msgid "New resumes, letters and your portfolio start from these details."
@@ -8712,11 +8878,11 @@ msgstr "ಹೊಸ ವೇಳಾಪಟ್ಟಿ"
 
 #: src/features/jobs/search-problem.tsx
 msgid "New searches are limited right now. Results you already opened stay available."
-msgstr ""
+msgstr "ಈಗ ಹೊಸ ಹುಡುಕಾಟಗಳಿಗೆ ಮಿತಿ ಇದೆ. ಈಗಾಗಲೇ ತೆರೆದ ಫಲಿತಾಂಶಗಳು ಲಭ್ಯ."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "New searches are limited right now. These are results saved earlier; try again tomorrow."
-msgstr ""
+msgstr "ಈಗ ಹೊಸ ಹುಡುಕಾಟಗಳಿಗೆ ಮಿತಿ ಇದೆ. ಇವು ಹಿಂದೆ ಉಳಿಸಿದ ಫಲಿತಾಂಶಗಳು. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/write/entry-actions.tsx
 msgid "New section"
@@ -8724,7 +8890,7 @@ msgstr "ಹೊಸ ವಿಭಾಗ"
 
 #: src/features/profile/stories.tsx
 msgid "New story"
-msgstr ""
+msgstr "ಹೊಸ ಕಥೆ"
 
 #: src/features/assistant/conversation.tsx
 msgid "New suggested edits"
@@ -8745,11 +8911,11 @@ msgstr ""
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Next"
-msgstr ""
+msgstr "ಮುಂದೆ"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next day"
-msgstr ""
+msgstr "ಮುಂದಿನ ದಿನ"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next days"
@@ -8838,7 +9004,7 @@ msgstr "ಯಾವುದೇ ಬದಲಾವಣೆ ಅಗತ್ಯವಿಲ್ಲ.
 
 #: src/features/applications/detail/contacts.tsx
 msgid "No contacts yet"
-msgstr ""
+msgstr "ಇನ್ನೂ ಸಂಪರ್ಕಗಳಿಲ್ಲ"
 
 #: src/features/ats-checker/messages.ts
 msgid "No conventional section headings were found."
@@ -8859,7 +9025,7 @@ msgstr "ಯಾವುದೇ ದೇಶಗಳು ಕಂಡುಬಂದಿಲ್ಲ.
 
 #: src/features/account/plan-screen.tsx
 msgid "No credit activity yet."
-msgstr ""
+msgstr "ಇನ್ನೂ ಕ್ರೆಡಿಟ್ ಚಟುವಟಿಕೆಯಿಲ್ಲ."
 
 #: src/features/share/custom-domain.tsx
 msgid "No custom domain connected."
@@ -8887,7 +9053,7 @@ msgstr "ಯಾವುದೇ ಶಿಕ್ಷಣ ವಿಭಾಗ ಕಂಡುಬಂ
 
 #: src/features/portfolio/editor/design.tsx
 msgid "No effect"
-msgstr ""
+msgstr "ಪರಿಣಾಮವಿಲ್ಲ"
 
 #: src/features/check/messages.ts
 msgid "No email address"
@@ -8899,7 +9065,7 @@ msgstr "ಯಾವುದೇ ಇಮೇಲ್ ವಿಳಾಸ ಕಂಡುಬಂದ
 
 #: src/features/billing/plan-card.tsx
 msgid "No end date"
-msgstr ""
+msgstr "ಮುಕ್ತಾಯ ದಿನಾಂಕವಿಲ್ಲ"
 
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "No evidence yet"
@@ -8915,7 +9081,7 @@ msgstr "ಲಿಂಕ್ ಮಾಡಲು ಇನ್ನೂ ಸಂಗತಿಗಳಿ
 
 #: src/features/profile/facts.tsx
 msgid "No facts yet"
-msgstr ""
+msgstr "ಇನ್ನೂ ಸಂಗತಿಗಳಿಲ್ಲ"
 
 #: src/features/design/typography-screen.tsx
 msgid "No font matches “{query}”."
@@ -8924,7 +9090,7 @@ msgstr ""
 #: src/features/design/icon-picker.tsx
 #: src/features/entries/icon-picker.tsx
 msgid "No icon"
-msgstr ""
+msgstr "ಐಕಾನ್ ಇಲ್ಲ"
 
 #. placeholder {0}: query.trim()
 #: src/features/design/icon-picker.tsx
@@ -8942,7 +9108,7 @@ msgstr "ಇನ್ನೂ ಕೆಲಸವಿಲ್ಲ"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "No jobs match yet."
-msgstr ""
+msgstr "ಇನ್ನೂ ಹೊಂದುವ ಉದ್ಯೋಗಗಳಿಲ್ಲ."
 
 #: src/features/account/api-keys.tsx
 msgid "No keys yet."
@@ -8958,7 +9124,7 @@ msgstr "ಯಾವುದೇ ಭಾಷೆ ಹೊಂದಾಣಿಕೆಯಾಗು�
 
 #: src/features/documents/library-states.tsx
 msgid "No letters yet"
-msgstr ""
+msgstr "ಇನ್ನೂ ಲೆಟರ್‌ಗಳಿಲ್ಲ"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8986,15 +9152,15 @@ msgstr ""
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again today at {clock}."
-msgstr ""
+msgstr "ಹೊಸ ಹುದ್ದೆಗಳಿಲ್ಲ. ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ ಇಂದು {clock} ಕ್ಕೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸುತ್ತದೆ."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again tomorrow at {clock}."
-msgstr ""
+msgstr "ಹೊಸ ಹುದ್ದೆಗಳಿಲ್ಲ. ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ ನಾಳೆ {clock} ಕ್ಕೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸುತ್ತದೆ."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert is paused."
-msgstr ""
+msgstr "ಹೊಸ ಹುದ್ದೆಗಳಿಲ್ಲ. ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆಗೆ ವಿರಾಮ ನೀಡಲಾಗಿದೆ."
 
 #: src/features/offers/offers-screen.tsx
 msgid "No offers to compare yet"
@@ -9010,7 +9176,7 @@ msgstr "ಯಾವುದೇ ಫೋನ್ ಸಂಖ್ಯೆ ಕಂಡುಬಂದ
 
 #: src/features/onboarding/source-review.tsx
 msgid "No photo"
-msgstr ""
+msgstr "ಫೋಟೊ ಇಲ್ಲ"
 
 #: src/features/write/basics-screen.tsx
 msgid "No photo. Most ATS ignore photos; some regions expect one."
@@ -9022,7 +9188,7 @@ msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "No public repositories of your own, so no projects came in."
-msgstr ""
+msgstr "ನಿಮ್ಮದೇ ಸಾರ್ವಜನಿಕ ರೆಪೊಸಿಟರಿಗಳು ಇಲ್ಲದ ಕಾರಣ ಯಾವುದೇ ಯೋಜನೆಗಳು ಬಂದಿಲ್ಲ."
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "No replies yet"
@@ -9042,7 +9208,7 @@ msgstr ""
 
 #: src/features/documents/library-states.tsx
 msgid "No resumes yet"
-msgstr ""
+msgstr "ಇನ್ನೂ ರೆಸ್ಯೂಮ್‌ಗಳಿಲ್ಲ"
 
 #: src/auth/messages.ts
 msgid "No Rezumi server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
@@ -9050,15 +9216,15 @@ msgstr "ಈ ವಿಳಾಸದಲ್ಲಿ ಯಾವುದೇ Rezumi ಸರ್�
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another cover letter"
-msgstr ""
+msgstr "ಮತ್ತೊಂದು ಕವರ್ ಲೆಟರ್‌ಗೆ ಜಾಗವಿಲ್ಲ"
 
 #: src/features/career/schedule-body.tsx
 msgid "No room for another job alert"
-msgstr ""
+msgstr "ಮತ್ತೊಂದು ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆಗೆ ಜಾಗವಿಲ್ಲ"
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another resume"
-msgstr ""
+msgstr "ಮತ್ತೊಂದು ರೆಸ್ಯೂಮ್‌ಗೆ ಜಾಗವಿಲ್ಲ"
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "No scheduled AI approvals."
@@ -9120,7 +9286,7 @@ msgstr ""
 
 #: src/features/offers/cells.ts
 msgid "No time given"
-msgstr ""
+msgstr "ಸಮಯ ನೀಡಿಲ್ಲ"
 
 #. placeholder {0}: query.trim()
 #: src/features/applications/interview/zone-list.tsx
@@ -9151,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "ಯಾವುದೇ ಕೆಲಸದ ಅನುಭವ ವಿಭಾಗ ಕಂಡುಬಂದಿಲ್ಲ."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "ಈ ಸೈಟ್‌ನಲ್ಲಿ ಕೆಲಸಗಳು ಸಿಗಲಿಲ್ಲ."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "ಈ ಸೈಟ್‌ನಲ್ಲಿ ಕೆಲಸಗಳು ಸಿಗಲಿಲ್ಲ. ಒಂದೊಂದಾಗಿ ಸೇರಿಸಿ ಅಥವಾ ಬೇರೆ ವಿಳಾಸ ಪ್ರಯತ್ನಿಸಿ."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9161,7 +9335,7 @@ msgstr "ಯಾವುದೂ ಇಲ್ಲ"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent"
 msgid "None"
-msgstr ""
+msgstr "ಯಾವುದೂ ಇಲ್ಲ"
 
 #: src/features/workspace/practice/answer-panel.tsx
 msgid "None of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). Add one, or type your answer."
@@ -9195,11 +9369,11 @@ msgstr "ಇನ್ನೂ ಸಂಪರ್ಕಿಸಲಾಗಿಲ್ಲ. ನೀವ
 
 #: src/features/billing/ai-source.ts
 msgid "Not enough Rezumi AI credits"
-msgstr ""
+msgstr "Rezumi AI ಕ್ರೆಡಿಟ್‌ಗಳು ಸಾಕಾಗಿಲ್ಲ"
 
 #: src/features/onboarding/messages.ts
 msgid "Not enough Rezumi AI credits to read it."
-msgstr ""
+msgstr "ಇದನ್ನು ಓದಲು Rezumi AI ಕ್ರೆಡಿಟ್‌ಗಳು ಸಾಕಾಗಿಲ್ಲ."
 
 #: src/features/profile/career.tsx
 msgid "Not finished: add the main detail."
@@ -9225,7 +9399,7 @@ msgstr ""
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Not in your Profile yet"
-msgstr ""
+msgstr "ಇನ್ನೂ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿಲ್ಲ"
 
 #: src/features/check/job-match.tsx
 msgid "Not in your resume · add only if true"
@@ -9233,7 +9407,7 @@ msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆಯಲ್ಲಿ ಇಲ್ಲ · 
 
 #: src/features/account/plan-screen.tsx
 msgid "Not included"
-msgstr ""
+msgstr "ಸೇರಿಲ್ಲ"
 
 #: src/features/assistant/messages.tsx
 #: src/features/onboarding/onboarding-screen.tsx
@@ -9293,7 +9467,7 @@ msgstr "ಟಿಪ್ಪಣಿಗಳು"
 
 #: src/features/design/preset-names.ts
 msgid "Notes and tasks"
-msgstr ""
+msgstr "ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಕಾರ್ಯಗಳು"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
@@ -9309,7 +9483,7 @@ msgstr "ಯಾವುದೇ ಪಾತ್ರವನ್ನು ನಡೆಯುತ್�
 
 #: src/features/documents/library-states.tsx
 msgid "Nothing matches “{query}”"
-msgstr ""
+msgstr "“{query}” ಜೊತೆ ಯಾವುದೂ ಹೊಂದಲಿಲ್ಲ"
 
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/career/schedule-fields.tsx
@@ -9323,7 +9497,7 @@ msgstr "ಈ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಯಾವುದೂ ಹೊಂ
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Nothing new to add"
-msgstr ""
+msgstr "ಸೇರಿಸಲು ಹೊಸದೇನೂ ಇಲ್ಲ"
 
 #: src/features/applications/calendar/agenda-list.tsx
 msgid "Nothing on this day."
@@ -9343,7 +9517,7 @@ msgstr "ಇನ್ನೂ ಏನನ್ನೂ ನಿಗದಿಪಡಿಸಿಲ್�
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing to add from here."
-msgstr ""
+msgstr "ಇಲ್ಲಿಂದ ಸೇರಿಸಲು ಏನೂ ಇಲ್ಲ."
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "Nothing to apply"
@@ -9367,7 +9541,7 @@ msgstr "ಪರಿಶೀಲಿಸಲು ಏನೂ ಇಲ್ಲ."
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing was found at that address. Check it and try again."
-msgstr ""
+msgstr "ಆ ವಿಳಾಸದಲ್ಲಿ ಏನೂ ಸಿಗಲಿಲ್ಲ. ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/profile/preferences.tsx
 msgid "Notice period (weeks)"
@@ -9390,7 +9564,7 @@ msgstr "ಈಗ"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number"
-msgstr ""
+msgstr "ಸಂಖ್ಯೆ"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number format"
@@ -9441,7 +9615,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Offers visa sponsorship"
-msgstr ""
+msgstr "ವೀಸಾ ಪ್ರಾಯೋಜಿಸುತ್ತದೆ"
 
 #: src/features/onboarding/questions.tsx
 #: src/features/profile/preferences.tsx
@@ -9469,10 +9643,6 @@ msgstr ""
 msgid "Offline. Changes are waiting to save."
 msgstr ""
 
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "ಆಫ್‌ಲೈನ್. ಈ ಸಾಧನದಲ್ಲಿ ಸಂಪಾದನೆಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ನೀವು ಮರುಸಂಪರ್ಕಿಸಿದಾಗ ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತದೆ."
-
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
 msgid "OK"
@@ -9489,7 +9659,7 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "On-site"
-msgstr ""
+msgstr "ಕೆಲಸದ ಸ್ಥಳದಲ್ಲಿ"
 
 #: src/features/share/link.tsx
 msgid "On. Anyone with the link can see your web page."
@@ -9512,7 +9682,7 @@ msgstr "ಒಂದು ಕಾಲಮ್"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "One line"
-msgstr ""
+msgstr "ಒಂದು ಸಾಲು"
 
 #. Helper note explaining the keep-together limitation
 #: src/features/design/section-move-sheet.tsx
@@ -9597,7 +9767,7 @@ msgstr "ಅರ್ಜಿ ತೆರೆಯಿರಿ"
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/offers/offers-screen.tsx
 msgid "Open applications"
-msgstr ""
+msgstr "ಅರ್ಜಿಗಳನ್ನು ತೆರೆಯಿರಿ"
 
 #: src/features/home/needs-you.tsx
 msgid "Open briefing"
@@ -9637,7 +9807,7 @@ msgstr ""
 
 #: src/features/portfolio/create.tsx
 msgid "Open portfolio"
-msgstr ""
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ತೆರೆಯಿರಿ"
 
 #: src/shell/app-drawer.tsx
 msgid "Open Profile"
@@ -9677,7 +9847,7 @@ msgstr "ಫೈಲ್ ಅನ್ನು Word ನಲ್ಲಿ ತೆರೆಯಿರ�
 #: src/features/applications/detail/posting.tsx
 #: src/features/workspace/context-column.tsx
 msgid "Open the posting"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್ ತೆರೆಯಿರಿ"
 
 #: src/features/home/new-roles.tsx
 msgid "Open the schedule"
@@ -9685,7 +9855,7 @@ msgstr "ವೇಳಾಪಟ್ಟಿಯನ್ನು ತೆರೆಯಿರಿ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Open to work"
-msgstr ""
+msgstr "ಕೆಲಸಕ್ಕೆ ಲಭ್ಯ"
 
 #: src/features/share/link.tsx
 msgid "Open web page"
@@ -9837,7 +10007,7 @@ msgstr ""
 
 #: src/features/onboarding/source-review.tsx
 msgid "Other details"
-msgstr ""
+msgstr "ಇತರ ವಿವರಗಳು"
 
 #. placeholder {0}: others.length
 #: src/features/assistant/threads.tsx
@@ -9850,7 +10020,7 @@ msgstr "ಅವಧಿ ಮೀರಿದೆ: ಪಠ್ಯವು ಅಂದಿನಿ�
 
 #: src/features/design/preset-names.ts
 msgid "Outer space"
-msgstr ""
+msgstr "ಬಾಹ್ಯಾಕಾಶ"
 
 #: src/features/account/help-screen.tsx
 msgid "Over-the-air update"
@@ -9858,7 +10028,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Ownership proven"
-msgstr ""
+msgstr "ಮಾಲೀಕತ್ವ ಸಾಬೀತಾಗಿದೆ"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -9964,7 +10134,7 @@ msgstr "ಪ್ಯಾರಾಗ್ರಾಫ್ {n}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Part-time"
-msgstr ""
+msgstr "ಅರೆಕಾಲಿಕ"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Partly"
@@ -10017,7 +10187,7 @@ msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟ್ ಅನ್ನು ಅಂಟಿಸಿ
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Paste a link"
-msgstr ""
+msgstr "ಲಿಂಕ್ ಅಂಟಿಸಿ"
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste a message from {company}"
@@ -10025,7 +10195,7 @@ msgstr "{company} ನಿಂದ ಸಂದೇಶವನ್ನು ಅಂಟಿಸಿ
 
 #: src/features/offers/offer-header.tsx
 msgid "Paste an offer into an application's Messages section."
-msgstr ""
+msgstr "ಅರ್ಜಿಯ ಸಂದೇಶಗಳ ವಿಭಾಗದಲ್ಲಿ ಆಫರ್ ಅಂಟಿಸಿ."
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste the email or message, without the signature."
@@ -10045,7 +10215,7 @@ msgstr "ನಿಮ್ಮ ಕೀಲಿಯನ್ನು ಅಂಟಿಸಿ"
 
 #: src/features/onboarding/messages.ts
 msgid "Paste your profile link, like linkedin.com/in/your-name."
-msgstr ""
+msgstr "linkedin.com/in/your-name ನಂತಹ ಪ್ರೊಫೈಲ್ ಲಿಂಕ್ ಅಂಟಿಸಿ."
 
 #: src/features/check/posting.tsx
 msgid "Pasted posting"
@@ -10066,12 +10236,12 @@ msgstr "ವಿರಾಮಗೊಳಿಸಿದ ವೇಳಾಪಟ್ಟಿಗಳ�
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year"
-msgstr ""
+msgstr "ವಾರ್ಷಿಕ ಸಂಬಳ {pay} ನಿಂದ"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year, or not listed"
-msgstr ""
+msgstr "ವಾರ್ಷಿಕ ಸಂಬಳ {pay} ನಿಂದ, ಅಥವಾ ನಮೂದಿಸಿಲ್ಲ"
 
 #: src/features/profile/preferences.tsx
 msgid "Pay period"
@@ -10079,7 +10249,7 @@ msgstr "ವೇತನ ಅವಧಿ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -10100,7 +10270,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "PDF, Word, a LinkedIn export or a Rezumi file"
-msgstr ""
+msgstr "PDF, Word, LinkedIn ರಫ್ತು ಅಥವಾ Rezumi ಫೈಲ್"
 
 #: src/features/documents/new-choices.tsx
 msgid "PDF, Word, Rezumi, JSON Resume or LinkedIn export. We fill in every section and flag anything we're unsure of. Up to 10 MB."
@@ -10110,7 +10280,7 @@ msgstr ""
 #: src/features/design/preset-names.ts
 #: src/features/workspace/context-column.tsx
 msgid "People"
-msgstr ""
+msgstr "ಜನರು"
 
 #: src/features/profile/preferences.tsx
 msgid "Per hour"
@@ -10122,7 +10292,7 @@ msgstr "ತಿಂಗಳಿಗೆ"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Per work"
-msgstr ""
+msgstr "ಪ್ರತಿ ಕೆಲಸಕ್ಕೆ"
 
 #: src/features/profile/preferences.tsx
 msgid "Per year"
@@ -10138,7 +10308,7 @@ msgstr "ಫಾರ್ಸಿ"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Personal website"
-msgstr ""
+msgstr "ವೈಯಕ್ತಿಕ ವೆಬ್‌ಸೈಟ್"
 
 #: src/features/entries/basics-form.tsx
 #: src/features/entries/fields.ts
@@ -10154,7 +10324,7 @@ msgstr "ಫೋನ್ (ಐಚ್ಛಿಕ)"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Phones"
-msgstr ""
+msgstr "ಫೋನ್‌ಗಳು"
 
 #: src/features/entries/photo-field.tsx
 #: src/features/onboarding/source-review.tsx
@@ -10178,7 +10348,7 @@ msgstr "ಪುಟದಲ್ಲಿ ಫೋಟೋ."
 
 #: src/features/design/preset-names.ts
 msgid "Photos and cameras"
-msgstr ""
+msgstr "ಫೋಟೊಗಳು ಮತ್ತು ಕ್ಯಾಮೆರಾಗಳು"
 
 #: src/features/entries/dates-field.tsx
 msgid "Pick {label}"
@@ -10194,7 +10364,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Pick a look for your first resume"
-msgstr ""
+msgstr "ಮೊದಲ ರೆಸ್ಯೂಮ್‌ಗೆ ಒಂದು ನೋಟ ಆರಿಸಿ"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
@@ -10226,7 +10396,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Pictures"
-msgstr ""
+msgstr "ಚಿತ್ರಗಳು"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "ಚಿತ್ರಗಳು ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಸಂಗ್ರಹಕ್ಕೆ ನಕಲಾಗುತ್ತವೆ. ಅವು ಅದರ ಜಾಗವನ್ನು ಬಳಸುತ್ತವೆ."
 
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
@@ -10238,7 +10412,7 @@ msgstr "ಪೈಪ್‌ಲೈನ್ ಹರಿವು"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Plain"
-msgstr ""
+msgstr "ಸರಳ"
 
 #: src/features/workspace/apply/share-answers.tsx
 msgid "Plain text (.txt)"
@@ -10252,7 +10426,7 @@ msgstr "ಶೀರ್ಷಿಕೆಗಳೊಂದಿಗೆ ಸರಳ ಪಠ್ಯ.
 #: src/features/account/plan-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Plan"
-msgstr ""
+msgstr "ಪ್ಲ್ಯಾನ್"
 
 #: src/features/workspace/prepare/plan.tsx
 msgid "Plan again"
@@ -10272,7 +10446,7 @@ msgstr "ನಿಮ್ಮ ವಾರವನ್ನು ಯೋಜಿಸಲಾಗುತ�
 
 #: src/features/account/plan-screen.tsx
 msgid "Plans don't apply to your account yet, so everything is open."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಖಾತೆಗೆ ಪ್ಲ್ಯಾನ್‌ಗಳು ಇನ್ನೂ ಅನ್ವಯಿಸಿಲ್ಲ. ಎಲ್ಲ ಸೌಲಭ್ಯಗಳು ತೆರೆದಿವೆ."
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "Play recording"
@@ -10299,7 +10473,7 @@ msgstr "ನಯಗೊಳಿಸಲಾಗುತ್ತಿದೆ"
 #: src/features/search/search-screen.tsx
 #: src/shell/app-tabs.tsx
 msgid "Portfolio"
-msgstr ""
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊ"
 
 #: src/features/portfolio/editor/assistant.tsx
 #: src/features/portfolio/editor/screen.tsx
@@ -10325,7 +10499,7 @@ msgstr ""
 
 #: src/features/portfolio/preview.tsx
 msgid "Portfolio preview"
-msgstr ""
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಮುನ್ನೋಟ"
 
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
@@ -10352,7 +10526,7 @@ msgstr "ಸ್ಥಾನ"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Posted"
-msgstr ""
+msgstr "ಪೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10361,19 +10535,19 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 2 weeks"
-msgstr ""
+msgstr "ಕಳೆದ 2 ವಾರಗಳಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 30 days"
-msgstr ""
+msgstr "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last day"
-msgstr ""
+msgstr "ಕಳೆದ ದಿನದಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last week"
-msgstr ""
+msgstr "ಕಳೆದ ವಾರದಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10398,13 +10572,13 @@ msgstr "ಉದ್ಯೋಗ ಜಾಹೀರಾತು"
 #: src/features/applications/board/board-card.tsx
 #: src/features/applications/list/list-row.tsx
 msgid "Posting closed"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್ ಮುಚ್ಚಲಾಗಿದೆ"
 
 #. The employer took down the job posting of this application, on that date
 #. placeholder {0}: date(application.postingClosedAt)
 #: src/features/applications/detail/detail-header.tsx
 msgid "Posting closed {0}"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್ {0} ರಂದು ಮುಚ್ಚಲಾಗಿದೆ"
 
 #: src/features/check/posting.tsx
 msgid "Posting from the linked application"
@@ -10417,7 +10591,7 @@ msgstr ""
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್ ಷರತ್ತುಗಳು"
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms in your resume"
@@ -10507,16 +10681,12 @@ msgstr "ಪ್ರಸ್ತುತ"
 
 #: src/features/design/preset-names.ts
 msgid "Presentations"
-msgstr ""
-
-#: src/ui-legacy/overlays.tsx
-msgid "Press and hold"
-msgstr "ಒತ್ತಿ ಹಿಡಿಯಿರಿ"
+msgstr "ಪ್ರಸ್ತುತಿಗಳು"
 
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Preview"
-msgstr ""
+msgstr "ಮುನ್ನೋಟ"
 
 #: src/features/portfolio/preview.tsx
 msgid "Preview size"
@@ -10541,7 +10711,7 @@ msgstr ""
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous day"
-msgstr ""
+msgstr "ಹಿಂದಿನ ದಿನ"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous days"
@@ -10612,11 +10782,11 @@ msgstr "ಖಾಸಗಿ. ನೀವು ಮಾತ್ರ ಅದನ್ನು ನೋ�
 
 #: src/features/billing/credits.ts
 msgid "Pro AI credits"
-msgstr ""
+msgstr "Pro AI ಕ್ರೆಡಿಟ್‌ಗಳು"
 
 #: src/features/entries/basics-form.tsx
 msgid "Product designer"
-msgstr ""
+msgstr "ಉತ್ಪನ್ನ ವಿನ್ಯಾಸಕ"
 
 #: src/features/design/preset-names.ts
 msgid "Professional"
@@ -10669,7 +10839,7 @@ msgstr "ಪ್ರೊಫೈಲ್‌ಗಳು"
 
 #: src/features/design/preset-names.ts
 msgid "Programming"
-msgstr ""
+msgstr "ಪ್ರೋಗ್ರಾಮಿಂಗ್"
 
 #: src/features/design/colors-screen.tsx
 msgid "Progress bar"
@@ -10743,7 +10913,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Published"
-msgstr ""
+msgstr "ಪ್ರಕಟಿಸಲಾಗಿದೆ"
 
 #: src/features/entries/fields.ts
 msgid "Publisher"
@@ -10752,6 +10922,10 @@ msgstr "ಪ್ರಕಾಶಕರು"
 #: src/features/portfolio/overview.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Publishing settings"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
 msgstr ""
 
 #: src/features/ats-checker/messages.ts
@@ -10793,7 +10967,7 @@ msgstr "ಪ್ರಶ್ನೆಯನ್ನು ತೆಗೆದುಹಾಕಲಾ�
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Questions"
-msgstr ""
+msgstr "ಪ್ರಶ್ನೆಗಳು"
 
 #: src/features/offers/open-questions.tsx
 msgid "Questions copied"
@@ -10806,7 +10980,7 @@ msgstr "ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆಗಳು"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Quote"
-msgstr ""
+msgstr "ಉಲ್ಲೇಖ"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Rating"
@@ -10882,8 +11056,12 @@ msgid "Read the resume"
 msgstr "ರೆಸ್ಯೂಮ್ ಅನ್ನು ಓದಲಾಗಿದೆ"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "ಎಐ ಬಳಸಿ ಓದಲು: ಮುಖಪುಟ ಮತ್ತು ಕೆಲಸದ ಕುರಿತ ಹತ್ತು ಪುಟಗಳವರೆಗೆ."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
-msgstr ""
+msgstr "ಎಐ ಬಳಸಿ ಓದಿ. ಪುಟದಲ್ಲಿರುವುದು ಮಾತ್ರ ಬರುತ್ತದೆ."
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10904,7 +11082,7 @@ msgstr "ಫೈಲ್ ಅನ್ನು ಓದಲಾಗುತ್ತಿದೆ ಮತ
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading the file…"
-msgstr ""
+msgstr "ಫೈಲ್ ಓದಲಾಗುತ್ತಿದೆ…"
 
 #: src/features/workspace/working.ts
 msgid "Reading the message"
@@ -10938,9 +11116,19 @@ msgstr "ಈ ಫೈಲ್ ಅನ್ನು AI ನೊಂದಿಗೆ ಓದಲು �
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "{1} ರಲ್ಲಿ {0} ಕೆಲಸ ಓದಲಾಗುತ್ತಿದೆ…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಓದಲಾಗುತ್ತಿದೆ"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಓದಲಾಗುತ್ತಿದೆ…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10948,12 +11136,16 @@ msgstr "ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳನ್ನು ಓದಲಾಗ�
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಓದಲಾಗುತ್ತಿದೆ…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "ನಿಮ್ಮ ಸೈಟ್ ಓದಲಾಗುತ್ತಿದೆ…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Reading…"
-msgstr ""
+msgstr "ಓದಲಾಗುತ್ತಿದೆ…"
 
 #: src/features/ats-checker/checker.tsx
 #: src/features/check/score-card.tsx
@@ -10976,15 +11168,15 @@ msgstr "ನೆನಪಿಸಿಕೊಂಡದ್ದು"
 
 #: src/features/home/recent-documents.tsx
 msgid "Recent documents"
-msgstr ""
+msgstr "ಇತ್ತೀಚಿನ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent job searches"
-msgstr ""
+msgstr "ಇತ್ತೀಚಿನ ಉದ್ಯೋಗ ಹುಡುಕಾಟಗಳು"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent searches"
-msgstr ""
+msgstr "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು"
 
 #: src/features/letters/write.tsx
 msgid "Recipient"
@@ -11067,7 +11259,7 @@ msgstr "ಅದೇ ದಿನ ಬೆಳಿಗ್ಗೆ ಬ್ರೀಫಿಂಗ್
 
 #: src/features/account/help-screen.tsx
 msgid "Refund policy"
-msgstr ""
+msgstr "ಮರುಪಾವತಿ ನೀತಿ"
 
 #: src/features/workspace/prepare/soon.tsx
 msgid "Rehearse aloud"
@@ -11141,12 +11333,12 @@ msgstr "ರಿಮೋಟ್"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote anywhere"
-msgstr ""
+msgstr "ಎಲ್ಲಿಂದಲಾದರೂ ದೂರಸ್ಥ ಕೆಲಸ"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote in this country"
-msgstr ""
+msgstr "ಈ ದೇಶದಿಂದ ದೂರಸ್ಥ ಕೆಲಸ"
 
 #: src/features/design/uploaded-fonts.tsx
 #: src/features/portfolio/editor/fields.tsx
@@ -11166,7 +11358,7 @@ msgstr "{0} ತೆಗೆದುಹಾಕಿ"
 #. placeholder {0}: search.criteria.query
 #: src/features/jobs/recent-searches.tsx
 msgid "Remove {0} from recent searches"
-msgstr ""
+msgstr "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳಿಂದ {0} ತೆಗೆದುಹಾಕಿ"
 
 #: src/features/assistant/messages.tsx
 #: src/features/profile/search-regions-field.tsx
@@ -11208,7 +11400,7 @@ msgstr "ಫೈಲ್ ತೆಗೆದುಹಾಕಿ"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Remove label"
-msgstr ""
+msgstr "ಲೇಬಲ್ ತೆಗೆದುಹಾಕಿ"
 
 #: src/features/portfolio/publish.tsx
 #: src/features/share/web-page.tsx
@@ -11299,7 +11491,7 @@ msgstr "ಪುನಃ ತೆರೆಯಿರಿ"
 
 #: src/features/write/entry-row.tsx
 msgid "Reorder {name}"
-msgstr ""
+msgstr "{name} ಕ್ರಮ ಬದಲಿಸಿ"
 
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/section-row.tsx
@@ -11340,7 +11532,7 @@ msgstr "ಅರ್ಜಿಯಲ್ಲಿರುವ “{current}” ಅನ್ನು 
 
 #: src/features/portfolio/preview.tsx
 msgid "Replay intro"
-msgstr ""
+msgstr "ಪರಿಚಯ ಮತ್ತೆ ಪ್ಲೇ ಮಾಡಿ"
 
 #: src/features/workspace/working.ts
 msgid "Reply"
@@ -11348,7 +11540,7 @@ msgstr "ಪ್ರತ್ಯುತ್ತರ"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Reply by email"
-msgstr ""
+msgstr "ಇಮೇಲ್ ಮೂಲಕ ಉತ್ತರಿಸಿ"
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "Reply copied"
@@ -11491,11 +11683,11 @@ msgstr "ರೆಸ್ಯೂಮ್ ಪುಟ {0}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Resume PDF"
-msgstr ""
+msgstr "ರೆಸ್ಯೂಮ್ PDF"
 
 #: src/features/billing/credits.ts
 msgid "Resume review"
-msgstr ""
+msgstr "ರೆಸ್ಯೂಮ್ ಪರಿಶೀಲನೆ"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Resume sent"
@@ -11503,7 +11695,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Resume tailoring"
-msgstr ""
+msgstr "ಹುದ್ದೆಗೆ ರೆಸ್ಯೂಮ್ ಹೊಂದಿಸುವಿಕೆ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Resume unavailable"
@@ -11584,7 +11776,7 @@ msgstr "ಉಳಿಸಲು ಮರುಪ್ರಯತ್ನಿಸಿ"
 
 #: src/features/billing/credits.ts
 msgid "Returned: no usable result"
-msgstr ""
+msgstr "ಮರಳಿಸಲಾಗಿದೆ: ಬಳಸಬಹುದಾದ ಫಲಿತಾಂಶವಿಲ್ಲ"
 
 #: src/features/assistant/page-marks.tsx
 #: src/features/home/needs-you.tsx
@@ -11610,7 +11802,7 @@ msgstr "ನನ್ನ ಉತ್ತರವನ್ನು ಪರಿಶೀಲಿಸಿ"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Review my answer sends the question, what you said, this posting and your Profile to {providerName}."
-msgstr ""
+msgstr "‘ನನ್ನ ಉತ್ತರ ಪರಿಶೀಲಿಸಿ’ ಪ್ರಶ್ನೆ, ನಿಮ್ಮ ಉತ್ತರ, ಈ ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್ ಮತ್ತು ಪ್ರೊಫೈಲ್ ಅನ್ನು {providerName} ಗೆ ಕಳುಹಿಸುತ್ತದೆ."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Review required form answers and remove unsupported claims."
@@ -11634,7 +11826,7 @@ msgstr "ಆಯ್ಕೆಮಾಡಿದ ರೆಸ್ಯೂಮೆ ಮತ್ತು 
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Review what we found"
-msgstr ""
+msgstr "ನಾವು ಕಂಡದ್ದನ್ನು ಪರಿಶೀಲಿಸಿ"
 
 #: src/features/check/writing-tab.tsx
 msgid "Review writing"
@@ -11666,7 +11858,7 @@ msgstr "ಪುನಃ ಬರೆಯಲು ಸ್ವೀಕರಿಸಲಾಗಿದ�
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Rewrite with AI"
-msgstr ""
+msgstr "ಎಐ ಮೂಲಕ ಮರುಬರೆಯಿರಿ"
 
 #. placeholder {0}: CREDIT_COSTS["coach-turn"]
 #. placeholder {1}: providers.balance
@@ -11676,11 +11868,11 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Rezumi AI credits"
-msgstr ""
+msgstr "Rezumi AI ಕ್ರೆಡಿಟ್‌ಗಳು"
 
 #: src/features/onboarding/messages.ts
 msgid "Rezumi AI isn't available right now. Use your own AI connection, or add a resume file instead."
-msgstr ""
+msgstr "Rezumi AI ಈಗ ಲಭ್ಯವಿಲ್ಲ. ನಿಮ್ಮದೇ ಎಐ ಸಂಪರ್ಕ ಬಳಸಿ ಅಥವಾ ರೆಸ್ಯೂಮ್ ಫೈಲ್ ಸೇರಿಸಿ."
 
 #. placeholder {0}: creditCount(CREDIT_COSTS[action])
 #. placeholder {1}: creditCount(balance)
@@ -11705,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -11742,7 +11934,7 @@ msgstr "ವ್ಯಕ್ತಿ {0} ರ ಹುದ್ದೆ"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Role or keywords"
-msgstr ""
+msgstr "ಹುದ್ದೆ ಅಥವಾ ಪ್ರಮುಖ ಪದಗಳು"
 
 #: src/features/entries/fields.ts
 msgid "Roles"
@@ -11750,7 +11942,7 @@ msgstr "ಹುದ್ದೆಗಳು"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Roles you're looking for"
-msgstr ""
+msgstr "ನೀವು ಹುಡುಕುತ್ತಿರುವ ಹುದ್ದೆಗಳು"
 
 #: src/features/account/locale-names.ts
 msgid "Romanian"
@@ -11770,16 +11962,16 @@ msgstr "PDF ರೆಂಡರಿಂಗ್ ಮೂಲಕ ತಿರುಗುವಿಕ
 
 #: src/features/design/icons-group.tsx
 msgid "Rounded"
-msgstr ""
+msgstr "ದುಂಡು ಮೂಲೆಗಳು"
 
 #: src/features/design/entries-group.tsx
 msgid "Row order"
-msgstr ""
+msgstr "ಸಾಲುಗಳ ಕ್ರಮ"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a line under the header"
 msgid "Rule"
-msgstr ""
+msgstr "ಗೆರೆ"
 
 #: src/features/check/writing-tab.tsx
 msgid "Run again"
@@ -11890,7 +12082,7 @@ msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ"
 #: src/features/applications/detail/contacts.tsx
 #: src/features/portfolio/editor/content.tsx
 msgid "Save contact"
-msgstr ""
+msgstr "ಸಂಪರ್ಕ ಉಳಿಸಿ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Save contact button"
@@ -11910,7 +12102,7 @@ msgstr "ಸಂದರ್ಶನವನ್ನು ಉಳಿಸಿ"
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save it to your Profile to use it in new resumes, letters and your portfolio."
-msgstr ""
+msgstr "ಹೊಸ ರೆಸ್ಯೂಮ್‌ಗಳು, ಲೆಟರ್‌ಗಳು ಮತ್ತು ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿ ಬಳಸಲು ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಿ."
 
 #: src/features/applications/save-sheet.tsx
 msgid "Save job"
@@ -11973,7 +12165,7 @@ msgstr "ಹೋಲಿಸಲು ಈ ಆಫರ್ ನಿಯಮಗಳನ್ನು �
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Save this story to your Profile?"
-msgstr ""
+msgstr "ಈ ಕಥೆಯನ್ನು ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಬೇಕೇ?"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Save title"
@@ -11981,7 +12173,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Save to my Profile"
-msgstr ""
+msgstr "ನನ್ನ ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಿ"
 
 #: src/features/portfolio/create.tsx
 msgid "Save to portfolio"
@@ -11992,7 +12184,7 @@ msgstr ""
 #: src/features/write/entry-sheet.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save to Profile"
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಿ"
 
 #: src/features/check/posting.tsx
 msgid "Save to the application"
@@ -12067,19 +12259,23 @@ msgstr "“ಉಳಿಸಲಾಗಿದೆ” ಗೆ ಉಳಿಸಲಾಗಿದ�
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Saved to your Profile as a fact"
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ಗೆ ಸಂಗತಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "Saved to your Profile, private to this application."
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಲಾಗಿದೆ. ಈ ಅರ್ಜಿಗೆ ಮಾತ್ರ ಖಾಸಗಿ."
 
 #: src/features/write/profile-link.tsx
 msgid "Saved to your Profile."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ಗೆ ಉಳಿಸಲಾಗಿದೆ."
 
 #: src/features/profile/save-note.tsx
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "ನಿಮ್ಮ ಕೆಲಸಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ…"
 
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -12145,7 +12341,7 @@ msgstr "ಶಾಲೆ"
 
 #: src/features/design/preset-names.ts
 msgid "Science and technology"
-msgstr ""
+msgstr "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ"
 
 #: src/features/applications/stages.ts
 msgid "Screening"
@@ -12167,11 +12363,11 @@ msgstr "ಹುಡುಕಿ Kannada"
 #: src/features/jobs/search-bar.tsx
 msgctxt "Button that runs a job search"
 msgid "Search"
-msgstr ""
+msgstr "ಹುಡುಕಿ"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Search again"
-msgstr ""
+msgstr "ಮತ್ತೆ ಹುಡುಕಿ"
 
 #: src/features/applications/list/list-toolbar.tsx
 #: src/features/career/schedule-body.tsx
@@ -12195,7 +12391,7 @@ msgstr "ಹುಡುಕಾಟವು ಶೀರ್ಷಿಕೆಗಳು, ಟ್ಯ
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Search current openings from company careers sites and job boards, then track the ones you like."
-msgstr ""
+msgstr "ಕಂಪನಿಗಳ ವೃತ್ತಿ ಸೈಟ್ ಮತ್ತು ಜಾಬ್ ಬೋರ್ಡ್‌ಗಳಲ್ಲಿ ಈಗಿನ ಹುದ್ದೆಗಳನ್ನು ಹುಡುಕಿ. ಇಷ್ಟವಾದವುಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ."
 
 #: src/features/documents/library-toolbar.tsx
 msgid "Search documents"
@@ -12260,7 +12456,7 @@ msgstr "ಹುಡುಕಾಟ ಪದಗಳು ನಿಮ್ಮ ವೆಬ್ ಹ�
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Search the web"
-msgstr ""
+msgstr "ವೆಬ್‌ನಲ್ಲಿ ಹುಡುಕಿ"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Search themes"
@@ -12296,15 +12492,19 @@ msgstr "ವಿಭಾಗದ ಶೀರ್ಷಿಕೆಗಳು"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Section title"
-msgstr ""
+msgstr "ವಿಭಾಗ ಶೀರ್ಷಿಕೆ"
 
 #: src/features/design/icons-group.tsx
 msgid "Section titles"
-msgstr ""
+msgstr "ವಿಭಾಗ ಶೀರ್ಷಿಕೆಗಳು"
 
 #: src/features/ats-checker/messages.ts
 msgid "Sections"
 msgstr "ವಿಭಾಗಗಳು"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
 
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
@@ -12316,7 +12516,7 @@ msgstr "ವಿಭಾಗಗಳು ಸಿಸ್ಟಂಗಳು ಗುರುತಿ�
 
 #: src/features/design/preset-names.ts
 msgid "Security"
-msgstr ""
+msgstr "ಭದ್ರತೆ"
 
 #: src/features/account/account-screen.tsx
 msgid "Security settings open in the browser. You may need to sign in there."
@@ -12344,17 +12544,13 @@ msgstr "ಪುಟ {0} ನಲ್ಲಿ ನಮೂದನ್ನು ಆಯ್ಕೆ�
 msgid "Select entry {0}"
 msgstr "ನಮೂದನ್ನು ಆಯ್ಕೆಮಾಡಿ {0}"
 
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr ""
-
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
 msgstr "ಆಯ್ಕೆ ಮಾಡಲಾದ ನಮೂದು"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "Selection"
-msgstr ""
+msgstr "ಆಯ್ಕೆ"
 
 #: src/features/applications/list/list-row.tsx
 msgid "Selects or clears this application"
@@ -12405,7 +12601,7 @@ msgstr ""
 
 #: src/features/career/schedule-body.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile (details, career, and the facts and stories that are switched on), to this connection. Your provider may charge for it."
-msgstr ""
+msgstr "ಈ ಅರ್ಜಿಯ ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್, ಟಿಪ್ಪಣಿ, ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು ಮತ್ತು ಪ್ರೊಫೈಲ್ (ವಿವರಗಳು, ವೃತ್ತಿ, ಸಕ್ರಿಯ ಸಂಗತಿಗಳು ಮತ್ತು ಕಥೆಗಳು) ಅನ್ನು ಈ ಸಂಪರ್ಕಕ್ಕೆ ಕಳುಹಿಸುತ್ತದೆ. ಪೂರೈಕೆದಾರರು ಶುಲ್ಕ ವಿಧಿಸಬಹುದು."
 
 #: src/features/workspace/ai-notice.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile if switched on, to {label}."
@@ -12414,7 +12610,7 @@ msgstr ""
 #. placeholder {0}: connection.defaultProvider?.label ?? ""
 #: src/features/jobs/listing-fit.tsx
 msgid "Sends this job's posting and your Profile (details, and the facts and stories that are switched on) to {0}."
-msgstr ""
+msgstr "ಈ ಉದ್ಯೋಗದ ಪೋಸ್ಟಿಂಗ್ ಮತ್ತು ಪ್ರೊಫೈಲ್ (ವಿವರಗಳು, ಸಕ್ರಿಯ ಸಂಗತಿಗಳು ಮತ್ತು ಕಥೆಗಳು) ಅನ್ನು {0} ಗೆ ಕಳುಹಿಸುತ್ತದೆ."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Sends this letter and the posting to {provider}, only when you tap send."
@@ -12453,12 +12649,12 @@ msgstr "ನಿಮ್ಮ ಕೀಲಿಯೊಂದಿಗೆ {0} · {1} ಗೆ ಮ�
 #. placeholder {0}: provider.label
 #: src/features/check/writing-tab.tsx
 msgid "Sends your resume's text only to {0}."
-msgstr ""
+msgstr "ರೆಸ್ಯೂಮ್‌ನ ಪಠ್ಯ ಮಾತ್ರ {0} ಗೆ ಕಳುಹಿಸುತ್ತದೆ."
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Senior"
-msgstr ""
+msgstr "ಹಿರಿಯ ಹಂತ"
 
 #: src/features/history/format.ts
 #: src/features/letters/share.tsx
@@ -12502,7 +12698,7 @@ msgstr "ಸರ್ವರ್ ವಿಳಾಸ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Services"
-msgstr ""
+msgstr "ಸೇವೆಗಳು"
 
 #: src/features/applications/detail/next-step-card.tsx
 msgid "Set a follow-up…"
@@ -12519,7 +12715,7 @@ msgstr "ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡುವಾಗ ಡಾಕ್�
 
 #: src/features/home/new-roles.tsx
 msgid "Set up a job alert"
-msgstr ""
+msgstr "ಉದ್ಯೋಗ ಎಚ್ಚರಿಕೆ ಹೊಂದಿಸಿ"
 
 #: src/features/ai/provider-editor.tsx
 #: src/features/entries/improve.tsx
@@ -12562,6 +12758,10 @@ msgstr "ನೆರಳಿನ ಬಣ್ಣ"
 #: src/features/write/picture-screen.tsx
 msgid "Shadow width"
 msgstr "ನೆರಳಿನ ಅಗಲ"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
 
 #: app/builder/[id]/share.tsx
 msgid "Share"
@@ -12627,7 +12827,7 @@ msgstr "ಹಂಚಿಕೆ"
 
 #: src/features/design/icons-group.tsx
 msgid "Sharp"
-msgstr ""
+msgstr "ಚೂಪಾದ ಮೂಲೆಗಳು"
 
 #: src/features/workspace/working.ts
 msgid "Sharpening the opening"
@@ -12635,7 +12835,7 @@ msgstr "ಆರಂಭಿಕ ಮಾತನ್ನು ಹರಿತಗೊಳಿಸಲ�
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Shimmer"
-msgstr ""
+msgstr "ಮಿನುಗು"
 
 #: src/features/letters/write.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -12647,7 +12847,7 @@ msgstr "ಸಣ್ಣ ಮತ್ತು ಸಭ್ಯ, ನೇಮಕಾತಿಗಾ�
 
 #: src/features/share/web-page.tsx
 msgid "Short link"
-msgstr ""
+msgstr "ಚಿಕ್ಕ ಲಿಂಕ್"
 
 #: src/features/share/web-page.tsx
 msgid "Short link · opens your portfolio"
@@ -12659,7 +12859,7 @@ msgstr "ಕಿರು ಲಿಂಕ್ ಮತ್ತು ಡೊಮೇನ್"
 
 #: src/features/billing/credits.ts
 msgid "Short text help"
-msgstr ""
+msgstr "ಚಿಕ್ಕ ಪಠ್ಯಕ್ಕೆ ಸಹಾಯ"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Shorten questions to 2,000 characters and answers to 6,000 characters before marking this applied."
@@ -12720,6 +12920,11 @@ msgstr "ನಿಮ್ಮ ಹಿಂದಿನ ಉದ್ಯೋಗ ಹುಡುಕಾ
 #: src/features/portfolio/editor/content.tsx
 msgid "Show contact form"
 msgstr ""
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "{0} ವಿವರ ತೋರಿಸಿ"
 
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
@@ -12817,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12835,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -12996,7 +13205,7 @@ msgstr "ಕೌಶಲ್ಯಗಳು"
 
 #: src/features/design/icons-group.tsx
 msgid "Skills, interests and profiles"
-msgstr ""
+msgstr "ಕೌಶಲ್ಯಗಳು, ಆಸಕ್ತಿಗಳು ಮತ್ತು ಪ್ರೊಫೈಲ್‌ಗಳು"
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/onboarding/intro-screen.tsx
@@ -13007,7 +13216,7 @@ msgstr "ಬಿಟ್ಟುಬಿಡಿ"
 
 #: src/features/assistant/messages.tsx
 msgid "Skipped"
-msgstr ""
+msgstr "ಬಿಡಲಾಗಿದೆ"
 
 #: src/features/account/locale-names.ts
 msgid "Slovak"
@@ -13035,7 +13244,7 @@ msgstr "ಚಿಕ್ಕ ಪಠ್ಯ"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Soft gradient"
-msgstr ""
+msgstr "ಮೃದುವಾದ ಬಣ್ಣದ ಇಳಿಜಾರು"
 
 #: src/features/check/messages.ts
 msgid "Some application systems ask for one before you can apply."
@@ -13062,6 +13271,10 @@ msgstr "ಕೆಲವು ಗ್ಲಿಫ್‌ಗಳಿಗೆ ಈ ಫೈಲ್‌
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "ಕೆಲವು ಸಾಲುಗಳನ್ನು ಓದುವ ಕ್ರಮದಿಂದ ಹೊರಗಿಟ್ಟು ಸಂಗ್ರಹಿಸಲಾಗಿದೆ."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "ನಿಮ್ಮ ಕೆಲಸದ ಕೆಲವು ಪುಟಗಳನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಉಳಿದವು ಆಮದಾಗಿವೆ."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13094,7 +13307,7 @@ msgstr "ಕೆಲವು ಪಠ್ಯ ತಿರುಗಿಸಲ್ಪಟ್ಟಿ�
 
 #: src/features/profile/facts-add.tsx
 msgid "Something true you can support, such as “I mentored two associate PMs in 2025”."
-msgstr ""
+msgstr "ಆಧಾರ ನೀಡಬಹುದಾದ ನೈಜ ಸಂಗತಿ. ಉದಾ. “2025 ರಲ್ಲಿ ಇಬ್ಬರು ಸಹಾಯಕ ಉತ್ಪನ್ನ ವ್ಯವಸ್ಥಾಪಕರಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡಿದೆ”."
 
 #: src/features/auth/errors.ts
 msgid "Something went wrong on the server. Try again in a moment."
@@ -13178,7 +13391,7 @@ msgstr "ಚೌಕ"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Stacked"
-msgstr ""
+msgstr "ಒಂದರ ಕೆಳಗೆ ಇನ್ನೊಂದು"
 
 #: src/features/applications/save-review.tsx
 msgid "Stage"
@@ -13194,7 +13407,7 @@ msgstr "ಹಂತಗಳು"
 
 #: src/features/design/icons-group.tsx
 msgid "Standard"
-msgstr ""
+msgstr "ಪ್ರಮಾಣಿತ"
 
 #: src/features/entries/dates-field.tsx
 msgid "Start"
@@ -13227,7 +13440,7 @@ msgstr "ಪ್ರತಿಯೊಂದನ್ನೂ ಸ್ಪಷ್ಟ ಕ್ರಿ�
 
 #: src/features/write/add-section.tsx
 msgid "Start empty"
-msgstr ""
+msgstr "ಖಾಲಿಯಿಂದ ಆರಂಭಿಸಿ"
 
 #: src/features/documents/new-copy.tsx
 msgid "Start from"
@@ -13244,7 +13457,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Start from scratch"
-msgstr ""
+msgstr "ಹೊಸದಾಗಿ ಆರಂಭಿಸಿ"
 
 #: src/features/write/section-menu.tsx
 msgid "Start on a new page"
@@ -13261,7 +13474,7 @@ msgstr "ರೆಸ್ಯೂಮೆಯನ್ನು ನಿಮ್ಮ ಹೆಸರಿ�
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your Profile."
-msgstr ""
+msgstr "ಟೈಪ್ ಮಾಡಲು ಆರಂಭಿಸಿ ಅಥವಾ ನಮಗೆ ತಿಳಿದಿರುವುದರಿಂದ ಕರಡು ರಚಿಸಿ: {company} ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್ ಮತ್ತು ನಿಮ್ಮ ಪ್ರೊಫೈಲ್."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your resume."
@@ -13273,7 +13486,7 @@ msgstr "ಟೈಪ್ ಮಾಡಲು ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your Profile."
-msgstr ""
+msgstr "ಟೈಪ್ ಮಾಡಲು ಆರಂಭಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಕರಡು ರಚಿಸಿ."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your resume."
@@ -13281,7 +13494,7 @@ msgstr "ಟೈಪ್ ಮಾಡಲು ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ
 
 #: src/features/letters/write.tsx
 msgid "Start typing. To draft one, fill in your Profile, or link a resume or an application."
-msgstr ""
+msgstr "ಟೈಪ್ ಮಾಡಲು ಆರಂಭಿಸಿ. ಕರಡು ರಚಿಸಲು ಪ್ರೊಫೈಲ್ ತುಂಬಿ ಅಥವಾ ರೆಸ್ಯೂಮ್ ಇಲ್ಲವೇ ಅರ್ಜಿ ಲಿಂಕ್ ಮಾಡಿ."
 
 #: src/features/portfolio/create.tsx
 msgid "Start with"
@@ -13309,7 +13522,7 @@ msgstr "ಪ್ರಾರಂಭವಾಗಿದೆ"
 
 #: src/features/documents/new-choices.tsx
 msgid "Starts from your Profile. Change anything for this resume."
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ನಿಂದ ಆರಂಭವಾಗುತ್ತದೆ. ಈ ರೆಸ್ಯೂಮ್‌ಗೆ ಏನನ್ನಾದರೂ ಬದಲಾಯಿಸಬಹುದು."
 
 #. placeholder {0}: draft.lead === "24h" ? 24 : 2
 #: src/features/career/schedule-body.tsx
@@ -13345,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13416,11 +13633,11 @@ msgstr "ಬಲವಾದ ಕ್ರಿಯಾಪದ"
 
 #: src/features/design/template-group.tsx
 msgid "Style in use"
-msgstr ""
+msgstr "ಬಳಕೆಯಲ್ಲಿರುವ ಶೈಲಿ"
 
 #: src/features/billing/plan-alert.ts
 msgid "Styles you already saved keep working. Design covers templates, fonts, colors and spacing."
-msgstr ""
+msgstr "ಈಗಾಗಲೇ ಉಳಿಸಿದ ಶೈಲಿಗಳು ಮುಂದುವರಿಯುತ್ತವೆ. ವಿನ್ಯಾಸದಲ್ಲಿ ಟೆಂಪ್ಲೇಟ್, ಫಾಂಟ್, ಬಣ್ಣ ಮತ್ತು ಅಂತರ ಹೊಂದಿಸಬಹುದು."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Submit through the employer's application page yourself."
@@ -13437,7 +13654,7 @@ msgstr "90 ದಿನಗಳಲ್ಲಿ ಯಶಸ್ಸು · ಮುಂದಿನ 
 #. Icon picker category: the icons resumes use most
 #: src/features/design/preset-names.ts
 msgid "Suggested"
-msgstr ""
+msgstr "ಸೂಚಿಸಿರುವುದು"
 
 #. placeholder {0}: proposal.text
 #: src/features/workspace/apply/answer-diff.tsx
@@ -13481,11 +13698,11 @@ msgstr ""
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with company"
-msgstr ""
+msgstr "ಸಾಲು ಬದಲಿಸಿ: ಕಂಪನಿ ಮೊದಲು"
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with position"
-msgstr ""
+msgstr "ಸಾಲು ಬದಲಿಸಿ: ಹುದ್ದೆ ಮೊದಲು"
 
 #: src/features/ats-checker/messages.ts
 msgid "Swap the start and end dates."
@@ -13538,7 +13755,7 @@ msgstr "ಸಿಸ್ಟಂಗಳು ಅನುಭವ ವಿಭಾಗವನ್ನ�
 
 #: src/features/portfolio/statistics.tsx
 msgid "Tablets"
-msgstr ""
+msgstr "ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳು"
 
 #: src/features/applications/list/list-menus.tsx
 msgid "Tag: {tag}"
@@ -13571,7 +13788,7 @@ msgstr "ಟ್ಯಾಗ್‌ಗಳು…"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Tailor resume"
-msgstr ""
+msgstr "ಹುದ್ದೆಗೆ ರೆಸ್ಯೂಮ್ ಹೊಂದಿಸಿ"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Tailor to the {company} posting"
@@ -13596,16 +13813,16 @@ msgstr "ಫೋಟೋ ತೆಗೆಯಿರಿ"
 
 #: src/features/billing/credits.ts
 msgid "Taken away on {at}"
-msgstr ""
+msgstr "{at} ರಂದು ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
 
 #. placeholder {0}: formatDate(entry.revokedAt)
 #: src/features/billing/credits.ts
 msgid "Taken back on {0}"
-msgstr ""
+msgstr "{0} ರಂದು ಹಿಂಪಡೆಯಲಾಗಿದೆ"
 
 #: src/features/portfolio/overview.tsx
 msgid "Taken down"
-msgstr ""
+msgstr "ಪ್ರಕಟಣೆಗೆ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ"
 
 #: src/features/documents/new-choices.tsx
 msgid "Takes its sender details and design from your latest resume."
@@ -13637,16 +13854,16 @@ msgstr "ಟೀಲ್"
 
 #: src/features/design/preset-names.ts
 msgid "Teams and structure"
-msgstr ""
+msgstr "ತಂಡಗಳು ಮತ್ತು ರಚನೆ"
 
 #. Template gallery filter: technology jobs
 #: src/features/design/preset-names.ts
 msgid "Tech"
-msgstr ""
+msgstr "ತಂತ್ರಜ್ಞಾನ"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Tech scramble"
-msgstr ""
+msgstr "ತಂತ್ರಜ್ಞಾನದ ಅಕ್ಷರಗಳ ಕಲಸು"
 
 #: src/features/applications/stages.ts
 msgid "Technical"
@@ -13722,7 +13939,7 @@ msgstr "ಪರೀಕ್ಷೆ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Testimonials"
-msgstr ""
+msgstr "ಪ್ರಶಂಸಾಪತ್ರಗಳು"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Testing the connection…"
@@ -13786,7 +14003,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Text, e.g. Indonesian"
-msgstr ""
+msgstr "ಪಠ್ಯ, ಉದಾ. ಇಂಡೋನೇಷಿಯನ್"
 
 #: src/features/account/locale-names.ts
 msgid "Thai"
@@ -13803,7 +14020,7 @@ msgstr ""
 #: src/features/jobs/recent-searches.tsx
 #: src/features/jobs/use-listing-actions.ts
 msgid "That didn't save. Try again."
-msgstr ""
+msgstr "ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/auth/errors.ts
 msgid "That email and password don't match. Try again, or reset your password."
@@ -13823,7 +14040,7 @@ msgstr "ಆ ಲಿಂಕ್ ಓದಲಾಗಲಿಲ್ಲ. ಬದಲಿಗೆ �
 
 #: src/features/onboarding/messages.ts
 msgid "That profile wasn't found, or it isn't public. Check the link."
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್ ಸಿಗಲಿಲ್ಲ ಅಥವಾ ಸಾರ್ವಜನಿಕವಾಗಿಲ್ಲ. ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ."
 
 #: src/features/ai/error.ts
 msgid "That provider setup isn't valid. Check the key, model and base URL."
@@ -13875,7 +14092,7 @@ msgstr "ಚೆಕ್‌ಗಳು ಯಾಂತ್ರಿಕವಾಗಿವೆ. ನ
 
 #: src/features/applications/error.ts
 msgid "The chosen resume or letter is no longer available. Choose another one, or None."
-msgstr ""
+msgstr "ಆಯ್ದ ರೆಸ್ಯೂಮ್ ಅಥವಾ ಲೆಟರ್ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ. ಬೇರೊಂದು ಅಥವಾ ‘ಯಾವುದೂ ಇಲ್ಲ’ ಆರಿಸಿ."
 
 #: src/features/profile/facts-detail.tsx
 msgid "The coach and your documents can use this fact."
@@ -13911,15 +14128,19 @@ msgstr "ಪ್ರಸ್ತುತ ಸ್ಥಿತಿಯನ್ನು ಮೊದಲ�
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The description couldn't be loaded."
-msgstr ""
+msgstr "ವಿವರಣೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ."
 
 #: src/features/applications/save-sheet.tsx
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
-msgstr ""
+msgstr "ಪರಿಶೀಲನೆಯ ವೇಳೆ ಡೊಮೇನ್ ಬದಲಾಗಿದೆ. ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ."
 
 #: src/features/ats-checker/checker.tsx
 msgid "The editor opens on Check, which checks the imported resume again."
@@ -13955,7 +14176,7 @@ msgstr "ಶುಭಾಶಯವು ಹೆಸರನ್ನು ಅನುಸರಿಸ�
 
 #: src/features/share/custom-domain.tsx
 msgid "The HTTPS certificate couldn't be issued. Make sure the DNS records are still there, then check again."
-msgstr ""
+msgstr "HTTPS ಪ್ರಮಾಣಪತ್ರ ನೀಡಲಾಗಲಿಲ್ಲ. DNS ದಾಖಲೆಗಳು ಇನ್ನೂ ಇವೆಯೇ ಎಂದು ನೋಡಿ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ."
 
 #: src/features/design/icons-group.tsx
 msgid "The icons you pick, and network logos such as LinkedIn and GitHub."
@@ -14007,11 +14228,15 @@ msgstr "ಮೂಲವು ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಯುತ್�
 
 #: src/features/onboarding/messages.ts
 msgid "The page is long, so only its first part was read."
-msgstr ""
+msgstr "ಪುಟ ಉದ್ದವಾಗಿರುವುದರಿಂದ ಮೊದಲ ಭಾಗ ಮಾತ್ರ ಓದಲಾಗಿದೆ."
 
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "ಪುಟಗಳು ಚಿತ್ರಗಳಾಗಿವೆ, ಅವುಗಳ ಹಿಂದೆ ಯಾವುದೇ ಪಠ್ಯವಿಲ್ಲ."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "ಪುಟಗಳ ಪಠ್ಯ ಎಐಗೆ ಹೋಗುತ್ತದೆ. ನೀವು ಸೇರಿಸಿದ ಕೆಲಸಗಳ ಚಿತ್ರಗಳು ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಸಂಗ್ರಹಕ್ಕೆ ನಕಲಾಗುತ್ತವೆ."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14033,7 +14258,7 @@ msgstr "ಒದಗಿಸುವವರು ಉತ್ತರಿಸಲಿಲ್ಲ. ಕ
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The provider has no description for this job. The original posting has the details."
-msgstr ""
+msgstr "ಪೂರೈಕೆದಾರರ ಬಳಿ ಈ ಉದ್ಯೋಗದ ವಿವರಣೆಯಿಲ್ಲ. ಮೂಲ ಪೋಸ್ಟಿಂಗ್‌ನಲ್ಲಿ ವಿವರಗಳಿವೆ."
 
 #: src/features/applications/list/choices.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."
@@ -14133,10 +14358,14 @@ msgstr "ನೀವು ಕಳುಹಿಸಿದ ಆವೃತ್ತಿಗಳನ್�
 msgid "Theme"
 msgstr "ಥೀಮ್"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
+
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
 msgid "Then {0}"
-msgstr ""
+msgstr "ನಂತರ {0}"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "There are no remaining projects to import."
@@ -14156,11 +14385,11 @@ msgstr "ಯಾವುದೇ ಸಾರಾಂಶ ಪ್ಯಾರಾಗ್ರಾಫ�
 
 #: src/features/onboarding/messages.ts
 msgid "There's no GitHub account with that username."
-msgstr ""
+msgstr "ಆ ಬಳಕೆದಾರಹೆಸರಿನಲ್ಲಿ GitHub ಖಾತೆ ಇಲ್ಲ."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "These are results saved earlier. Fresh ones couldn't be loaded just now."
-msgstr ""
+msgstr "ಇವು ಹಿಂದೆ ಉಳಿಸಿದ ಫಲಿತಾಂಶಗಳು. ಹೊಸವು ಈಗ ಲೋಡ್ ಆಗಲಿಲ್ಲ."
 
 #: src/features/workspace/apply/apply-part.tsx
 msgid "These are the answers saved when you applied."
@@ -14259,19 +14488,19 @@ msgstr "ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಇನ್ನು ಮುಂದೆ �
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain can't be connected. Try a subdomain such as www."
-msgstr ""
+msgstr "ಈ ಡೊಮೇನ್ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. www ನಂತಹ ಸಬ್‌ಡೊಮೇನ್ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain has been blocked and can't be connected. Contact support if you think that's wrong."
-msgstr ""
+msgstr "ಈ ಡೊಮೇನ್‌ಗೆ ನಿರ್ಬಂಧ ಹೇರಲಾಗಿದೆ. ಸಂಪರ್ಕಿಸಲಾಗುವುದಿಲ್ಲ. ಇದು ತಪ್ಪೆನಿಸಿದರೆ ಬೆಂಬಲ ಸಂಪರ್ಕಿಸಿ."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain needs your attention. See what's below."
-msgstr ""
+msgstr "ಈ ಡೊಮೇನ್‌ಗೆ ನಿಮ್ಮ ಗಮನ ಬೇಕಿದೆ. ಕೆಳಗೆ ನೋಡಿ."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain no longer points to Rezumi. Put its CNAME record back, then check again."
-msgstr ""
+msgstr "ಈ ಡೊಮೇನ್ ಇನ್ನು Rezumi ಕಡೆ ತೋರಿಸುವುದಿಲ್ಲ. ಅದರ CNAME ದಾಖಲೆ ಮತ್ತೆ ಇಟ್ಟು ಪರಿಶೀಲಿಸಿ."
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -14347,7 +14576,7 @@ msgstr "ಈ ಫೈಲ್ ಅನೇಕ ಅರ್ಜಿ ನಮೂನೆಗಳು �
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This file isn't a font Rezumi can read. Upload a TTF or OTF file."
-msgstr ""
+msgstr "ಈ ಫೈಲ್ Rezumi ಓದಬಲ್ಲ ಫಾಂಟ್ ಅಲ್ಲ. TTF ಅಥವಾ OTF ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -14363,11 +14592,11 @@ msgstr "ಈ ಫೈಲ್‌ನ ಗಾತ್ರವನ್ನು ಓದಲಾಗಲ
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This font's licence doesn't allow embedding it in documents, so it can't be used in a PDF."
-msgstr ""
+msgstr "ಈ ಫಾಂಟ್‌ನ ಪರವಾನಗಿ ಡಾಕ್ಯುಮೆಂಟ್‌ನಲ್ಲಿ ಎಂಬೆಡ್ ಮಾಡಲು ಅನುಮತಿಸುವುದಿಲ್ಲ. ಆದ್ದರಿಂದ PDF ನಲ್ಲಿ ಬಳಸಲಾಗುವುದಿಲ್ಲ."
 
 #: src/features/onboarding/read-file.ts
 msgid "This is a cover letter. Add a resume or a LinkedIn export instead."
-msgstr ""
+msgstr "ಇದು ಕವರ್ ಲೆಟರ್. ಬದಲಾಗಿ ರೆಸ್ಯೂಮ್ ಅಥವಾ LinkedIn ರಫ್ತು ಸೇರಿಸಿ."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is a PDF Portfolio: the visible page is only a cover."
@@ -14379,19 +14608,31 @@ msgstr "ಇದು XFA ಫಾರ್ಮ್ ಆಗಿದೆ, ಆದ್ದರಿಂ�
 
 #: src/features/onboarding/source-fields.tsx
 msgid "This is my own profile"
-msgstr ""
+msgstr "ಇದು ನನ್ನದೇ ಪ್ರೊಫೈಲ್"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "ಇದು ನನ್ನದೇ ಸೈಟ್"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "ಇದು ನನ್ನದೇ ಸೈಟ್. ನನ್ನ ಕೆಲಸಗಳನ್ನೂ ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗೆ ತನ್ನಿ."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "ಇದು ಸಾಮಾನ್ಯ ರೆಸ್ಯೂಮೆ ಪುಟದ ಗಾತ್ರವಲ್ಲ."
 
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
+
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
-msgstr ""
+msgstr "ಇದು ನಿಮ್ಮ ಖಾತೆಗೆ ಲಭ್ಯವಿಲ್ಲ."
 
 #: src/features/jobs/use-listing-actions.ts
 msgid "This job couldn't be tracked. Try again."
-msgstr ""
+msgstr "ಈ ಉದ್ಯೋಗ ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/onboarding/read-file.ts
 msgid "This JSON isn't a resume Rezumi can read."
@@ -14428,7 +14669,7 @@ msgstr "ಈ ಪತ್ರವು ಅದರ ಸ್ವೀಕರಿಸುವವರನ
 
 #: src/features/letters/write.tsx
 msgid "This letter only"
-msgstr ""
+msgstr "ಈ ಲೆಟರ್ ಮಾತ್ರ"
 
 #: src/features/auth/reset-password-screen.tsx
 msgid "This link has expired"
@@ -14440,11 +14681,11 @@ msgstr "ಈ ಲಿಂಕ್ {server} ತೆರೆಯುತ್ತದೆ. ಮು�
 
 #: src/features/jobs/search-problem.tsx
 msgid "This list can't be continued. Search again to see more jobs."
-msgstr ""
+msgstr "ಈ ಪಟ್ಟಿಯನ್ನು ಮುಂದುವರಿಸಲಾಗುವುದಿಲ್ಲ. ಇನ್ನಷ್ಟು ಉದ್ಯೋಗಗಳಿಗೆ ಮತ್ತೆ ಹುಡುಕಿ."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "This listing isn't available anymore. The original posting may still have the details."
-msgstr ""
+msgstr "ಈ ಪೋಸ್ಟಿಂಗ್ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ. ಮೂಲ ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್‌ನಲ್ಲಿ ಇನ್ನೂ ವಿವರಗಳು ಇರಬಹುದು."
 
 #: src/features/ats-checker/checker.tsx
 msgid "This measures how faithfully software can extract this file's text. It does not predict whether an application will be rejected, and no tool can."
@@ -14591,6 +14832,10 @@ msgstr "ಈ ಸರ್ವರ್ http ಅನ್ನು ಬಳಸುತ್ತದೆ.
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "ಈ ಸೈನ್-ಇನ್ ಪ್ರಯತ್ನದ ಅವಧಿ ಮೀರಿದೆ ಅಥವಾ ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ."
@@ -14634,6 +14879,10 @@ msgstr "ಈ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಈಗಾಗಲೇ �
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "ಇದನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಇರಿಸಲಾಗಿದೆ."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "ವೆಬ್‌ಸೈಟ್‌ನಿಂದ ಆಮದಾದ ಮಾಹಿತಿ ಇನ್ನು ಉಳಿದಿಲ್ಲ. ಅದರ ಕೆಲಸಗಳನ್ನು ಸೇರಿಸಲು ವೆಬ್‌ಸೈಟ್ ಮತ್ತೆ ಆಮದು ಮಾಡಿ."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14684,6 +14933,10 @@ msgstr "ಸಮಯ ವಲಯ"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "ಯೋಜನೆಗೆ ಸಮಯ ನಿಗದಿಪಡಿಸಲಾಗುತ್ತಿದೆ"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -14760,11 +15013,11 @@ msgstr "ಹಲವಾರು ವಿನಂತಿಗಳು. ನಂತರ ಮತ್�
 
 #: src/features/jobs/search-problem.tsx
 msgid "Too many searches in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ತುಂಬಾ ಹುಡುಕಾಟಗಳು. ಒಂದು ನಿಮಿಷ ಕಾದು ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/onboarding/messages.ts
 msgid "Too many tries in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ತುಂಬಾ ಪ್ರಯತ್ನಗಳು. ಒಂದು ನಿಮಿಷ ಕಾದು ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/auth/errors.ts
 msgid "Too many wrong codes. Wait a few minutes, then sign in again."
@@ -14785,16 +15038,16 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/design/icons-group.tsx
 msgid "Tool logos in skills"
-msgstr ""
+msgstr "ಕೌಶಲ್ಯಗಳಲ್ಲಿ ಉಪಕರಣ ಲೋಗೊಗಳು"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Totals aren't added up on purpose."
-msgstr ""
+msgstr "ಒಟ್ಟು ಮೊತ್ತಗಳನ್ನು ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ಸೇರಿಸಿಲ್ಲ."
 
 #. Save a job listing to the person's applications
 #: src/features/jobs/listing-detail.tsx
 msgid "Track"
-msgstr ""
+msgstr "ಟ್ರ್ಯಾಕ್ ಮಾಡಿ"
 
 #: src/features/documents/new-choices.tsx
 msgid "Track an application from a link or the posting's text."
@@ -14810,20 +15063,20 @@ msgstr "ಅರ್ಜಿಗಳಲ್ಲಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Track this job to add evidence and questions in its workspace. The check goes with it."
-msgstr ""
+msgstr "ಈ ಉದ್ಯೋಗ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ ಅದರ ಕಾರ್ಯಕ್ಷೇತ್ರಕ್ಕೆ ಆಧಾರ ಮತ್ತು ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಿ. ತಪಾಸಣೆಯೂ ಜೊತೆಗೇ ಬರುತ್ತದೆ."
 
 #. A job listing saved to the person's applications
 #. A job listing saved to the person's applications
 #: src/features/jobs/listing-card.tsx
 #: src/features/jobs/listing-detail.tsx
 msgid "Tracked"
-msgstr ""
+msgstr "ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ"
 
 #. placeholder {0}: listing.title
 #. placeholder {1}: listing.company.name
 #: src/features/jobs/use-listing-actions.ts
 msgid "Tracking {0} at {1}"
-msgstr ""
+msgstr "{1} ನಲ್ಲಿ {0} ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
 
 #: src/features/design/preset-names.ts
 msgid "Traditional"
@@ -14871,7 +15124,7 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/billing/credits.ts
 msgid "Trial credits"
-msgstr ""
+msgstr "ಪ್ರಯೋಗ ಕ್ರೆಡಿಟ್‌ಗಳು"
 
 #: src/features/workspace/working.ts
 msgid "Trimming words"
@@ -14887,7 +15140,7 @@ msgstr "{suggestion} ಪ್ರಯತ್ನಿಸಿ"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Try a longer posting window, fewer filters or other words. For local job boards, save jobs with the browser extension."
-msgstr ""
+msgstr "ಪೋಸ್ಟಿಂಗ್ ಅವಧಿ ಹೆಚ್ಚಿಸಿ, ಫಿಲ್ಟರ್ ಕಡಿಮೆ ಮಾಡಿ ಅಥವಾ ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ. ಸ್ಥಳೀಯ ಜಾಬ್ ಬೋರ್ಡ್‌ಗಳ ಉದ್ಯೋಗಗಳನ್ನು ಬ್ರೌಸರ್ ವಿಸ್ತರಣೆಯಿಂದ ಉಳಿಸಿ."
 
 #: app/_layout.tsx
 #: app/(auth)/server.tsx
@@ -14936,7 +15189,7 @@ msgstr ""
 
 #: src/features/profile/facts.tsx
 msgid "Try another word or type."
-msgstr ""
+msgstr "ಬೇರೆ ಪದ ಅಥವಾ ವಿಧ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/applications/list/list-states.tsx
 msgid "Try other words, or clear the filters."
@@ -14995,7 +15248,7 @@ msgstr "ಎರಡು ಕಾಲಮ್‌ಗಳು"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Two quick questions"
-msgstr ""
+msgstr "ಎರಡು ಚಿಕ್ಕ ಪ್ರಶ್ನೆಗಳು"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Two stories"
@@ -15026,7 +15279,7 @@ msgstr "ಟೈಪ್ ಮಾಡಿದ್ದು"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Typewriter"
-msgstr ""
+msgstr "ಟೈಪ್‌ರೈಟರ್"
 
 #: src/features/design/advanced-group.tsx
 #: src/features/design/typography-screen.tsx
@@ -15070,7 +15323,6 @@ msgstr "ಲಿಂಕ್‌ಗಳನ್ನು ಅಂಡರ್‌ಲೈನ್ ಮ�
 #: src/features/write/profile-marker-sheet.tsx
 #: src/shell/builder-chrome/draft-chrome.tsx
 #: src/shell/builder-chrome/top-bar.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Undo"
 msgstr "ರದ್ದುಗೊಳಿಸಿ"
 
@@ -15120,11 +15372,11 @@ msgstr "ಹೆಸರಿಸದ ಕೀ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish"
-msgstr ""
+msgstr "ಪ್ರಕಟಣೆ ಹಿಂತೆಗೆದುಕೊಳ್ಳಿ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish your portfolio?"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಪ್ರಕಟಣೆ ಹಿಂತೆಗೆದುಕೊಳ್ಳಬೇಕೇ?"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Unread"
@@ -15137,7 +15389,7 @@ msgstr "ಈ ಸಾಧನದಲ್ಲಿ ಅನ್‌ಸಿಂಕ್ ಮಾಡಲ
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Untick anything you'd rather leave out. You can change it all later in your Profile."
-msgstr ""
+msgstr "ಬೇಡವಾದವುಗಳ ಆಯ್ಕೆ ತೆಗೆದುಹಾಕಿ. ನಂತರ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ಬದಲಿಸಬಹುದು."
 
 #: src/features/profile/career.tsx
 #: src/features/write/add-row.tsx
@@ -15165,7 +15417,7 @@ msgstr "ಶೀರ್ಷಿಕೆರಹಿತ ರೆಸ್ಯೂಮೆ"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Untitled work"
-msgstr ""
+msgstr "ಶೀರ್ಷಿಕೆ ಇಲ್ಲದ ಕೆಲಸ"
 
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Up to 2 minutes · 2 MB maximum."
@@ -15203,15 +15455,15 @@ msgstr "PDF ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತ�
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
-msgstr ""
+msgstr "ಒಂದು TTF ಅಥವಾ OTF ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ವೆಬ್ ಫಾಂಟ್‌ಗಳು (WOFF, WOFF2) ಮತ್ತು ಫಾಂಟ್ ಸಂಗ್ರಹಗಳು (TTC) ಬಳಸಲಾಗುವುದಿಲ್ಲ."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload font"
-msgstr ""
+msgstr "ಫಾಂಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload TTF or OTF files you have the right to use, one file per weight or style. Anyone who opens a shared link to this document can download them."
-msgstr ""
+msgstr "ಬಳಸಲು ಅನುಮತಿ ಇರುವ TTF ಅಥವಾ OTF ಫೈಲ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಪ್ರತಿ ದಪ್ಪ ಅಥವಾ ಶೈಲಿಗೆ ಒಂದು ಫೈಲ್. ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಹಂಚಿದ ಲಿಂಕ್ ತೆರೆಯುವ ಯಾರಾದರೂ ಅವುಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು."
 
 #: src/features/account/profile.tsx
 msgid "Uploading photo…"
@@ -15223,7 +15475,7 @@ msgstr ""
 
 #: src/features/entries/photo-field.tsx
 msgid "Uploading…"
-msgstr ""
+msgstr "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -15253,7 +15505,7 @@ msgstr "{minimum} pt ಅಂಚುಗಳನ್ನು ಬಳಸಿ"
 
 #: src/features/design/template-group.tsx
 msgid "Use {name} style"
-msgstr ""
+msgstr "{name} ಶೈಲಿ ಬಳಸಿ"
 
 #: src/features/check/messages.ts
 msgid "Use {url}"
@@ -15399,7 +15651,7 @@ msgstr "\"Experience\", \"Education\" ಮತ್ತು \"Skills\" ನಂತಹ �
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Use Profile's"
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ನದ್ದನ್ನು ಬಳಸಿ"
 
 #: src/api/ai-consent.ts
 msgid "Use Rezumi AI?"
@@ -15447,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "ಪ್ರಮಾಣಿತ ಶೀರ್ಷಿಕೆಯನ್ನು ಬಳಸಿ"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "ಅವರದನ್ನು ಬಳಸಿ"
@@ -15477,7 +15733,7 @@ msgstr "ಬಳಸಿದ್ದು: {used}"
 
 #: src/features/billing/credits.ts
 msgid "Used on {at}"
-msgstr ""
+msgstr "{at} ರಂದು ಬಳಸಲಾಗಿದೆ"
 
 #: src/features/profile/preferences.tsx
 msgid "Used to check roles and offers. Each is a number, so the coach can compare without guessing."
@@ -15491,7 +15747,7 @@ msgstr "ಬಳಕೆದಾರರ ಹೆಸರು"
 #. A recent job search that counts toward today's searches when opened
 #: src/features/jobs/recent-searches.tsx
 msgid "Uses 1 search"
-msgstr ""
+msgstr "1 ಹುಡುಕಾಟ ಬಳಸುತ್ತದೆ"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Uses facts from your resume"
@@ -15511,7 +15767,7 @@ msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮ್‌ನ ಟೆಂಪ್ಲೇಟ�
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Using your Profile's version."
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ನ ಆವೃತ್ತಿ ಬಳಸಲಾಗುತ್ತಿದೆ."
 
 #: src/features/account/locale-names.ts
 msgid "Uzbek"
@@ -15536,7 +15792,7 @@ msgstr "ಆರಂಭಗಳನ್ನು ವೈವಿಧ್ಯಗೊಳಿಸಿ, 
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Vector outline"
-msgstr ""
+msgstr "ವೆಕ್ಟರ್ ಹೊರಗೆರೆ"
 
 #: src/features/offers/cells.ts
 msgid "Verbal offer"
@@ -15606,15 +15862,15 @@ msgstr "ಇಷ್ಟು ಪುಟಗಳಿಗೆ ಬಹಳ ಕಡಿಮೆ ಪ�
 
 #: src/features/jobs/format.ts
 msgid "via {name}"
-msgstr ""
+msgstr "{name} ಮೂಲಕ"
 
 #: src/features/jobs/format.ts
 msgid "via the company's careers site"
-msgstr ""
+msgstr "ಕಂಪನಿಯ ವೃತ್ತಿ ಸೈಟ್ ಮೂಲಕ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Video"
-msgstr ""
+msgstr "ವೀಡಿಯೊ"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "Video link, office address or phone number"
@@ -15630,7 +15886,7 @@ msgstr "ಉದ್ಯೋಗ ಅರ್ಜಿಯನ್ನು ವೀಕ್ಷಿಸ�
 
 #: src/features/jobs/listing-detail.tsx
 msgid "View original"
-msgstr ""
+msgstr "ಮೂಲ ನೋಡಿ"
 
 #: src/features/applications/detail/detail-header.tsx
 msgid "View posting"
@@ -15649,7 +15905,7 @@ msgstr "{0} ವೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ · ಓದಲು 
 
 #: src/features/portfolio/statistics.tsx
 msgid "Views"
-msgstr ""
+msgstr "ವೀಕ್ಷಣೆಗಳು"
 
 #: src/features/share/link.tsx
 msgid "views · 30 days"
@@ -15662,7 +15918,7 @@ msgstr "ಹಿಂಸೆ ಅಥವಾ ನಿಂದನೆ"
 #: src/features/jobs/format.ts
 #: src/features/jobs/listing-card.tsx
 msgid "Visa sponsorship"
-msgstr ""
+msgstr "ವೀಸಾ ಪ್ರಾಯೋಜಕತ್ವ"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Visit sources"
@@ -15720,7 +15976,7 @@ msgstr "ಸ್ವಯಂಸೇವಕ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Volunteering"
-msgstr ""
+msgstr "ಸ್ವಯಂಸೇವೆ"
 
 #: src/features/share/custom-domain.tsx
 msgid "Waiting"
@@ -15729,7 +15985,7 @@ msgstr ""
 #. placeholder {0}: waitingFor.join(", ")
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Waiting for {0}…"
-msgstr ""
+msgstr "{0} ಗಾಗಿ ಕಾಯುತ್ತಿದೆ…"
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Waiting for connection"
@@ -15743,26 +15999,34 @@ msgstr "ನಿಮಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
 msgid "Waiting to hear back"
 msgstr "ಮತ್ತೆ ಕೇಳಲು ಕಾಯುತ್ತಿದ್ದೇನೆ"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
-msgstr ""
+msgstr "ಈಗ ಇನ್ನಷ್ಟು ಡೊಮೇನ್ ಹೊಂದಿಸಲಾಗುವುದಿಲ್ಲ. ಸಮಸ್ಯೆ ನಮ್ಮ ಕಡೆಯಲ್ಲಿದೆ. ಸರಿಯಾದ ಕೂಡಲೇ ನಿಮ್ಮ ಡೊಮೇನ್ ತಾನೇ ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತದೆ."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "ನೀವು ಮುಂದುವರಿದ ನಂತರ ಇಲ್ಲಿ ಸೇರಿಸಿದುದನ್ನು ಮಾತ್ರ ಓದುತ್ತೇವೆ: GitHub ಖಾತೆಗಳನ್ನು GitHub ಮೂಲಕ, ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಎಐ ಮೂಲಕ. ನೀವು ಪರಿಶೀಲಿಸುವವರೆಗೆ ಪ್ರೊಫೈಲ್‌ಗೆ ಏನೂ ಸೇರುವುದಿಲ್ಲ."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "ನೀವು ಮುಂದುವರಿದ ನಂತರ ಇಲ್ಲಿ ಸೇರಿಸಿದುದನ್ನು ಮಾತ್ರ ಓದುತ್ತೇವೆ: LinkedIn ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು treg ಅಥವಾ Apify ಮೂಲಕ, GitHub ಖಾತೆಗಳನ್ನು GitHub ಮೂಲಕ, ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಎಐ ಮೂಲಕ. ನೀವು ಪರಿಶೀಲಿಸುವವರೆಗೆ ಪ್ರೊಫೈಲ್‌ಗೆ ಏನೂ ಸೇರುವುದಿಲ್ಲ."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "ನೀವು ಮುಂದುವರಿದ ನಂತರ ಇಲ್ಲಿ ಸೇರಿಸಿದುದನ್ನು ಮಾತ್ರ ಓದುತ್ತೇವೆ. ನೀವು ಪರಿಶೀಲಿಸುವವರೆಗೆ ಪ್ರೊಫೈಲ್‌ಗೆ ಏನೂ ಸೇರುವುದಿಲ್ಲ."
 
 #. placeholder {0}: dates.raw
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "ನಾವು “{0}” ಎಂದು ಓದಿದ್ದೇವೆ. ಸ್ಥಿರವಾಗಿ ವಿಂಗಡಣೆ ಮತ್ತು ಮುದ್ರಣಗೊಳ್ಳುವಂತೆ ತಿಂಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "ಮುಖಪುಟ ಮತ್ತು ನಿಮ್ಮ ಕೆಲಸದ ಹತ್ತು ಪುಟಗಳವರೆಗೆ ಓದಿ ಕಂಡದ್ದನ್ನು ತೋರಿಸುತ್ತೇವೆ. ನೀವು ಆರಿಸುವವರೆಗೆ ಯಾವುದೂ ಸೇರುವುದಿಲ್ಲ."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -15883,7 +16147,7 @@ msgstr "ನಿಮಗೆ ಮುಖ್ಯವಾದದ್ದು"
 
 #: src/features/onboarding/questions.tsx
 msgid "What roles are you aiming for?"
-msgstr ""
+msgstr "ಯಾವ ಹುದ್ದೆಗಳನ್ನು ಗುರಿಯಾಗಿಸಿದ್ದೀರಿ?"
 
 #: src/features/entries/improve.tsx
 msgid "What should change?"
@@ -15899,7 +16163,7 @@ msgstr "ನಾವು ಏನು ಕೆಲಸ ಮಾಡಬೇಕು?"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "What they ask for"
-msgstr ""
+msgstr "ಅವರು ಕೇಳುವುದು"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "What they asked you to prepare"
@@ -15951,7 +16215,7 @@ msgstr "ನೀವು ಹುಡುಕುತ್ತಿರುವುದು"
 
 #: src/features/account/plan-screen.tsx
 msgid "What's included"
-msgstr ""
+msgstr "ಸೇರಿರುವುದು"
 
 #: src/features/check/writing-tab.tsx
 msgid "What's working"
@@ -15963,7 +16227,7 @@ msgstr ""
 
 #: src/features/billing/plan-card.tsx
 msgid "When a plan ends, nothing is locked or deleted: every document stays open to edit, share and download as a PDF."
-msgstr ""
+msgstr "ಪ್ಲ್ಯಾನ್ ಮುಗಿದಾಗ ಏನನ್ನೂ ಲಾಕ್ ಅಥವಾ ಅಳಿಸುವುದಿಲ್ಲ. ಎಲ್ಲ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಸಂಪಾದಿಸಬಹುದು, ಹಂಚಬಹುದು, PDF ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು."
 
 #: src/features/offers/open-questions.tsx
 msgid "When do they need your answer?"
@@ -15979,7 +16243,7 @@ msgstr "ಅರ್ಜಿಗಳು ಎಲ್ಲಿಂದ ಬರುತ್ತವೆ"
 
 #: src/features/onboarding/questions.tsx
 msgid "Where do you want to work?"
-msgstr ""
+msgstr "ಎಲ್ಲಿ ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತೀರಿ?"
 
 #: src/features/design/icons-group.tsx
 msgid "Where icons show"
@@ -16015,7 +16279,7 @@ msgstr "ಪಿಂಚಣಿ ಅಥವಾ ಭತ್ಯೆಗಳಂತಹ ಬೇರ
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "While we read your details"
-msgstr ""
+msgstr "ನಾವು ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಓದುತ್ತಿರುವಾಗ"
 
 #: src/features/applications/interview/people-field.tsx
 msgid "Who you'll meet"
@@ -16074,7 +16338,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Word and ODT downloads"
-msgstr ""
+msgstr "Word ಮತ್ತು ODT ಡೌನ್‌ಲೋಡ್‌ಗಳು"
 
 #: src/features/documents/new-choices.tsx
 msgid "Word files need an AI provider. PDFs are read from their text layer."
@@ -16091,7 +16355,7 @@ msgstr "ಪಠ್ಯ ಹೊರತೆಗೆದಾಗ ಪದಗಳು ಒಟ್ಟ
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/editor/screen.tsx
 msgid "Work"
-msgstr ""
+msgstr "ಕೆಲಸ"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work actions"
@@ -16107,7 +16371,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Work arrangement"
-msgstr ""
+msgstr "ಕೆಲಸದ ವ್ಯವಸ್ಥೆ"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work cover"
@@ -16129,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "ಕೆಲಸಗಳು ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗೆ ಸೇರಿವೆ. ಅದು ಪ್ರಕಟವಾಗಿಲ್ಲವಾದ್ದರಿಂದ ಇನ್ನೂ ಯಾರಿಗೂ ಕಾಣುವುದಿಲ್ಲ."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "ಕೆಲಸಗಳು ಪ್ರಕಟಿತ ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗೆ ಸೇರಿವೆ. ತಕ್ಷಣ ಕಾಣುತ್ತವೆ."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "ನಿಮ್ಮ ಸೈಟ್‌ನ ಕೆಲಸಗಳು"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "ಕೆಲಸಗಳು ಪ್ರಕಟಿಸದ ಹೊಸ ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗೆ ಸೇರುತ್ತವೆ. ಯಾವಾಗ ಪ್ರಕಟಿಸಬೇಕೆಂದು ನೀವೇ ನಿರ್ಧರಿಸಿ."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "AI ಅಥವಾ ಹೊಸ ಸಂಶೋಧನೆ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"
@@ -16144,7 +16424,7 @@ msgstr "ಕೇಳಲು ಯೋಗ್ಯ"
 #. placeholder {0}: fit.ask.person
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking {0}:"
-msgstr ""
+msgstr "{0} ಅವರನ್ನು ಕೇಳಬಹುದಾದ ಪ್ರಶ್ನೆಗಳು:"
 
 #: src/features/workspace/fit/worth-asking.tsx
 msgid "Worth asking {person}"
@@ -16152,7 +16432,7 @@ msgstr "{person} ಅವರನ್ನು ಕೇಳುವುದು ಒಳ್ಳೆ�
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking:"
-msgstr ""
+msgstr "ಕೇಳಬಹುದಾದ ಪ್ರಶ್ನೆಗಳು:"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -16173,7 +16453,7 @@ msgstr "ನೆನಪು ತಾಜಾ ಇರುವಾಗಲೇ ಅವರು ಏ�
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Write draft"
-msgstr ""
+msgstr "ಕರಡು ಬರೆಯಿರಿ"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
@@ -16209,7 +16489,7 @@ msgstr "ನೀವು ಏನು ಮಾಡಿದಿರಿ ಎಂದು ಬರೆ�
 
 #: src/features/workspace/apply/answer-card.tsx
 msgid "Write your answer, or draft one from your Profile."
-msgstr ""
+msgstr "ಉತ್ತರ ಬರೆಯಿರಿ ಅಥವಾ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಕರಡು ರಚಿಸಿ."
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/check-pane.tsx
@@ -16220,6 +16500,10 @@ msgstr "ಬರವಣಿಗೆ"
 #: src/features/account/providers-screen.tsx
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "ಬರವಣಿಗೆಯ ಸಹಾಯ, ಹೊಂದಿಸಿದ ಸಲಹೆಗಳು ಮತ್ತು ಸಹಾಯಕ. ನೀವು ಒಂದನ್ನು ಆರಿಸದ ಎಲ್ಲೆಡೆ ಡೀಫಾಲ್ಟ್ ಪೂರೈಕೆದಾರರನ್ನು ಬಳಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಕೀಗಳು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಯೇ ಇರುತ್ತವೆ."
+
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "ನಿಮ್ಮ ಕೆಲಸಗಳ ಬಗ್ಗೆ ಬರೆಯಲಾಗುತ್ತಿದೆ…"
 
 #: src/features/offers/cells.ts
 msgid "Written offer"
@@ -16275,11 +16559,15 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "You can still save jobs from a link, from pasted text, or with the browser extension."
-msgstr ""
+msgstr "ಲಿಂಕ್, ಅಂಟಿಸಿದ ಪಠ್ಯ ಅಥವಾ ಬ್ರೌಸರ್ ವಿಸ್ತರಣೆಯಿಂದ ಇನ್ನೂ ಉದ್ಯೋಗಗಳನ್ನು ಉಳಿಸಬಹುದು."
 
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "ಸೈನ್-ಇನ್ ಪೂರ್ಣಗೊಳ್ಳುವ ಮೊದಲು ನೀವು ಅದನ್ನು ರದ್ದುಗೊಳಿಸಿದ್ದೀರಿ."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "ಪ್ರತಿ ಕೆಲಸ ಉಳಿಸುವ ಮೊದಲು ನೀವು ಪರಿಶೀಲಿಸುತ್ತೀರಿ."
 
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
@@ -16307,10 +16595,6 @@ msgstr ""
 msgid "You have no resumes yet."
 msgstr ""
 
-#: src/ui-legacy/overlays.tsx
-msgid "You have unsaved changes."
-msgstr "ನೀವು ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ಹೊಂದಿರುವಿರಿ."
-
 #: src/features/offers/open-questions.tsx
 msgid "You said: “{said}” Ask before deciding."
 msgstr "ನೀವು ಹೇಳಿದ್ದು: “{said}” ನಿರ್ಧರಿಸುವ ಮೊದಲು ಕೇಳಿ."
@@ -16319,9 +16603,11 @@ msgstr "ನೀವು ಹೇಳಿದ್ದು: “{said}” ನಿರ್ಧರ�
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "ನೀವು ಹೇಳಿದ್ದು: “{said}” ನಿರ್ಧರಿಸುವ ಮೊದಲು ಎರಡೂ ಕಂಪನಿಗಳನ್ನು ಕೇಳಿ."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
-msgstr ""
+msgstr "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಂತೆ ಕಾಣುತ್ತದೆ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "You send it from your own email."
@@ -16350,6 +16636,7 @@ msgstr "ನೀವು ಉಳಿಸಿದ ಆವೃತ್ತಿಯನ್ನು ನ
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16392,6 +16679,10 @@ msgstr "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಿರ�
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಿರಿ. ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಕೆಲಸದ ಹೊಂದಾಣಿಕೆ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ; ಬರವಣಿಗೆ ಮತ್ತು PDF ಚೆಕ್‌ಗಳಿಗಾಗಿ ಮರುಸಂಪರ್ಕಿಸಿ."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಿರಿ. ಹಂಚಿಕೊಳ್ಳಲು ಸಂಪರ್ಕದ ಅಗತ್ಯವಿದೆ."
@@ -16414,21 +16705,25 @@ msgstr "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿರುವಿರ�
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "ಇಂದಿನ ವೆಬ್‌ಸೈಟ್ ಆಮದು ಮಿತಿ ತಲುಪಿದೆ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
-msgstr ""
+msgstr "ಇಂದಿನ ಹುಡುಕಾಟ ಮಿತಿ ತಲುಪಿದೆ. ಮೊದಲೇ ತೆರೆದ ಫಲಿತಾಂಶ ಲಭ್ಯವಿರುತ್ತದೆ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used this as often as you can today. Try again tomorrow."
-msgstr ""
+msgstr "ಇಂದಿನ ಬಳಕೆ ಮಿತಿ ತಲುಪಿದೆ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export."
-msgstr ""
+msgstr "ಇಂದಿನ LinkedIn ಆಮದುಗಳು ಮುಗಿದಿವೆ. ನಾಳೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ LinkedIn ರಫ್ತು ಫೈಲ್ ಸೇರಿಸಿ."
 
 #: src/features/onboarding/messages.ts
 msgid "Your account"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಖಾತೆ"
 
 #: src/features/portfolio/publish.tsx
 msgid "Your address follows your username or connected domain."
@@ -16497,15 +16792,15 @@ msgstr "ನಿಮ್ಮ ದಿನಾಂಕಗಳನ್ನು ಹಲವಾರು 
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/onboarding/source-review.tsx
 msgid "Your details"
-msgstr ""
+msgstr "ನಿಮ್ಮ ವಿವರಗಳು"
 
 #: src/features/letters/write.tsx
 msgid "Your details from"
-msgstr ""
+msgstr "ನಿಮ್ಮ ವಿವರಗಳ ಮೂಲ"
 
 #: src/features/letters/write.tsx
 msgid "Your details were copied into the letter. Edit them here."
-msgstr ""
+msgstr "ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಲೆಟರ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ. ಇಲ್ಲಿ ಸಂಪಾದಿಸಿ."
 
 #: src/features/documents/new-import.tsx
 msgid "Your document was saved. Review it in the editor."
@@ -16517,15 +16812,15 @@ msgstr "ನಿಮ್ಮ ಡೊಮೇನ್"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain now goes to your Rezumi address"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಡೊಮೇನ್ ಈಗ Rezumi ವಿಳಾಸ ತೆರೆಯುತ್ತದೆ"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops opening your page right away. To connect it again, its DNS is checked and HTTPS is set up again, which can take a while."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಡೊಮೇನ್ ತಕ್ಷಣ ಪುಟ ತೆರೆಯುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. ಮತ್ತೆ ಸಂಪರ್ಕಿಸಲು DNS ಪರೀಕ್ಷೆ ಮತ್ತು HTTPS ಹೊಂದಿಕೆ ಮತ್ತೆ ನಡೆಯುತ್ತವೆ. ಸ್ವಲ್ಪ ಸಮಯ ಬೇಕಾಗಬಹುದು."
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops working on {until}"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಡೊಮೇನ್ {until} ರಂದು ಕಾರ್ಯನಿರ್ವಹಿಸುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your email address is broken across pieces of text."
@@ -16540,9 +16835,18 @@ msgstr "ನಿಮ್ಮ ಇಮೇಲ್, ದೂರವಾಣಿ, ಸ್ಥಳ ಮ
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "ನಿಮ್ಮ ಮೊದಲ ವೆಬ್‌ಸೈಟ್ ಆಮದು ಉಚಿತ."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "ನಿಮ್ಮ ಮೊದಲ ವೆಬ್‌ಸೈಟ್ ಆಮದು ಉಚಿತ. ಪ್ರತಿ ಕೆಲಸ ಉಳಿಸುವ ಮೊದಲು ನೀವು ಪರಿಶೀಲಿಸುತ್ತೀರಿ."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಹೊಂದಾಣಿಕೆ"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Your focus"
@@ -16550,7 +16854,7 @@ msgstr "ನಿಮ್ಮ ಗಮನ"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Your fonts"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಫಾಂಟ್‌ಗಳು"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your headings look the same as your body text."
@@ -16572,6 +16876,10 @@ msgstr "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಉಳಿಸಲಾಗಿದ�
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳು ಇನ್ನೂ ಉಳಿದಿಲ್ಲವಾದ್ದರಿಂದ ಕೆಲಸಗಳನ್ನು ಸೇರಿಸಲಿಲ್ಲ. ಉಳಿದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16596,11 +16904,11 @@ msgstr "ನಿಮ್ಮ ಹೆಸರು"
 #. placeholder {0}: resumeName ?? t`the resume`
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow “{0}”."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳು “{0}” ಅನ್ನು ಅನುಸರಿಸುತ್ತವೆ."
 
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow your Profile."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳು ಪ್ರೊಫೈಲ್ ಅನ್ನು ಅನುಸರಿಸುತ್ತವೆ."
 
 #: src/features/check/messages.ts
 msgid "Your name is missing"
@@ -16625,7 +16933,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Your own fonts"
-msgstr ""
+msgstr "ನಿಮ್ಮದೇ ಫಾಂಟ್‌ಗಳು"
 
 #: src/features/billing/plan-alert.ts
 msgid "Your own fonts aren't available"
@@ -16642,7 +16950,7 @@ msgstr ""
 #: src/features/billing/plan-alert.ts
 #: src/features/share/custom-domain.tsx
 msgid "Your page keeps its address on Rezumi."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪುಟದ Rezumi ವಿಳಾಸ ಹಾಗೆಯೇ ಇರುತ್ತದೆ."
 
 #: src/features/portfolio/publish.tsx
 msgid "Your page, uploads and messages will be permanently deleted."
@@ -16654,7 +16962,11 @@ msgstr "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಅಸಾ
 
 #: src/features/billing/plan-card.tsx
 msgid "Your plan"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ಲ್ಯಾನ್"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "ಈ ಕೆಲಸಗಳು ನಿಮ್ಮ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿ ಮೊದಲೇ ಇವೆ."
 
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
@@ -16680,19 +16992,23 @@ msgstr ""
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಸಂಗ್ರಹ ತುಂಬಿದೆ. ಆದ್ದರಿಂದ ಕೆಲವು ಕೆಲಸಗಳು ಚಿತ್ರಗಳಿಲ್ಲದೆ ಉಳಿದಿವೆ."
+
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
 msgstr "ನಿಮ್ಮ ಆದ್ಯತೆಗಳು"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "your Profile"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್"
 
 #: src/features/letters/write.tsx
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Your Profile"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್"
 
 #: src/features/profile/bring-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read."
@@ -16700,7 +17016,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read. Fill it in any time."
-msgstr ""
+msgstr "ನಾವು ಕಂಡದ್ದು ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ ಅಥವಾ ಮೂಲಗಳನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಯಾವಾಗ ಬೇಕಾದರೂ ಭರ್ತಿ ಮಾಡಬಹುದು."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile can't take this part as it is. Check it and try again."
@@ -16712,7 +17028,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Your Profile changed since this check. Checking again uses AI again."
-msgstr ""
+msgstr "ತಪಾಸಣೆಯ ನಂತರ ಪ್ರೊಫೈಲ್ ಬದಲಾಗಿದೆ. ಮತ್ತೆ ಪರಿಶೀಲಿಸಿದರೆ ಎಐ ಮತ್ತೊಮ್ಮೆ ಬಳಕೆಯಾಗುತ್ತದೆ."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile changed somewhere else. Try again."
@@ -16724,11 +17040,11 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile doesn't mention these skills yet. Add the ones you have to your Profile, and matches show here."
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಈ ಕೌಶಲ್ಯಗಳು ಇನ್ನೂ ಉಲ್ಲೇಖವಾಗಿಲ್ಲ. ನಿಮ್ಮ ಬಳಿ ಇರುವುದನ್ನು ಸೇರಿಸಿದರೆ ಹೊಂದುವವು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile mentions {matched} of the {total} main skills this job names. A word match, without AI: check your fit for a closer look."
-msgstr ""
+msgstr "ಈ ಉದ್ಯೋಗ ಹೇಳಿದ {total} ಪ್ರಮುಖ ಕೌಶಲ್ಯಗಳಲ್ಲಿ {matched} ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿವೆ. ಇದು ಎಐ ಇಲ್ಲದ ಪದ ಹೊಂದಾಣಿಕೆ. ವಿವರಕ್ಕಾಗಿ ನಿಮ್ಮ ಹೊಂದಾಣಿಕೆ ಪರಿಶೀಲಿಸಿ."
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Your Profile or the posting changed since this check. Checking again uses AI again."
@@ -16736,7 +17052,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile was changed somewhere else. Check what's new, then save again."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಬೇರೆಡೆ ಬದಲಾಗಿದೆ. ಹೊಸದೇನು ನೋಡಿ ಮತ್ತೆ ಉಳಿಸಿ."
 
 #: src/features/profile/conflict-sheet.tsx
 msgid "Your Profile was saved on another device or on the web while you were editing here. Your changes are still on this device. Choose which version to keep."
@@ -16830,9 +17146,13 @@ msgstr "ನಿಮ್ಮ ಕಿರು ಲಿಂಕ್ ಮತ್ತು ಕಸ್�
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "ನೀವು ಮತ್ತೆ ಪ್ರಕಟಿಸುವವರೆಗೆ ಈ ರೆಸ್ಯೂಮ್ ಹಂಚಿಕೊಂಡಿಲ್ಲ ಎಂದು ನಿಮ್ಮ ಕಿರು ಲಿಂಕ್ ಮತ್ತು ಕಸ್ಟಮ್ ಡೊಮೇನ್ ತಿಳಿಸುತ್ತವೆ."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "ಒಮ್ಮೆ ಆಮದು ಮಾಡಬಹುದಾದುದಕ್ಕಿಂತ ಹೆಚ್ಚು ಕೆಲಸಗಳು ನಿಮ್ಮ ಸೈಟ್‌ನಲ್ಲಿವೆ. ಉಳಿದವು ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿ ಸೇರಿಸಿ."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಮೂಲಗಳು"
 
 #: src/features/assistant/coach.tsx
 msgid "your stories"
@@ -16856,9 +17176,10 @@ msgid "Your two-minute introduction"
 msgstr "ನಿಮ್ಮ ಎರಡು ನಿಮಿಷಗಳ ಪರಿಚಯ"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
-msgstr ""
+msgstr "ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx

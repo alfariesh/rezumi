@@ -13,6 +13,7 @@ import { Platform } from "react-native";
 import { buildIcs } from "@rezumi/career/ics";
 import { createSerialQueue } from "@rezumi/utils/queue";
 import { reminderId, reminderTime } from "./schedule";
+import { getAccountScope } from "@/auth/session";
 import { askPermission } from "@/shell/permissions";
 
 export * from "@rezumi/career/ics";
@@ -27,7 +28,15 @@ export type ReminderTarget = {
 	body: string;
 };
 
-type ReminderData = { applicationId: string; lead: number; start: string; title: string; body: string };
+type ReminderData = {
+	/** The account it belongs to (`getAccountScope`). */
+	account: string;
+	applicationId: string;
+	lead: number;
+	start: string;
+	title: string;
+	body: string;
+};
 
 export type ScheduleResult = "scheduled" | "denied" | "passed";
 
@@ -73,6 +82,9 @@ export const allowReminders = () =>
 		: Promise.resolve(false);
 
 async function schedule(target: ReminderTarget, lead: number): Promise<ScheduleResult> {
+	const account = getAccountScope();
+	// Signed out while the permission sheet was up.
+	if (!account) return "denied";
 	const id = idOf(target);
 	const at = reminderTime(target.start, lead);
 	if (!at) {
@@ -83,9 +95,12 @@ async function schedule(target: ReminderTarget, lead: number): Promise<ScheduleR
 		await Notifications.setNotificationChannelAsync(CHANNEL, {
 			name: t`Reminders`,
 			importance: Notifications.AndroidImportance.HIGH,
+			// Follows the phone's "hide sensitive content" setting on the lock screen.
+			lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
 		});
 	}
 	const data: ReminderData = {
+		account,
 		applicationId: target.applicationId,
 		lead,
 		start: target.start.toISOString(),
@@ -118,6 +133,7 @@ export function useReminders(applicationId: string) {
 		queryKey: queryKey(applicationId),
 		queryFn: async () => new Map((await scheduledFor(applicationId)).map(({ id, data }) => [id, data.lead] as const)),
 		enabled: !!applicationId,
+		networkMode: "always",
 	});
 	const refresh = () => queryClient.invalidateQueries({ queryKey: queryKey(applicationId) });
 
@@ -159,6 +175,26 @@ export async function syncReminders(applicationId: string, targets: ReminderTarg
 			else if (data.start !== target.start.toISOString() || data.title !== target.title || data.body !== target.body)
 				await schedule(target, data.lead);
 		}
+	});
+}
+
+/**
+ * Cancels this device's reminders, and takes back the ones already shown, for every account but `keep`: all of them
+ * when signing out, another account's when signing in.
+ */
+export function clearReminders(keep: string | null = null) {
+	return serial(async () => {
+		const others = (content: Notifications.NotificationContent) => !keep || content.data?.account !== keep;
+		const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+		const shown = await Notifications.getPresentedNotificationsAsync();
+		await Promise.all([
+			...scheduled
+				.filter(({ content }) => others(content))
+				.map(({ identifier }) => Notifications.cancelScheduledNotificationAsync(identifier)),
+			...shown
+				.filter(({ request }) => others(request.content))
+				.map(({ request }) => Notifications.dismissNotificationAsync(request.identifier)),
+		]);
 	});
 }
 

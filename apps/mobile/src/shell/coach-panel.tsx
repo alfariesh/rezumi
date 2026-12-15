@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { OpenCoach } from "./coach-actions";
 import { SectionWidth, sidebarLayout } from "./section-width";
 import { useIsTablet } from "./use-is-tablet";
+import { createKeptMessage, KeptMessageProvider } from "@/features/assistant/kept-message";
 import { Sheet, Spinner, cx } from "@/ui";
 
 const Coach = lazy(() => import("@/features/assistant/coach").then(({ Coach }) => ({ default: Coach })));
@@ -20,8 +21,10 @@ export function CoachPanel({ children }: CoachPanelProps) {
 	const [sectionsWidth, setSectionsWidth] = useState<number | null>(null);
 	const [open, setOpen] = useState(false);
 	const [expanded, setExpanded] = useState(false);
+	const [kept] = useState(createKeptMessage);
 	useFocusEffect(useCallback(() => () => setOpen(false), []));
 	const show = () => {
+		kept.clear();
 		setExpanded(false);
 		setOpen(true);
 	};
@@ -37,7 +40,9 @@ export function CoachPanel({ children }: CoachPanelProps) {
 				</View>
 			}
 		>
-			<Coach onClose={close} expand={expand} />
+			<KeptMessageProvider value={kept}>
+				<Coach onClose={close} expand={expand} />
+			</KeptMessageProvider>
 		</Suspense>
 	) : null;
 

@@ -6,17 +6,20 @@ import type { IconName } from "@/ui";
 import type { CareerProfileData } from "@rezumi/schema/career";
 import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { useQueryClient } from "@tanstack/react-query";
+import { onlineManager, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
+import Storage from "expo-sqlite/kv-store";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppState, View } from "react-native";
 import { careerProfileDataSchema } from "@rezumi/schema/career";
+import { clearPendingPreferences, storePendingPreferences, withPendingPreferences } from "./pending-preferences";
 import { SearchRegionsField } from "./search-regions-field";
 import { client, orpc } from "@/api/client";
-import { getServer, useSession } from "@/auth/session";
+import { getAccountScope, getServer, useSession } from "@/auth/session";
 import { parseAmount } from "@/features/career/amount";
 import { useCareerQueries, useCareerTime } from "@/features/career/hooks";
 import { routes } from "@/routes";
+import { UnlessOffline } from "@/shell/unless-offline";
 import {
 	Alert,
 	Button,
@@ -55,7 +58,12 @@ export function PreferencesPanel() {
 				action={{ label: t`Retry`, onPress: () => void profile.refetch() }}
 			/>
 		);
-	else if (!profile.data) body = <PreferencesSkeleton />;
+	else if (!profile.data)
+		body = (
+			<UnlessOffline>
+				<PreferencesSkeleton />
+			</UnlessOffline>
+		);
 	// The draft starts from what was saved and is kept through refreshes; another account starts over.
 	else body = <PreferencesForm key={server ?? "signed-out"} initial={profile.data} />;
 
@@ -109,7 +117,10 @@ function PreferencesSkeleton() {
 
 type PreferencesFormProps = { initial: CareerProfileData };
 
-function PreferencesForm({ initial }: PreferencesFormProps) {
+function PreferencesForm({ initial: server }: PreferencesFormProps) {
+	// Edits a failed save left on this device come back on top of what the server has, and are sent again.
+	const [scope] = useState(getAccountScope);
+	const [initial] = useState(() => withPendingPreferences(Storage, scope, server));
 	const { t } = useLingui();
 	const { locale, timeZone, profile: account } = useCareerTime();
 	const router = useRouter();
@@ -129,12 +140,13 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 	const valid =
 		parsedAmount === undefined || noticeValue === undefined ? null : careerProfileDataSchema.safeParse(next);
 	const json = valid?.success ? JSON.stringify(valid.data) : null;
-	const [saved, setSaved] = useState(JSON.stringify(initial));
+	const [saved, setSaved] = useState(() => JSON.stringify(server));
 	const [error, setError] = useState(false);
 	const [saving, setSaving] = useState(false);
 	const latest = useRef({ json, server: session.server, accountId: account.data?.id });
 	const queue = useRef<Promise<unknown>>(Promise.resolve());
 	const attempted = useRef<string | null>(saved);
+	const confirmed = useRef(server);
 	useLayoutEffect(() => {
 		latest.current = { json, server: session.server, accountId: account.data?.id };
 	});
@@ -154,19 +166,32 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 					current.server,
 				]);
 				if (getServer() !== current.server || identity?.id !== current.accountId) return;
+				// Kept first: the app can close before the answer is in.
+				if (scope) storePendingPreferences(Storage, scope, { base: confirmed.current, value });
 				await client.career.saveProfile(value);
+				confirmed.current = value;
+				if (scope && latest.current.json === queuedJson) clearPendingPreferences(Storage, scope);
 				setSaved(queuedJson);
 				void queryClient.invalidateQueries({ queryKey: orpc.career.profile.key() });
 			});
 			queue.current = write
 				.catch(() => {
+					// Not saved: leaving the screen, or the connection coming back, tries again.
+					if (attempted.current === queuedJson) attempted.current = null;
 					setError(true);
 				})
 				.finally(() => {
-					if (attempted.current === current.json) setSaving(false);
+					if (attempted.current === null || attempted.current === queuedJson) setSaving(false);
 				});
 		},
-		[queryClient],
+		[queryClient, scope],
+	);
+	useEffect(
+		() =>
+			onlineManager.subscribe((online) => {
+				if (online) flush();
+			}),
+		[flush],
 	);
 	useEffect(() => {
 		const timer = setTimeout(() => flush(), 2000);

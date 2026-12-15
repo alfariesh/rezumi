@@ -5,6 +5,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useRouter } from "expo-router";
 import { Pressable, ScrollView, View } from "react-native";
 import { LoadError } from "./section";
+import { useOnline } from "@/api/online";
 import { useDocuments } from "@/features/documents/queries";
 import { Thumbnail } from "@/features/documents/thumbnail";
 import { routes } from "@/routes";
@@ -16,10 +17,12 @@ export function RecentDocuments() {
 	const { t, i18n } = useLingui();
 	const router = useRouter();
 	const documents = useDocuments();
+	const online = useOnline();
 	const recent = (documents.data ?? [])
 		.toSorted((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
 		.slice(0, LIMIT);
-	if (documents.data && recent.length === 0) return null;
+	// Offline with nothing kept: the strip above the tab says so.
+	if (documents.data ? recent.length === 0 : !online) return null;
 
 	return (
 		<View className="gap-2" testID="home-recent-documents">
@@ -32,7 +35,7 @@ export function RecentDocuments() {
 					<Button.Label>{t`All documents`}</Button.Label>
 				</Button>
 			</View>
-			{documents.isError ? (
+			{documents.isError && !documents.data ? (
 				<Card>
 					<LoadError onRetry={() => void documents.refetch()} />
 				</Card>

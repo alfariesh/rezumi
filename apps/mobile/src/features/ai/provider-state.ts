@@ -14,10 +14,10 @@ export function useHasAIProvider() {
 		enabled: session.status === "signed-in",
 	});
 	const plan = usePlan();
-	const available = session.status === "signed-in" && query.isSuccess;
+	const available = session.status === "signed-in" && query.data !== undefined;
 	// While the account chooses (its credits show), the server's AI is Rezumi AI: iOS never offers it.
 	const choice = plan?.credits != null;
-	const providers = (available ? query.data : []).filter(
+	const providers = ((available && query.data) || []).filter(
 		(provider) => !(provider.managed && choice && !canUseRezumiAi()),
 	);
 	const usableProviders = providers.filter((provider) => provider.enabled && provider.testStatus === "success");

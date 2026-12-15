@@ -7,7 +7,7 @@ import { getAccountScope, getServer } from "@/auth/session";
 import { canUseRezumiAi, creditActionOf, describeCreditCost } from "@/features/billing/ai-source";
 import { confirmOperation } from "@/ui/operation-consent";
 
-type ConsentApi = Pick<typeof client, "aiProviders" | "agent" | "billing">;
+type ConsentApi = Pick<typeof client, "aiProviders" | "agent" | "billing" | "profile">;
 
 /** Which AI the server runs the request on, added to the request's input. */
 export type AiSourceFields = { aiSource: AiSource; idempotencyKey?: string };
@@ -41,6 +41,7 @@ export async function authorizeAiRequest(
 	if (operation === "agent.threads.start") return conversationSource(fields, api, scope, signal);
 	const scheduled = operation === "career.saveSchedule" && fields.enabled !== false;
 	const connectionTest = operation === "aiProviders.test";
+	const siteImport = operation === "profile.sources.websiteImport";
 	const chat = operation === "agent.messages.send" || operation === "agent.attachments.create";
 	if (
 		!scheduled &&
@@ -51,6 +52,7 @@ export async function authorizeAiRequest(
 		operation !== "coverLetters.draft" &&
 		!(path[0] === "portfolio" && path[1] === "ai") &&
 		operation !== "profile.sources.website" &&
+		!siteImport &&
 		operation !== "jobs.checkFit" &&
 		operation !== "career.generate" &&
 		operation !== "career.voice.speak" &&
@@ -111,7 +113,9 @@ export async function authorizeAiRequest(
 				? t`The text to read aloud is sent through your server to this speech provider. It can contain personal information.`
 				: path[0] === "portfolio" && path[1] === "ai"
 					? t`Your portfolio, its selected resume or Profile, and your instructions are sent through your server to this AI provider. They can contain personal information.`
-					: t`Your request and relevant resume, letter, job posting, application, career information, conversation history, and attachments are sent through your server to this AI provider, according to the feature and context you selected. They can contain personal information.`;
+					: siteImport
+						? t`Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage.`
+						: t`Your request and relevant resume, letter, job posting, application, career information, conversation history, and attachments are sent through your server to this AI provider, according to the feature and context you selected. They can contain personal information.`;
 	const webNotice = web
 		? t`If the web is used, search terms go to your server's search service and links go to the sites being read.`
 		: "";
@@ -122,14 +126,20 @@ export async function authorizeAiRequest(
 	const rezumi = source === "rezumi" && action ? action : null;
 	const summary = rezumi ? await api.billing.summary({}, options).catch(() => null) : null;
 	const balance = summary?.credits?.balance ?? 0;
-	const cost = rezumi ? `${describeCreditCost(rezumi, balance)}\n\n` : "";
+	// An account's first website import takes no credits. When that can't be read, the dialog names the full cost.
+	const free =
+		rezumi !== null &&
+		siteImport &&
+		(await api.profile.sources.status({}, options).catch(() => null))?.websiteImportFree === true;
+	const price = rezumi ? (free ? t`Your first website import is free.` : describeCreditCost(rezumi, balance)) : "";
+	const cost = price ? `${price}\n\n` : "";
 	const result = dialogs.then(async () => {
 		current();
 		const allowed = await confirmOperation({
 			title: rezumi ? t`Use Rezumi AI?` : t`Share data with ${provider.label}?`,
 			message: `${cost}${t`Server`}: ${server}\n${t`Provider`}: ${destination}\n\n${data}\n\n${webNotice}\n${scheduleNotice}\n${t`Provider retention and use follow its privacy policy. Declining prevents this operation and leaves other app features available.`}`,
 			cancelLabel: t`Don't share`,
-			allowLabel: rezumi ? t`Use credits` : scheduled ? t`Allow scheduled sharing` : t`Allow this operation`,
+			allowLabel: rezumi && !free ? t`Use credits` : scheduled ? t`Allow scheduled sharing` : t`Allow this operation`,
 		});
 		current();
 		if (!allowed) throw new AiConsentDeclined();

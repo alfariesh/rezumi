@@ -5,6 +5,7 @@ import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconButton } from "./button";
 import { Typography } from "./text";
+import { space } from "./tokens";
 
 export type TopBarProps = {
 	title: string;
@@ -23,7 +24,15 @@ export type TopBarProps = {
 export function TopBar({ title, back, leading, actions, large = false, safeTop = true }: TopBarProps) {
 	const insets = useSafeAreaInsets();
 	return (
-		<View className="bg-background px-4 pb-2" style={{ paddingTop: safeTop ? insets.top : 0 }}>
+		<View
+			className="bg-background pb-2"
+			// The side insets are a landscape notch; frames that pad them report 0 here.
+			style={{
+				paddingTop: safeTop ? insets.top : 0,
+				paddingLeft: insets.left + space[4],
+				paddingRight: insets.right + space[4],
+			}}
+		>
 			<View className="min-h-11 flex-row items-center gap-2">
 				{back ? <IconButton icon="arrow-left" label={back.label} onPress={back.onPress} className="-ms-2" /> : leading}
 				<View className="flex-1">

@@ -84,7 +84,6 @@ const mocks = {
 	"expo-image": `export const Image='Image';`,
 	"expo-router": `export const useRouter=()=>({});`,
 	"@/routes": `export const routes={};`,
-	"@/ui-legacy": `export const Banner='Banner',Button='Button',Icon='Icon',IconButton='IconButton',Switch='Switch',Text='Text';export const haptics={selection:()=>globalThis.__motionCheck.haptics++};export const useReducedMotion=()=>globalThis.__motionCheck.reduced;export const workletEaseMove=()=>{};export const useTheme=()=>({space:{s1:4,s2:8,s4:16,s6:24,s8:32},motion:{d2:200,easeMove:()=>{}},size:{hit:44},radius:{rLg:4},colors:{},shadows:{e1:{},ePage:{}}});`,
 	"@/ui/motion": `export const useReducedMotion=()=>globalThis.__motionCheck.reduced;`,
 	"@/ui": `export const useReducedMotion=()=>globalThis.__motionCheck.reduced;export const motion={standard:200,easeMove:()=>{}};export const space={4:16};`,
 	"./usePreview": `export const usePreview=()=>({result:null,displayScale:1});`,
@@ -92,12 +91,7 @@ const mocks = {
 };
 const result = await build({
 	stdin: {
-		contents: [
-			"src/ui-legacy/pressable.tsx",
-			"src/preview/use-page-zoom.tsx",
-			"src/preview/zoom.ts",
-			"src/preview/page-image.tsx",
-		]
+		contents: ["src/preview/use-page-zoom.tsx", "src/preview/zoom.ts", "src/preview/page-image.tsx"]
 			.map((file) => `export * from ${JSON.stringify(`${root}apps/mobile/${file}`)};`)
 			.join("\n"),
 		resolveDir: root,
@@ -121,9 +115,7 @@ const result = await build({
 const temporary = await mkdtemp(join(tmpdir(), "rr-motion-check-"));
 const bundle = join(temporary, "check.mjs");
 await writeFile(bundle, result.outputFiles[0].text);
-const { FeedbackPressable, usePageZoom, ZoomViewport, snapZoom, zoomOffset, PageImage } = await import(
-	pathToFileURL(bundle).href
-);
+const { usePageZoom, ZoomViewport, snapZoom, zoomOffset, PageImage } = await import(pathToFileURL(bundle).href);
 await rm(temporary, { recursive: true });
 function mount(Component, props) {
 	const instance = { hooks: [], effects: [], cursor: 0, writes: 0, tree: null, props };
@@ -230,21 +222,5 @@ raster.tree.props.onDisplay();
 raster.render();
 assert.equal(raster.tree.props.placeholder.uri, "sharper.png");
 assert.equal(raster.tree.props.transition, 0, "raster swap never fades to blank");
-for (const reduced of [false, true]) {
-	env.reduced = reduced;
-	let actions = 0;
-	const button = mount(FeedbackPressable, { onPress: () => actions++, accessibilityLabel: "Save" });
-	button.tree.props.onPressIn({});
-	button.render();
-	assert.equal(actions, 0, "press-in must not commit action");
-	assert.equal(button.tree.props.style.at(-1).transform[0].scale, reduced ? 1 : 0.97);
-	button.tree.props.onPressOut({});
-	button.tree.props.onPress();
-	button.render();
-	assert.equal(actions, 1);
-	assert.equal(button.tree.props.style.at(-1).transform[0].scale, 1);
-}
 delete globalThis.__motionCheck;
-console.log(
-	"PASS slider release/cancel/bounds/RTL/disabled accessibility, pinch release/cancel/snap/focal scroll, raster retention, press commit/reduced motion",
-);
+console.log("PASS pinch release/cancel/snap/focal scroll and raster retention");

@@ -164,7 +164,22 @@ export function PicturePreview({ picture, cover, onFocus }: PicturePreviewProps)
 		<View className="gap-2">
 			<Pressable
 				onLayout={layout}
-				accessible={false}
+				accessibilityLabel={t`Cover focus point`}
+				accessibilityHint={t`Actions move it.`}
+				accessibilityActions={[
+					{ name: "up", label: t`Move up` },
+					{ name: "down", label: t`Move down` },
+					{ name: "left", label: t`Move left` },
+					{ name: "right", label: t`Move right` },
+				]}
+				onAccessibilityAction={({ nativeEvent }) => {
+					const { x, y } = picture.focus ?? { x: 0.5, y: 0.5 };
+					const move = (value: number, by: number) => Math.min(1, Math.max(0, value + by));
+					if (nativeEvent.actionName === "up") onFocus({ x, y: move(y, -0.1) });
+					if (nativeEvent.actionName === "down") onFocus({ x, y: move(y, 0.1) });
+					if (nativeEvent.actionName === "left") onFocus({ x: move(x, -0.1), y });
+					if (nativeEvent.actionName === "right") onFocus({ x: move(x, 0.1), y });
+				}}
 				onPress={({ nativeEvent }) => {
 					const { width, height } = size.current;
 					const scale = Math.min(width / (picture.width ?? width), height / (picture.height ?? height));

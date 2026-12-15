@@ -152,7 +152,7 @@ export function CustomDomain({ offline, readOnly = false }: CustomDomainProps) {
 		);
 
 	if (domain.isPending) return null;
-	if (domain.isError) {
+	if (domain.isError && !domain.data) {
 		if (isUnavailable(domain.error)) return null;
 		return (
 			<View className="gap-2" testID="custom-domain-error">

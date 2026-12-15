@@ -1,12 +1,12 @@
 // Data display and entry for list rows: HeroUI's Chip, TagGroup and Avatar as shipped, Pro's SwipeableRow with a full
 // swipe, and a date field on the system picker (plans/mobile 01-desain 1.2: system components for date pickers).
 import type { IconName } from "./icon";
-import type { ThemeColor } from "heroui-native";
+import type { ChipProps, ThemeColor } from "heroui-native";
 import type { SwipeableRowOpenSide } from "heroui-native-pro/swipeable-row";
 import type { ReactNode } from "react";
 import type { LayoutChangeEvent } from "react-native";
 import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
-import { Description, FieldError, Label, useThemeColor } from "heroui-native";
+import { Chip as HeroChip, Description, Label, useThemeColor } from "heroui-native";
 import { SwipeableRow as ProSwipeableRow } from "heroui-native-pro/swipeable-row";
 import { useMemo, useState } from "react";
 import { I18nManager, Platform, Pressable, View, useWindowDimensions } from "react-native";
@@ -15,13 +15,22 @@ import { useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { IconButton } from "./button";
 import { cx } from "./cx";
+import { FieldError } from "./fields";
 import { Icon } from "./icon";
 import { haptics } from "./motion";
 import { Text } from "./text";
 import { useColorSchemeValue } from "./theme";
 import { size } from "./tokens";
 
-export { Avatar, Chip, TagGroup } from "heroui-native";
+export { Avatar, TagGroup } from "heroui-native";
+
+const chipSlop = { sm: 12, md: 8, lg: 4 } as const;
+
+/** HeroUI's Chip; one that can be pressed gets a 44 pt target around its small shape. */
+function ChipRoot(props: ChipProps) {
+	return <HeroChip {...(props.onPress ? { hitSlop: chipSlop[props.size ?? "md"] } : {})} {...props} />;
+}
+export const Chip = Object.assign(ChipRoot, { Label: HeroChip.Label, Background: HeroChip.Background });
 
 export type SwipeAction = {
 	key: string;

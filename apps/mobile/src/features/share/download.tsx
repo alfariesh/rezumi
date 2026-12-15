@@ -182,7 +182,7 @@ export function DownloadTab({ resume, offline }: DownloadProps) {
 					/>
 				</ListSection>
 			) : null}
-			{applications.isError ? (
+			{applications.isError && !applications.data ? (
 				<View className="gap-2">
 					<Notice status="warning" message={t`Couldn't check for a linked cover letter.`} />
 					<Button size="sm" variant="secondary" className="self-start" onPress={() => void applications.refetch()}>

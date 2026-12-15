@@ -326,6 +326,9 @@ export async function signInWith(
 		accountScope = scopeOf(origin, next.accessToken);
 		changeIdentity();
 		setSession({ status: "signed-in", server: origin });
+		// Another account may have signed in over an expired one, which keeps its reminders until then.
+		const scope = accountScope;
+		void import("@/features/reminders").then(({ clearReminders }) => clearReminders(scope)).catch(() => null);
 		return true;
 	});
 }
@@ -452,7 +455,10 @@ const scopedStoragePrefixes = [
 	"rezumi:career-draft:",
 	"rezumi:job-search:",
 	"rezumi:onboarding:",
+	"rezumi:portfolio-pending:",
+	"rezumi:preferences-pending:",
 	"rezumi:profile-pending:",
+	"rezumi:website-import:",
 ];
 
 /** Best-effort revocation of a refresh token on `server`, given up after `revokeTimeout`. */
@@ -482,8 +488,9 @@ export class SignOutCleanupError extends AggregateError {
 /**
  * Signs out the current account, after any queued refresh, and invalidates every sign-in still in the browser.
  * Against a snapshot of that account only: revokes its refresh token (best effort, bounded), clears its local data
- * (drafts, application notes, Career drafts) and every stored library thumbnail, then deletes its tokens. The server and its registered
- * client are kept. Access tokens already issued stay valid until they expire (at most an hour).
+ * (drafts, application notes, Career drafts), its reminders, every stored library thumbnail and temporary file, then
+ * deletes its tokens. The server and its registered client are kept. Access tokens already issued stay valid until
+ * they expire (at most an hour).
  * Credentials are always removed and the session always ends signed out; a cleanup that fails does not stop the others
  * and is reported afterwards as a `SignOutCleanupError`.
  */
@@ -508,6 +515,9 @@ export function signOut(): Promise<void> {
 			const { clearStoredThumbnails } = await import("@/features/documents/thumbnail-store");
 			await clearStoredThumbnails();
 		});
+		await attempt(async () => (await import("@/features/account/temporary-files")).clearTemporaryFiles());
+		// Reminders name the company and role on the lock screen.
+		await attempt(async () => (await import("@/features/reminders")).clearReminders());
 		const { scope } = departing;
 		if (scope) {
 			await attempt(async () => {

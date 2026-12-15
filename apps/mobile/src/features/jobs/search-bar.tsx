@@ -59,7 +59,7 @@ export function SearchBar({ value, onChange, onSearch, searching }: SearchBarPro
 							onSubmitEditing={submit}
 							testID="jobs-query"
 						/>
-						<SearchField.ClearButton />
+						<SearchField.ClearButton accessibilityLabel={t`Clear search`} />
 					</SearchField.Group>
 				</SearchField>
 				<Button variant="primary" isDisabled={!ready} onPress={submit} testID="jobs-search">

@@ -23,6 +23,8 @@ export type PickerSheetProps = {
 	closeLabel: string;
 	/** The search field's placeholder and accessibility label ("Search languages"). */
 	searchLabel: string;
+	/** Names the button that empties the search field ("Clear search"). */
+	clearLabel: string;
 	/** Shown when the search matches nothing; gets the trimmed query ("No language matches “xyz”."). */
 	emptyLabel: (query: string) => string;
 	options: readonly PickerOption[];
@@ -37,7 +39,8 @@ export const filterPickerOptions = (options: readonly PickerOption[], query: str
 };
 
 export function PickerSheet(props: PickerSheetProps) {
-	const { isOpen, onOpenChange, title, closeLabel, searchLabel, emptyLabel, options, value, onPick } = props;
+	const { isOpen, onOpenChange, title, closeLabel, searchLabel, clearLabel, emptyLabel, options, value, onPick } =
+		props;
 	const [query, setQuery] = useState("");
 	// A virtualized list needs a bounded height: tracking the detent gives the sheet's viewport one (an unbounded
 	// viewport lays the list out at zero height on Android).
@@ -66,7 +69,7 @@ export function PickerSheet(props: PickerSheetProps) {
 				<SearchField.Group>
 					<SearchField.SearchIcon />
 					<SearchField.Input placeholder={searchLabel} accessibilityLabel={searchLabel} autoCorrect={false} />
-					<SearchField.ClearButton />
+					<SearchField.ClearButton accessibilityLabel={clearLabel} />
 				</SearchField.Group>
 			</SearchField>
 			<FlatList

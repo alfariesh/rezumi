@@ -82,6 +82,8 @@ const config: ExpoConfig = {
 		versionCode: Number(process.env.MOBILE_BUILD_NUMBER ?? "1"),
 		package: "app.rezumi",
 		predictiveBackGestureEnabled: false,
+		// Drafts and unsaved Profile edits live in the app's SQLite store; keep them out of Google Drive backups.
+		allowBackup: false,
 		adaptiveIcon: {
 			foregroundImage: "./assets/adaptive-foreground.png",
 			backgroundImage: "./assets/adaptive-background.png",

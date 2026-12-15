@@ -63,8 +63,10 @@ const modules = {
 					? { credits }
 					: path.includes("agent/threads/get")
 						? { thread: { aiProviderId: "server-ai:fixture" } }
-						: { id: "result" };
-			if (!/aiProviders\/list|billing\/summary|agent\/threads\/get/.test(path))
+						: path.includes("profile/sources/status")
+							? { websiteImportFree }
+							: { id: "result" };
+			if (!/aiProviders\/list|billing\/summary|agent\/threads\/get|sources\/status/.test(path))
 				sent.push({ path, input: init?.body ? JSON.parse(new TextDecoder().decode(init.body)).json : undefined });
 			return new Response(JSON.stringify({ json: value }), { headers: { "content-type": "application/json" } });
 		},
@@ -88,7 +90,10 @@ modules["@/shell/managed-ai"] = load("src/shell/managed-ai.ts");
 modules["@/features/billing/ai-source"] = load("src/features/billing/ai-source.ts");
 modules["@/ui/operation-consent"] = load("src/ui/operation-consent.ts");
 modules["./ai-consent"] = load("src/api/ai-consent.ts");
+modules["./connection"] = load("src/api/connection.ts");
 const { client } = load("src/api/client.ts");
+
+let websiteImportFree = true;
 
 async function run(request, choose = 1) {
 	dialog = null;
@@ -120,6 +125,22 @@ async function run(request, choose = 1) {
 // Declining sends nothing, so no credits can be taken.
 {
 	const { error } = await run(() => client.ai.improve({ line: "x", action: "verb" }), 0);
+	assert.equal(error.name, "AbortError");
+	assert.deepEqual(sent, []);
+}
+
+// Importing a whole website asks first too. The account's first import is free, and the confirmation says so.
+{
+	const importSite = () => client.profile.sources.websiteImport({ url: "https://fictional.example.test", own: true });
+	const { dialog: first } = await run(importSite);
+	assert.match(first.message, /Your first website import is free/);
+	assert.match(first.message, /reads up to eleven of its pages/);
+	assert.equal(first.buttons[1].text, "Allow this operation");
+	assert.equal(sent[0].input.aiSource, "rezumi");
+	websiteImportFree = false;
+	const { dialog: second } = await run(importSite);
+	assert.match(second.message, /Rezumi AI: 5 credits, 12 credits left/);
+	const { error } = await run(importSite, 0);
 	assert.equal(error.name, "AbortError");
 	assert.deepEqual(sent, []);
 }

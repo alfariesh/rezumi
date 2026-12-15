@@ -1,25 +1,17 @@
-import type { ImperativeRouter } from "expo-router";
+// Development builds only (Welcome shows the Server row under `__DEV__`): points sign-in at another Rezumi server. The
+// app checks the address answers as a Rezumi server that allows app sign-in before it continues.
 import { useLingui } from "@lingui/react/macro";
-import { Redirect, useRouter, Stack } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { ActivityIndicator, View, useWindowDimensions } from "react-native";
-import { KeyboardAwareScrollView, KeyboardStickyView } from "react-native-keyboard-controller";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { serverErrorMessage } from "@/auth/messages";
 import { discover, isAllowedServer, ServerError, toOrigin } from "@/auth/oauth";
 import { setSignInServer, useSession } from "@/auth/session";
+import { AuthFrame } from "@/features/auth/frame";
 import { routes } from "@/routes";
-import { Button, Screen, Text, TextField, useTheme } from "@/ui-legacy";
+import { Button, Description, FieldError, Input, Label, TextField } from "@/ui";
 
-// Development builds only (the Welcome screen shows the Server row under `__DEV__`).
 /** The host of an origin, as people type it: `https://rezumi.app` → `rezumi.app`. */
 const hostOf = (origin: string) => origin.replace(/^https?:\/\//, "");
-
-const continueTo = (server: string, router: ImperativeRouter) =>
-	void setSignInServer(server).then(
-		() => router.replace(routes.signIn()),
-		() => router.replace(routes.signIn()),
-	);
 
 type Check =
 	| { state: "idle" }
@@ -37,9 +29,6 @@ export default function CustomServer() {
 function ServerPicker() {
 	const router = useRouter();
 	const { t, i18n } = useLingui();
-	const { colors, size, space } = useTheme();
-	const insets = useSafeAreaInsets();
-	const stacked = useWindowDimensions().fontScale > 1.3;
 	const { server } = useSession();
 	const [address, setAddress] = useState(server.startsWith("http:") ? server : hostOf(server));
 	const [check, setCheck] = useState<Check>({ state: "idle" });
@@ -78,26 +67,20 @@ function ServerPicker() {
 		return () => clearTimeout(timer);
 	}, [address]);
 
-	const ready = check.state === "ok";
+	const leave = () => router.replace(routes.signIn());
 
 	return (
-		<Screen
-			scroll={false}
-			edges={["bottom"]}
-			contentStyle={{ width: "100%", maxWidth: size.panel, alignSelf: "center", paddingBottom: 0 }}
+		<AuthFrame
+			title={t`Another server`}
+			description={t`Enter the address you open Rezumi at in a browser. The app checks it's a Rezumi server that allows app sign-in before you continue.`}
+			testID="server-picker"
 		>
-			<Stack.Screen options={{ headerShown: true, title: t`Another server`, headerBackTitle: t`Back` }} />
-			<KeyboardAwareScrollView
-				extraKeyboardSpace={-insets.bottom}
-				style={{ flex: 1 }}
-				contentInsetAdjustmentBehavior="automatic"
-				contentContainerStyle={{ gap: space.s3 }}
-				keyboardShouldPersistTaps="handled"
-			>
-				<TextField
-					label={t`Server address`}
+			<TextField isInvalid={check.state === "error"}>
+				<Label>{t`Server address`}</Label>
+				<Input
 					value={address}
 					onChangeText={edit}
+					accessibilityLabel={t`Server address`}
 					placeholder="resume.example.org"
 					keyboardType="url"
 					textContentType="URL"
@@ -106,41 +89,23 @@ function ServerPicker() {
 					autoFocus
 					returnKeyType="go"
 					onSubmitEditing={() => void run(address)}
-					error={check.state === "error" ? check.message : undefined}
-					trailing={check.state === "checking" ? <ActivityIndicator color={colors.ink3} /> : null}
 				/>
-				{check.state === "checking" ? (
-					<Text variant="callout" color="ink3">
-						{t`Checking ${hostOf(check.origin)}…`}
-					</Text>
-				) : null}
-				<Text variant="callout" color="ink3">
-					{t`Enter the address you open Rezumi at in a browser. The app checks it's a Rezumi server that allows app sign-in before you continue.`}
-				</Text>
-			</KeyboardAwareScrollView>
-			<KeyboardStickyView offset={{ opened: insets.bottom }} style={{ backgroundColor: colors.bg }}>
-				<View style={{ flexDirection: stacked ? "column" : "row", gap: space.s2, paddingVertical: space.s2 }}>
-					{check.state === "error" ? (
-						<Button
-							label={t`Try again`}
-							variant="secondary"
-							size="lg"
-							icon="arrow-clockwise"
-							fullWidth={stacked}
-							onPress={() => void run(address)}
-						/>
-					) : null}
-					<View style={{ flex: stacked ? undefined : 1 }}>
-						<Button
-							label={t`Continue`}
-							size="lg"
-							fullWidth
-							disabled={!ready}
-							onPress={() => ready && continueTo(check.origin, router)}
-						/>
-					</View>
-				</View>
-			</KeyboardStickyView>
-		</Screen>
+				{check.state === "checking" ? <Description>{t`Checking ${hostOf(check.origin)}…`}</Description> : null}
+				<FieldError>{check.state === "error" ? check.message : ""}</FieldError>
+			</TextField>
+			{check.state === "error" ? (
+				<Button size="lg" variant="secondary" onPress={() => void run(address)}>
+					{t`Try again`}
+				</Button>
+			) : (
+				<Button
+					size="lg"
+					isDisabled={check.state !== "ok"}
+					onPress={() => check.state === "ok" && void setSignInServer(check.origin).then(leave, leave)}
+				>
+					{t`Continue`}
+				</Button>
+			)}
+		</AuthFrame>
 	);
 }

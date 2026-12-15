@@ -46,13 +46,19 @@ jobs:
   prepare:
     name: Prepare release
     if: github.ref == 'refs/heads/main'
-    runs-on: blacksmith-32vcpu-ubuntu-2404
+    runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 5
     outputs:
       build_number: ${{ steps.release.outputs.build_number }}
       platforms: ${{ steps.release.outputs.platforms }}
     steps:
+      - name: Check out source
+        if: ${{ vars.USE_BLACKSMITH != 'true' }}
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Check out source (Blacksmith)
+        if: ${{ vars.USE_BLACKSMITH == 'true' }}
         uses: useblacksmith/checkout@v1
         with:
           persist-credentials: false
@@ -76,14 +82,20 @@ jobs:
       fail-fast: false
       matrix:
         platform: ${{ fromJSON(needs.prepare.outputs.platforms) }}
-    runs-on: ${{ matrix.platform == 'ios' && 'blacksmith-12vcpu-macos-latest' || 'blacksmith-32vcpu-ubuntu-2404' }}
+    runs-on: ${{ matrix.platform == 'ios' && (vars.USE_BLACKSMITH == 'true' && 'blacksmith-12vcpu-macos-latest' || 'macos-latest') || (vars.USE_BLACKSMITH == 'true' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest') }}
     timeout-minutes: 90
     env:
       PLATFORM: ${{ matrix.platform }}
       MOBILE_BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
       BUNDLE_GEMFILE: ${{ github.workspace }}/tooling/mobile/Gemfile
     steps:
+      - name: Check out source
+        if: ${{ vars.USE_BLACKSMITH != 'true' }}
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Check out source (Blacksmith)
+        if: ${{ vars.USE_BLACKSMITH == 'true' }}
         uses: useblacksmith/checkout@v1
         with:
           persist-credentials: false
@@ -215,12 +227,18 @@ jobs:
       fail-fast: false
       matrix:
         platform: ${{ fromJSON(needs.prepare.outputs.platforms) }}
-    runs-on: ${{ matrix.platform == 'ios' && 'blacksmith-12vcpu-macos-latest' || 'blacksmith-32vcpu-ubuntu-2404' }}
+    runs-on: ${{ matrix.platform == 'ios' && (vars.USE_BLACKSMITH == 'true' && 'blacksmith-12vcpu-macos-latest' || 'macos-latest') || (vars.USE_BLACKSMITH == 'true' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest') }}
     timeout-minutes: 60
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/tooling/mobile/Gemfile
     steps:
+      - name: Check out source
+        if: ${{ vars.USE_BLACKSMITH != 'true' }}
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Check out source (Blacksmith)
+        if: ${{ vars.USE_BLACKSMITH == 'true' }}
         uses: useblacksmith/checkout@v1
         with:
           persist-credentials: false

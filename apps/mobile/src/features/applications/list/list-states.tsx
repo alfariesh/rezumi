@@ -109,7 +109,7 @@ export function OfflineNotice() {
 			<Alert.Indicator />
 			<Alert.Content>
 				<Alert.Title>{t`You're offline`}</Alert.Title>
-				<Alert.Description>{t`Showing the last list on this device. Changes wait until you're back online.`}</Alert.Description>
+				<Alert.Description>{t`Showing the last list on this device. You can make changes once you're back online.`}</Alert.Description>
 			</Alert.Content>
 		</Alert>
 	);

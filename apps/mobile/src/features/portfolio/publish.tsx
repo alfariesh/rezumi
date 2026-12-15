@@ -215,6 +215,7 @@ export function PublishSettings({ portfolio, refresh }: PublishSettingsProps) {
 				title={t`Choose a source`}
 				closeLabel={t`Close`}
 				searchLabel={t`Find a source`}
+				clearLabel={t`Clear search`}
 				emptyLabel={() => t`No matching sources.`}
 				options={[
 					{ value: "profile", label: t`Your Profile` },

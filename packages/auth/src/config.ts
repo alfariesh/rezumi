@@ -353,6 +353,10 @@ const getAuthConfig = () => {
 
 		hooks: {
 			before: createAuthMiddleware(async (ctx) => {
+				// Better Auth compares an ID token's nonce only when the request sends one. Without it, a leaked token could
+				// be replayed until it expires. The mobile app always sends it; the web signs in by redirect, without a token.
+				if (["/sign-in/social", "/link-social"].includes(ctx.path) && ctx.body?.idToken && !ctx.body.idToken.nonce)
+					throw new APIError("BAD_REQUEST", { code: "NONCE_REQUIRED", message: "The ID token needs its nonce." });
 				const user = accountUser.getStore();
 				// Sign-up copies displayUsername into username when username is missing, so either one claims the name.
 				const requestedUsername: unknown = ctx.body?.username ?? ctx.body?.displayUsername;

@@ -3,6 +3,7 @@
 import * as Notifications from "expo-notifications";
 import {
 	allowReminders,
+	clearReminders,
 	holdReminder,
 	releaseReminder,
 	reminderEnabled,
@@ -18,8 +19,12 @@ jest.mock("expo-notifications", () => ({
 	cancelScheduledNotificationAsync: jest.fn(() => Promise.resolve()),
 	setNotificationChannelAsync: jest.fn(),
 	SchedulableTriggerInputTypes: { DATE: "date" },
+	getPresentedNotificationsAsync: jest.fn(() => Promise.resolve([])),
+	dismissNotificationAsync: jest.fn(() => Promise.resolve()),
 	AndroidImportance: { HIGH: 4 },
+	AndroidNotificationVisibility: { PRIVATE: 2 },
 }));
+jest.mock("@/auth/session", () => ({ getAccountScope: jest.fn(() => "me") }));
 
 const scheduled = (id: string, start: string, lead = 30) => ({
 	identifier: id,
@@ -35,6 +40,39 @@ beforeEach(() => {
 		] as never);
 });
 afterEach(() => jest.clearAllMocks());
+
+describe("clearReminders", () => {
+	const of = (id: string, account: string) => ({ identifier: id, content: { data: { account, applicationId: "a" } } });
+	beforeEach(() => {
+		jest
+			.mocked(Notifications.getAllScheduledNotificationsAsync)
+			.mockResolvedValue([of("interview:mine", "me"), of("interview:theirs", "them")] as never);
+		jest
+			.mocked(Notifications.getPresentedNotificationsAsync)
+			.mockResolvedValue([
+				{ request: of("follow-up:mine", "me") },
+				{ request: of("follow-up:theirs", "them") },
+			] as never);
+	});
+
+	it("removes every scheduled and shown reminder when signing out", async () => {
+		await clearReminders();
+		expect(jest.mocked(Notifications.cancelScheduledNotificationAsync).mock.calls.flat()).toEqual([
+			"interview:mine",
+			"interview:theirs",
+		]);
+		expect(jest.mocked(Notifications.dismissNotificationAsync).mock.calls.flat()).toEqual([
+			"follow-up:mine",
+			"follow-up:theirs",
+		]);
+	});
+
+	it("keeps the account's own reminders when it signs in", async () => {
+		await clearReminders("me");
+		expect(jest.mocked(Notifications.cancelScheduledNotificationAsync).mock.calls.flat()).toEqual(["interview:theirs"]);
+		expect(jest.mocked(Notifications.dismissNotificationAsync).mock.calls.flat()).toEqual(["follow-up:theirs"]);
+	});
+});
 
 describe("syncReminders", () => {
 	it("moves a moved interview's reminder with its lead and cancels a deleted one's", async () => {

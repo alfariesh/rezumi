@@ -44,7 +44,7 @@ export function ContextColumn({ application, interview, now, onInterview }: Cont
 
 	return (
 		<ScrollView
-			className="w-72 border-e border-separator"
+			className="w-72 shrink-0 grow-0 border-e border-separator"
 			contentContainerClassName="gap-6 p-5"
 			testID="workspace-context"
 		>

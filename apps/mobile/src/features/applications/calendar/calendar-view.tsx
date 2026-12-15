@@ -20,6 +20,7 @@ import { useLoadState } from "@/features/applications/board/load-states";
 import { ApplicationsFrame, useOpenApplication } from "@/features/applications/frame";
 import { InterviewSheet } from "@/features/applications/interview-sheet";
 import { useRescheduleInterview } from "@/features/applications/interview/use-reschedule";
+import { useSectionWidth } from "@/shell/section-width";
 import { Skeleton, Text, space, usePullRefresh, useThemeColor } from "@/ui";
 
 const HOUR_HEIGHT = space[12];
@@ -146,6 +147,9 @@ function CalendarSkeleton() {
 	);
 }
 
+/** The width from which the week and the list of interviews stand side by side. */
+const SPLIT_WIDTH = 1100;
+
 type CalendarLayoutProps = {
 	calendar: Calendar;
 	dragging: boolean;
@@ -161,6 +165,8 @@ function CalendarLayout({ calendar, dragging, grid, header, agenda, onSchedule }
 	const accent = useThemeColor("accent");
 	const pull = usePullRefresh(calendar.query.refetch);
 	const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+	// Seven days need the width: the list of interviews moves under the grid until both fit.
+	const split = useSectionWidth("section") >= SPLIT_WIDTH;
 	const { view, days, events, timeZone } = calendar;
 	const range = view === "month" ? "" : days.join(",");
 	const firstHour = Math.max(
@@ -180,7 +186,7 @@ function CalendarLayout({ calendar, dragging, grid, header, agenda, onSchedule }
 	// on every refresh; month opens at the top.
 	useEffect(() => {
 		scroll.current?.scrollTo({ y: range ? latestHour.current * HOUR_HEIGHT : 0, animated: false });
-	}, [range]);
+	}, [range, split]);
 	const hint =
 		view === "month" ? null : (
 			<Text size="xs" tone="muted">
@@ -190,7 +196,7 @@ function CalendarLayout({ calendar, dragging, grid, header, agenda, onSchedule }
 			</Text>
 		);
 	const refresh = <RefreshControl {...pull} tintColor={accent} colors={[accent]} />;
-	if (calendar.tablet)
+	if (split)
 		return (
 			<View className="flex-1">
 				<CalendarToolbar calendar={calendar} onSchedule={onSchedule} />

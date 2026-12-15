@@ -4,11 +4,13 @@
 // sources' in @rezumi/resume/profile-sources, shared with the web. Closing the app keeps the run (saved-run.ts).
 import type { ProfileDto, SourcesStatus } from "./queries";
 import type { OnboardingStep } from "@rezumi/career/onboarding";
+import type { SiteWorksDone } from "@rezumi/portfolio/site-import";
 import type { SourceAvailability } from "@rezumi/resume/profile-sources";
 import type { CareerProfileData } from "@rezumi/schema/career";
 import type { ProfileData } from "@rezumi/schema/profile/data";
 import type { Template } from "@rezumi/schema/templates";
 import type { ReactNode } from "react";
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -20,7 +22,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { answersOf, nextStep, ONBOARDING_STEPS, previousStep, sameAnswers, skipSaves } from "@rezumi/career/onboarding";
 import { countReviewEntries, SOURCE_IDS } from "@rezumi/resume/profile-sources";
 import { defaultTemplate } from "@rezumi/schema/templates";
-import { sourceLabel } from "./messages";
+import { siteWorksProgressLabel, sourceLabel } from "./messages";
 import { preferencesKey, profileQuery, storeSavedProfile, useOnboardingData } from "./queries";
 import { Questions } from "./questions";
 import { clearSavedOnboarding, loadSavedOnboarding, storeSavedOnboarding } from "./saved-run";
@@ -33,6 +35,8 @@ import { client, orpc } from "@/api/client";
 import { getAccountScope, useSession } from "@/auth/session";
 import { useHasAIProvider } from "@/features/ai/provider-state";
 import { useNewDocuments } from "@/features/documents/new-documents";
+import { SiteWorksReview } from "@/features/site-import/site-works-review";
+import { useSiteWorks } from "@/features/site-import/use-site-works";
 import { routes } from "@/routes";
 import {
 	Button,
@@ -59,7 +63,7 @@ const fill = { flex: 1 };
 
 export function OnboardingScreen() {
 	const { t } = useLingui();
-	const { profile, preferences, status } = useOnboardingData();
+	const { profile, preferences, sources } = useOnboardingData();
 
 	if ((profile.isError && !profile.data) || (preferences.isError && !preferences.data))
 		return (
@@ -80,23 +84,19 @@ export function OnboardingScreen() {
 			</OnboardingFrame>
 		);
 
-	// Without the sources' status (an older server, a failed read) a file and GitHub still work.
-	const sources: SourcesStatus | undefined = status.isError ? fallbackStatus : status.data;
 	if (!profile.data || !preferences.data || !sources) return <OnboardingSkeleton />;
 
-	return <Onboarding profile={profile.data} preferences={preferences.data} status={sources} />;
+	return <Onboarding profile={profile.data} preferences={preferences.data} {...sources} />;
 }
 
-const fallbackStatus: SourcesStatus = {
-	linkedin: false,
-	github: true,
-	website: false,
-	account: { name: "", email: "", image: null, githubUsername: null, providers: [] },
+type OnboardingProps = {
+	profile: ProfileDto;
+	preferences: CareerProfileData;
+	status: SourcesStatus;
+	availability: SourceAvailability;
 };
 
-type OnboardingProps = { profile: ProfileDto; preferences: CareerProfileData; status: SourcesStatus };
-
-function Onboarding({ profile, preferences, status }: OnboardingProps) {
+function Onboarding({ profile, preferences, status, availability }: OnboardingProps) {
 	const { t } = useLingui();
 	const router = useRouter();
 	const queryClient = useQueryClient();
@@ -117,11 +117,6 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 	const [template, setTemplate] = useState<Template>(restore?.template ?? defaultTemplate);
 	const [busy, setBusy] = useState<"skip" | "save" | "create" | null>(null);
 	const copiedPhotos = useRef(new Map<string, string>());
-	const availability: SourceAvailability = {
-		linkedin: status.linkedin,
-		github: status.github,
-		website: status.website,
-	};
 	const flow = useSourcesFlow({
 		base: base.data,
 		availability,
@@ -129,17 +124,21 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 		github: status.account.githubUsername ?? "",
 		aiAvailable: ai.hasAIProvider,
 		restore,
+		scope,
 	});
 	const version = saved ? saved.updatedAt : base.updatedAt;
+	const siteWorks = useSiteWorks(flow.site?.result ?? null, (saved?.data ?? base.data).sections.projects, scope);
+	// What saving the site's works did, for the last step's way to the portfolio.
+	const [worksSaved, setWorksSaved] = useState<SiteWorksDone | null>(null);
 	const finished = useRef(false);
 
 	// Keeps the run on this device as it goes, so closing the app picks it up at the same step.
 	useEffect(() => {
 		if (finished.current) return;
-		const { linkedin, linkedinOwn, github, website } = flow.inputs;
+		const { linkedin, linkedinOwn, github, website, websiteOwn = false } = flow.inputs;
 		storeSavedOnboarding(Storage, scope, {
 			step,
-			inputs: { linkedin, linkedinOwn, github, website },
+			inputs: { linkedin, linkedinOwn, github, website, websiteOwn },
 			answers,
 			runs: flow.runs,
 			excluded: [...flow.excluded],
@@ -228,9 +227,19 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 		setBusy("save");
 		const { data, photoFailed } = await flow.finish(copiedPhotos.current);
 		const ok = await saveProfile(data);
-		setBusy(null);
-		if (!ok) return;
+		if (!ok) {
+			setBusy(null);
+			return;
+		}
 		if (photoFailed) showToast({ title: t`Couldn't copy the photo. You can add one later in your Profile.` });
+		// Then the site's works: saving them adds their Profile projects too, so the Profile is read again after.
+		if (siteWorks.count > 0) {
+			const done = await siteWorks.save();
+			if (done) setWorksSaved(done);
+			const fresh = await queryClient.fetchQuery({ ...profileQuery(server), staleTime: 0 }).catch(() => null);
+			if (fresh) setSaved({ data: fresh.data, updatedAt: fresh.updatedAt });
+		}
+		setBusy(null);
 		setStep("resume");
 	};
 
@@ -333,6 +342,7 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 								accountGithub={status.account.githubUsername}
 								restoredFile={flow.restoredFile}
 								onRemoveRestoredFile={flow.removeRestoredFile}
+								websiteImportFree={status.websiteImportFree === true}
 							/>
 						</Card.Body>
 					</Card>
@@ -364,7 +374,7 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 					{ran ? (
 						<Card>
 							<Card.Body>
-								<SourceProgress runs={flow.runs} onRetry={flow.retry} />
+								<SourceProgress runs={flow.runs} site={flow.site} onRetry={flow.retry} />
 							</Card.Body>
 						</Card>
 					) : null}
@@ -377,7 +387,8 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 			);
 
 		case "review": {
-			const found = flow.groups.length > 0 || flow.photos.length > 0;
+			const profileFound = flow.groups.length > 0 || flow.photos.length > 0;
+			const found = profileFound || siteWorks.works.length > 0;
 			const kept = countReviewEntries(flow.groups, flow.excluded);
 			const settled = !flow.fetching;
 			const allDone = SOURCE_IDS.every((id) => !flow.runs[id] || flow.runs[id]?.status === "done");
@@ -399,8 +410,10 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 									{!settled
 										? t`Waiting for ${waitingFor.join(", ")}…`
 										: busy === "save"
-											? t`Saving…`
-											: found && (kept > 0 || flow.photo)
+											? siteWorks.progress
+												? siteWorksProgressLabel(siteWorks.progress)
+												: t`Saving…`
+											: found && (kept > 0 || flow.photo || siteWorks.count > 0)
 												? t`Save to my Profile`
 												: t`Continue`}
 								</Button.Label>
@@ -408,14 +421,21 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 						</>
 					}
 				>
-					{!allDone ? (
+					{!allDone || flow.site?.result ? (
 						<Card>
 							<Card.Body>
-								<SourceProgress runs={flow.runs} onRetry={flow.retry} />
+								<SourceProgress runs={flow.runs} site={flow.site} onRetry={flow.retry} />
 							</Card.Body>
 						</Card>
 					) : null}
-					{found ? (
+					{siteWorks.works.length > 0 ? (
+						<Card>
+							<Card.Body>
+								<SiteWorksReview site={siteWorks} />
+							</Card.Body>
+						</Card>
+					) : null}
+					{profileFound ? (
 						<Card>
 							<Card.Body className="gap-4">
 								<Text weight="medium" accessibilityLiveRegion="polite">
@@ -433,7 +453,7 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 								/>
 							</Card.Body>
 						</Card>
-					) : settled ? (
+					) : settled && !found ? (
 						<EmptyState
 							kind="page"
 							icon="magnifying-glass"
@@ -462,6 +482,14 @@ function Onboarding({ profile, preferences, status }: OnboardingProps) {
 						</>
 					}
 				>
+					{worksSaved && worksSaved.added > 0 ? (
+						<Text tone="muted" accessibilityLiveRegion="polite">
+							{plural(worksSaved.added, {
+								one: "# work from your site is in your portfolio.",
+								other: "# works from your site are in your portfolio.",
+							})}
+						</Text>
+					) : null}
 					<Card>
 						<Card.Body>
 							<TemplateChoice

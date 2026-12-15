@@ -43,6 +43,10 @@ jest.mock("expo-notifications", () => ({
 	SchedulableTriggerInputTypes: { DATE: "date" },
 	AndroidImportance: { HIGH: 4 },
 }));
+jest.mock("@/auth/session", () => ({
+	...jest.requireActual("@/auth/session"),
+	getAccountScope: () => JSON.stringify(["https://rezumi.app", "me"]),
+}));
 
 const interview = {
 	id: "i1",

@@ -41,6 +41,8 @@ jest.mock("@/api/client", () => ({
 		profile: { get: { queryOptions: () => ({ queryKey: ["profile"], queryFn: async () => null }) } },
 	},
 }));
+jest.mock("@/features/onboarding/queries", () => ({ useSources: () => undefined, refreshSources: jest.fn() }));
+jest.mock("./from-site", () => ({ FromSite: () => null }));
 jest.mock("react-native-reorderable-list", () => require("@/ui/reorderable-list.mock"));
 jest.mock("expo-web-browser", () => ({}));
 jest.mock("@/api/online", () => ({ useOnline: () => true }));

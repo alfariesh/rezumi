@@ -199,7 +199,7 @@ export function LinkTab({ resume, offline }: LinkProps) {
 					<Button.Label>{t`Retry`}</Button.Label>
 				</Button>
 			) : null}
-			{profile.isError ? (
+			{profile.isError && !profile.data ? (
 				<View className="gap-2">
 					<ShareNotice status="danger">{t`Couldn't load your public address.`}</ShareNotice>
 					<Button variant="secondary" size="sm" className="self-start" onPress={() => void profile.refetch()}>
@@ -306,7 +306,7 @@ function Statistics({ id, isPublic, offline }: StatisticsProps) {
 				</Typography>
 			) : offline && !daily.data ? (
 				<Typography type="body-sm" className="text-muted">{t`Statistics need a connection.`}</Typography>
-			) : daily.isError || total.isError ? (
+			) : (daily.isError && !daily.data) || (total.isError && !total.data) ? (
 				<View className="gap-2">
 					<ShareNotice status="danger">{t`Couldn't load statistics.`}</ShareNotice>
 					<Button

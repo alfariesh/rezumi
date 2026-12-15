@@ -54,7 +54,7 @@ apps/mobile/
   src/
     api/ auth/ draft/ linking/ i18n/ preview/     mesin inti (dipertahankan)
     ui/                   design system baru (HeroUI Native + token)   ← Phase 02
-    ui-legacy/            primitif lama selama migrasi; dihapus di Phase 15
+    (ui-legacy/)          primitif lama selama migrasi; sudah dihapus di Phase 15
     shell/                tab, bar atas, sidebar tablet, lembar Coach   ← Phase 03
     features/<area>/      layar, komponen, hook; tanpa aturan bisnis
   modules/                pdf-pages, key-commands (dipertahankan)
@@ -485,3 +485,30 @@ Belum: web `style-groups.tsx` masih memakai `darkenForWhite` dengan asumsi kerta
 - App settings mengatur tema, bahasa, zona waktu, notifikasi lokal per jenis, penyedia AI, MCP, cache dan lisensi. Menonaktifkan satu jenis pengingat membatalkan pengingat jenis itu pada perangkat. AI data sharing dapat memblokir operasi baru pada perangkat dan mencabut persetujuan briefing terjadwal dari server. Membersihkan cache menyisakan draf offline.
 - Search memakai daftar virtual dan menelusuri dokumen, lamaran, percakapan dan halaman. `Ask Coach` menyiapkan draf tanpa pengiriman otomatis. Ulasan toko kini muncul dari halaman utama tab baru. Bahasa Indonesia lengkap dan katalog dipakai bersama dengan ekspor surat; pengecekan arah Arab mencakup unit test pengaturan React Native.
 - `settings.yaml` lolos pemeriksaan sintaks Maestro. Screenshot, alur Maestro di perangkat dan pemeriksaan visual RTL masih tertunda. Android ditunda pemilik. Build iOS memerlukan sedikitnya 15 GiB ruang kosong sesuai `apps/mobile/AGENTS.md`.
+
+## Phase 15 — Pengerasan (dimulai 2026-12-15)
+
+- **Langkah 1 selesai:** `src/ui-legacy`, `shell/app-banner`, Toaster lama dan daftar pengecualian penjaga dihapus. `src/design-guard.test.ts` memindai semua layar dan menolak impor `ui-legacy`. Offline tetap ditandai `shell/offline-strip.tsx`.
+- **Langkah 8, tinjauan keamanan baca-saja atas app dan masuk asli:** tidak ada temuan tinggi. Yang diperbaiki:
+  - Keluar akun membatalkan semua pengingat, menarik yang sudah tampil (nama perusahaan dan peran terlihat di layar kunci), dan menghapus ekspor serta salinan pemilih berkas, gambar dan rekaman (`features/account/temporary-files.ts`). Tiap pengingat menyimpan akun pemiliknya (`data.account`): masuk dengan akun lain menghapus pengingat akun sebelumnya, dan ketukan pengingat akun lain diabaikan. Saluran Android memakai `lockscreenVisibility: PRIVATE`.
+  - Android `allowBackup: false`: draf dan edit Profil di SQLite tidak ikut cadangan Google Drive. Perlu build native baru.
+  - Kunci API yang sedang ditampilkan disembunyikan lagi saat app meninggalkan layar depan.
+  - Server menolak `/sign-in/social` dan `/link-social` yang membawa ID token tanpa `nonce` (`NONCE_REQUIRED`). Better Auth hanya membandingkan nonce bila dikirim; app selalu mengirimnya, web masuk lewat pengalihan tanpa ID token.
+- **Diterima, tidak diubah:** `FLAG_SECURE`/`expo-screen-capture` belum dipasang (modul native baru; tangkapan layar sengaja oleh pengguna tetap bisa). Log di `shell/error-boundary.tsx` dibiarkan: React Native sendiri sudah mencatat galat yang sama di build rilis, jadi menutupnya tidak mengurangi apa pun.
+- **Langkah 3, 6, 7 (sesi 2, 2026-12-15; audit kode lalu perbaikan, belum dicoba di perangkat):**
+  - `src/api/connection.ts`: setiap permintaan punya batas waktu (30 detik; 5 menit untuk AI, berkas, dan membaca situs; stream tanpa batas) dan satu galat `ConnectionError` yang sudah berkalimat. Teks mentah platform ("fetch failed: …") tidak sampai ke layar. Sebelumnya satu simpan yang macet menahan editor dan dokumen berikutnya sampai app dibuka ulang.
+  - Mutasi memakai `networkMode: "always"`: saat offline langsung gagal dengan pesan, tidak lagi tergantung di "Menyimpan…" atau baru terkirim lama kemudian.
+  - Dokumen yang dibuka offline tanpa salinan di perangkat menampilkan gagal + Coba lagi (mesin draf: `offline` kini berarti ada salinan di perangkat), dan terbuka sendiri saat koneksi kembali (`src/draft/runtime.ts`).
+  - Disimpan di perangkat per akun sampai sampai ke server: edit portofolio (`portfolio/editor/pending.ts`, termasuk pilihan versi bila berubah di tempat lain), Preferensi (`profile/pending-preferences.ts`), dan cerita (`useDraft`). Awalannya ada di `scopedStoragePrefixes`.
+  - `shell/unless-offline.tsx` menggantikan kerangka muat yang tidak akan pernah selesai; penyegaran gagal tidak lagi mengganti isi yang sudah tampil; tarik-segarkan tidak menunggu koneksi.
+  - Kamera di editor portofolio memakai `askPermission` (ada jalan ke Pengaturan).
+- **Langkah 4 dan 5 (sesi 2, sisi kode):** `Alert` dan `FieldError` diumumkan ke pembaca layar, baris status diumumkan di iOS (`src/ui/announce.ts`); `ListRow` punya `accessory` dan `trailingLabel` (tombol di dalam baris yang bisa ditekan tidak terjangkau VoiceOver); tombol tumbuh mengikuti labelnya; target sentuh `Chip`, `Tabs`, `LinkButton`; isi layar tidak tertutup bar navigasi Android; kolom konteks ruang kerja tetap 288 pt; minggu kalender dan daftar berdampingan mulai lebar 1.100; pengantar bisa digulir; Coach dan cerita selamat dari rotasi; `left`/`right` tidak lagi dibalik di bahasa kanan-ke-kiri.
+- **Langkah 2, sisi kode:** belum ada pengukuran. Kandidat dari audit yang perlu diukur dulu: kartu lowongan ikut dirender tiap ketikan pencarian, Board memasang semua kartu semua tahap, pemilih lamaran dan negara tanpa virtualisasi, pane Content editor portofolio berlangganan seluruh store, grafik Skia ikut dimuat dari `@/ui` saat mulai.
+- **Runner:** `mobile-release.yml` memakai runner GitHub kecuali `USE_BLACKSMITH=true`. Belum pernah dijalankan setelah perubahan ini.
+- **Perlu dibuktikan di perangkat:** semua butir di atas; seret kartu Board dan pindah halaman Board di bahasa kanan-ke-kiri (offset gulir berbeda antarplatform, belum diubah); bar editor di ponsel 320–360 pt; tinggi tombol di teks terbesar.
+- **Belum:** pengukuran langkah 2, uji perangkat langkah 3–7, langkah 9 (Maestro di CI), 10 (pemantauan, perlu keputusan pemilik), 11 (build uji).
+
+### Fitur web yang dibawa ke app (2026-12-15)
+
+- **Kustomisasi portofolio:** `portfolio/editor/customise.tsx` (nuansa latar, sudut, gerak, menu). Pilihan "bawaan tema" disimpan sebagai tidak ada nilai, seperti web. Warna aksen, font, dan tata letak bagian masih hanya di web.
+- **Impor website:** `features/site-import`, dipakai onboarding, Profil → Bring what you have, dan editor portofolio. Pembaca stream dan hitungan kuota pindah ke `@rezumi/portfolio/site-import` (web memakainya). `profile.sources.websiteImport` masuk gerbang persetujuan AI; impor pertama yang gratis disebut di dialog. Hasil impor terakhir diingat per akun supaya tidak dibayar dua kali. Pesan kuota netral, tanpa ajakan beli (K6).

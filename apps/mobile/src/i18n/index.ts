@@ -51,6 +51,9 @@ function activateCatalog(locale: Locale, messages: Messages) {
 	// Applying these even when the current layout matches clears a deferred direction change.
 	I18nManager.allowRTL(rtl);
 	I18nManager.forceRTL(rtl);
+	// `left` and `right` stay where they say: the app and HeroUI use start/end for what mirrors, and left/right for
+	// positions measured on screen (the drawer, marks on the page, the touch ripple).
+	I18nManager.swapLeftAndRightInRTL(false);
 	i18n.loadAndActivate({ locale, messages });
 	return restart;
 }

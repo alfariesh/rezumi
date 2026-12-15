@@ -67,7 +67,7 @@ export function Contacts({ application }: ContactsProps) {
 							description={[contact.role, contact.email, contact.phone].filter(Boolean).join(" · ") || undefined}
 							accessibilityHint={t`Edits the contact`}
 							onPress={() => setEditing({ index, contact })}
-							trailing={
+							accessory={
 								<IconButton
 									icon="x"
 									size="sm"

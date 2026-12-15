@@ -12,6 +12,8 @@ function load(path, mocks, development = true) {
 	const code = transformSync(readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8"), {
 		loader: "ts",
 		format: "cjs",
+		// Dynamic imports go through the mocks too.
+		supported: { "dynamic-import": false },
 	}).code;
 	new Function("require", "module", "exports", "__DEV__", code)(
 		(name) => {
@@ -75,7 +77,7 @@ test("AI imports retain the selecting account through parsing", async () => {
 	assert.equal(saved, 0);
 });
 
-function previewSession(values = [], development = true) {
+function previewSession(values = [], development = true, modules = {}) {
 	const store = new Map(values);
 	const session = load(
 		"auth/session.ts",
@@ -91,13 +93,44 @@ function previewSession(values = [], development = true) {
 				setItemAsync: async (key, value) => {
 					store.set(key, value);
 				},
+				deleteItemAsync: async (key) => {
+					store.delete(key);
+				},
 			},
 			"./oauth": { storeKey: (kind, origin) => `${kind}:${origin}`, isAllowedServer: () => true },
+			...modules,
 		},
 		development,
 	);
 	return { session, store };
 }
+
+test("signing out removes the account's reminders and temporary files, even when one cleanup fails", async () => {
+	const scope = JSON.stringify(["http://localhost:3000", "rr-M3T4-preview"]);
+	const cleaned = [];
+	const removed = [];
+	const { session, store } = previewSession([], true, {
+		"expo-sqlite/kv-store": {
+			getAllKeysSync: () => [`rezumi:profile-pending:${scope}:a`, "rezumi:profile-pending:other:a"],
+			removeItemSync: (key) => removed.push(key),
+		},
+		"./google": { forgetGoogleAccount: async () => undefined },
+		"@/features/documents/thumbnail-store": {
+			clearStoredThumbnails: () => {
+				throw new Error("in use");
+			},
+		},
+		"@/features/account/temporary-files": { clearTemporaryFiles: () => cleaned.push("files") },
+		"@/features/reminders": { clearReminders: async (keep) => cleaned.push(["reminders", keep]) },
+		"@/draft/runtime": { clearDraftsFor: (value) => cleaned.push(["drafts", value]) },
+	});
+	await session.installDevelopmentSession("http://localhost:3000");
+	await assert.rejects(session.signOut(), (error) => error.name === "SignOutCleanupError");
+	assert.deepEqual(cleaned, ["files", ["reminders", undefined], ["drafts", scope]]);
+	assert.deepEqual(removed, [`rezumi:profile-pending:${scope}:a`]);
+	assert.equal(session.getSession().status, "signed-out");
+	assert.equal(store.has("tokens:http://localhost:3000"), false);
+});
 
 test("development previews never replace real credentials", async () => {
 	const values = [

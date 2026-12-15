@@ -14,6 +14,8 @@ import { StoryEditorFields, storyPayload, storyProblem } from "./stories-editor"
 import { emptyStory, factChanged, filledParts } from "./stories-parts";
 import { ChangedNotice, PartTiles, StoryReader } from "./stories-reader";
 import { client, useCareerAction, useCareerQueries, useUndoRows } from "@/features/career/hooks";
+import { useDraft } from "@/features/workspace/drafts";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { useIsTablet } from "@/shell/use-is-tablet";
 import {
 	Alert,
@@ -83,7 +85,12 @@ function StoriesContent() {
 				action={{ label: t`Retry`, onPress: () => void stories.refetch() }}
 			/>
 		);
-	else if (!stories.data) body = <StoryRowsSkeleton />;
+	else if (!stories.data)
+		body = (
+			<UnlessOffline>
+				<StoryRowsSkeleton />
+			</UnlessOffline>
+		);
 	else if (rows.length === 0)
 		body = (
 			<EmptyState
@@ -255,19 +262,24 @@ function StoryPane({ story, facts, factsById, isOpen, tablet, onClose, onSaved, 
 	const { t } = useLingui();
 	const action = useCareerAction();
 	const initial = (): CareerStoryData => (story ? { ...emptyStory(), ...story.data } : emptyStory());
-	const [editing, setEditing] = useState(story === null);
-	const [draft, setDraft] = useState(initial);
+	// Kept on this device until it's saved or discarded: turning the device can swap the sheet for the side pane, and the
+	// system can close the app in the background. A story with a kept draft opens in its editor.
+	const kept = useDraft<CareerStoryData | null>(`story:${story?.id ?? "new"}`, null);
+	const draft = kept.value ?? initial();
+	const changed = kept.value !== null && JSON.stringify(draft) !== JSON.stringify(initial());
+	const [opened, setOpened] = useState(story === null);
+	const editing = opened || changed;
 	const [tried, setTried] = useState(false);
 	const [discarding, setDiscarding] = useState(false);
-	const dirty = editing && JSON.stringify(draft) !== JSON.stringify(initial());
+	const dirty = editing && changed;
 
 	const startEditing = () => {
-		setDraft(initial());
 		setTried(false);
-		setEditing(true);
+		setOpened(true);
 	};
 	const cancel = () => {
-		if (story) setEditing(false);
+		kept.reset(null);
+		if (story) setOpened(false);
 		else onClose();
 	};
 	const save = () => {
@@ -278,7 +290,8 @@ function StoryPane({ story, facts, factsById, isOpen, tablet, onClose, onSaved, 
 			() => client.career.saveStory({ ...payload, ...(story ? { id: story.id } : {}) }),
 			(row) => {
 				showToast({ title: t`Story saved`, variant: "success" });
-				if (story) setEditing(false);
+				kept.reset(null);
+				if (story) setOpened(false);
 				else onSaved(row && typeof row === "object" && "id" in row ? String(row.id) : undefined);
 			},
 		);
@@ -290,7 +303,7 @@ function StoryPane({ story, facts, factsById, isOpen, tablet, onClose, onSaved, 
 			<>
 				<StoryEditorFields
 					draft={draft}
-					onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
+					onChange={(patch) => kept.setValue((current) => ({ ...(current ?? initial()), ...patch }))}
 					facts={facts}
 					tried={tried}
 				/>
@@ -343,7 +356,10 @@ function StoryPane({ story, facts, factsById, isOpen, tablet, onClose, onSaved, 
 			confirmLabel={t`Discard`}
 			cancelLabel={t`Keep editing`}
 			destructive
-			onConfirm={onClose}
+			onConfirm={() => {
+				kept.reset(null);
+				onClose();
+			}}
 		/>
 	);
 

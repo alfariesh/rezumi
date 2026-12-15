@@ -69,7 +69,7 @@ export function PermissionPrimerHost() {
 		camera: {
 			icon: "camera",
 			title: t`Take a photo`,
-			description: t`Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings.`,
+			description: t`Rezumi uses the camera only while you take a photo. You can change this any time in Settings.`,
 		},
 		microphone: {
 			icon: "microphone",

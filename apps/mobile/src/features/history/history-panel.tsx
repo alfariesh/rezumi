@@ -134,7 +134,7 @@ export function HistoryPanel({ resume, offline }: HistoryPanelProps) {
 			{selected ? (
 				<VersionPage key={selected.id} resumeId={resume.id} versionId={selected.id} offline={offline} />
 			) : null}
-			{history.list.isError ? (
+			{history.list.isError && !history.list.data ? (
 				<EmptyState
 					kind="page"
 					icon="warning-circle"
@@ -163,7 +163,7 @@ export function HistoryPanel({ resume, offline }: HistoryPanelProps) {
 							isSelected={version.id === selected?.id}
 							chevron={false}
 							onPress={() => setPicked(version.id)}
-							trailing={
+							accessory={
 								version.kind === "named" ? (
 									<IconButton
 										icon="dots-three"

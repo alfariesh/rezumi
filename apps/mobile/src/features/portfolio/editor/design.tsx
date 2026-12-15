@@ -7,12 +7,13 @@ import { isFreePortfolioHeroEffect } from "@rezumi/schema/billing";
 import { PORTFOLIO_HERO_BACKGROUNDS } from "@rezumi/schema/portfolio/data";
 import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { PORTFOLIO_THEME_INFO, portfolioThemeLineup, themeEffect } from "@rezumi/schema/portfolio/themes";
+import { Choices, Navigation, Shape, Tint } from "./customise";
 import { Group, Order } from "./fields";
 import { AddPictures, PicturePreview } from "./pictures";
 import { useEdit } from "./store";
 import { useSession } from "@/auth/session";
 import { hasPlanFeature, usePlan } from "@/features/billing/plan";
-import { ChipInput, ListGroup, ListRow, Screen, Segment, Text, cx } from "@/ui";
+import { ChipInput, Screen, Segment, Text, cx } from "@/ui";
 
 const effectPictures = {
 	none: require("../../../../assets/portfolio-effects/none.webp"),
@@ -24,7 +25,7 @@ const effectPictures = {
 	"vector-hover": require("../../../../assets/portfolio-effects/vector-hover.webp"),
 } satisfies Record<PortfolioHeroEffect, number>;
 
-type DesignProps = { data: PortfolioData };
+export type DesignProps = { data: PortfolioData };
 
 export function Design({ data }: DesignProps) {
 	const { t, i18n } = useLingui();
@@ -96,22 +97,18 @@ export function Design({ data }: DesignProps) {
 					]}
 				/>
 			</Group>
+			<Tint data={data} />
 			<Group title={t`Intro background`}>
-				<ListGroup>
-					{PORTFOLIO_HERO_BACKGROUNDS.map((kind) => (
-						<ListRow
-							key={kind}
-							title={backgrounds[kind]}
-							chevron={false}
-							trailing={data.hero.background.kind === kind ? <Text tone="accent">{t`Selected`}</Text> : null}
-							onPress={() =>
-								edit((draft) => {
-									draft.hero.background.kind = kind;
-								})
-							}
-						/>
-					))}
-				</ListGroup>
+				<Choices
+					testID="portfolio-background"
+					value={data.hero.background.kind}
+					options={PORTFOLIO_HERO_BACKGROUNDS.map((kind) => ({ value: kind, label: backgrounds[kind] }))}
+					onChange={(kind) =>
+						edit((draft) => {
+							draft.hero.background.kind = kind;
+						})
+					}
+				/>
 				{data.hero.background.kind === "image" ? (
 					<>
 						{data.hero.background.image ? (
@@ -199,6 +196,8 @@ export function Design({ data }: DesignProps) {
 					/>
 				) : null}
 			</Group>
+			<Shape data={data} />
+			<Navigation data={data} />
 		</Screen>
 	);
 }

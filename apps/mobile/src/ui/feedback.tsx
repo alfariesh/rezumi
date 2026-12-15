@@ -2,16 +2,34 @@
 // (the banner: offline, locked, a failed save), Skeleton and Spinner as shipped, Pro's ProgressBar, and EmptyState on
 // Pro's empty-state with the web's three kinds (apps/web/src/components/layout/empty-block.tsx).
 import type { IconName } from "./icon";
+import type { AlertRootProps } from "heroui-native";
 import type { ProgressBarRootProps } from "heroui-native-pro/progress-bar";
-import { Button, Typography } from "heroui-native";
+import { Alert as HeroAlert, Typography } from "heroui-native";
 import { EmptyState as ProEmptyState } from "heroui-native-pro/empty-state";
 import { ProgressBar as ProProgressBar } from "heroui-native-pro/progress-bar";
 import { View } from "react-native";
+import { textOf, useAnnounce } from "./announce";
+import { Button } from "./button";
 import { cx } from "./cx";
 import { Icon } from "./icon";
 import { size } from "./tokens";
 
-export { Alert, Skeleton, SkeletonGroup, Spinner } from "heroui-native";
+export { Skeleton, SkeletonGroup, Spinner } from "heroui-native";
+
+/** HeroUI's Alert, with warnings and errors said out loud when they appear (HeroUI only sets the role). */
+function AlertRoot(props: AlertRootProps) {
+	const urgent = props.status === "warning" || props.status === "danger";
+	useAnnounce(urgent ? textOf(props.children) : null);
+	return <HeroAlert {...props} />;
+}
+
+export const Alert = Object.assign(AlertRoot, {
+	Background: HeroAlert.Background,
+	Indicator: HeroAlert.Indicator,
+	Content: HeroAlert.Content,
+	Title: HeroAlert.Title,
+	Description: HeroAlert.Description,
+});
 
 export type ProgressBarProps = Omit<ProgressBarRootProps, "accessibilityLabel"> & {
 	/** What is progressing ("Uploading resume", "Step 2 of 4"); read with the value. */

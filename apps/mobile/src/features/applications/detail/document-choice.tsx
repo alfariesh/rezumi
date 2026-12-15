@@ -41,6 +41,7 @@ export function DocumentChoice({ type, label, value, onChange, isDisabled }: Doc
 				title={label}
 				closeLabel={t`Close`}
 				searchLabel={type === "resume" ? t`Search resumes` : t`Search letters`}
+				clearLabel={t`Clear search`}
 				emptyLabel={(query) => t`Nothing matches “${query}”.`}
 				options={options}
 				value={value || none}

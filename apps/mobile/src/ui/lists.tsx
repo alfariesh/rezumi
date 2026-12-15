@@ -20,8 +20,12 @@ export type ListRowProps = {
 	leading?: ReactNode;
 	/** A short value at the end (the current choice of a picker row). */
 	value?: string | undefined;
-	/** A control at the end (a Switch, a Chip); replaces the chevron. */
+	/** What stands at the end (a Chip, a count, a Switch on a row without `onPress`); replaces the chevron. */
 	trailing?: ReactNode;
+	/** What `trailing` says, read with the row: a pressable row is one element, so its parts aren't read by themselves. */
+	trailingLabel?: string | undefined;
+	/** A control of its own beside a pressable row (Remove, Options): screen readers reach it after the row. */
+	accessory?: ReactNode;
 	onPress?: (() => void) | undefined;
 	/** Shows the chevron for rows that open another screen. Defaults to true when the row has `onPress`. */
 	chevron?: boolean | undefined;
@@ -44,6 +48,8 @@ export function ListRow({
 	leading,
 	value,
 	trailing,
+	trailingLabel,
+	accessory,
 	onPress,
 	chevron = !!onPress,
 	tone = "default",
@@ -54,20 +60,20 @@ export function ListRow({
 }: ListRowProps) {
 	const danger = tone === "danger";
 	const end = trailing ?? (isSelected ? <Icon name="check" tone="accent" /> : null);
-	return (
+	const row = (
 		<ListGroup.Item
 			onPress={onPress}
 			disabled={isDisabled || !onPress}
 			// A pressable row is one control; a row holding its own control (a Switch) leaves that control reachable.
 			accessible={!!onPress}
 			accessibilityRole={onPress ? "button" : "none"}
-			accessibilityLabel={onPress ? [title, value, description].filter(Boolean).join(", ") : undefined}
+			accessibilityLabel={onPress ? [title, value, trailingLabel, description].filter(Boolean).join(", ") : undefined}
 			accessibilityHint={accessibilityHint}
 			testID={testID}
 			accessibilityState={
 				onPress ? { disabled: isDisabled, ...(isSelected === undefined ? {} : { selected: isSelected }) } : undefined
 			}
-			className={cx("min-h-14", isDisabled && "opacity-50")}
+			className={cx("min-h-14", accessory ? "flex-1" : undefined, isDisabled && "opacity-50")}
 		>
 			{leading || icon ? (
 				<ListGroup.ItemPrefix>
@@ -97,6 +103,14 @@ export function ListRow({
 				</ListGroup.ItemSuffix>
 			) : null}
 		</ListGroup.Item>
+	);
+	return accessory ? (
+		<View className="flex-row items-center pe-2">
+			{row}
+			{accessory}
+		</View>
+	) : (
+		row
 	);
 }
 

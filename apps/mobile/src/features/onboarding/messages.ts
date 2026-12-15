@@ -1,10 +1,12 @@
 // What onboarding says about each source: its name and icon, why a field can't run, why a read failed (with what to do
 // next), and what a read found. The same sentences as the web's (apps/web/src/features/profile/sources/messages.ts).
 import type { IconName } from "@/ui";
+import type { SiteImportProgress, SiteWorksDone, SiteWorksProgress } from "@rezumi/portfolio/site-import";
 import type { PhotoSource, SourceId, SourceInputProblem } from "@rezumi/resume/profile-sources";
 import type { ProfileData } from "@rezumi/schema/profile/data";
+import type { WebsiteImportNote } from "@rezumi/schema/profile/website-import";
 import { i18n } from "@lingui/core";
-import { t } from "@lingui/core/macro";
+import { plural, t } from "@lingui/core/macro";
 import { sourceErrorCode, sourceFindings } from "@rezumi/resume/profile-sources";
 import { ImportError } from "@/features/documents/import-file";
 import { SECTION_TITLES } from "@/features/entries/fields";
@@ -33,6 +35,9 @@ export const photoSourceLabel = (source: PhotoSource) => (source === "account" ?
 
 export function inputProblemMessage(id: Exclude<SourceId, "file">, problem: SourceInputProblem): string {
 	if (problem === "unconfirmed") return t`Confirm this is your own profile.`;
+	if (problem === "linkedin-site") return t`Add your LinkedIn profile in the LinkedIn field instead.`;
+	if (problem === "platform-site")
+		return t`Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio.`;
 	switch (id) {
 		case "linkedin":
 			return t`Paste your profile link, like linkedin.com/in/your-name.`;
@@ -67,9 +72,10 @@ export function sourceErrorMessage(id: SourceId, error: unknown): string {
 		case "SOURCE_INVALID":
 			return inputProblemMessage(id === "file" ? "website" : id, "invalid");
 		case "SOURCE_LIMIT":
-			return id === "linkedin"
-				? t`You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export.`
-				: t`You've used this as often as you can today. Try again tomorrow.`;
+			if (id === "linkedin")
+				return t`You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export.`;
+			if (id === "website") return t`You've imported as many websites as you can today. Try again tomorrow.`;
+			return t`You've used this as often as you can today. Try again tomorrow.`;
 		case "SOURCE_FAILED":
 			return t`${sourceLabel(id)} didn't answer in time. Try again in a moment.`;
 		case "INSUFFICIENT_CREDITS":
@@ -102,6 +108,49 @@ export function sourceNoteMessage(note: string): string | null {
 		default:
 			return null;
 	}
+}
+
+/** A website import's notes about its works (`WEBSITE_IMPORT_NOTES`); `truncated` is the website source's own note. */
+export function siteImportNoteMessage(note: WebsiteImportNote): string | null {
+	switch (note) {
+		case "pages-failed":
+			return t`Some pages about your work couldn't be read. The others came in.`;
+		case "more-works":
+			return t`Your site has more works than one import brings. Add the rest in your portfolio.`;
+		case "no-works":
+			return t`No works were found on this site.`;
+		case "truncated":
+			return sourceNoteMessage("truncated");
+	}
+}
+
+/** Where a website import is: reading the site, the pages about work it found, each page, then writing the works. */
+export function siteImportStepLabel(progress: SiteImportProgress | null): string {
+	if (!progress || progress.type === "reading") return t`Reading your site…`;
+	if (progress.type === "found")
+		return progress.pages === 0
+			? t`Reading your details…`
+			: plural(progress.pages, { one: "Found # page about your work", other: "Found # pages about your work" });
+	if (progress.type === "page") return t`Reading work ${progress.done} of ${progress.total}…`;
+	return t`Writing up your works…`;
+}
+
+/** "Copying pictures 12 of 30…" while works are saved. */
+export function siteWorksProgressLabel(progress: SiteWorksProgress): string {
+	if (progress.type === "picture" && progress.total > 0)
+		return t`Copying pictures ${progress.done} of ${progress.total}…`;
+	return t`Saving your works…`;
+}
+
+/** What didn't fully come along when works were saved, or null when everything did. */
+export function siteWorksNote(done: SiteWorksDone): string | null {
+	if (done.storageFull) return t`Your portfolio's storage is full, so some works were saved without their pictures.`;
+	if (done.picturesSkipped > 0)
+		return plural(done.picturesSkipped, {
+			one: "# picture couldn't be copied. The works were saved without it.",
+			other: "# pictures couldn't be copied. The works were saved without them.",
+		});
+	return null;
 }
 
 /** "Found: Experience 4 · Skills 12 · Summary · Details 2", or that nothing came in. */

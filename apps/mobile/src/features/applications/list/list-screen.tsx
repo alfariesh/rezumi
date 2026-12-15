@@ -30,6 +30,7 @@ import { useListState } from "./use-list-state";
 import { useOnline } from "@/api/online";
 import { useSession } from "@/auth/session";
 import { routes } from "@/routes";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { useIsTablet } from "@/shell/use-is-tablet";
 import { ConfirmDialog, EmptyState } from "@/ui";
 
@@ -83,7 +84,12 @@ function ApplicationsList() {
 
 	let empty = null;
 	if (query.isError && !query.data) empty = <ListLoadFailed onRetry={() => void query.refetch()} />;
-	else if (!query.data) empty = <ListSkeleton />;
+	else if (!query.data)
+		empty = (
+			<UnlessOffline>
+				<ListSkeleton />
+			</UnlessOffline>
+		);
 	else if (applications.length === 0) empty = <ListFirstRun onSaveJob={() => setSaving(true)} />;
 	else if (state.items.length === 0)
 		empty = state.filtersActive ? (
