@@ -43,7 +43,14 @@ export function SectionRow({ row, open, locked, moves, onDrag, onToggle, onMove,
 			<SortableHandle label={t`Reorder ${title}`} isDisabled={locked} onDrag={onDrag} />
 			<Pressable
 				accessibilityRole="button"
-				accessibilityLabel={summary ? title : `${title}, ${countLabel}`}
+				accessibilityLabel={[
+					title,
+					summary ? null : countLabel,
+					hidden ? t`Hidden` : null,
+					toCheck > 0 ? plural(toCheck, { one: "# to check", other: "# to check" }) : null,
+				]
+					.filter(Boolean)
+					.join(", ")}
 				accessibilityState={summary ? undefined : { expanded: open }}
 				// On the focusable title, where a screen reader's actions menu finds them.
 				accessibilityActions={

@@ -87,6 +87,7 @@ export function PageGroup({ data, write, disabled }: DesignProps) {
 				title={t`Language`}
 				closeLabel={t`Close`}
 				searchLabel={t`Search languages`}
+				clearLabel={t`Clear search`}
 				emptyLabel={(query) => t`No language matches “${query}”.`}
 				value={page.locale}
 				options={localeSchema.options.map((code) => ({ value: code, label: languageName(code), detail: code }))}

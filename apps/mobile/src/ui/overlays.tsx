@@ -1,8 +1,9 @@
 // Overlays: HeroUI's Dialog (a form or a decision), Menu (light choices from a trigger) and Popover (a short note or a
 // few controls by a trigger) as shipped. ConfirmDialog is the only addition: the alert for actions that cannot be
 // undone, like the web's AlertDialog (`use-confirm`). Reversible actions never confirm; they offer Undo in a toast.
-import { Button, Dialog } from "heroui-native";
+import { Dialog } from "heroui-native";
 import { View } from "react-native";
+import { Button } from "./button";
 import { haptics } from "./motion";
 
 export { Dialog, Menu, Popover, SubMenu, useDialog, useMenu, usePopover } from "heroui-native";

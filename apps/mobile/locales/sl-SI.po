@@ -64,9 +64,29 @@ msgstr "»{value}« ni navaden naslov, kot je name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "»{value}« se začne po današnjem dnevu. Preverite leto ali ga označite kot aktualno."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Dodaj dela} one {Dodaj # delo} two {Dodaj # deli} few {Dodaj # dela} other {Dodaj # del}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {Dodano v profil. Portfelj ta dela že vsebuje.} one {Dodano v profil in # delo v portfelj.} two {Dodano v profil in # deli v portfelj.} few {Dodano v profil in # dela v portfelj.} other {Dodano v profil in # del v portfelj.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# stran} two {# strani} few {# strani} other {# strani}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# slike ni bilo mogoče kopirati. Dela so shranjena brez nje.} two {# slik ni bilo mogoče kopirati. Dela so shranjena brez njiju.} few {# slik ni bilo mogoče kopirati. Dela so shranjena brez njih.} other {# slik ni bilo mogoče kopirati. Dela so shranjena brez njih.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# shranjena ponudba} two {# shranjeni ponudbi} few {# shranjene ponudbe} other {# shranjenih ponudb}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {V portfelju je # delo z vašega spletnega mesta.} two {V portfelju sta # deli z vašega spletnega mesta.} few {V portfelju so # dela z vašega spletnega mesta.} other {V portfelju je # del z vašega spletnega mesta.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {Dodano # delo z vašega spletnega mesta.} two {Dodani # deli z vašega spletnega mesta.} few {Dodana # dela z vašega spletnega mesta.} other {Dodanih # del z vašega spletnega mesta.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {In # delo za portfelj} two {In # deli za portfelj} few {In # dela za portfelj} other {In # del za portfelj}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {Za dan #} other {Za # dni}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {Najdena # stran o vašem delu} two {Najdeni # strani o vašem delu} few {Najdene # strani o vašem delu} other {Najdenih # strani o vašem delu}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} več"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} od {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "{passedRules} od {totalRules} preverja uspešno."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# predlagana sprememba na tej strani · nič se ne spremeni brez vaše potrditve} two {# predlagani spremembi na tej strani · nič se ne spremeni brez vaše potrditve} few {# predlagane spremembe na tej strani · nič se ne spremeni brez vaše potrditve} other {# predlaganih sprememb na tej strani · nič se ne spremeni brez vaše potrditve}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "Dejanje"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "Preden lahko shranite, dodajte, kaj se je zgodilo."
 msgid "Add work"
 msgstr "Dodaj delo"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Profil LinkedIn dodajte v polje LinkedIn."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "Dodajte svoje ime"
@@ -1944,6 +2007,10 @@ msgstr "Že zajeto:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Že v portfelju"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "Azerbajdžanščina"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "Opira se na"
 msgid "Background color"
 msgstr "Barva ozadja"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Rezervna koda"
@@ -2561,6 +2633,10 @@ msgstr "Preden oddate"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance in Dribbble še ni mogoče prebrati. Uporabite naslov svojega spletnega mesta ali dodajte dela v portfelj pozneje."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "Oba odgovora sta neobvezna. Kariernemu svetovalcu pomagata najti ustrezn
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Obe ponudbi pokrivata vse, kar je tukaj primerjano."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "Pogled koledarja"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Počistite filtre"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Počisti iskanje"
 
@@ -3605,6 +3700,10 @@ msgstr "Pred dodajanjem novega intervjuja potrdite čas z osebo {contact}."
 msgid "Confirm this is your own profile."
 msgstr "Potrdite, da je to vaš profil."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Potrdite, da je to vaše spletno mesto."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "Pogovorov ni bilo mogoče naložiti."
 msgid "Cooking"
 msgstr "Kuhanje"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "Kopirano"
@@ -3833,8 +3936,18 @@ msgstr "Kopirajte besedilo iz izvožene datoteke in ga preberite v celoti; popra
 msgid "Copy transcript"
 msgstr "Kopiraj prepis"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Kopiranje slik, {0} od {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4420,6 +4533,10 @@ msgstr "Vaših sprememb ni bilo mogoče shraniti. Vaše spremembe so še vedno v
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Vaših nastavitev ni bilo mogoče shraniti. Vaš osnutek je še vedno tukaj."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Profila ni bilo mogoče shraniti, zato dela niso bila dodana. Poskusite znova."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "Profila ni bilo mogoče shraniti, zato bi se ta zaslon znova odprl. Poskusite znova."
@@ -4431,6 +4548,14 @@ msgstr "Profila ni bilo mogoče shraniti. Poskusite znova."
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Del ni bilo mogoče shraniti. Preverite povezavo in poskusite znova iz portfelja."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Del ni bilo mogoče shraniti. Poskusite znova iz portfelja."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "Šteje vse prijave za zaposlitev, ki so dosegle vsako stopnjo, vključno
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Zapolni"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Izpustite zaimke in začnite z glagolom. To je običajna praksa na večini trgov."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "Poišči ustrezna delovna mesta"
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Poišči moja dela"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "Poišči številke"
@@ -6114,6 +6251,10 @@ msgstr "Popravite jih v urejevalniku"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Sploščite obrazec, da besedilo postane del strani."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Skrito"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "Skrij kontaktne podatke"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Skrij podrobnosti za {0}"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Uvozi s spletnega mesta"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Uvozi"
@@ -6882,6 +7033,11 @@ msgstr "Uvažanje"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "Uvoz v vaš novi življenjepis ..."
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Uvoz lastnega spletnega mesta prebere največ enajst strani. Besedilo se pošlje umetni inteligenci, slike del, ki jih obdržite, pa se kopirajo v shrambo portfelja."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "Srednje"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "Premakni se navzdol"
 msgid "Move it to the main column"
 msgstr "Premakni ga v glavni stolpec"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Premaknite dejansko vsebino v telo strani; nekatera programska oprema robove zavrže."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "Premakni se v ..."
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "Izvorne komponente in pisave"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Razdelka z delovnimi izkušnjami ni bilo mogoče najti."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Na tem spletnem mestu ni bilo najdenih del."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Na tem spletnem mestu ni bilo najdenih del. Dodajte jih posamično ali poskusite z drugim naslovom."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Brez povezave. Urejanja so shranjena v tej napravi in se sinhronizirajo, ko znova vzpostavite povezavo."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "Slike"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "Slike se kopirajo v shrambo portfelja in zasedajo prostor v njej."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "Založnik"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Preprost e-poštni naslov postavite blizu vrha prve strani. Prav po njem vas večina sistemov razvršča."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "Prebral življenjepis"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Branje z umetno inteligenco: začetna stran in največ deset strani o vašem delu."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "Branje z umetno inteligenco. Prevzame se le vsebina na strani."
 
@@ -10922,9 +11116,19 @@ msgstr "Za branje te datoteke z AI je potreben preizkušen ponudnik AI. Nastavit
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Branje dela {0} od {1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Branje vašega odgovora"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Branje vaših podatkov…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "Branje vaših opomb"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "Branje vašega profila…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Branje spletnega mesta…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "Shranjeno v profil."
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Shranjevanje vaših del…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "Naslovi razdelkov"
 msgid "Sections"
 msgstr "Razdelki"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "Izberite vnos na strani {0}"
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "Izberite vnos {0}"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "Izbrano"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "Barva sence"
 msgid "Shadow width"
 msgstr "Širina sence"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "Delite"
@@ -12705,6 +12921,11 @@ msgstr "Prikažite zaprte prijave, da si ogledate pretekla iskanja zaposlitve."
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Prikaži podrobnosti za {0}"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "Pokaži zapise DNS"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12819,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13046,6 +13271,10 @@ msgstr "Nekateri znaki nimajo pomena zunaj te datoteke."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Nekatere vrstice so shranjene zunaj vrstnega reda branja."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Nekaterih strani o vašem delu ni bilo mogoče prebrati. Druge so bile uvožene."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13329,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13901,6 +14134,10 @@ msgstr "Opisa ni bilo mogoče naložiti."
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "Domena se je med preverjanjem spremenila. Preverite jo znova."
@@ -13996,6 +14233,10 @@ msgstr "Stran je dolga, zato je bil prebran le njen prvi del."
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "Strani so slike, brez besedila v ozadju."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "Besedilo strani se pošlje umetni inteligenci. Slike del, ki jih dodate, se kopirajo v shrambo portfelja."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "Različice, ki ste jih poslali, so shranjene v Shranjenih. Urejanja tuka
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "Tema"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "To je obrazec XFA, zato večina programske opreme prebere le prazno ogro
 msgid "This is my own profile"
 msgstr "To je moj profil"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "To je moje spletno mesto"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "To je moje spletno mesto. V portfelj uvozite tudi moja dela."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "To ni običajna velikost strani za življenjepis."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "Ta strežnik uporablja http. Aplikacija potrebuje https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Ta poskus prijave je potekel ali je bil že uporabljen. Znova se prijavite."
@@ -14618,6 +14879,10 @@ msgstr "To uporabniško ime je že zasedeno."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "To ni bilo shranjeno. Vaše besedilo je shranjeno v tej napravi."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Ta uvoz spletnega mesta ni več shranjen. Če želite dodati dela, znova uvozite spletno mesto."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14668,6 +14933,10 @@ msgstr "Časovni pas"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "Časovno razporejanje načrta"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15430,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Uporabite standardni naslov"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Uporabite njihovo"
@@ -15726,6 +15999,10 @@ msgstr "Čaka na vas"
 msgid "Waiting to hear back"
 msgstr "Čakam na odgovor"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "Trenutno ne moremo nastaviti več domen. Težava je na naši strani. Ko jo odpravimo, se domena poveže samodejno."
@@ -15746,6 +16023,10 @@ msgstr "Ko nadaljujete, preberemo le dodano. Nič se ne doda v profil brez vaše
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Prebrali smo »{0}«. Izberite mesec, da bo dosledno razvrščen in natisnjen."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Preberemo začetno stran in največ deset strani o vašem delu ter pokažemo, kaj smo našli. Sami izberete, kaj se doda."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Dela so dodana v portfelj. Portfelj ni objavljen, zato jih še nihče ne vidi."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Dela so dodana v objavljeni portfelj in takoj prikazana."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Dela z vašega spletnega mesta"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Dela se dodajo v nov neobjavljen portfelj. Vi izberete, kdaj ga boste objavili."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Deluje brez AI ali novega raziskovanja"
@@ -16204,6 +16501,10 @@ msgstr "Besedilo"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Pomoč pri pisanju, prilagojeni predlogi in pomočnik. Privzeti ponudnik se uporabi povsod, kjer ga ne izberete. Vaši ključi ostanejo šifrirani."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Pisanje zgodb o vaših delih…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "Pisna ponudba"
@@ -16264,6 +16565,10 @@ msgstr "Oglase lahko še vedno shranite iz povezave, prilepljenega besedila ali 
 msgid "You canceled the sign-in before it finished."
 msgstr "Prijavo ste preklicali, preden se je dokončala."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Pred shranjevanjem pregledate vsako delo."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "Rekli ste: »{said}« Vprašajte, preden se odločite."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Rekli ste: »{said}« Pred odločitvijo vprašajte obe podjetji."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "Videti je, da nimate povezave. Preverite povezavo in poskusite znova."
@@ -16329,6 +16636,7 @@ msgstr "Gledate shranjeno različico. Ni je mogoče urejati."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "Brez povezave ste. Zgodovina potrebuje povezavo. „Prenesi PDF“ deluj
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Brez povezave ste. Težave in Ujemanje z delovnim mestom še delujejo; za Pisanje in preverjanja PDF se znova povežite."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Brez povezave ste. Deljenje potrebuje povezavo."
@@ -16392,6 +16704,10 @@ msgstr "Brez povezave ste. Poskusite znova, ko se znova povežete."
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Dosegli ste današnjo omejitev uvoza spletnih mest. Poskusite jutri."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "Vaš e-poštni naslov, telefon, lokacija in drugi podatki v glavi ter te
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Prvi uvoz spletnega mesta je brezplačen."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Prvi uvoz spletnega mesta je brezplačen. Vsako delo pred shranjevanjem pregledate."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "Vaše ujemanje z oglasom"
@@ -16551,6 +16876,10 @@ msgstr "Vaš jezik je shranjen. Znova zaženite Rezumi, da uporabite novo postav
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Zadnje spremembe še niso shranjene, zato dela niso bila dodana. Ko se shranijo, poskusite znova."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "Vaša telefonska številka je zapisana v nenavadni obliki."
 msgid "Your plan"
 msgstr "Vaš paket"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Portfelj ta dela že vsebuje."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "Shramba portfelja je polna, zato so bila nekatera dela shranjena brez slik."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "Vaša kratka povezava in lastna domena odpreta ta življenjepis."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "Vaša kratka povezava in lastna domena prikazujeta, da ta življenjepis ni deljen, dokler ga znova ne objavite."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Na vašem spletnem mestu je več del, kot jih lahko prevzamemo z enim uvozom. Preostala dodajte v portfelju."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "Vaši viri"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "Vaša dvominutna predstavitev"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "Vaše spletno mesto"

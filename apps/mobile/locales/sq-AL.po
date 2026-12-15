@@ -64,9 +64,29 @@ msgstr "\"{value}\" nuk është një adresë e thjeshtë si name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "“{value}” fillon pas sot. Kontrolloni vitin ose shënojeni si aktual."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Shto punime} one {Shto # punim} other {Shto # punime}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {U shtuan në profil. Portofoli i kishte tashmë këto punime.} one {U shtua në profil dhe # punim në portofol.} other {U shtua në profil dhe # punime në portofol.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# faqe} other {# faqe}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {Nuk u kopjua # figurë. Punimet u ruajtën pa të.} other {Nuk u kopjuan # figura. Punimet u ruajtën pa to.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# ofertë e ruajtur} other {# oferta të ruajtura}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {# punim nga faqja juaj është në portofol.} other {# punime nga faqja juaj janë në portofol.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {U shtua # punim nga faqja juaj.} other {U shtuan # punime nga faqja juaj.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {Dhe # punim për portofolin} other {Dhe # punime për portofolin}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {Për ditën #} other {Për # ditë}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {U gjet # faqe për punën tuaj} other {U gjetën # faqe për punën tuaj}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} më shumë"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} nga {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "{passedRules} e çeqeve {totalRules} kalojnë."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# modifikim i propozuar në këtë faqe · asgjë nuk ndryshon derisa të pranoni} other {# modifikime të propozuara në këtë faqe · asgjë nuk ndryshon derisa të pranoni}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "Veprimi"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "Shtoni se çfarë ndodhi para se të ruani."
 msgid "Add work"
 msgstr "Shto punim"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Profilin LinkedIn shtojeni në fushën LinkedIn."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "Shtoni emrin tuaj"
@@ -1944,6 +2007,10 @@ msgstr "Të përfshira tashmë:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Tashmë në portofol"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "Azerbajxhanisht"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "Mbështetur nga"
 msgid "Background color"
 msgstr "Ngjyra e sfondit"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Kodi rezervë"
@@ -2561,6 +2633,10 @@ msgstr "Para se të dërgoni"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance dhe Dribbble nuk mund të lexohen ende. Përdorni adresën e faqes suaj ose shtoni punimet më vonë në portofol."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "Të dyja përgjigjet janë opsionale. Ato e ndihmojnë këshilluesin të
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Të dyja ofertat përfshijnë gjithçka që krahasohet këtu."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "Pamja kalendarike"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Pastro filtrat"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Pastro kërkimin"
 
@@ -3605,6 +3700,10 @@ msgstr "Konfirmoni orën me {contact} para se të shtoni një intervistë të re
 msgid "Confirm this is your own profile."
 msgstr "Konfirmoni se ky është profili juaj."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Konfirmoni se kjo është faqja juaj."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "Bisedat nuk mund të ngarkoheshin."
 msgid "Cooking"
 msgstr "Po gatuhet"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "E kopjuar"
@@ -3833,8 +3936,18 @@ msgstr "Kopjoni tekstin nga skedari i eksportuar dhe lexojeni; rregulloni çdo g
 msgid "Copy transcript"
 msgstr "Kopjo transkriptin"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Po kopjohen figurat {0} nga {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4420,6 +4533,10 @@ msgstr "Ndryshimet tuaja nuk mund të ruheshin. Ndryshimet tuaja janë ende në 
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Nuk mund të ruheshin preferencat tuaja. Drafti juaj është ende këtu."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Profili nuk u ruajt, ndaj punimet nuk u shtuan. Provoni përsëri."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "Profili nuk u ruajt, ndaj kjo faqe do të hapej sërish. Provoni përsëri."
@@ -4431,6 +4548,14 @@ msgstr "Profili nuk u ruajt. Provoni përsëri."
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Punimet nuk u ruajtën. Kontrolloni lidhjen dhe provoni përsëri nga portofoli."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Punimet nuk u ruajtën. Provoni përsëri nga portofoli."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "Numëron çdo aplikim për punë që ka arritur në çdo fazë, duke pë
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Mbush"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Hiqni përemrat dhe filloni me foljen. Kjo është konventa në shumicën e tregjeve."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "Gjej vende pune të përshtatshme"
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Gjej punimet e mia"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "Gjej shifra"
@@ -6114,6 +6251,10 @@ msgstr "Rregullojini këto në redaktues"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Sheshoni formularin që teksti të bëhet pjesë e faqes."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "E fshehur"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "Fshih detajet e kontaktit"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Fshih hollësitë e {0}"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Importo nga faqja juaj"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Importojeni atë"
@@ -6882,6 +7033,11 @@ msgstr "Importimi"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "Po e importon atë në rezymenë tënde të re…"
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Importimi lexon deri në njëmbëdhjetë faqe të faqes suaj. Teksti i dërgohet IA-së. Figurat e punimeve që mbani kopjohen në hapësirën e portofolit."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "E mesme"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "Lëvizni poshtë"
 msgid "Move it to the main column"
 msgstr "Zhvendoseni atë në kolonën kryesore"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Zhvendosni përmbajtjen reale në trupin e faqes; disa softuerë hedhin poshtë margjinat."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "Lëvizni në…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "Përbërës vendas dhe fonte"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Nuk u gjet seksioni i përvojës së punës."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Nuk u gjetën punime në këtë faqe."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Nuk u gjetën punime në këtë faqe. Shtojini një nga një ose provoni adresë tjetër."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Jashtë linje. Ndryshimet ruhen në këtë pajisje dhe sinkronizohen kur rilidheni."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "Figurat"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "Figurat kopjohen në hapësirën e portofolit dhe llogariten në kapacitetin e tij."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "Botues"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Vendosni një adresë email të thjeshtë pranë krerit të faqes së parë. Kjo është ajo nën të cilën ju regjistrojnë shumica e sistemeve."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "Lexoi CV-në"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Lexim me IA: faqja kryesore dhe deri në dhjetë faqe për punimet."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "Lexohet me IA. Merret vetëm çfarë gjendet në faqe."
 
@@ -10922,9 +11116,19 @@ msgstr "Leximi i këtij skedari me AI kërkon një ofrues të testuar të AI. Ve
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Po lexohet punimi {0} nga {1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Po lexohet përgjigjja juaj"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Po lexohen të dhënat tuaja…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "Po lexohen shënimet tuaja"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "Po lexohet profili juaj…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Po lexohet faqja juaj…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "Ruajtur në profil."
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Po ruhen punimet…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "Titujt e seksioneve"
 msgid "Sections"
 msgstr "Seksionet"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "Zgjidh një hyrje në faqen {0}"
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "Zgjidh hyrjen {0}"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "Përzgjedhur"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "Ngjyra e hijes"
 msgid "Shadow width"
 msgstr "Gjerësia e hijes"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "Shpërndaje"
@@ -12705,6 +12921,11 @@ msgstr "Shfaqni aplikimet e mbyllura për të parë kërkimet tuaja të mëparsh
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Shfaq hollësitë e {0}"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "Shfaq regjistrimet DNS"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12819,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13046,6 +13271,10 @@ msgstr "Disa shenja nuk kanë kuptim jashtë këtij skedari."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Disa rreshta janë ruajtur jashtë renditjes së leximit."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Disa faqe për punimet nuk u lexuan. Të tjerat u importuan."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13329,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13901,6 +14134,10 @@ msgstr "Përshkrimi nuk u ngarkua."
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "Domeni ndryshoi gjatë kontrollit. Kontrollojeni përsëri."
@@ -13996,6 +14233,10 @@ msgstr "Faqja është e gjatë, ndaj u lexua vetëm fillimi."
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "Faqet janë imazhe, pa tekst pas tyre."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "Teksti i faqeve dërgohet te IA. Figurat e punimeve të shtuara kopjohen në hapësirën e portofolit."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "Versionet që keni dërguar ruhen në Ruajtur. Ndryshimet këtu nuk e nd
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "Tema"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "Ky është një formular XFA, ndaj shumica e softuerëve lexojnë vetëm
 msgid "This is my own profile"
 msgstr "Ky është profili im"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "Kjo është faqja ime"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "Kjo është faqja ime. Merrni edhe punimet në portofolin tim."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "Kjo nuk është një madhësi faqeje e zakonshme për CV."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "Ky server përdor http. Aplikacioni ka nevojë për https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Kjo përpjekje hyrjeje ka skaduar ose është përdorur tashmë. Hyni përsëri."
@@ -14618,6 +14879,10 @@ msgstr "Ky emër përdoruesi është marrë tashmë."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "Kjo nuk u ruajt. Teksti juaj ruhet në këtë pajisje."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Ky import nuk ruhet më. Importoni faqen sërish për të shtuar punimet."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14668,6 +14933,10 @@ msgstr "Zona kohore"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "Po caktohet koha e planit"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15430,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Përdorni titullin standard"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Përdorni të tyren"
@@ -15726,6 +15999,10 @@ msgstr "Radha juaj"
 msgid "Waiting to hear back"
 msgstr "Në pritje për të dëgjuar përsëri"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "Nuk mund të konfigurojmë domene të tjera tani. Problemi është nga ana jonë. Domeni do të lidhet vetë kur ta zgjidhim."
@@ -15746,6 +16023,10 @@ msgstr "Kur vazhdoni, lexojmë vetëm çfarë shtoni këtu. Asgjë nuk shtohet n
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Lexuam \"{0}\". Zgjidhni një muaj që të renditet dhe të printohet në mënyrë të njëtrajtshme."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Lexojmë faqen kryesore dhe deri në dhjetë faqe për punimet dhe shfaqim çfarë gjetëm. Ju zgjidhni çfarë shtohet."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Punimet u shtuan në portofol. Nuk është publikuar, ndaj askush nuk i sheh ende."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Punimet u shtuan në portofolin e publikuar dhe shfaqen menjëherë."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Punimet nga faqja juaj"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Punimet vendosen në një portofol të ri, të papublikuar. Ju vendosni kur ta publikoni."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Funksionon pa AI ose kërkime të reja"
@@ -16204,6 +16501,10 @@ msgstr "Shkrimi"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Ndihmë për shkrimin, sugjerime të përshtatura dhe asistenti. Ofruesi i parazgjedhur përdoret kudo ku nuk zgjidhni një. Çelësat tuaj mbeten të enkriptuar."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Po përshkruhen punimet…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "Ofertë me shkrim"
@@ -16264,6 +16565,10 @@ msgstr "Mund të ruani ende shpallje nga një lidhje, tekst i ngjitur ose shtesa
 msgid "You canceled the sign-in before it finished."
 msgstr "E anuluat hyrjen përpara se të përfundonte."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Kontrolloni çdo punim para ruajtjes."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "Ju thatë: “{said}” Pyetni para se të vendosni."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Ju thatë: “{said}” Pyetni të dyja kompanitë para se të vendosni."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "Duket se nuk keni lidhje. Kontrollojeni dhe provoni përsëri."
@@ -16329,6 +16636,7 @@ msgstr "Po shikoni një version të ruajtur. Nuk mund të modifikohet."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "Je jashtë linje. Historia ka nevojë për një lidhje. Shkarko PDF funk
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Jeni jashtë linje. Problemet dhe Përputhja e punës funksionojnë; rilidhuni për Shkrimi dhe kontrollet PDF."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Je jashtë linje. Ndarja ka nevojë për një lidhje."
@@ -16392,6 +16704,10 @@ msgstr "Je jashtë linje. Provo sërish kur të rilidhesh."
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Keni arritur kufirin ditor të importimit të faqeve. Provoni nesër."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "Email-i, telefoni, vendndodhja dhe detajet e tjera të kreut, si dhe num
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Importimi i parë i faqes është falas."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Importimi i parë i faqes është falas. Kontrolloni çdo punim para ruajtjes."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "Përputhja juaj me rolin"
@@ -16551,6 +16876,10 @@ msgstr "Gjuha juaj është ruajtur. Rinisni Rezumi për të aplikuar paraqitjen 
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Ndryshimet e fundit nuk janë ruajtur ende, ndaj punimet nuk u shtuan. Provoni përsëri pas ruajtjes."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "Numri juaj i telefonit është shkruar në një formë të pazakontë."
 msgid "Your plan"
 msgstr "Plani juaj"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Portofoli i ka tashmë këto punime."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "Hapësira e portofolit është plot, ndaj disa punime u ruajtën pa figura."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "Lidhja juaj e shkurtër dhe domeni i personalizuar hapin këtë CV."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "Lidhja juaj e shkurtër dhe domeni i personalizuar tregojnë se kjo CV nuk ndahet derisa ta publikoni përsëri."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Faqja ka më shumë punime se sa mund të merren me një import. Shtoni të tjerat nga portofoli."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "Burimet tuaja"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "Prezantimi juaj dyminutësh"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "Faqja juaj"

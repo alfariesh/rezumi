@@ -64,9 +64,29 @@ msgstr "\"{value}\" ei ole pelkkä osoite, kuten name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "\"{value}\" alkaa tämän päivän jälkeen. Tarkista vuosi tai merkitse se nykyiseksi."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Lisää projekteja} one {Lisää # projekti} other {Lisää # projektia}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {Lisätty profiiliisi. Projektit olivat jo portfoliossasi.} one {Lisätty profiiliisi ja # projekti portfolioosi.} other {Lisätty profiiliisi ja # projektia portfolioosi.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# sivu} other {# sivua}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# kuvaa ei voitu kopioida. Projektit tallennettiin ilman sitä.} other {# kuvaa ei voitu kopioida. Projektit tallennettiin ilman niitä.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# tallennettu tarjous} other {# tallennettua tarjousta}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {Portfoliossasi on # projekti sivustoltasi.} other {Portfoliossasi on # projektia sivustoltasi.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {Sivustoltasi lisättiin # projekti.} other {Sivustoltasi lisättiin # projektia.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {Ja # projekti portfolioosi} other {Ja # projektia portfolioosi}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {# päivälle} other {# päivää}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {Projekteistasi löytyi # sivu} other {Projekteistasi löytyi # sivua}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} enemmän"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0}/{1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "{passedRules} tai {totalRules} shekki läpäisee."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# muutosehdotus tällä sivulla · mikään ei muutu ennen hyväksyntääsi} other {# muutosehdotusta tällä sivulla · mikään ei muutu ennen hyväksyntääsi}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "Toiminta"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "Kerro, mitä tapahtui, ennen kuin voit tallentaa."
 msgid "Add work"
 msgstr "Lisää projekti"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Lisää LinkedIn-profiilisi LinkedIn-kenttään."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "Lisää nimesi"
@@ -1944,6 +2007,10 @@ msgstr "Jo katettu:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Jo portfoliossasi"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "azeri"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "Perusteena"
 msgid "Background color"
 msgstr "Taustaväri"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Varakoodi"
@@ -2561,6 +2633,10 @@ msgstr "Ennen lähettämistä"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behancea ja Dribbbleä ei voi vielä lukea. Käytä oman sivustosi osoitetta tai lisää projektit myöhemmin portfolioon."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "Molemmat ovat vapaaehtoisia. Ne auttavat valmentajaa löytämään sinul
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Molemmat tarjoukset kattavat kaiken tässä vertaillun."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "Kalenterinäkymä"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Kirkkaat suodattimet"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Tyhjennä haku"
 
@@ -3605,6 +3700,10 @@ msgstr "Vahvista aika yhteyshenkilön {contact} kanssa ennen uuden haastattelun 
 msgid "Confirm this is your own profile."
 msgstr "Vahvista, että tämä on oma profiilisi."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Vahvista, että tämä on oma sivustosi."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "Keskusteluja ei voitu ladata."
 msgid "Cooking"
 msgstr "Kokataan"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "Kopioitu"
@@ -3833,8 +3936,18 @@ msgstr "Kopioi teksti viedystä tiedostosta ja lue se läpi; korjaa kaikki, mik�
 msgid "Copy transcript"
 msgstr "Kopioi transkriptio"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Kopioidaan kuvaa {0}/{1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4420,6 +4533,10 @@ msgstr "Muutoksiasi ei voitu tallentaa. Muokkauksesi ovat edelleen tällä laitt
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Asetuksiasi ei voitu tallentaa. Luonnoksesi on edelleen täällä."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Profiilia ei voitu tallentaa, joten projekteja ei lisätty. Yritä uudelleen."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "Profiilia ei voitu tallentaa, joten tämä vaihe avautuisi uudelleen. Yritä uudelleen."
@@ -4431,6 +4548,14 @@ msgstr "Profiilia ei voitu tallentaa. Yritä uudelleen."
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Projekteja ei voitu tallentaa. Tarkista yhteys ja yritä sitten uudelleen portfoliostasi."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Projekteja ei voitu tallentaa. Yritä uudelleen portfoliostasi."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "Laskee kaikki työhakemukset, jotka ovat saavuttaneet kuhunkin vaiheesee
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Täytä"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Jätä pronominit pois ja aloita verbistä. Se on käytäntö useimmilla markkinoilla."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "Etsi sopivia työpaikkoja"
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Etsi projektini"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "Etsi lukuja"
@@ -6114,6 +6251,10 @@ msgstr "Korjaa nämä editorissa"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Litistä lomake, jotta teksti on osa sivua."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Piilossa"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "Piilota yhteystiedot"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Piilota kohteen {0} tiedot"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Tuo omalta sivustoltasi"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Tuo"
@@ -6882,6 +7033,11 @@ msgstr "Tuodaan"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "Tuodaan sitä uuteen ansioluetteloosi…"
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Omalta sivustoltasi luetaan enintään yksitoista sivua. Sivujen teksti lähetetään tekoälylle. Säilytettävien projektien kuvat kopioidaan portfoliosi tallennustilaan."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "Keskikokoinen"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "Siirry alas"
 msgid "Move it to the main column"
 msgstr "Siirrä se pääsarakkeeseen"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Siirrä todellinen sisältö sivun leipätekstialueelle; osa ohjelmistoista hylkää marginaalit."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "Siirrä kohteeseen…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "Natiivikoodi ja fontit"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Työkokemusosiota ei löytynyt."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Sivustolta ei löytynyt projekteja."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Sivustolta ei löytynyt projekteja. Lisää ne yksitellen tai kokeile toista osoitetta."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Offline-tilassa. Muokkaukset tallennetaan tälle laitteelle ja synkronoidaan, kun muodostat yhteyden uudelleen."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "Kuvat"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "Kuvat kopioidaan portfolioosi ja lasketaan sen tallennustilaan."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "Julkaisija"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Sijoita tavallinen sähköpostiosoite lähelle ensimmäisen sivun alkua. Sen mukaan useimmat järjestelmät luokittelevat sinut."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "Luki ansioluettelon"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Lue tekoälyllä: etusivusi ja enintään kymmenen projektisivua."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "Luetaan tekoälyllä. Vain sivulla näkyvä sisältö tuodaan."
 
@@ -10922,9 +11116,19 @@ msgstr "Tämän tiedoston lukeminen AI:n kanssa vaatii testatun tekoälypalvelun
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Luetaan projektia {0}/{1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Luetaan vastaustasi"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Tietojasi luetaan…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "Luetaan muistiinpanojasi"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "Profiiliasi ladataan…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Sivustoasi luetaan…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "Tallennettu profiiliisi."
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Projektejasi tallennetaan…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "Osioiden otsikot"
 msgid "Sections"
 msgstr "Osiot"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "Valitse merkintä sivulla {0}"
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "Valitse kohta {0}"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "Valittu"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "Varjon väri"
 msgid "Shadow width"
 msgstr "Varjon leveys"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "Jakaa"
@@ -12705,6 +12921,11 @@ msgstr "Näytä suljetut hakemukset nähdäksesi aiemmat työnhakusi."
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Näytä kohteen {0} tiedot"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "Näytä DNS-tietueet"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12819,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13046,6 +13271,10 @@ msgstr "Osalla glyfeistä ei ole merkitystä tämän tiedoston ulkopuolella."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Osa riveistä on tallennettu väärässä lukujärjestyksessä."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Osaa projektisivuista ei voitu lukea. Muut tuotiin."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13329,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13901,6 +14134,10 @@ msgstr "Kuvausta ei voitu ladata."
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "Verkkotunnus muuttui tarkistuksen aikana. Tarkista uudelleen."
@@ -13996,6 +14233,10 @@ msgstr "Sivu on pitkä, joten vain alkuosa luettiin."
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "Sivut ovat kuvia, joiden takana ei ole tekstiä."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "Sivujen teksti lähetetään tekoälylle. Lisäämiesi projektien kuvat kopioidaan portfoliosi tallennustilaan."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "Lähettämäsi versiot säilytetään Tallennettu-osiossa. Nämä muokka
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "Teema"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "Tämä on XFA-lomake, joten useimmat ohjelmistot lukevat vain tyhjän ku
 msgid "This is my own profile"
 msgstr "Tämä on oma profiilini"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "Tämä on oma sivustoni"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "Tämä on sivustoni. Tuo myös projektini portfoliooni."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "Tämä ei ole tavallinen ansioluettelon sivukoko."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "Tämä palvelin käyttää http. Sovellus tarvitsee https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Tämä kirjautumisyritys vanheni tai on jo käytetty. Kirjaudu sisään uudelleen."
@@ -14618,6 +14879,10 @@ msgstr "Tämä käyttäjätunnus on jo varattu."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "Tätä ei tallennettu. Tekstisi säilytetään tällä laitteella."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Tuonnin tietoja ei enää säilytetä. Tuo sivustosi uudelleen, jotta voit lisätä projektit."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14668,6 +14933,10 @@ msgstr "Aikavyöhyke"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "Ajoitetaan suunnitelmaa"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15430,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Käytä vakiootsikkoa"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Käytä toista versiota"
@@ -15726,6 +15999,10 @@ msgstr "Odottaa sinua"
 msgid "Waiting to hear back"
 msgstr "Odotetaan kuulemista"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "Emme voi ottaa nyt käyttöön lisää verkkotunnuksia. Ongelma on meillä, ja verkkotunnuksesi yhdistyy automaattisesti, kun ongelma on ratkaistu."
@@ -15746,6 +16023,10 @@ msgstr "Kun jatkat, luemme vain tähän lisäämäsi aineiston. Tarkistat tiedot
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Luimme ”{0}”. Valitse kuukausi, jotta se lajitellaan ja tulostetaan yhdenmukaisesti."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Luemme etusivusi ja enintään kymmenen projektisivua ja näytämme, mitä löysimme. Valitset itse lisättävät tiedot."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Projektit lisätään portfolioosi. Portfoliota ei ole julkaistu, joten kukaan muu ei vielä näe niitä."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Projektit lisätään julkaistuun portfolioosi, jossa ne näkyvät heti."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Projektit sivustoltasi"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Projektit lisätään uuteen julkaisemattomaan portfolioon. Päätät itse, milloin julkaiset sen."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Toimii ilman tekoälyä tai uutta tutkimusta"
@@ -16204,6 +16501,10 @@ msgstr "Kirjoitus"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Kirjoitusapu, räätälöidyt ehdotukset ja avustaja. Oletuspalveluntarjoajaa käytetään aina, kun et valitse muuta. Avaimesi pysyvät salattuina."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Projekteistasi kirjoitetaan…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "Kirjallinen tarjous"
@@ -16264,6 +16565,10 @@ msgstr "Voit yhä tallentaa työpaikkoja linkistä, liitetystä tekstistä tai s
 msgid "You canceled the sign-in before it finished."
 msgstr "Peruutit kirjautumisen ennen kuin se valmistui."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Tarkistat jokaisen projektin ennen tallentamista."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "Sanoit: “{said}” Kysy ennen kuin päätät."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Sanoit: “{said}” Kysy molemmilta yrityksiltä ennen kuin päätät."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "Vaikuttaa siltä, että olet offline-tilassa. Tarkista yhteys ja yritä uudelleen."
@@ -16329,6 +16636,7 @@ msgstr "Katselet tallennettua versiota. Sitä ei voi muokata."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "Olet offline-tilassa. Historia vaatii yhteyden. Lataa PDF toimii tällä
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Olet offline-tilassa. Ongelmat ja Työn ottelu toimivat yhä. Yhdistä verkkoon Kirjoitus- ja PDF-tarkistuksia varten."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Olet offline-tilassa. Jakaminen vaatii yhteyden."
@@ -16392,6 +16704,10 @@ msgstr "Olet offline-tilassa. Yritä uudelleen, kun muodostat yhteyden uudelleen
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Olet saavuttanut päivän sivustotuontien rajan. Yritä huomenna uudelleen."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "Sähköpostiosoitteesi, puhelinnumerosi, sijaintisi ja muut otsakkeen ti
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Ensimmäinen sivustotuontisi on maksuton."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Ensimmäinen sivustotuontisi on maksuton. Tarkistat jokaisen projektin ennen tallennusta."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "Sopivuutesi tehtävään"
@@ -16551,6 +16876,10 @@ msgstr "Kielesi on tallennettu. Käynnistä Rezumi uudelleen ottaaksesi käyttö
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Viimeisimpiä muutoksiasi ei ole tallennettu, joten projekteja ei lisätty portfolioon. Yritä uudelleen tallennuksen jälkeen."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "Puhelinnumerosi on kirjoitettu epätavallisessa muodossa."
 msgid "Your plan"
 msgstr "Tilauksesi"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Nämä projektit ovat jo portfoliossasi."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "Portfoliosi tallennustila on täynnä, joten osa projekteista tallennettiin ilman kuvia."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "Lyhytlinkkisi ja oma verkkotunnuksesi avaavat tämän ansioluettelon."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "Lyhytlinkkisi ja oma verkkotunnuksesi kertovat, ettei tätä ansioluetteloa ole jaettu, ennen kuin julkaiset sen uudelleen."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Sivustollasi on enemmän projekteja kuin yhdellä tuonnilla voi tuoda. Lisää loput portfolioosi."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "Lähteesi"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "Kahden minuutin esittelysi"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "Sivustosi"

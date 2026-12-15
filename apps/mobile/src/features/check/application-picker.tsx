@@ -21,7 +21,7 @@ export function ApplicationPicker({ isOpen, onOpenChange, value, onPick, onUnlin
 		<Sheet isOpen={isOpen} onOpenChange={onOpenChange} title={t`Application`} closeLabel={t`Close`} padded={false}>
 			{applications.isPending ? (
 				<Skeleton variant="none" className="mx-4 h-32 rounded-2xl" />
-			) : applications.isError ? (
+			) : applications.isError && !applications.data ? (
 				<EmptyState
 					kind="inline"
 					title={t`Couldn't load applications.`}

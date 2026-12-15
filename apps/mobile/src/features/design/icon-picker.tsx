@@ -74,7 +74,7 @@ export function IconPickerSheet({ isOpen, onOpenChange, value, iconStyle, onChan
 				<SearchField.Group>
 					<SearchField.SearchIcon />
 					<SearchField.Input placeholder={t`Search for an icon`} accessibilityLabel={t`Search for an icon`} />
-					<SearchField.ClearButton />
+					<SearchField.ClearButton accessibilityLabel={t`Clear search`} />
 				</SearchField.Group>
 			</SearchField>
 			<ScrollView

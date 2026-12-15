@@ -6,7 +6,7 @@ import type { ApplicationSummary } from "@/features/applications/types";
 import type { PlacedEvent } from "@rezumi/career/calendar";
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { I18nManager, Pressable, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -100,6 +100,8 @@ export function GridEvent(props: GridEventProps) {
 		if (start) onReschedule(event, start, length);
 	};
 
+	// Days run right to left in Arabic: a drag to the right goes back in time.
+	const direction = I18nManager.isRTL ? -1 : 1;
 	const first = -index;
 	const last = columns - 1 - index;
 	const gesture = Gesture.Pan()
@@ -115,7 +117,7 @@ export function GridEvent(props: GridEventProps) {
 			const minutes = Math.round(gestureEvent.translationY / step) * SNAP_MINUTES;
 			const days = resizing.get()
 				? 0
-				: Math.min(last, Math.max(first, Math.round(gestureEvent.translationX / (columnWidth || 1))));
+				: Math.min(last, Math.max(first, Math.round((gestureEvent.translationX * direction) / (columnWidth || 1))));
 			const shift = resizing.get() ? minutes : Math.min(DAY_MINUTES - bottom, Math.max(-top, minutes));
 			if (days !== dx.get() || shift !== dy.get()) {
 				dx.set(days);
@@ -136,7 +138,9 @@ export function GridEvent(props: GridEventProps) {
 
 	const animated = useAnimatedStyle(() => ({
 		height: resizing.get() ? Math.max(SNAP_MINUTES * perMinute, height + dy.get() * perMinute) : height,
-		transform: resizing.get() ? [] : [{ translateX: dx.get() * columnWidth }, { translateY: dy.get() * perMinute }],
+		transform: resizing.get()
+			? []
+			: [{ translateX: dx.get() * columnWidth * direction }, { translateY: dy.get() * perMinute }],
 		zIndex: active.get() ? 2 : 1,
 	}));
 

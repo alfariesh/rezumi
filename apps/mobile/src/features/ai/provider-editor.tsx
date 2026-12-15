@@ -276,6 +276,7 @@ function ProviderForm({ saved, onClose, onReady }: ProviderFormProps) {
 				title={t`Provider`}
 				closeLabel={t`Close`}
 				searchLabel={t`Search providers`}
+				clearLabel={t`Clear search`}
 				emptyLabel={() => t`No provider matches.`}
 				isOpen={pickingProvider}
 				onOpenChange={setPickingProvider}

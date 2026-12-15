@@ -64,9 +64,29 @@ msgstr "“{value}” అనేది name@example.com వంటి సాదా
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "“{value}” ఈరోజు తర్వాత ప్రారంభమవుతుంది. సంవత్సరాన్ని తనిఖీ చేయండి లేదా దానిని కరెంట్‌గా గుర్తించండి."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {పనులు జోడించండి} one {# పని జోడించండి} other {# పనులు జోడించండి}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {ప్రొఫైల్‌కు జోడించాం. పనులు ఇప్పటికే పోర్ట్‌ఫోలియోలో ఉన్నాయి.} one {ప్రొఫైల్‌కు జోడించాం. పోర్ట్‌ఫోలియోకు # పనీ చేరింది.} other {ప్రొఫైల్‌కు జోడించాం. పోర్ట్‌ఫోలియోకు # పనులూ చేరాయి.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# పేజ్} other {# పేజీలు}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# చిత్రాన్ని} other {# చిత్రాలను}} కాపీ చేయలేకపోయాం. చిత్రాలు లేకుండానే పనులు సేవ్ అయ్యాయి."
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {సేవ్ చేసిన # ఆఫర్} other {సేవ్ చేసిన # ఆఫర్‌లు}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "మీ సైట్‌లోని {0, plural, one {# పని} other {# పనులు}} మీ పోర్ట్‌ఫోలియోలో ఉన్నాయి."
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "మీ సైట్ నుంచి {0, plural, one {# పని చేరింది.} other {# పనులు చేరాయి.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "పోర్ట్‌ఫోలియో కోసం మరో {0, plural, one {# పని} other {# పనులు}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {# రోజు కోసం} other {# రోజులకు}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "మీ పని గురించి {0, plural, one {# పేజీ దొరికింది} other {# పేజీలు దొరికాయి}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} ఎక్కువ"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{1} లో {0}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "{totalRules} చెక్‌ల పాస్‌లో {passedRules}."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {ఈ పేజీలో # ప్రతిపాదిత సవరణ · మీరు అంగీకరించే వరకు ఏమీ మారదు} other {ఈ పేజీలో # ప్రతిపాదిత సవరణలు · మీరు అంగీకరించే వరకు ఏమీ మారదు}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "చర్య"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "సేవ్ చేసే ముందు ఏమి జరిగిం�
 msgid "Add work"
 msgstr "పని జోడించండి"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "మీ LinkedIn ప్రొఫైల్‌ను LinkedIn ఫీల్డ్‌లో జోడించండి."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "మీ పేరును జోడించండి"
@@ -1944,6 +2007,10 @@ msgstr "ఇప్పటికే కవర్ చేయబడింది:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "ఇప్పటికే పోర్ట్‌ఫోలియోలో ఉంది"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "అజర్బైజానీ"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "ఆధారంగా"
 msgid "Background color"
 msgstr "నేపథ్య రంగు"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "బ్యాకప్ కోడ్"
@@ -2561,6 +2633,10 @@ msgstr "సమర్పించే ముందు"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance, Dribbble ఇంకా చదవలేం. మీ సొంత సైట్ చిరునామా వాడండి లేదా పోర్ట్‌ఫోలియోలో తర్వాత పనులు జోడించండి."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "రెండూ ఐచ్ఛికం. మీకు తగిన ఉద�
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "ఇక్కడ పోల్చిన అన్నింటినీ రెండు ఆఫర్‌లూ కవర్ చేస్తాయి."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "క్యాలెండర్ వ్యూ"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "ఫిల్టర్‌లను క్లియర్ చేయండి"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "శోధనను క్లియర్ చేయండి"
 
@@ -3605,6 +3700,10 @@ msgstr "కొత్త ఇంటర్వ్యూను జోడించే 
 msgid "Confirm this is your own profile."
 msgstr "ఇది మీ సొంత ప్రొఫైల్ అని నిర్ధారించండి."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "ఇది మీ సొంత సైట్ అని నిర్ధారించండి."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "సంభాషణలు లోడ్ కాలేదు."
 msgid "Cooking"
 msgstr "సిద్ధం చేస్తోంది"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "కాపీ చేయబడింది"
@@ -3833,8 +3936,18 @@ msgstr "ఎగుమతి చేసిన ఫైల్ నుండి టె�
 msgid "Copy transcript"
 msgstr "లిప్యంతరీకరణను కాపీ చేయండి"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "{1} లో {0} చిత్రాలు కాపీ అవుతున్నాయి…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4420,6 +4533,10 @@ msgstr "మీ మార్పులను సేవ్ చేయడం సా�
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "మీ ప్రాధాన్యతలను సేవ్ చేయడం సాధ్యపడలేదు. మీ చిత్తుప్రతి ఇంకా ఇక్కడ ఉంది."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "ప్రొఫైల్‌ను సేవ్ చేయలేక పనులు జోడించలేదు. మళ్లీ ప్రయత్నించండి."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "ప్రొఫైల్‌ను సేవ్ చేయలేకపోయాం, కాబట్టి ఇది మళ్లీ తెరుచుకుంటుంది. మళ్లీ ప్రయత్నించండి."
@@ -4431,6 +4548,14 @@ msgstr "ప్రొఫైల్‌ను సేవ్ చేయలేకపో�
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "పనులను సేవ్ చేయలేకపోయాం. కనెక్షన్ తనిఖీ చేసి పోర్ట్‌ఫోలియో నుంచి మళ్లీ ప్రయత్నించండి."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "పనులను సేవ్ చేయలేకపోయాం. పోర్ట్‌ఫోలియో నుంచి మళ్లీ ప్రయత్నించండి."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "ఇప్పుడు మూసివేయబడిన వాటిత�
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "నింపు"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "సర్వనామాలను తొలగించి క్రియతో ప్రారంభించండి. చాలా మార్కెట్లలో ఇదే ఆనవాయితీ."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "సరిపోయే ఉద్యోగాలు వెతకండి"
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "నా పనులు కనుగొనండి"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "గణాంకాలు కనుగొనండి"
@@ -6114,6 +6251,10 @@ msgstr "వీటిని ఎడిటర్‌లో పరిష్కరి�
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "టెక్స్ట్ పేజీలో భాగంగా ఉండేలా ఫారమ్‌ను ఫ్లాటన్ చేయండి."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "హిడెన్"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "సంప్రదింపు వివరాలను దాచండి"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "{0} వివరాలు దాచండి"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "మీ వెబ్‌సైట్ నుంచి దిగుమతి చేయండి"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "దానిని దిగుమతి చేయండి"
@@ -6882,6 +7033,11 @@ msgstr "దిగుమతి చేస్తోంది"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "దీన్ని మీ కొత్త రెజ్యూమేలోకి దిగుమతి చేస్తోంది..."
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "మీ సొంత సైట్ దిగుమతి చేస్తే గరిష్ఠంగా పదకొండు పేజీలు చదువుతుంది. టెక్స్ట్ ఏఐకి వెళ్తుంది. మీరు ఉంచుకునే పనుల చిత్రాలు పోర్ట్‌ఫోలియో స్టోరేజ్‌కు కాపీ అవుతాయి."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "మధ్యస్థం"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "క్రిందికి తరలించు"
 msgid "Move it to the main column"
 msgstr "దీన్ని ప్రధాన నిలువు వరుసకు తరలించండి"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "నిజమైన కంటెంట్‌ను పేజీ బాడీలోకి తరలించండి; కొన్ని సాఫ్ట్‌వేర్‌లు మార్జిన్‌లను విస్మరిస్తాయి."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "దీనికి తరలించు..."
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "నేటివ్ భాగాలు మరియు ఫాంట్‌లు"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "వర్క్-ఎక్స్‌పీరియన్స్ విభాగం కనుగొనబడలేదు."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "ఈ సైట్‌లో పనులు కనబడలేదు."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "ఈ సైట్‌లో పనులు కనబడలేదు. ఒక్కొక్కటిగా జోడించండి లేదా వేరే చిరునామా ప్రయత్నించండి."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "ఆఫ్‌లైన్. సవరణలు ఈ పరికరంలో సేవ్ చేయబడతాయి మరియు మీరు మళ్లీ కనెక్ట్ చేసినప్పుడు సమకాలీకరించబడతాయి."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "చిత్రాలు"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "చిత్రాలు పోర్ట్‌ఫోలియో స్టోరేజ్‌కు కాపీ అవుతాయి. అవి అందుబాటులో ఉన్న స్థలాన్ని వాడుతాయి."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "పబ్లిషర్"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "మొదటి పేజీ పైభాగానికి దగ్గరగా ఒక సాదా ఇమెయిల్ చిరునామాను ఉంచండి. చాలా సిస్టమ్‌లు మిమ్మల్ని దీని కిందే ఫైల్ చేస్తాయి."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "రెజ్యూమెను చదివింది"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "ఏఐతో చదువుతాం: హోమ్ పేజీ, మీ పని గురించి పది పేజీల వరకు."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "ఏఐతో చదువుతాం. పేజీలో ఉన్నదే వస్తుంది."
 
@@ -10922,9 +11116,19 @@ msgstr "AIతో ఈ ఫైల్‌ని చదవడానికి పరీ
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "{1} లో {0} పని చదువుతోంది…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "మీ సమాధానాన్ని చదువుతోంది"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "మీ వివరాలు చదువుతోంది…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "మీ నోట్స్‌ను చదువుతోంది"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "మీ ప్రొఫైల్ చదువుతోంది…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "మీ సైట్ చదువుతోంది…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "మీ ప్రొఫైల్‌లో సేవ్ చేశాం."
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "మీ పనులు సేవ్ అవుతున్నాయి…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "విభాగ శీర్షికలు"
 msgid "Sections"
 msgstr "విభాగాలు"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "{0} పేజీలో ఒక ఎంట్రీని ఎంచుక�
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "ఎంట్రీని ఎంచుకోండి {0}"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "ఎంచుకున్నవి"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "నీడ రంగు"
 msgid "Shadow width"
 msgstr "నెరడు వెడల్పు"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "షేర్ చేయండి"
@@ -12705,6 +12921,11 @@ msgstr "మీ గత ఉద్యోగ అన్వేషణలను చూ�
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "{0} వివరాలు చూపండి"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "DNS రికార్డ్‌లను చూపించు"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12819,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13046,6 +13271,10 @@ msgstr "కొన్ని గ్లిఫ్‌లకు ఈ ఫైల్ వ�
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "కొన్ని లైన్లు చదివే క్రమంలో కాకుండా నిల్వ చేయబడ్డాయి."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "మీ పని గురించి కొన్ని పేజీలు చదవలేకపోయాం. మిగిలినవి దిగుమతి అయ్యాయి."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13329,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13901,6 +14134,10 @@ msgstr "వివరణ లోడ్ కాలేదు."
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "తనిఖీ చేస్తుండగా డొమైన్ మారింది. మళ్లీ తనిఖీ చేయండి."
@@ -13996,6 +14233,10 @@ msgstr "పేజీ పొడవుగా ఉండటంతో మొదటి
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "పేజీలు చిత్రాలు, వాటి వెనుక టెక్స్ట్ లేదు."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "పేజీల టెక్స్ట్ ఏఐకి వెళ్తుంది. మీరు జోడించిన పనుల చిత్రాలు పోర్ట్‌ఫోలియో స్టోరేజ్‌కు కాపీ అవుతాయి."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "మీరు పంపిన సంస్కరణలు సేవ్ �
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "థీమ్"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "ఇది ఒక XFA ఫారమ్, కాబట్టి చాలా
 msgid "This is my own profile"
 msgstr "ఇది నా సొంత ప్రొఫైల్"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "ఇది నా సొంత సైట్"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "ఇది నా సొంత సైట్. నా పనులను కూడా పోర్ట్‌ఫోలియోకు తీసుకురండి."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "ఇది సాధారణ రెజ్యూమ్ పేజీ సైజ్ కాదు."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "ఈ సర్వర్ http ఉపయోగిస్తుంది. య
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "ఈ సైన్-ఇన్ ప్రయత్నం గడువు ముగిసింది లేదా ఇప్పటికే ఉపయోగించబడింది. మళ్ళీ సైన్ ఇన్ చేయండి."
@@ -14618,6 +14879,10 @@ msgstr "ఈ వినియోగదారు పేరు ఇప్పటిక
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "ఇది సేవ్ చేయబడలేదు. మీ వచనం ఈ పరికరంలో ఉంచబడింది."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "వెబ్‌సైట్ నుంచి దిగుమతి చేసిన సమాచారం ఇక నిల్వలో లేదు. పనులు జోడించడానికి వెబ్‌సైట్ మళ్లీ దిగుమతి చేయండి."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14668,6 +14933,10 @@ msgstr "టైమ్ జోన్"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "ప్రణాళికకు సమయం కేటాయిస్తోంది"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15430,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "ప్రామాణిక శీర్షికను ఉపయోగించండి"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "వారిది ఉపయోగించండి"
@@ -15726,6 +15999,10 @@ msgstr "మీ కోసం వేచి ఉంది"
 msgid "Waiting to hear back"
 msgstr "తిరిగి వినడానికి వేచి ఉంది"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "ప్రస్తుతం మరిన్ని డొమైన్‌లు సెటప్ చేయలేం. సమస్య మా వైపు ఉంది. అది తీరగానే మీ డొమైన్ దానంతట అదే కనెక్ట్ అవుతుంది."
@@ -15746,6 +16023,10 @@ msgstr "మీరు కొనసాగిన తర్వాత ఇక్కడ
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "మేము “{0}”గా చదివాము. స్థిరంగా క్రమబద్ధీకరించబడేలా మరియు ముద్రించబడేలా ఒక నెలను ఎంచుకోండి."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "మీ హోమ్ పేజీని, పని గురించిన పది పేజీల వరకు చదివి కనుగొన్నవి చూపిస్తాం. మీరు ఎంచుకునే వరకు ఏదీ చేరదు."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "పనులు పోర్ట్‌ఫోలియోలో చేరాయి. అది ప్రచురించలేదు కాబట్టి ఇంకా ఎవరికీ కనిపించవు."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "పనులు ప్రచురించిన పోర్ట్‌ఫోలియోకు చేరాయి. అవి వెంటనే కనిపిస్తాయి."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "మీ సైట్ నుంచి పనులు"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "పనులు కొత్త, ప్రచురించని పోర్ట్‌ఫోలియోలో చేరతాయి. ఎప్పుడు ప్రచురించాలో మీరు నిర్ణయిస్తారు."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "AI లేదా కొత్త పరిశోధన లేకుండానే పనిచేస్తుంది"
@@ -16204,6 +16501,10 @@ msgstr "రచన"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "రాయడంలో సహాయం, అనుగుణమైన సూచనలు, సహాయకుడు. మీరు ఎంచుకోని చోట డిఫాల్ట్ ప్రొవైడర్ ఉపయోగించబడుతుంది. మీ కీలు ఎన్‌క్రిప్ట్ చేయబడే ఉంటాయి."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "మీ పనుల గురించి రాస్తోంది…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "లిఖిత ఆఫర్"
@@ -16264,6 +16565,10 @@ msgstr "లింక్, అతికించిన టెక్స్ట్ �
 msgid "You canceled the sign-in before it finished."
 msgstr "పూర్తయ్యే ముందే మీరు సైన్ ఇన్‌ను రద్దు చేశారు."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "సేవ్ అయ్యే ముందే ప్రతి పనినీ మీరు తనిఖీ చేస్తారు."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "మీరు చెప్పింది: “{said}” నిర్ణ�
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "మీరు చెప్పింది: “{said}” నిర్ణయించే ముందు రెండు కంపెనీలనూ అడగండి."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "మీరు ఆఫ్‌లైన్‌లో ఉన్నట్టు ఉంది. కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
@@ -16329,6 +16636,7 @@ msgstr "మీరు సేవ్ చేసిన వెర్షన్‌ను
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. �
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. సమస్యలు మరియు ఉద్యోగ సరిపోలిక ఇప్పటికీ పని చేస్తున్నాయి; రచన మరియు PDF తనిఖీల కోసం మళ్లీ కనెక్ట్ చేయండి."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. షేర్ చేయడానికి కనెక్షన్ అవసరం."
@@ -16392,6 +16704,10 @@ msgstr "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. �
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "ఈరోజు వెబ్‌సైట్ దిగుమతి పరిమితి చేరింది. రేపు ప్రయత్నించండి."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "మీ ఇమెయిల్, ఫోన్, స్థానం మరి
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "మీ మొదటి వెబ్‌సైట్ దిగుమతి ఉచితం."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "మీ మొదటి వెబ్‌సైట్ దిగుమతి ఉచితం. సేవ్ అయ్యే ముందు ప్రతి పనిని మీరు తనిఖీ చేస్తారు."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "మీ సరిపోలిక"
@@ -16551,6 +16876,10 @@ msgstr "మీ భాష సేవ్ చేయబడింది. కొత్�
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "తాజా మార్పులు ఇంకా సేవ్ కాలేదు. అందుకే పనులు చేరలేదు. సేవ్ అయ్యాక మళ్లీ ప్రయత్నించండి."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "మీ ఫోన్ నంబర్ అసాధారణ రూపం�
 msgid "Your plan"
 msgstr "మీ ప్లాన్"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "ఈ పనులు ఇప్పటికే పోర్ట్‌ఫోలియోలో ఉన్నాయి."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "పోర్ట్‌ఫోలియో స్టోరేజ్ నిండింది. కొన్ని పనులు చిత్రాలు లేకుండా సేవ్ అయ్యాయి."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "మీ షార్ట్ లింక్ మరియు కస్ట�
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "మీరు మళ్లీ ప్రచురించే వరకు ఈ రెజ్యూమ్ షేర్ చేయబడలేదని మీ షార్ట్ లింక్ మరియు కస్టమ్ డొమైన్ చూపిస్తాయి."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "ఒక్క దిగుమతిలో తీసుకోగల వాటికంటే ఎక్కువ పనులు మీ సైట్‌లో ఉన్నాయి. మిగతావి పోర్ట్‌ఫోలియోలో జోడించండి."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "మీ మూలాలు"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "మీ రెండు నిమిషాల పరిచయం"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "మీ వెబ్‌సైట్"

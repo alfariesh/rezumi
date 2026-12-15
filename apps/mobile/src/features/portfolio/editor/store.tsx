@@ -6,8 +6,10 @@ import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { onlineManager, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useState } from "react";
+import { AppState } from "react-native";
 import { createPortfolioAssistant } from "@rezumi/portfolio/assistant";
 import { createPortfolioEditor } from "@rezumi/portfolio/editing";
+import { clearPendingPortfolio, loadPendingPortfolio, storePendingPortfolio } from "./pending";
 import { client, orpc } from "@/api/client";
 import { getAccountScope } from "@/auth/session";
 import { showToast } from "@/ui";
@@ -47,9 +49,37 @@ export function EditorProvider({ portfolio, scope, children }: EditorProviderPro
 	const queryClient = useQueryClient();
 	const [editor] = useState(() => openEditor(portfolio, scope, queryClient));
 	useEffect(() => {
-		editor.store.getState().load(editor.initial);
-		return () => editor.store.getState().reset();
-	}, [editor]);
+		const { store, initial } = editor;
+		// Edits the app was closed with come back on the version they were made on: they save, or, when the portfolio
+		// changed elsewhere since, the editor asks which version to keep.
+		const pending = loadPendingPortfolio(scope, initial);
+		store.getState().load(pending ? { ...initial, data: pending.base, updatedAt: pending.updatedAt } : initial);
+		if (pending)
+			store.getState().edit((draft) => {
+				for (const key of Object.keys(draft)) if (!(key in pending.data)) Reflect.deleteProperty(draft, key);
+				Object.assign(draft, pending.data);
+			});
+		const keep = () => {
+			const { portfolio: current, dirty, status } = store.getState();
+			if (!current || (!dirty && status === "saved")) return;
+			const { id, data, updatedAt } = current;
+			storePendingPortfolio(scope, { id, data, updatedAt, base: editor.lastSavedData() ?? data });
+		};
+		const stopWatching = store.subscribe((state, previous) => {
+			if (state.status === previous.status && state.dirty === previous.dirty) return;
+			if (state.status === "saved" && !state.dirty) clearPendingPortfolio(scope);
+			else if (state.status === "error" || state.status === "conflict") keep();
+		});
+		const app = AppState.addEventListener("change", (state) => {
+			if (state !== "active") keep();
+		});
+		return () => {
+			stopWatching();
+			app.remove();
+			clearPendingPortfolio(scope);
+			store.getState().reset();
+		};
+	}, [editor, scope]);
 	return <EditorContext.Provider value={editor}>{children}</EditorContext.Provider>;
 }
 

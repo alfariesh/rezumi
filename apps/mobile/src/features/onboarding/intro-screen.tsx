@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import type { NativeScrollEvent, NativeSyntheticEvent, ScrollViewInstance } from "react-native";
 import { useLingui } from "@lingui/react/macro";
 import { useRouter } from "expo-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { markIntroSeen } from "./intro-seen";
@@ -58,6 +58,12 @@ export function IntroScreen() {
 		const index = Math.round(event.nativeEvent.contentOffset.x / Math.max(1, width));
 		if (index !== page) setPage(index);
 	};
+	// Turning the device changes the pages' width: stay on the same page.
+	const shown = useRef(page);
+	useEffect(() => {
+		shown.current = page;
+	}, [page]);
+	useEffect(() => scroll.current?.scrollTo({ x: shown.current * width, animated: false }), [width]);
 	const top = { paddingTop: insets.top };
 	const bottom = { paddingBottom: Math.max(insets.bottom, 16) };
 	const pageFrame = { width };
@@ -78,7 +84,13 @@ export function IntroScreen() {
 				className="flex-1"
 			>
 				{pages.map((item) => (
-					<View key={item.key} style={pageFrame} className="flex-1 justify-center gap-8 px-6">
+					// Scrolls when the picture and words don't fit: a phone on its side, or large text.
+					<ScrollView
+						key={item.key}
+						style={pageFrame}
+						contentContainerClassName="grow justify-center gap-8 px-6"
+						showsVerticalScrollIndicator={false}
+					>
 						<View
 							className="w-full max-w-[420px] self-center"
 							pointerEvents="none"
@@ -95,7 +107,7 @@ export function IntroScreen() {
 								{item.body}
 							</Typography>
 						</View>
-					</View>
+					</ScrollView>
 				))}
 			</ScrollView>
 			<View className="gap-5 px-6 pt-4" style={bottom}>

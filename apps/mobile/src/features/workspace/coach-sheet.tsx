@@ -6,7 +6,7 @@ import type { WorkspaceTab } from "@rezumi/schema/career";
 import { useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { ScrollView, View, useWindowDimensions } from "react-native";
 import { Notice } from "./blocks";
 import { partLabel } from "./working";
 import { client, orpc } from "@/api/client";
@@ -109,7 +109,7 @@ function ApplicationCoach({ application, tab }: ApplicationCoachProps) {
 				}}
 				notSetUp={t`The coach isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET.`}
 			>
-				{threads.isError ? (
+				{threads.isError && !threads.data ? (
 					<View className="px-4">
 						<Notice
 							status="danger"
@@ -118,21 +118,23 @@ function ApplicationCoach({ application, tab }: ApplicationCoachProps) {
 						/>
 					</View>
 				) : history ? (
-					<ListGroup className="mx-4">
-						<ListRow title={t`New conversation`} icon="note-pencil" onPress={() => open("new")} />
-						{list.map((thread) => (
-							<ListRow
-								key={thread.id}
-								title={title(thread)}
-								description={time(thread.lastMessageAt)}
-								isSelected={thread.id === threadId}
-								onPress={() => open(thread.id)}
-								trailing={
-									<IconButton icon="trash" label={t`Delete ${title(thread)}`} onPress={() => remove.ask(thread)} />
-								}
-							/>
-						))}
-					</ListGroup>
+					<ScrollView className="flex-1" contentContainerClassName="px-4 pb-4" nestedScrollEnabled>
+						<ListGroup>
+							<ListRow title={t`New conversation`} icon="note-pencil" onPress={() => open("new")} />
+							{list.map((thread) => (
+								<ListRow
+									key={thread.id}
+									title={title(thread)}
+									description={time(thread.lastMessageAt)}
+									isSelected={thread.id === threadId}
+									onPress={() => open(thread.id)}
+									accessory={
+										<IconButton icon="trash" label={t`Delete ${title(thread)}`} onPress={() => remove.ask(thread)} />
+									}
+								/>
+							))}
+						</ListGroup>
+					</ScrollView>
 				) : (
 					<ChatView
 						key={draftKey}

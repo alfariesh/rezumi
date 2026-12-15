@@ -64,9 +64,29 @@ msgstr "“{value}” não é um endereço simples como name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "“{value}” começa a partir de hoje. Verifique o ano ou marque-o como atual."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Adicionar projetos} one {Adicionar # projeto} many {Adicionar # projetos} other {Adicionar # projetos}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {Perfil atualizado. O portefólio já incluía estes projetos.} one {Perfil atualizado e # projeto adicionado ao portefólio.} many {Perfil atualizado e # projetos adicionados ao portefólio.} other {Perfil atualizado e # projetos adicionados ao portefólio.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# página} many {# páginas} other {# páginas}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {Não foi possível copiar # imagem. Os projetos foram guardados sem ela.} many {Não foi possível copiar # imagens. Os projetos foram guardados sem elas.} other {Não foi possível copiar # imagens. Os projetos foram guardados sem elas.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# oferta guardada} other {# ofertas guardadas}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {# projeto do seu site está no seu portefólio.} many {# projetos do seu site estão no seu portefólio.} other {# projetos do seu site estão no seu portefólio.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {Adicionado # projeto do seu site.} many {Adicionados # projetos do seu site.} other {Adicionados # projetos do seu site.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {E # projeto para o seu portefólio} many {E # projetos para o seu portefólio} other {E # projetos para o seu portefólio}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {Para o dia #} other {Para dias #}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {Encontrámos # página sobre os seus projetos} many {Encontrámos # páginas sobre os seus projetos} other {Encontrámos # páginas sobre os seus projetos}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "mais {0}"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} de {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "As verificações {passedRules} de {totalRules} foram aprovadas."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# alteração proposta nesta página · nada muda até a aceitar} other {# alterações propostas nesta página · nada muda até as aceitar}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "Ação"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "Descreva o que aconteceu antes de guardar."
 msgid "Add work"
 msgstr "Adicionar projeto"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Adicione o perfil do LinkedIn no campo LinkedIn."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "Adicione o seu nome"
@@ -1944,6 +2007,10 @@ msgstr "Já coberto:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Já está no portefólio"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "Azerbaijano"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "Sustentado por"
 msgid "Background color"
 msgstr "Cor de fundo"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Código alternativo"
@@ -2561,6 +2633,10 @@ msgstr "Antes de submeter"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Ainda não é possível ler Behance e Dribbble. Use o endereço do seu site ou adicione projetos mais tarde no portefólio."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "As duas respostas são opcionais. Ajudam o orientador a encontrar funç�
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Ambas as ofertas incluem tudo o que é comparado aqui."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "Vista de calendário"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Limpar filtros"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Limpar pesquisa"
 
@@ -3605,6 +3700,10 @@ msgstr "Confirme a hora com {contact} antes de adicionar uma nova entrevista."
 msgid "Confirm this is your own profile."
 msgstr "Confirme que este perfil é seu."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Confirme que este site é seu."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "Não foi possível carregar as conversas."
 msgid "Cooking"
 msgstr "A cozinhar"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "Copiado"
@@ -3833,8 +3936,18 @@ msgstr "Copie o texto do ficheiro exportado e leia-o na íntegra; corrija tudo o
 msgid "Copy transcript"
 msgstr "Copiar transcrição"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "A copiar a imagem {0} de {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4420,6 +4533,10 @@ msgstr "Não foi possível guardar as suas alterações. As suas edições ainda
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Não foi possível guardar as suas preferências. O seu rascunho ainda está aqui."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Não foi possível guardar o perfil, pelo que os projetos não foram adicionados. Tente novamente."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "Não foi possível guardar o seu perfil. Este passo voltaria a aparecer. Tente novamente."
@@ -4431,6 +4548,14 @@ msgstr "Não foi possível guardar o seu perfil. Tente novamente."
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Não foi possível guardar os projetos. Verifique a ligação e tente novamente no portefólio."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Não foi possível guardar os projetos. Tente novamente no portefólio."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "Conta todos os formulários de emprego que chegaram a cada fase, incluin
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Cobrir"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Remova os pronomes e comece pelo verbo. Essa é a convenção na maioria dos mercados."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "Encontre ofertas adequadas ao seu perfil"
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Encontrar os meus projetos"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "Encontrar números"
@@ -6114,6 +6251,10 @@ msgstr "Corrija isso no editor"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Achate o formulário para que o texto faça parte da página."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Oculto"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "Ocultar dados de contacto"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Ocultar detalhes de {0}"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Importar do seu site"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Importe-o"
@@ -6882,6 +7033,11 @@ msgstr "Importando"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "Importando-o para o seu novo currículo…"
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Ao importar o seu site, o Rezumi lê até onze páginas. O texto é enviado à IA. As imagens dos projetos escolhidos são copiadas para o armazenamento do portefólio."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "Médio"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "Mover para baixo"
 msgid "Move it to the main column"
 msgstr "Desloque-o para a coluna principal"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Mova o conteúdo real para o corpo da página; alguns softwares descartam as margens."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "Mude para…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "Componentes nativos e tipos de letra"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Não foi encontrada nenhuma secção de experiência profissional."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Não foram encontrados projetos neste site."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Não foram encontrados projetos neste site. Adicione-os um a um ou experimente outro endereço."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Off-line. As edições são guardadas neste dispositivo e sincronizadas quando se volta a ligar."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "Imagens"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "As imagens são copiadas para o armazenamento do portefólio e contam para o limite."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "Editora"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Coloque um endereço de email simples perto do topo da primeira página. É por ele que a maioria dos sistemas o classifica."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "Leu o currículo"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Leitura com IA: a página inicial e até dez páginas sobre os projetos."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "Leitura com IA. Só é importado o que consta na página."
 
@@ -10922,9 +11116,19 @@ msgstr "A leitura deste ficheiro com IA requer um fornecedor de IA testado. Conf
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "A ler o projeto {0} de {1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "A ler a sua resposta"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "A ler os seus dados…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "A ler as suas notas"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "A ler o perfil…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "A ler o site…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "Guardado no perfil."
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "A guardar os projetos…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "Títulos das secções"
 msgid "Sections"
 msgstr "Secções"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "Selecione uma entrada na página {0}"
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "Selecione a entrada {0}"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "Selecionado"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "Cor da sombra"
 msgid "Shadow width"
 msgstr "Largura da sombra"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "Partilhar"
@@ -12705,6 +12921,11 @@ msgstr "Mostre as candidaturas fechadas para ver as suas procuras de emprego ant
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Mostrar detalhes de {0}"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "Mostrar registos DNS"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12819,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13046,6 +13271,10 @@ msgstr "Alguns glifos não têm significado fora deste ficheiro."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Algumas linhas estão armazenadas fora da ordem de leitura."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Não foi possível ler algumas páginas de projetos. As restantes foram importadas."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13329,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13901,6 +14134,10 @@ msgstr "Não foi possível carregar a descrição."
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "O domínio mudou durante a verificação. Verifique-o novamente."
@@ -13996,6 +14233,10 @@ msgstr "A página é longa. Só foi lida a primeira parte."
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "As páginas são imagens, sem nenhum texto por trás delas."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "O texto das páginas é enviado à IA. As imagens dos projetos adicionados são copiadas para o armazenamento do portefólio."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "As versões que enviou são guardadas em Guardados. As edições aqui n�
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "Tema"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "Este é um formulário XFA, pelo que a maioria dos softwares lê apenas 
 msgid "This is my own profile"
 msgstr "Este perfil é meu"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "Este site é meu"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "Este site é meu. Importe também os meus projetos para o portefólio."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "Este não é um tamanho de página comum para currículos."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "Este servidor utiliza http. A aplicação precisa de https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Esta tentativa de início de sessão expirou ou já foi utilizada. Inicie sessão novamente."
@@ -14618,6 +14879,10 @@ msgstr "Este nome de utilizador já está em utilização."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "Isso não foi salvo. O seu texto é mantido neste dispositivo."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Esta importação já não está guardada. Importe o site novamente para adicionar os trabalhos."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14668,6 +14933,10 @@ msgstr "Fuso horário"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "A cronometrar o plano"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15430,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Utilize o título padrão"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Use o deles"
@@ -15726,6 +15999,10 @@ msgstr "À sua espera"
 msgid "Waiting to hear back"
 msgstr "Esperando uma resposta"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "Neste momento não conseguimos configurar mais domínios. O problema é do nosso lado e o seu domínio será ligado automaticamente assim que estiver resolvido."
@@ -15746,6 +16023,10 @@ msgstr "Depois de continuar, lemos apenas o que adicionar aqui. Revê tudo antes
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Lemos “{0}”. Escolha um mês para que seja ordenado e impresso de forma consistente."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Lemos a página inicial e até dez páginas sobre os seus trabalhos e mostramos o que encontrámos. É o utilizador que escolhe o que adicionar."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Os trabalhos são adicionados ao portefólio. Como ainda não está publicado, só o utilizador os pode ver."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Os trabalhos são adicionados ao portefólio publicado e ficam imediatamente visíveis."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Trabalhos do seu site"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Os trabalhos são adicionados a um novo portefólio por publicar. O utilizador decide quando o publica."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Funciona sem IA nem nova pesquisa"
@@ -16204,6 +16501,10 @@ msgstr "Escrita"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Ajuda na escrita, sugestões adaptadas e o assistente. O fornecedor predefinido é usado sempre que não escolher outro. As suas chaves ficam encriptadas."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "A redigir os seus trabalhos…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "Oferta escrita"
@@ -16264,6 +16565,10 @@ msgstr "Pode continuar a guardar ofertas através de ligações, de texto colado
 msgid "You canceled the sign-in before it finished."
 msgstr "Cancelou o início de sessão antes de este ser concluído."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Pode rever cada trabalho antes de o guardar."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "Disse: “{said}” Pergunte antes de decidir."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Disse: “{said}” Pergunte a ambas as empresas antes de decidir."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "Parece estar sem ligação. Verifique a ligação e tente novamente."
@@ -16329,6 +16636,7 @@ msgstr "Está a ver uma versão guardada. Não pode ser editada."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "Está offline. O histórico precisa de ligação. «Descarregar PDF» fu
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Está sem ligação. Problemas e Correspondência de trabalho continuam a funcionar; volte a ligar-se para Escrita e as verificações de PDF."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Está offline. A partilha precisa de ligação."
@@ -16392,6 +16704,10 @@ msgstr "Está off-line. Tente novamente quando se voltar a ligar."
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Já atingiu o limite de importações de sites para hoje. Tente novamente amanhã."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "O seu email, telefone, localização e outros dados do cabeçalho, bem c
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "A primeira importação de um site é gratuita."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "A primeira importação de um site é gratuita. Pode rever cada trabalho antes de o guardar."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "A sua compatibilidade"
@@ -16551,6 +16876,10 @@ msgstr "O idioma foi guardado. Reinicie o Rezumi para aplicar o novo esquema da 
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "As últimas alterações ainda não estão guardadas, por isso os trabalhos não foram adicionados. Tente novamente quando estiverem guardadas."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "O seu número de telefone está escrito de forma invulgar."
 msgid "Your plan"
 msgstr "O seu plano"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "O seu portefólio já tem estes trabalhos."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "O armazenamento do portefólio está cheio, por isso alguns trabalhos foram guardados sem imagens."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "O seu link curto e domínio personalizado abrem este currículo."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "O seu link curto e domínio personalizado indicam que este currículo não está partilhado até o voltar a publicar."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "O seu site tem mais trabalhos do que é possível trazer numa só importação. Adicione os restantes no portefólio."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "As suas origens"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "A sua apresentação de dois minutos"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "O seu site"

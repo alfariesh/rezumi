@@ -25,9 +25,11 @@ const mockApi = { saveStory: jest.fn(), deleteStory: jest.fn() };
 const mockUndo: { id: string; message: string; commit: () => Promise<unknown>; restore: () => void }[] = [];
 let mockTablet = false;
 
+// One object, as the app's session store hands out the same snapshot until it changes.
+const mockSession = { status: "signed-in", server: "https://rezumi.app" };
 jest.mock("@/auth/session", () => ({
-	useSession: () => ({ status: "signed-in", server: "https://rezumi.app" }),
-	getSession: () => ({ status: "signed-in", server: "https://rezumi.app" }),
+	useSession: () => mockSession,
+	getSession: () => mockSession,
 	getServer: () => "https://rezumi.app",
 	getAccountScope: () => '["https://rezumi.app","user-1"]',
 	subscribeSession: () => () => undefined,

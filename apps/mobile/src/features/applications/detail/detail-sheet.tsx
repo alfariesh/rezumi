@@ -7,6 +7,7 @@ import { ScrollView, View } from "react-native";
 import { useApplication } from "../queries";
 import { DetailBody } from "./detail-body";
 import { useOnline } from "@/api/online";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { Button, EmptyState, IconButton, Sheet, Skeleton } from "@/ui";
 
 export type ApplicationDetailSheetProps = {
@@ -88,16 +89,18 @@ export function DetailLoader({ applicationId, showTitle, onClose }: DetailLoader
 			</View>
 		);
 	return (
-		<View
-			className="gap-4 pb-6"
-			accessibilityLabel={t`Loading`}
-			accessibilityRole="progressbar"
-			testID="detail-loading"
-		>
-			<Skeleton variant="none" className="h-4 w-1/2 rounded-md" />
-			<Skeleton variant="none" className="h-11 w-full rounded-xl" />
-			<Skeleton variant="none" className="h-24 w-full rounded-2xl" />
-			<Skeleton variant="none" className="h-16 w-full rounded-2xl" />
-		</View>
+		<UnlessOffline>
+			<View
+				className="gap-4 pb-6"
+				accessibilityLabel={t`Loading`}
+				accessibilityRole="progressbar"
+				testID="detail-loading"
+			>
+				<Skeleton variant="none" className="h-4 w-1/2 rounded-md" />
+				<Skeleton variant="none" className="h-11 w-full rounded-xl" />
+				<Skeleton variant="none" className="h-24 w-full rounded-2xl" />
+				<Skeleton variant="none" className="h-16 w-full rounded-2xl" />
+			</View>
+		</UnlessOffline>
 	);
 }

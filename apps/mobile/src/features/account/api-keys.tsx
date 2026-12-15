@@ -5,6 +5,7 @@ import { useBrowserLink } from "./browser";
 import { client, orpc } from "@/api/client";
 import { useSession } from "@/auth/session";
 import { hasPlanFeature, usePlan } from "@/features/billing/plan";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { ConfirmDialog, EmptyState, ListRow, ListSection, Skeleton, showToast } from "@/ui";
 
 type ApiKeysProps = { userId: string };
@@ -46,7 +47,11 @@ export function ApiKeys({ userId }: ApiKeysProps) {
 						onPress={() => void open(`${server}/dashboard/settings/app#api-keys`).then(() => keys.refetch())}
 					/>
 				)}
-				{keys.isPending ? <Skeleton variant="none" className="m-3 h-12 rounded-xl" /> : null}
+				{keys.isPending ? (
+					<UnlessOffline kind="inline">
+						<Skeleton variant="none" className="m-3 h-12 rounded-xl" />
+					</UnlessOffline>
+				) : null}
 				{keys.isError ? (
 					<EmptyState
 						kind="inline"

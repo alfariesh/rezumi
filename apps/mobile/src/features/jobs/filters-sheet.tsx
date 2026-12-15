@@ -299,7 +299,7 @@ export function CountryList({ value, onPick }: CountryListProps) {
 						accessibilityLabel={t`Search countries`}
 						autoCorrect={false}
 					/>
-					<SearchField.ClearButton />
+					<SearchField.ClearButton accessibilityLabel={t`Clear search`} />
 				</SearchField.Group>
 			</SearchField>
 			<ListSection>

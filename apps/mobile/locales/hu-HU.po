@@ -64,9 +64,29 @@ msgstr "A „{value}” nem egyszerű cím, mint a name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "A „{value}” a mai nap után kezdődik. Ellenőrizze az évet, vagy jelölje meg aktuálisként."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Munkák hozzáadása} one {# munka hozzáadása} other {# munka hozzáadása}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {A profilodhoz hozzáadva. A portfóliód már tartalmazta ezeket a munkákat.} one {A profilodhoz hozzáadva, és # munka a portfóliódhoz.} other {A profilodhoz hozzáadva, és # munka a portfóliódhoz.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# oldal} other {# oldal}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# képet nem sikerült másolni. A munkák a kép nélkül lettek mentve.} other {# képet nem sikerült másolni. A munkák a képek nélkül lettek mentve.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# mentett ajánlat} other {# mentett ajánlat}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {# munka került a weboldaladról a portfóliódba.} other {# munka került a weboldaladról a portfóliódba.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {# munka hozzáadva az oldaladról.} other {# munka hozzáadva az oldaladról.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {És # munka a portfóliódba} other {És # munka a portfóliódba}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {# napra} other {# napig}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {# oldal található a munkádról} other {# oldal található a munkádról}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} többlet"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "A {passedRules}/{totalRules} csekk megfelel."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# javasolt módosítás ezen az oldalon · semmi sem változik, amíg el nem fogadod} other {# javasolt módosítás ezen az oldalon · semmi sem változik, amíg el nem fogadod}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "Tevékenység"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "A mentéshez írd le, mi történt."
 msgid "Add work"
 msgstr "Munka hozzáadása"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "A LinkedIn-profilodat a LinkedIn mezőben add meg."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "Adja hozzá a nevét"
@@ -1944,6 +2007,10 @@ msgstr "Már lefedve:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Már a portfóliódban van"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "azerbajdzsáni"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "Alátámasztja"
 msgid "Background color"
 msgstr "Háttérszín"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Biztonsági kód"
@@ -2561,6 +2633,10 @@ msgstr "Beküldés előtt"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "A Behance és a Dribbble még nem olvasható be. Használd a saját weboldalad címét, vagy add hozzá a munkákat később a portfólióban."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "Mindkettő opcionális. Segítenek a karriertanácsadónak hozzád illő
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Mindkét ajánlat tartalmaz mindent, amit itt összevetünk."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "Naptárnézet"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Tiszta szűrők"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Keresés törlése"
 
@@ -3605,6 +3700,10 @@ msgstr "Új interjú hozzáadása előtt egyeztesd az időpontot vele: {contact}
 msgid "Confirm this is your own profile."
 msgstr "Erősítsd meg, hogy ez a saját profilod."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Erősítsd meg, hogy ez a saját weboldalad."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "A beszélgetéseket nem sikerült betölteni."
 msgid "Cooking"
 msgstr "Készül"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "Másolva"
@@ -3833,8 +3936,18 @@ msgstr "Másold ki a szöveget az exportált fájlból, és olvasd át; javíts 
 msgid "Copy transcript"
 msgstr "Átirat másolása"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Képek másolása: {0} / {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4420,6 +4533,10 @@ msgstr "Nem sikerült menteni a módosításokat. Szerkesztései továbbra is ez
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Nem sikerült menteni a beállításokat. A piszkozatod még mindig itt van."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Nem sikerült menteni a profilodat, így a munkák nem lettek hozzáadva. Próbáld újra."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "Nem sikerült menteni a profilodat, ezért ez az oldal újra megnyílna. Próbáld újra."
@@ -4431,6 +4548,14 @@ msgstr "Nem sikerült menteni a profilodat. Próbáld újra."
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Nem sikerült menteni a munkáidat. Ellenőrizd a kapcsolatot, majd próbáld újra a portfóliódból."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Nem sikerült menteni a munkáidat. Próbáld újra a portfóliódból."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "Minden egyes szakaszt elért álláspályázatot számol, beleértve a m
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Kitöltés"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Hagyd el a névmásokat, és kezdj az igével. A legtöbb piacon ez a bevett gyakorlat."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "Hozzád illő állások keresése"
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Munkáim keresése"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "Számok keresése"
@@ -6114,6 +6251,10 @@ msgstr "Javítsa ki ezeket a szerkesztőben"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Lapítsd le az űrlapot, hogy a szöveg az oldal része legyen."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Rejtett"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "Elérhetőségek elrejtése"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "A(z) {0} részleteinek elrejtése"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Importálás a weboldaladról"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Importálja"
@@ -6882,6 +7033,11 @@ msgstr "Importálás"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "Importálása az új önéletrajzába…"
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "A weboldalad importálásakor legfeljebb tizenegy oldalt olvasunk be. A szöveget megkapja az MI. A megtartott munkák képei a portfóliód tárhelyére kerülnek."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "Közepes"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "Mozgás lefelé"
 msgid "Move it to the main column"
 msgstr "Helyezze át a fő oszlopba"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Helyezd a tényleges tartalmat az oldal törzsébe; egyes szoftverek elvetik a margókat."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "Áthelyezés ide…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "Natív kód és betűtípusok"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Nem található Szakmai tapasztalat szakasz."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Ezen az oldalon nem találtunk munkákat."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Ezen az oldalon nem találtunk munkákat. Add hozzá őket egyenként, vagy próbálj másik címet."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Offline. A módosításokat a rendszer ezen az eszközön menti, és újracsatlakozáskor szinkronizálja őket."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "Képek"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "A képek a portfóliód tárhelyére kerülnek, és beleszámítanak a méretkorlátba."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "Kiadó"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Helyezz el egy egyszerű e-mail címet az első oldal teteje közelében. A legtöbb rendszer ez alapján azonosít."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "Elolvasta az önéletrajzot"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Beolvasás MI-vel: a kezdőlapod és legfeljebb tíz oldal a munkáidról."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "Beolvasás MI-vel. Csak az oldalon szereplő tartalom kerül be."
 
@@ -10922,9 +11116,19 @@ msgstr "A fájl MI-vel történő olvasásához tesztelt mesterségesintelligenc
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Munka beolvasása ({0} / {1})…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Válaszod olvasása"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Adataid beolvasása…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "Jegyzeteid olvasása"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "Profilod beolvasása…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Weboldalad beolvasása…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "Mentve a profilodba."
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Munkáid mentése…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "Szakaszcímek"
 msgid "Sections"
 msgstr "Szakaszok"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "Válasszon egy bejegyzést a {0} oldalon"
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "Válassza ki a(z) {0} bejegyzést"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "Kijelölve"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "Árnyék színe"
 msgid "Shadow width"
 msgstr "Árnyék vastagsága"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "Megosztás"
@@ -12705,6 +12921,11 @@ msgstr "A korábbi álláskereséseid megtekintéséhez jelenítsd meg a lezárt
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "A(z) {0} részleteinek megjelenítése"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "DNS-rekordok megjelenítése"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12819,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13046,6 +13271,10 @@ msgstr "Néhány karakterjelnek nincs jelentése ezen a fájlon kívül."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Néhány sor nem az olvasási sorrendben van tárolva."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "A munkáidról szóló néhány oldalt nem sikerült beolvasni. A többit átvettük."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13329,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13901,6 +14134,10 @@ msgstr "Nem sikerült betölteni a leírást."
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "A domain ellenőrzés közben megváltozott. Ellenőrizd újra."
@@ -13996,6 +14233,10 @@ msgstr "Az oldal hosszú, ezért csak az első részét olvastuk be."
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "Az oldalak képek, mögöttük nincs szöveg."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "Az oldalak szövege eljut az MI-hez. A hozzáadott munkák képei a portfóliód tárhelyére kerülnek."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "Az Ön által elküldött verziókat a Mentett tartalmazza. Az itt végz
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "Téma"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "Ez egy XFA űrlap, így a legtöbb szoftver csak az üres vázat olvassa
 msgid "This is my own profile"
 msgstr "Ez a saját profilom"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "Ez a saját weboldalam"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "Ez a saját weboldalam. Vedd át a munkáimat is a portfóliómba."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "Ez nem egy megszokott önéletrajz-oldalméret."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "Ez a szerver http-t használ. Az alkalmazásnak https-re van szüksége.
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Ez a bejelentkezési kísérlet lejárt, vagy már felhasználták. Jelentkezz be újra."
@@ -14618,6 +14879,10 @@ msgstr "Ez a felhasználónév már foglalt."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "Ez nem lett elmentve. A szövegét ezen az eszközön tároljuk."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Ez a webes importálás már nincs meg. Importáld újra a webhelyedet a munkák hozzáadásához."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14668,6 +14933,10 @@ msgstr "Időzóna"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "A terv időzítése"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15430,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Használja a szabványos címsort"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Használd az övéket"
@@ -15726,6 +15999,10 @@ msgstr "Rád vár"
 msgid "Waiting to hear back"
 msgstr "Várja a visszajelzést"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "Most nem tudunk több domaint beállítani. A hiba nálunk van. Amint megoldjuk, a domained magától csatlakozik."
@@ -15746,6 +16023,10 @@ msgstr "A folytatás után csak azt olvassuk be, amit itt hozzáadsz. Ellenőrz�
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Így értelmeztük: „{0}”. Válassz hónapot, hogy egységesen rendeződjön és nyomtatódjon."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Beolvassuk a kezdőlapodat és legfeljebb tíz oldalt a munkáidról, majd megmutatjuk, mit találtunk. Te döntöd el, mi kerüljön be."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "A munkák bekerültek a portfóliódba. Még nincs közzétéve, így egyelőre senki nem látja őket."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "A munkák bekerültek a közzétett portfóliódba, és azonnal megjelennek."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Munkák a weboldaladról"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "A munkák egy új, még nem közzétett portfólióba kerülnek. Te döntöd el, mikor teszed közzé."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "AI és új kutatás nélkül is működik"
@@ -16204,6 +16501,10 @@ msgstr "Szövegezés"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Írássegítség, testreszabott javaslatok és az asszisztens. Ahol nem választasz szolgáltatót, ott az alapértelmezettet használjuk. A kulcsaid titkosítva maradnak."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Munkáid történetének megírása…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "Írásos ajánlat"
@@ -16264,6 +16565,10 @@ msgstr "Állásokat továbbra is menthetsz linkből, beillesztett szövegből va
 msgid "You canceled the sign-in before it finished."
 msgstr "Megszakítottad a bejelentkezést, mielőtt befejeződött volna."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Mentés előtt minden munkát ellenőrzöl."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "Ezt mondtad: „{said}” Kérdezz, mielőtt döntesz."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Ezt mondtad: „{said}” Kérdezd meg mindkét céget, mielőtt döntesz."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "Úgy tűnik, nincs kapcsolatod. Ellenőrizd, és próbáld újra."
@@ -16329,6 +16636,7 @@ msgstr "Egy mentett verziót nézel. Nem szerkeszthető."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "Offline vagy. Az előzményekhez kapcsolat kell. A „PDF letöltése”
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Offline állapotban van. A Problémák és az Állásmeccs továbbra is működik; a Szövegezéshez és a PDF-ellenőrzésekhez csatlakozzon újra."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Offline vagy. A megosztáshoz kapcsolat kell."
@@ -16392,6 +16704,10 @@ msgstr "Ön offline állapotban van. Próbálja újra, amikor újracsatlakozik."
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Elérted a mai weboldal-importálási korlátot. Próbáld újra holnap."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "Az e-mail-címed, telefonszámod, helyszíned és a fejléc többi adata
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Az első weboldal-importálás ingyenes."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Az első weboldal-importálás ingyenes. Mentés előtt minden munkát ellenőrzöl."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "Egyezés az állással"
@@ -16551,6 +16876,10 @@ msgstr "Nyelve elmentve. Indítsa újra a(z) Rezumi programot az új balról job
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Az utolsó módosításaid még nincsenek mentve, ezért a munkák kimaradtak. Mentés után próbáld újra."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "A telefonszámod szokatlan formában van megírva."
 msgid "Your plan"
 msgstr "A csomagod"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Ezek a munkák már benne vannak a portfóliódban."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "A portfóliód tárhelye megtelt, így néhány munka a képei nélkül lett mentve."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "A rövid linked és a saját domained ezt az önéletrajzot nyitja meg."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "A rövid linked és a saját domained azt jelzi, hogy ez az önéletrajz nincs megosztva, amíg újra közzé nem teszed."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Az oldaladon több munka van, mint amennyi egyszerre importálható. A többit a portfólióban add hozzá."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "Forrásaid"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "A kétperces bemutatkozásod"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "A weboldalad"

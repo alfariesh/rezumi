@@ -31,6 +31,7 @@ import { UnsyncedDocuments } from "./unsynced-documents";
 import { useDocumentCounts } from "@/features/home/queries";
 import { useSectionWidth } from "@/shell/section-width";
 import { NewFab, TabTopBar } from "@/shell/tab-chrome";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { size } from "@/ui";
 
 type DocumentsScreenProps = { segment: LibrarySegment };
@@ -107,7 +108,12 @@ export function DocumentsScreen({ segment }: DocumentsScreenProps) {
 
 	let empty = null;
 	if (failed) empty = <LoadFailed onRetry={() => void query.refetch()} />;
-	else if (!query.data) empty = <LibrarySkeleton view={view} columns={columns} />;
+	else if (!query.data)
+		empty = (
+			<UnlessOffline>
+				<LibrarySkeleton view={view} columns={columns} />
+			</UnlessOffline>
+		);
 	else if (trash && all.length === 0) empty = <TrashEmpty />;
 	else if (firstRun) empty = <FirstRun />;
 	else if (emptyType) empty = <TypeEmpty type={emptyType} />;

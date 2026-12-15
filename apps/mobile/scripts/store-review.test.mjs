@@ -74,6 +74,7 @@ function load(path) {
 }
 modules["@/ui/operation-consent"] = load("src/ui/operation-consent.ts");
 modules["./ai-consent"] = load("src/api/ai-consent.ts");
+modules["./connection"] = load("src/api/connection.ts");
 const { client, streamClient, rest } = load("src/api/client.ts");
 async function waitForDialog() {
 	for (let step = 0; step < 100 && !dialog; step++) await new Promise((resolve) => setImmediate(resolve));

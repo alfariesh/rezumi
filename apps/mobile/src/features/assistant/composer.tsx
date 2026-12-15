@@ -7,6 +7,7 @@ import { File } from "expo-file-system";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 import { errorText } from "./errors";
+import { useKeptMessage } from "./kept-message";
 import { FileChip } from "./messages";
 import { client } from "@/api/client";
 import { cx, Icon, IconButton, Text, showToast } from "@/ui";
@@ -33,7 +34,12 @@ type ComposerProps = Pick<
 /** Context chips and attachments, a box that grows to six lines, attach, and Send (Stop while a reply streams). */
 export function Composer(props: ComposerProps) {
 	const { t } = useLingui();
-	const [text, setText] = useState(props.initialDraft ?? "");
+	const kept = useKeptMessage();
+	const [text, setTyped] = useState(() => kept?.read().text || (props.initialDraft ?? ""));
+	const setText = (value: string) => {
+		kept?.keep({ text: value });
+		setTyped(value);
+	};
 	const [attachments, setAttachments] = useState<Upload[]>([]);
 	const [picking, setPicking] = useState(false);
 	const uploading = picking || attachments.some((attachment) => attachment.busy);
@@ -42,12 +48,17 @@ export function Composer(props: ComposerProps) {
 	const submit = async () => {
 		const value = text.trim();
 		if (!value || props.streaming || props.disabled || uploading) return;
+		// On its way: a conversation that starts with it opens with an empty box.
+		kept?.keep({ text: "" });
 		const sent = await props.onSend(
 			value,
 			attachments.map(({ id, filename, mediaType }) => ({ id, filename, mediaType })),
 		);
-		if (!sent) return;
-		setText("");
+		if (!sent) {
+			kept?.keep({ text });
+			return;
+		}
+		setTyped("");
 		setAttachments([]);
 	};
 

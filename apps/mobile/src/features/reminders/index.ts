@@ -133,6 +133,7 @@ export function useReminders(applicationId: string) {
 		queryKey: queryKey(applicationId),
 		queryFn: async () => new Map((await scheduledFor(applicationId)).map(({ id, data }) => [id, data.lead] as const)),
 		enabled: !!applicationId,
+		networkMode: "always",
 	});
 	const refresh = () => queryClient.invalidateQueries({ queryKey: queryKey(applicationId) });
 

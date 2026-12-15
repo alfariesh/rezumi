@@ -2,11 +2,12 @@
 // wheel under the field and folds it again with Done. Times go in and out as `HH:MM` (24 h), never a `Date`, so the
 // caller decides which clock (time zone) the time belongs to.
 import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
-import { Description, FieldError, Label, useThemeColor } from "heroui-native";
+import { Description, Label, useThemeColor } from "heroui-native";
 import { useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 import { Button } from "./button";
 import { cx } from "./cx";
+import { FieldError } from "./fields";
 import { Icon } from "./icon";
 import { haptics } from "./motion";
 import { Text } from "./text";

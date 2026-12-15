@@ -64,9 +64,29 @@ msgstr "\"{value}\" என்பது name@example.com போன்ற எள�
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "\"{value}\" இன்றிலிருந்து தொடங்குகிறது. ஆண்டைச் சரிபார்க்கவும் அல்லது தற்போதையதாகக் குறிக்கவும்."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {பணிகளைச் சேர்} one {# பணியைச் சேர்} other {# பணிகளைச் சேர்}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {சுயவிவரத்தில் சேர்க்கப்பட்டது. பணிகள் ஏற்கெனவே போர்ட்ஃபோலியோவில் உள்ளன.} one {சுயவிவரத்தில் சேர்த்தோம். போர்ட்ஃபோலியோவில் # பணியும் சேர்ந்தது.} other {சுயவிவரத்தில் சேர்த்தோம். போர்ட்ஃபோலியோவில் # பணிகளும் சேர்ந்தன.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# பக்கம்} other {# பக்கங்கள்}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# படத்தை} other {# படங்களை}} நகலெடுக்க முடியவில்லை. பணிகள் அவையின்றி சேமிக்கப்பட்டன."
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# சேமித்த சலுகை} other {# சேமித்த சலுகைகள்}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "உங்கள் தளத்திலிருந்து {0, plural, one {# பணி} other {# பணிகள்}} உங்கள் போர்ட்ஃபோலியோவில் உள்ளன."
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "உங்கள் தளத்திலிருந்து {0, plural, one {# பணி சேர்க்கப்பட்டது.} other {# பணிகள் சேர்க்கப்பட்டன.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "போர்ட்ஃபோலியோவுக்கு மேலும் {0, plural, one {# பணி} other {# பணிகள்}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {# நாளுக்கு} other {# நாட்களுக்கு}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "உங்கள் பணி குறித்து {0, plural, one {# பக்கம் கிடைத்தது} other {# பக்கங்கள் கிடைத்தன}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} அதிகம்"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{1} இல் {0}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "{passedRules} of {totalRules} காசோலைகள் பாஸ்."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {இந்தப் பக்கத்தில் # பரிந்துரைக்கப்பட்ட திருத்தம் · ஏற்கும் வரை எதுவும் மாறாது} other {இந்தப் பக்கத்தில் # பரிந்துரைக்கப்பட்ட திருத்தங்கள் · ஏற்கும் வரை எதுவும் மாறாது}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "செயல்"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "சேமிப்பதற்கு முன் என்ன நடந
 msgid "Add work"
 msgstr "பணியைச் சேர்"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "உங்கள் LinkedIn சுயவிவரத்தை அதற்கான LinkedIn புலத்தில் சேருங்கள்."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "உங்கள் பெயரைச் சேர்க்கவும்"
@@ -1944,6 +2007,10 @@ msgstr "ஏற்கனவே உள்ளவை:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "போர்ட்ஃபோலியோவில் ஏற்கெனவே உள்ளது"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "அசர்பைஜானி"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "ஆதாரமாக"
 msgid "Background color"
 msgstr "பின்னணி நிறம்"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "காப்பு குறியீடு"
@@ -2561,6 +2633,10 @@ msgstr "சமர்ப்பிக்கும் முன்"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance, Dribbble தளங்களை இன்னும் படிக்க முடியாது. உங்கள் தளத்தின் முகவரியைப் பயன்படுத்துங்கள் அல்லது பிறகு போர்ட்ஃபோலியோவில் பணிகளைச் சேருங்கள்."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "இரண்டும் விருப்பத்திற்கு�
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "இங்கே ஒப்பிடப்படும் அனைத்தையும் இரண்டு சலுகைகளும் உள்ளடக்குகின்றன."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "நாட்காட்டிக் காட்சி"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "வடிப்பான்களை அழிக்கவும்"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "தெளிவான தேடல்"
 
@@ -3605,6 +3700,10 @@ msgstr "புதிய நேர்காணலைச் சேர்க்க�
 msgid "Confirm this is your own profile."
 msgstr "இது உங்கள் சொந்த சுயவிவரம் என்பதை உறுதிப்படுத்துங்கள்."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "இது உங்கள் சொந்தத் தளம் என்பதை உறுதிப்படுத்துங்கள்."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "உரையாடல்களை ஏற்ற முடியவில�
 msgid "Cooking"
 msgstr "தயாராகிறது"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "நகலெடுக்கப்பட்டது"
@@ -3833,8 +3936,18 @@ msgstr "ஏற்றுமதி செய்யப்பட்ட கோப்�
 msgid "Copy transcript"
 msgstr "டிரான்ஸ்கிரிப்டை நகலெடுக்கவும்"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "{1} இல் {0} படங்கள் நகலெடுக்கப்படுகின்றன…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4420,6 +4533,10 @@ msgstr "உங்கள் மாற்றங்களைச் சேமிக�
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "உங்கள் விருப்பங்களைச் சேமிக்க முடியவில்லை. உங்கள் வரைவு இன்னும் இங்கே உள்ளது."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "சுயவிவரத்தைச் சேமிக்க முடியாததால் பணிகள் சேர்க்கப்படவில்லை. மீண்டும் முயலுங்கள்."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "சுயவிவரத்தைச் சேமிக்க முடியவில்லை. அதனால் இது மீண்டும் திறக்கும். மீண்டும் முயலுங்கள்."
@@ -4431,6 +4548,14 @@ msgstr "உங்கள் சுயவிவரத்தைச் சேமி�
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "பணிகளைச் சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து, போர்ட்ஃபோலியோவிலிருந்து மீண்டும் முயலுங்கள்."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "பணிகளைச் சேமிக்க முடியவில்லை. போர்ட்ஃபோலியோவிலிருந்து மீண்டும் முயலுங்கள்."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "இப்போது மூடப்பட்டவை உட்பட,
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "நிரப்பு"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "பிரதிப்பெயர்களை நீக்கி வினைச்சொல்லிலிருந்து தொடங்கவும். பெரும்பாலான சந்தைகளில் இதுவே வழக்கம்."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "பொருத்தமான வேலைகளைத் தேடு�
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "என் பணிகளைக் கண்டுபிடி"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "எண்களைக் கண்டுபிடி"
@@ -6114,6 +6251,10 @@ msgstr "எடிட்டரில் இவற்றை சரிசெய்�
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "உரை பக்கத்தின் ஒரு பகுதியாக இருக்கும் வகையில் படிவத்தை தட்டையாக்கவும்."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "மறைக்கப்பட்டது"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "தொடர்பு விவரங்களை மறை"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "{0} விவரங்களை மறை"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "வலைத்தளத்திலிருந்து இறக்குமதி செய்"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "இறக்குமதி செய்"
@@ -6882,6 +7033,11 @@ msgstr "இறக்குமதி செய்கிறது"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "உங்கள் புதிய ரெஸ்யூமில் அதை இறக்குமதி செய்கிறது…"
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "சொந்தத் தளத்தை இறக்குமதி செய்தால் அதன் பதினொரு பக்கங்கள் வரை படிக்கப்படும். அவற்றின் உரை ஏஐக்கு அனுப்பப்படும். வைத்துக்கொள்ளும் பணிகளின் படங்கள் போர்ட்ஃபோலியோ சேமிப்பகத்துக்கு நகலெடுக்கப்படும்."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "நடுத்தர"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "கீழே நகர்த்தவும்"
 msgid "Move it to the main column"
 msgstr "அதை பிரதான நெடுவரிசைக்கு நகர்த்தவும்"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "உண்மையான உள்ளடக்கத்தை பக்கத்தின் உள்பகுதிக்கு நகர்த்தவும்; சில மென்பொருள்கள் ஓரங்களைப் புறக்கணிக்கும்."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "இதற்கு நகர்த்து…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "நேட்டிவ் கூறுகள் மற்றும் எழுத்துருக்கள்"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "பணி அனுபவப் பிரிவு எதுவும் காணப்படவில்லை."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "இந்தத் தளத்தில் பணிகள் கிடைக்கவில்லை."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "இந்தத் தளத்தில் பணிகள் கிடைக்கவில்லை. ஒவ்வொன்றாகச் சேருங்கள் அல்லது வேறொரு முகவரியை முயலுங்கள்."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "ஆஃப்லைன். இந்தச் சாதனத்தில் திருத்தங்கள் சேமிக்கப்பட்டு மீண்டும் இணைக்கப்படும்போது ஒத்திசைக்கப்படும்."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "படங்கள்"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "படங்கள் போர்ட்ஃபோலியோ சேமிப்பகத்துக்கு நகலெடுக்கப்படும். அவை அதன் இடத்தைப் பயன்படுத்தும்."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "பதிப்பாளர்"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "முதல் பக்கத்தின் மேற்பகுதிக்கு அருகில் ஒரு எளிய மின்னஞ்சல் முகவரியை வைக்கவும். பெரும்பாலான அமைப்புகள் இதன் கீழேயே உங்களைப் பதிவு செய்கின்றன."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "ரெஸ்யூமைப் படித்தது"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "ஏஐ படிக்கும் பக்கங்கள்: முகப்புப் பக்கம், பணிகளைப் பற்றிய பத்து பக்கங்கள் வரை."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "ஏஐ மூலம் படிக்கப்படும். பக்கத்தில் உள்ளவை மட்டுமே வரும்."
 
@@ -10922,9 +11116,19 @@ msgstr "AI உடன் இந்தக் கோப்பைப் படிக
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "{1} இல் {0} பணி படிக்கப்படுகிறது…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "உங்கள் பதிலைப் படிக்கிறது"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "உங்கள் விவரங்கள் படிக்கப்படுகின்றன…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "உங்கள் குறிப்புகளைப் படிக�
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "உங்கள் சுயவிவரம் படிக்கப்படுகிறது…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "உங்கள் தளம் படிக்கப்படுகிறது…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "உங்கள் சுயவிவரத்தில் சேமி�
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "உங்கள் பணிகள் சேமிக்கப்படுகின்றன…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "பிரிவுத் தலைப்புகள்"
 msgid "Sections"
 msgstr "பிரிவுகள்"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "{0} பக்கத்தில் உள்ளீட்டைத் த
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "உள்ளீட்டைத் தேர்ந்தெடுக்கவும் {0}"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "தேர்ந்தெடுத்தது"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "நிழல் நிறம்"
 msgid "Shadow width"
 msgstr "நிழல் அகலம்"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "பகிரவும்"
@@ -12705,6 +12921,11 @@ msgstr "உங்கள் முந்தைய வேலைத் தேடல
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "{0} விவரங்களைக் காட்டு"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "DNS பதிவுகளைக் காட்டு"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12819,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13046,6 +13271,10 @@ msgstr "சில எழுத்துருக் குறியீடுக�
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "சில வரிகள் படிக்கும் வரிசைக்கு மாறாக சேமிக்கப்பட்டுள்ளன."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "உங்கள் பணிகளைப் பற்றிய சில பக்கங்களைப் படிக்க முடியவில்லை. மற்றவை இறக்குமதியானது."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13329,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13901,6 +14134,10 @@ msgstr "விளக்கத்தை ஏற்ற முடியவில்�
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "சரிபார்க்கும்போது டொமைன் மாறியது. மீண்டும் சரிபாருங்கள்."
@@ -13996,6 +14233,10 @@ msgstr "பக்கம் நீளமாக இருந்ததால் ம
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "பக்கங்கள் படங்கள், அவற்றுக்குப் பின்னால் எந்த உரையும் இல்லை."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "பக்கங்களின் உரை ஏஐக்கு அனுப்பப்படும். நீங்கள் சேர்க்கும் பணிகளின் படங்கள் போர்ட்ஃபோலியோ சேமிப்பகத்துக்கு நகலெடுக்கப்படும்."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "நீங்கள் அனுப்பிய பதிப்புக�
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "தீம்"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "இது ஒரு XFA படிவம், எனவே பெரும
 msgid "This is my own profile"
 msgstr "இது என் சொந்த சுயவிவரம்"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "இது என் சொந்தத் தளம்"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "இது என் சொந்தத் தளம். அதன் பணிகளையும் என் போர்ட்ஃபோலியோவுக்கு கொண்டு வாருங்கள்."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "இது ஒரு பொதுவான ரெஸ்யூம் பக்க அளவு அல்ல."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "இந்த சர்வர் http ஐப் பயன்படுத�
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "இந்த உள்நுழைவு முயற்சி காலாவதியானது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. மீண்டும் உள்நுழையவும்."
@@ -14618,6 +14879,10 @@ msgstr "இந்த பயனர்பெயர் ஏற்கனவே எட
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "இது சேமிக்கப்படவில்லை. உங்கள் உரை இந்தச் சாதனத்தில் வைக்கப்பட்டுள்ளது."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "இந்த வலைத்தளத்திலிருந்து இறக்குமதி செய்த தகவல் இனி இல்லை. பணிகளைச் சேர்க்க வலைத்தளத்தை மீண்டும் இறக்குமதி செய்யுங்கள்."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14668,6 +14933,10 @@ msgstr "நேர மண்டலம்"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "திட்டத்திற்கு நேரமிடுகிறது"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15430,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "நிலையான தலைப்பைப் பயன்படுத்தவும்"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "அவர்களின் பதிப்பைப் பயன்படுத்து"
@@ -15726,6 +15999,10 @@ msgstr "உங்களுக்காகக் காத்திருக்�
 msgid "Waiting to hear back"
 msgstr "பதில் கேட்க காத்திருக்கிறேன்"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "இப்போது கூடுதல் டொமைன்களை அமைக்க முடியவில்லை. எங்கள் பக்கத்தில் சிக்கல் உள்ளது. சரியானதும் உங்கள் டொமைன் தானாக இணையும்."
@@ -15746,6 +16023,10 @@ msgstr "தொடர்ந்த பிறகு இங்கே சேர்த
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "“{0}” எனப் படித்தோம். சீராக வரிசைப்படுத்தி அச்சிட, ஒரு மாதத்தைத் தேர்வுசெய்யவும்."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "முகப்புப் பக்கத்தையும் பணிகளைப் பற்றிய பத்து பக்கங்கள் வரையிலும் படித்துக் கண்டவற்றைக் காட்டுவோம். நீங்கள் தேர்வுசெய்யும் வரை எதுவும் சேராது."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "பணிகள் போர்ட்ஃபோலியோவில் சேர்ந்தன. அது வெளியிடப்படாததால் இன்னும் யாரும் பார்க்கவில்லை."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "வெளியிட்ட போர்ட்ஃபோலியோவில் பணிகள் சேர்க்கப்பட்டன. அவை உடனே தெரியும்."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "உங்கள் தளத்தின் பணிகள்"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "பணிகள் வெளியிடப்படாத புதிய போர்ட்ஃபோலியோவுக்குச் செல்லும். எப்போது வெளியிடுவது என்பதை நீங்களே முடிவுசெய்யலாம்."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "AI அல்லது புதிய ஆய்வு இல்லாமலும் வேலை செய்யும்"
@@ -16204,6 +16501,10 @@ msgstr "எழுத்து நடை"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "எழுத்து உதவி, ஏற்ப மாற்றிய பரிந்துரைகள், உதவியாளர். நீங்கள் தேர்ந்தெடுக்காத இடங்களில் இயல்புநிலை வழங்குநர் பயன்படுத்தப்படும். உங்கள் விசைகள் குறியாக்கம் செய்யப்பட்டே இருக்கும்."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "உங்கள் பணிகளைப் பற்றி எழுதுகிறது…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "எழுத்துப்பூர்வச் சலுகை"
@@ -16264,6 +16565,10 @@ msgstr "இணைப்பு, ஒட்டிய உரை அல்லது �
 msgid "You canceled the sign-in before it finished."
 msgstr "முடிவடைவதற்கு முன்பே நீங்கள் உள்நுழைவை ரத்து செய்தீர்கள்."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "ஒவ்வொரு பணியையும் சேமிப்பதற்கு முன் நீங்கள் சரிபார்ப்பீர்கள்."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "நீங்கள் சொன்னது: “{said}” முடி�
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "நீங்கள் சொன்னது: “{said}” முடிவெடுக்கும் முன் இரண்டு நிறுவனங்களிடமும் கேளுங்கள்."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "நீங்கள் இணைய இணைப்பின்றி இருப்பதாகத் தெரிகிறது. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்."
@@ -16329,6 +16636,7 @@ msgstr "நீங்கள் சேமித்த பதிப்பைப் 
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "நீங்கள் ஆஃப்லைனில் உள்ளீர�
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "ஆஃப்லைனில் உள்ளீர்கள். சிக்கல்கள் மற்றும் “வேலை போட்டி” இன்னும் வேலை செய்கிறது. “எழுத்து நடை” மற்றும் PDF ஆய்வுகளுக்கு மீண்டும் இணைக்கவும்."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். பகிர்வுக்கு இணைப்பு தேவை."
@@ -16392,6 +16704,10 @@ msgstr "ஆஃப்லைனில் உள்ளீர்கள். மீண
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "இன்றைய வலைத்தள இறக்குமதி வரம்பை அடைந்துவிட்டீர்கள். நாளை முயலுங்கள்."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "உங்கள் மின்னஞ்சல், தொலைபேச
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "முதல் வலைத்தள இறக்குமதி இலவசம்."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "முதல் வலைத்தள இறக்குமதி இலவசம். ஒவ்வொரு பணியையும் சேமிக்கும் முன் நீங்கள் சரிபார்ப்பீர்கள்."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "உங்கள் பொருத்தம்"
@@ -16551,6 +16876,10 @@ msgstr "உங்கள் மொழி சேமிக்கப்பட்ட�
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "சமீபத்திய மாற்றங்கள் இன்னும் சேமிக்கப்படாததால் பணிகள் சேர்க்கப்படவில்லை. சேமித்த பின் மீண்டும் முயலுங்கள்."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "உங்கள் தொலைபேசி எண் அசாதார
 msgid "Your plan"
 msgstr "உங்கள் திட்டம்"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "இந்தப் பணிகள் போர்ட்ஃபோலியோவில் ஏற்கெனவே உள்ளன."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "போர்ட்ஃபோலியோ சேமிப்பகம் நிரம்பியதால் சில பணிகள் படங்கள் இல்லாமல் சேமிக்கப்பட்டன."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "உங்கள் குறுகிய இணைப்பும் த
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "நீங்கள் மீண்டும் வெளியிடும் வரை, இந்த ரெஸ்யூம் பகிரப்படவில்லை என்று உங்கள் குறுகிய இணைப்பும் தனிப்பயன் டொமைனும் காட்டும்."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "ஒரு இறக்குமதியில் கொண்டு வரக்கூடியதைவிட உங்கள் தளத்தில் அதிகப் பணிகள் உள்ளன. மீதமுள்ளவற்றைப் போர்ட்ஃபோலியோவில் சேருங்கள்."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "உங்கள் மூலங்கள்"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "உங்கள் இரண்டு நிமிட அறிமுகம்"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "உங்கள் வலைத்தளம்"

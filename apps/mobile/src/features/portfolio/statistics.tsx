@@ -140,6 +140,7 @@ function StatisticsBody({ data, username, chooseWork }: StatisticsBodyProps) {
 						<ListRow
 							key={work.id}
 							title={work.title}
+							trailingLabel={i18n.number(work.opens)}
 							trailing={
 								<Text tabular tone="muted">
 									{i18n.number(work.opens)}

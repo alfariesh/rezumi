@@ -21,7 +21,9 @@ export function createQueryClient() {
 			// Queries pause while offline (`networkMode: "online"`) and resume when `onlineManager` says so.
 			queries: { staleTime: 30_000, retry: shouldRetry },
 			// A mutation may not be safe to send twice; screens that can retry say so themselves.
-			mutations: { retry: false },
+			// Offline it fails at once and says so: a paused one would leave "Saving…" on screen, and be lost (or done long
+			// after the person gave up) when the app closes first. Drafts keep and resend their own edits (src/draft).
+			mutations: { retry: false, networkMode: "always" },
 		},
 	});
 }

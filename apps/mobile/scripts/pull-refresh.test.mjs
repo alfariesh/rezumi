@@ -9,6 +9,8 @@ const { transformSync } = createRequire(serverRequire.resolve("tsx"))("esbuild")
 const source = readFileSync(new URL("../src/ui/use-pull-refresh.ts", import.meta.url), "utf8");
 const code = transformSync(source, { loader: "ts", format: "cjs" }).code;
 
+let online = true;
+
 function hook(...refetches) {
 	const values = [];
 	let cursor = 0;
@@ -32,6 +34,7 @@ function hook(...refetches) {
 	const module = { exports: {} };
 	new Function("require", "module", "exports", code)(
 		(name) => {
+			if (name === "@tanstack/react-query") return { onlineManager: { isOnline: () => online } };
 			assert.equal(name, "react");
 			return react;
 		},
@@ -98,4 +101,21 @@ test("slow requests keep feedback until every request settles", async (context) 
 	finish();
 	await completion;
 	assert.equal(render().refreshing, false);
+});
+
+test("offline, pull feedback ends without waiting for the connection", async (t) => {
+	t.mock.timers.enable({ apis: ["setTimeout"] });
+	online = false;
+	let refetches = 0;
+	const render = hook(() => {
+		refetches++;
+		return new Promise(() => {});
+	});
+	const running = render().onRefresh();
+	assert.equal(render().refreshing, true);
+	t.mock.timers.tick(400);
+	await running;
+	online = true;
+	assert.equal(render().refreshing, false);
+	assert.equal(refetches, 0);
 });

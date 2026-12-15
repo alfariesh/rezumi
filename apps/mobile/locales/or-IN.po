@@ -64,9 +64,29 @@ msgstr "“{value}” name@example.com ପରି ସରଳ ଠିକଣା ନ�
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "“{value}” ଆଜି ପରେ ଆରମ୍ଭ | ବର୍ଷ ଯାଞ୍ଚ କରନ୍ତୁ, କିମ୍ବା ଏହାକୁ ସାମ୍ପ୍ରତିକ ଭାବରେ ଚିହ୍ନିତ କରନ୍ତୁ |"
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {କାମଗୁଡ଼ିକ ଯୋଡ଼ନ୍ତୁ} one {# କାମ ଯୋଡ଼ନ୍ତୁ} other {# କାମ ଯୋଡ଼ନ୍ତୁ}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {ପ୍ରୋଫାଇଲ୍‌ରେ ଯୋଡ଼ାଗଲା। କାମଗୁଡ଼ିକ ପୋର୍ଟଫୋଲିଓରେ ଆଗରୁ ଅଛି।} one {ପ୍ରୋଫାଇଲ୍‌ରେ ଯୋଡ଼ାଗଲା ଓ ପୋର୍ଟଫୋଲିଓରେ # କାମ ଯୋଡ଼ାଗଲା।} other {ପ୍ରୋଫାଇଲ୍‌ରେ ଯୋଡ଼ାଗଲା ଓ ପୋର୍ଟଫୋଲିଓରେ # କାମ ଯୋଡ଼ାଗଲା।}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# ପେଜ୍} other {# ପେଜ୍}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# ଛବି} other {# ଛବି}} କପି ହେଲା ନାହିଁ। ଛବି ବିନା କାମଗୁଡ଼ିକ ସେଭ୍ ହେଲା।"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {#ଟି ସେଭ୍ ହୋଇଥିବା ଅଫର୍} other {#ଟି ସେଭ୍ ହୋଇଥିବା ଅଫର୍}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "ଆପଣଙ୍କ ସାଇଟ୍‌ରୁ {0, plural, one {# କାମ} other {# କାମଗୁଡ଼ିକ}} ପୋର୍ଟଫୋଲିଓରେ ଅଛି।"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "ଆପଣଙ୍କ ସାଇଟ୍‌ରୁ {0, plural, one {# କାମ ଯୋଡ଼ାଗଲା।} other {# କାମ ଯୋଡ଼ାଗଲା।}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "ପୋର୍ଟଫୋଲିଓ ପାଇଁ ଆହୁରି {0, plural, one {# କାମ} other {# କାମ}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {# ଦିନ ପାଇଁ |} other {# ଦିନ ପାଇଁ |}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "ଆପଣଙ୍କ କାମ ବିଷୟରେ {0, plural, one {# ପୃଷ୍ଠା ମିଳିଲା} other {# ପୃଷ୍ଠା ମିଳିଲା}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} ଅଧିକ"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{1} ରୁ {0}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "{totalRules} ଯାଞ୍ଚର {passedRules} ପାସ୍ |"
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {ଏହି ପେଜ୍‌ରେ # ପ୍ରସ୍ତାବିତ ସମ୍ପାଦନା · ଗ୍ରହଣ ପୂର୍ବରୁ କିଛି ବଦଳେନାହିଁ} other {ଏହି ପେଜ୍‌ରେ # ପ୍ରସ୍ତାବିତ ସମ୍ପାଦନା · ଗ୍ରହଣ ପୂର୍ବରୁ କିଛି ବଦଳେନାହିଁ}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "ପଦକ୍ଷେପ"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "ସେଭ୍ କରିବା ପୂର୍ବରୁ କ'ଣ ଘଟିଥ�
 msgid "Add work"
 msgstr "କାମ ଯୋଡ଼ନ୍ତୁ"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "ଆପଣଙ୍କ LinkedIn ପ୍ରୋଫାଇଲ୍‌କୁ LinkedIn ଫିଲ୍ଡରେ ଯୋଡ଼ନ୍ତୁ।"
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "ଆପଣଙ୍କର ନାମ ଯୋଡନ୍ତୁ |"
@@ -1946,6 +2009,10 @@ msgstr "ଆଗରୁ ସାମିଲ:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "ପୋର୍ଟଫୋଲିଓରେ ଆଗରୁ ଅଛି"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2451,6 +2518,7 @@ msgstr "ଆଜେରବାଇଜାନୀ"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2510,6 +2578,10 @@ msgstr "ସମର୍ଥନ"
 msgid "Background color"
 msgstr "ପୃଷ୍ଠଭୂମି ରଙ୍ଗ"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "ବ୍ୟାକଅପ୍ କୋଡ୍"
@@ -2563,6 +2635,10 @@ msgstr "ଦାଖଲ କରିବା ପୂର୍ବରୁ"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance ଓ Dribbble ଏଯାଏଁ ପଢ଼ିହେବ ନାହିଁ। ନିଜ ସାଇଟ୍‌ର ଠିକଣା ଦିଅନ୍ତୁ କିମ୍ବା ପରେ ପୋର୍ଟଫୋଲିଓରେ କାମ ଯୋଡ଼ନ୍ତୁ।"
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2636,6 +2712,14 @@ msgstr "ଦୁଇଟିଯାକ ଇଚ୍ଛାଧୀନ। ଆପଣଙ୍କ�
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "ଏଠାରେ ତୁଳନା କରାଯାଇଥିବା ସବୁକିଛି ଉଭୟ ଅଫରରେ ଅଛି।"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2768,10 +2852,6 @@ msgstr "କ୍ୟାଲେଣ୍ଡର୍ ଦୃଶ୍ୟ"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3326,10 +3406,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ।"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "ସନ୍ଧାନ ସଫା କରନ୍ତୁ |"
 
@@ -3608,6 +3703,10 @@ msgstr "ନୂଆ ସାକ୍ଷାତକାର ଯୋଡ଼ିବା ପୂର
 msgid "Confirm this is your own profile."
 msgstr "ଏହା ନିଜ ପ୍ରୋଫାଇଲ୍ ବୋଲି ନିଶ୍ଚିତ କରନ୍ତୁ।"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "ଏହା ନିଜ ସାଇଟ୍ ବୋଲି ନିଶ୍ଚିତ କରନ୍ତୁ।"
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3776,6 +3875,10 @@ msgstr "ବାର୍ତ୍ତାଳାପ ଲୋଡ୍ ହୋଇପାରିଲ�
 msgid "Cooking"
 msgstr "ପ୍ରସ୍ତୁତ କରୁଛି"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "କପି କରାଯାଇଛି |"
@@ -3838,8 +3941,18 @@ msgstr "ରପ୍ତାନି ହୋଇଥିବା ଫାଇଲରୁ ଟେକ
 msgid "Copy transcript"
 msgstr "ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ କପି କରନ୍ତୁ |"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "{1} ରୁ {0} ଛବି କପି ହେଉଛି…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -4425,6 +4538,10 @@ msgstr "ଆପଣଙ୍କର ପରିବର୍ତ୍ତନଗୁଡିକ ସ�
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "ଆପଣଙ୍କର ପସନ୍ଦଗୁଡିକ ସଞ୍ଚୟ କରିପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଡ୍ରାଫ୍ଟ ଏପର୍ଯ୍ୟନ୍ତ ଏଠାରେ ଅଛି।"
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "ପ୍ରୋଫାଇଲ୍ ସେଭ୍ ନ ହେବାରୁ କାମ ଯୋଡ଼ା ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "ପ୍ରୋଫାଇଲ୍ ସେଭ୍ ହେଲା ନାହିଁ। ତେଣୁ ଏହା ପୁଣି ଖୋଲିବ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
@@ -4436,6 +4553,14 @@ msgstr "ପ୍ରୋଫାଇଲ୍ ସେଭ୍ ହେଲା ନାହିଁ।
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "କାମ ସେଭ୍ ହେଲା ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୋର୍ଟଫୋଲିଓରୁ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "କାମ ସେଭ୍ ହେଲା ନାହିଁ। ପୋର୍ଟଫୋଲିଓରୁ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4606,6 +4731,10 @@ msgstr "ବର୍ତ୍ତମାନ ବନ୍ଦ ହୋଇଥିବା ଅନ୍
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "ଭରନ୍ତୁ"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5446,6 +5575,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "ସର୍ବନାମ ହଟାନ୍ତୁ ଏବଂ କ୍ରିୟାଠାରୁ ଆରମ୍ଭ କରନ୍ତୁ। ଅଧିକାଂଶ ବଜାରରେ ଏହା ପ୍ରଚଳନ ଅଟେ।"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6050,6 +6183,10 @@ msgstr "ମେଳ ଖାଉଥିବା ଚାକିରି ଖୋଜନ୍ତୁ
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "ମୋ କାମ ଖୋଜନ୍ତୁ"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "ସଂଖ୍ୟା ଖୋଜନ୍ତୁ"
@@ -6124,6 +6261,10 @@ msgstr "ଏଡିଟର୍ ରେ ଏଗୁଡିକ ଠିକ୍ କରନ୍�
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "ଫର୍ମକୁ ଫ୍ଲାଟ୍ କରନ୍ତୁ ଯାହା ଦ୍ୱାରା ଟେକ୍ସଟ୍ ପୃଷ୍ଠାର ଏକ ଅଂଶ ହୋଇଯାଏ।"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6588,6 +6729,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "ଲୁଚାଇଦିଆଯାଇଛି"
 
@@ -6631,6 +6773,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "ଯୋଗାଯୋଗ ବିବରଣୀ ଲୁଚାନ୍ତୁ"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "{0} ର ବିବରଣୀ ଲୁଚାନ୍ତୁ"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6865,6 +7012,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "ନିଜ ୱେବସାଇଟ୍‌ରୁ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "ଏହାକୁ ଆମଦାନି କରନ୍ତୁ।"
@@ -6893,6 +7044,11 @@ msgstr "ଆମଦାନି"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "ଏହାକୁ ତୁମର ନୂତନ ରେଜୁମ୍ ରେ ଆମଦାନି…"
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "ନିଜ ସାଇଟ୍ ଇମ୍ପୋର୍ଟ କଲେ ଏଗାରଟି ପୃଷ୍ଠା ଯାଏଁ ପଢ଼ାଯାଏ। ସେଗୁଡ଼ିକର ଲେଖା ଏଆଇକୁ ଯାଏ। ଆପଣ ରଖିଥିବା କାମର ଛବି ପୋର୍ଟଫୋଲିଓ ଷ୍ଟୋରେଜ୍‌କୁ କପି ହୁଏ।"
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8254,6 +8410,14 @@ msgstr "ମଧ୍ୟମ"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr ""
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8443,6 +8607,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8454,9 +8619,17 @@ msgstr "ତଳକୁ ଯାଅ |"
 msgid "Move it to the main column"
 msgstr "ଏହାକୁ ମୁଖ୍ୟ ସ୍ତମ୍ଭକୁ ଘୁଞ୍ଚାନ୍ତୁ |"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "ପ୍ରକୃତ ବିଷୟବସ୍ତୁକୁ ପୃଷ୍ଠାର ମୁଖ୍ୟ ଅଂଶକୁ ନିଅନ୍ତୁ; କିଛି ସଫ୍ଟୱେର୍ ମାର୍ଜିନ୍‌କୁ ବାତିଲ୍ କରିଦିଏ।"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8499,6 +8672,7 @@ msgstr "କୁ…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8608,6 +8782,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "ନେଟିଭ୍ ଉପାଦାନ ଓ ଫଣ୍ଟ୍"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9151,6 +9329,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "କୌଣସି କାର୍ଯ୍ୟ-ଅଭିଜ୍ଞତା ବିଭାଗ ମିଳିଲା ନାହିଁ।"
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "ଏହି ସାଇଟ୍‌ରେ କାମ ମିଳିଲା ନାହିଁ।"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "ଏହି ସାଇଟ୍‌ରେ କାମ ମିଳିଲା ନାହିଁ। ଗୋଟିଏ ଗୋଟିଏ ଯୋଡ଼ନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ଠିକଣା ପରଖନ୍ତୁ।"
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9468,10 +9654,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "ଅଫଲାଇନ୍। ସମ୍ପାଦନା ଏହି ଡିଭାଇସ୍‌ରେ ସେଭ୍ ହୁଏ ଓ ପୁଣି ସଂଯୋଗ ହେଲେ ସିଙ୍କ୍ ହୁଏ।"
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10230,6 +10412,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "ଛବିଗୁଡ଼ିକ"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "ଛବି ପୋର୍ଟଫୋଲିଓ ଷ୍ଟୋରେଜ୍‌କୁ କପି ହୁଏ ଓ ସେଥିରେ ସ୍ଥାନ ନିଏ।"
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10753,6 +10939,10 @@ msgstr "ପ୍ରକାଶକ"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "ପ୍ରଥମ ପୃଷ୍ଠାର ଶୀର୍ଷ ନିକଟରେ ଏକ ସରଳ ଇମେଲ୍ ଠିକଣା ରଖନ୍ତୁ। ଅଧିକାଂଶ ସିଷ୍ଟମ ଏହା ଅଧୀନରେ ଆପଣଙ୍କୁ ଫାଇଲ୍ କରନ୍ତି।"
@@ -10881,6 +11071,10 @@ msgid "Read the resume"
 msgstr "ରେଜ୍ୟୁମେ ପଢ଼ାଗଲା"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "ଏଆଇ ପଢ଼େ: ହୋମ୍ ପୃଷ୍ଠା ଓ କାମ ବିଷୟରେ ଦଶ ପୃଷ୍ଠା ଯାଏଁ।"
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "ଏଆଇରେ ପଢ଼ନ୍ତୁ। ପୃଷ୍ଠାରେ ଯାହା ଅଛି କେବଳ ସେତିକି ଆସେ।"
 
@@ -10937,9 +11131,19 @@ msgstr "AIରେ ଏହି ଫାଇଲ୍ ପଢ଼ିବାକୁ ପରୀକ
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "{1} ରୁ {0} କାମ ପଢ଼ାଯାଉଛି…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "ଆପଣଙ୍କ ଉତ୍ତର ପଢ଼ୁଛି"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "ଆପଣଙ୍କ ବିବରଣୀ ପଢ଼ାଯାଉଛି…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10948,6 +11152,10 @@ msgstr "ଆପଣଙ୍କ ଟିପ୍ପଣୀ ପଢ଼ୁଛି"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ପଢ଼ାଯାଉଛି…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "ଆପଣଙ୍କ ସାଇଟ୍ ପଢ଼ାଯାଉଛି…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11706,7 +11914,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12082,6 +12290,10 @@ msgstr "ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍‌ରେ ସେଭ୍ ହ
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "କାମଗୁଡ଼ିକ ସେଭ୍ ହେଉଛି…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12307,6 +12519,10 @@ msgstr "ବିଭାଗ ଶୀର୍ଷକଗୁଡ଼ିକ"
 msgid "Sections"
 msgstr "ବିଭାଗଗୁଡ଼ିକ"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12344,10 +12560,6 @@ msgstr "ପେଜ୍ {0}ରେ ଏକ ଏଣ୍ଟ୍ରି ବାଛନ୍ତ�
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "ଏଣ୍ଟ୍ରି {0} ବାଛନ୍ତୁ"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "ବଛାଗଲା"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12567,6 +12779,10 @@ msgstr "ଛାୟା ରଙ୍ଗ |"
 msgid "Shadow width"
 msgstr "ଛାୟା ପ୍ରସ୍ଥ"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "ଅଂଶୀଦାର କରନ୍ତୁ |"
@@ -12728,6 +12944,11 @@ msgstr "ଆପଣଙ୍କ ପୂର୍ବ ଚାକିରି ଖୋଜା ଦ�
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "{0} ର ବିବରଣୀ ଦେଖାନ୍ତୁ"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "DNS ରେକର୍ଡଗୁଡ଼ିକ ଦେଖାନ୍ତୁ"
@@ -12824,7 +13045,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12842,6 +13063,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -13069,6 +13294,10 @@ msgstr "କିଛି ଗ୍ଲିଫ୍ ଏହି ଫାଇଲ ବାହାର�
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "କିଛି ଧାଡ଼ି ପଠନ କ୍ରମ ବାହାରେ ସଂରକ୍ଷିତ ଅଛି।"
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "କାମ ବିଷୟରେ କିଛି ପୃଷ୍ଠା ପଢ଼ିହେଲା ନାହିଁ। ବାକି ଇମ୍ପୋର୍ଟ ହେଲା।"
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13352,6 +13581,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13925,6 +14158,10 @@ msgstr "ବର୍ଣ୍ଣନା ଲୋଡ୍ ହେଲା ନାହିଁ।"
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "ଯାଞ୍ଚ ବେଳେ ଡୋମେନ୍ ବଦଳିଲା। ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ।"
@@ -14020,6 +14257,10 @@ msgstr "ପୃଷ୍ଠା ଲମ୍ବା। କେବଳ ପ୍ରଥମ ଭ�
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "ପୃଷ୍ଠାଗୁଡ଼ିକ ଛବି, ପଛରେ କୌଣସି ଟେକ୍ସଟ୍ ନାହିଁ।"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "ପୃଷ୍ଠାର ଟେକ୍ସଟ୍ ଏଆଇକୁ ଯାଏ। ଯୋଡ଼ିଥିବା କାମର ଛବି ପୋର୍ଟଫୋଲିଓ ଷ୍ଟୋରେଜ୍‌କୁ କପି ହୁଏ।"
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14141,6 +14382,10 @@ msgstr "ପଠାଇଥିବା ସଂସ୍କରଣ “ସେଭ୍‍ କର
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "ଥିମ୍"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14390,9 +14635,21 @@ msgstr "ଏହା ଏକ XFA ଫର୍ମ, ତେଣୁ ଅଧିକାଂଶ �
 msgid "This is my own profile"
 msgstr "ଏହା ମୋର ନିଜ ପ୍ରୋଫାଇଲ୍"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "ଏହା ମୋର ନିଜ ସାଇଟ୍"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "ଏହା ମୋର ନିଜ ସାଇଟ୍। ମୋ କାମ ପୋର୍ଟଫୋଲିଓକୁ ମଧ୍ୟ ଆଣନ୍ତୁ।"
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "ଏହା ଏକ ସାଧାରଣ ରେଜ୍ୟୁମେ ପୃଷ୍ଠା ଆକାର ନୁହେଁ।"
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14600,6 +14857,10 @@ msgstr "ଏହି ସର୍ଭର୍ http ବ୍ୟବହାର କରେ। ଆ
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "ଏହି ସାଇନ୍-ଇନ୍ ପ୍ରୟାସର ମିଆଦ ସରିଯାଇଛି କିମ୍ବା ପୂର୍ବରୁ ବ୍ୟବହୃତ ହୋଇଛି। ପୁଣି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।"
@@ -14643,6 +14904,10 @@ msgstr "ଏହି ବ୍ୟବହାରକାରୀ ନାମ ନିଆଯାଇ
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "ଏହା ସେଭ୍ ହେଲାନାହିଁ। ଲେଖା ଏହି ଡିଭାଇସ୍‌ରେ ରହିଛି।"
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "ୱେବସାଇଟ୍‌ର ଇମ୍ପୋର୍ଟ ତଥ୍ୟ ଆଉ ରଖାଯାଇନାହିଁ। କାମ ଯୋଡ଼ିବାକୁ ୱେବସାଇଟ୍ ପୁଣି ଇମ୍ପୋର୍ଟ କରନ୍ତୁ।"
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14693,6 +14958,10 @@ msgstr "ସମୟ ଅଞ୍ଚଳ"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "ଯୋଜନାର ସମୟ ସ୍ଥିର କରୁଛି"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -15456,6 +15725,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "ମାନକ ହେଡିଙ୍ଗ୍ ବ୍ୟବହାର କରନ୍ତୁ |"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "ଅନ୍ୟ ସଂସ୍କରଣ ବ୍ୟବହାର କରନ୍ତୁ"
@@ -15753,6 +16026,10 @@ msgstr "ଆପଣଙ୍କ ଅପେକ୍ଷାରେ"
 msgid "Waiting to hear back"
 msgstr "ପୁନର୍ବାର ଶୁଣିବାକୁ ଅପେକ୍ଷା କରିଛି |"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "ଏବେ ଆଉ ଡୋମେନ୍ ସେଟ୍ କରିହେବ ନାହିଁ। ସମସ୍ୟା ଆମ ପଟେ। ଠିକ୍ ହେଲେ ଡୋମେନ୍ ଆପେ ସଂଯୁକ୍ତ ହେବ।"
@@ -15773,6 +16050,10 @@ msgstr "ଆପଣ ଆଗକୁ ବଢ଼ିଲେ ଏଠି ଯୋଡ଼ିଥ�
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "ଆମେ \"{0}\" ପ read ଼ୁ | ଏକ ମାସ ବାଛନ୍ତୁ ତେଣୁ ଏହା କ୍ରମାଗତ ଭାବରେ ସଜାଡ଼େ ଏବଂ ମୁଦ୍ରଣ କରେ |"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "ହୋମ୍ ପୃଷ୍ଠା ଓ କାମ ବିଷୟରେ ଦଶ ପୃଷ୍ଠା ଯାଏଁ ପଢ଼ି ଯାହା ପାଇଲୁ ଦେଖାଉ। ଆପଣ ବାଛିବା ଯାଏଁ କିଛି ଯୋଡ଼ିବ ନାହିଁ।"
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16139,6 +16420,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "କାମ ପୋର୍ଟଫୋଲିଓରେ ଯୋଡ଼ାଗଲା। ପ୍ରକାଶିତ ନଥିବାରୁ ଏଯାଏଁ କେହି ଦେଖିପାରିବେ ନାହିଁ।"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "କାମ ପ୍ରକାଶିତ ପୋର୍ଟଫୋଲିଓରେ ଯୋଡ଼ାଗଲା। ତୁରନ୍ତ ଦେଖାଯାଏ।"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "ଆପଣଙ୍କ ସାଇଟ୍‌ର କାମ"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "କାମ ଅପ୍ରକାଶିତ ନୂଆ ପୋର୍ଟଫୋଲିଓରେ ଯୋଡ଼ିବ। କେବେ ପ୍ରକାଶ କରିବେ ଆପଣ ସ୍ଥିର କରନ୍ତି।"
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "AI କିମ୍ବା ନୂଆ ଗବେଷଣା ବିନା କାମ କରେ"
@@ -16231,6 +16528,10 @@ msgstr "ଲେଖା"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "ଲେଖା ସାହାଯ୍ୟ, ଅନୁକୂଳିତ ପରାମର୍ଶ ଓ ସହକାରୀ। ଆପଣ ଯେଉଁଠି ପ୍ରଦାନକାରୀ ବାଛନ୍ତି ନାହିଁ, ସେଠାରେ ଡିଫଲ୍ଟ ପ୍ରଦାନକାରୀ ବ୍ୟବହୃତ ହୁଏ। ଆପଣଙ୍କ କି ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।"
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "କାମ ବିଷୟରେ ଲେଖାଯାଉଛି…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "ଲିଖିତ ଅଫର୍"
@@ -16292,6 +16593,10 @@ msgstr "ଲିଙ୍କ୍, ପେଷ୍ଟ ଟେକ୍ସଟ୍ କିମ୍�
 msgid "You canceled the sign-in before it finished."
 msgstr "ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପୂର୍ବରୁ ଆପଣ ସାଇନ୍ ଇନ୍ ବାତିଲ୍ କରିଦେଲେ।"
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "ପ୍ରତି କାମ ସେଭ୍ ପୂର୍ବରୁ ଆପଣ ଯାଞ୍ଚ କରନ୍ତି।"
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16326,6 +16631,8 @@ msgstr "ଆପଣ କହିଥିଲେ: “{said}” ନିଷ୍ପତ୍ତ�
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "ଆପଣ କହିଥିଲେ: “{said}” ନିଷ୍ପତ୍ତି ନେବା ପୂର୍ବରୁ ଉଭୟ କମ୍ପାନୀକୁ ପଚାରନ୍ତୁ।"
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "ଆପଣ ଅଫଲାଇନ୍ ଥିବା ପରି ଲାଗୁଛି। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
@@ -16357,6 +16664,7 @@ msgstr "ଆପଣ ଏକ ସେଭ୍ ହୋଇଥିବା ସଂସ୍କର�
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16399,6 +16707,10 @@ msgstr "ଆପଣ ଅଫଲାଇନ୍। ଇତିହାସ ପାଇଁ ସ�
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "ଆପଣ ଅଫଲାଇନ୍। ସମସ୍ୟାଗୁଡିକ ଓ ଚାକିରି ମେଳ କାମ କରୁଛି; ଲେଖା ଓ PDF ଯାଞ୍ଚ ପାଇଁ ପୁଣି ସଂଯୋଗ କରନ୍ତୁ।"
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "ଆପଣ ଅଫଲାଇନ୍। ଅଂଶୀଦାର କରିବା ପାଇଁ ସଂଯୋଗ ଦରକାର।"
@@ -16420,6 +16732,10 @@ msgstr "ଆପଣ ଅଫଲାଇନ୍। ପୁଣି ସଂଯୋଗ ହେ�
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "ଆଜିର ୱେବସାଇଟ୍ ଇମ୍ପୋର୍ଟ ସୀମା ପୂରା ହେଲା। କାଲି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16547,6 +16863,15 @@ msgstr "ଆପଣଙ୍କ ଇମେଲ୍, ଫୋନ୍, ଅବସ୍ଥାନ 
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "ପ୍ରଥମ ୱେବସାଇଟ୍ ଇମ୍ପୋର୍ଟ ମାଗଣା।"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "ପ୍ରଥମ ୱେବସାଇଟ୍ ଇମ୍ପୋର୍ଟ ମାଗଣା। ପ୍ରତି କାମ ସେଭ୍ ପୂର୍ବରୁ ଆପଣ ଯାଞ୍ଚ କରନ୍ତି।"
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "ଆପଣଙ୍କ ମେଳ"
@@ -16579,6 +16904,10 @@ msgstr "ଭାଷା ସେଭ୍ ହେଲା। ନୂଆ ବାମରୁ ଡ�
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "ସଦ୍ୟତମ ବଦଳ ଏଯାଏଁ ସେଭ୍ ହୋଇନାହିଁ। ତେଣୁ କାମ ଯୋଡ଼ା ହେଲା ନାହିଁ। ସେଭ୍ ହେଲେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16663,6 +16992,10 @@ msgstr "ଆପଣଙ୍କ ଫୋନ୍ ନମ୍ବର ଏକ ଅସାଧା�
 msgid "Your plan"
 msgstr "ଆପଣଙ୍କ ପ୍ଲାନ୍"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "ଏହି କାମଗୁଡ଼ିକ ପୋର୍ଟଫୋଲିଓରେ ଆଗରୁ ଅଛି।"
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16686,6 +17019,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "ପୋର୍ଟଫୋଲିଓ ଷ୍ଟୋରେଜ୍ ପୂରା ହେଲା। ତେଣୁ କିଛି କାମ ଛବି ବିନା ସେଭ୍ ହେଲା।"
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16840,6 +17177,10 @@ msgstr "ଆପଣଙ୍କ ଛୋଟ ଲିଙ୍କ୍ ଏବଂ କଷ୍ଟ�
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "ଆପଣ ପୁଣି ପ୍ରକାଶ ନକରିବା ପର୍ଯ୍ୟନ୍ତ, ଆପଣଙ୍କ ଛୋଟ ଲିଙ୍କ୍ ଏବଂ କଷ୍ଟମ୍ ଡୋମେନ୍ ଦେଖାଏ ଯେ ଏହି ରେଜ୍ୟୁମେ ଅଂଶୀଦାର ହୋଇନାହିଁ।"
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "ଥରକେ ଇମ୍ପୋର୍ଟ କରିହେବାଠାରୁ ଆପଣଙ୍କ ସାଇଟ୍‌ରେ ଅଧିକ କାମ ଅଛି। ବାକି କାମ ପୋର୍ଟଫୋଲିଓରେ ଯୋଡ଼ନ୍ତୁ।"
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "ଆପଣଙ୍କ ଉତ୍ସ"
@@ -16866,6 +17207,7 @@ msgid "Your two-minute introduction"
 msgstr "ଆପଣଙ୍କ ଦୁଇ ମିନିଟ୍‌ର ପରିଚୟ"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "ଆପଣଙ୍କ ୱେବସାଇଟ୍"

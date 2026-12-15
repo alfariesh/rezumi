@@ -3,16 +3,19 @@ import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { View } from "react-native";
 import { useProfileQuery } from "./source";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { EmptyState, Screen, Skeleton } from "@/ui";
 
 export function ProfileSkeleton() {
 	return (
 		<Screen scroll={false} testID="profile-loading">
-			<Skeleton variant="none" className="h-4 w-48 rounded-md" />
-			<Skeleton variant="none" className="h-24 rounded-3xl" />
-			<View className="gap-3">
-				<Skeleton variant="none" className="h-72 rounded-3xl" />
-			</View>
+			<UnlessOffline>
+				<Skeleton variant="none" className="h-4 w-48 rounded-md" />
+				<Skeleton variant="none" className="h-24 rounded-3xl" />
+				<View className="gap-3">
+					<Skeleton variant="none" className="h-72 rounded-3xl" />
+				</View>
+			</UnlessOffline>
 		</Screen>
 	);
 }

@@ -27,6 +27,7 @@ export default function StorageScreen() {
 		queryKey: ["offline-cache"],
 		queryFn: () => Promise.resolve(cacheEntries().reduce((sum, entry) => sum + bytesOf(entry), 0)),
 		staleTime: 0,
+		networkMode: "always",
 	});
 	const clear = useMutation({
 		mutationFn: async () => {

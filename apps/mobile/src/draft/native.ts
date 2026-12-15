@@ -40,6 +40,8 @@ export function watchDraft(target: SyncTarget) {
 		if (!wasOnline && online)
 			void target
 				.replay()
+				// Other documents' queued edits failing to send doesn't keep the open one from refreshing.
+				.catch(() => {})
 				.then(target.refresh)
 				.catch(() => {});
 	};
@@ -52,6 +54,7 @@ export function watchDraft(target: SyncTarget) {
 		else
 			void target
 				.replay()
+				.catch(() => {})
 				.then(target.refresh)
 				.catch(() => {});
 	});

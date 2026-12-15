@@ -19,13 +19,17 @@ const mockApi = {
 	update: jest.fn(),
 	saveProfile: jest.fn(),
 	create: jest.fn(),
+	websiteImport: jest.fn(),
+	websiteImportResult: jest.fn(),
+	importSiteWorks: jest.fn(),
+	portfolio: jest.fn(),
 };
 type Read = { data: unknown; isError: boolean; refetch: jest.Mock };
 const read = (data: unknown, isError = false): Read => ({ data, isError, refetch: jest.fn() });
-const mockReads: { profile: Read; preferences: Read; status: Read } = {
+const mockReads: { profile: Read; preferences: Read; sources: unknown } = {
 	profile: read(undefined),
 	preferences: read(undefined),
-	status: read(undefined),
+	sources: undefined,
 };
 
 jest.mock("expo-router", () => ({ useRouter: () => mockRouter }));
@@ -53,11 +57,25 @@ jest.mock("@/api/client", () => {
 			career: { saveProfile: call("saveProfile") },
 			resume: { create: call("create") },
 		},
-		orpc: { documents: { key: () => ["documents"] } },
+		streamClient: {
+			profile: {
+				sources: { websiteImport: call("websiteImport"), websiteImportResult: call("websiteImportResult") },
+			},
+			portfolio: { importSiteWorks: call("importSiteWorks") },
+		},
+		orpc: {
+			documents: { key: () => ["documents"] },
+			profile: { get: { key: () => ["profile"] } },
+			portfolio: {
+				key: () => ["portfolio"],
+				get: { queryOptions: () => ({ queryKey: ["portfolio"], queryFn: () => mockApi.portfolio() }) },
+			},
+		},
 	};
 });
 jest.mock("./queries", () => ({
 	useOnboardingData: () => mockReads,
+	refreshSources: jest.fn(),
 	storeSavedProfile: jest.fn(),
 	preferencesKey: () => ["preferences"],
 	profileQuery: () => ({ queryKey: ["profile"], queryFn: () => mockReads.profile.data }),
@@ -80,6 +98,9 @@ jest.mock("./template-choice", () => {
 		),
 	};
 });
+jest.mock("@/features/billing/plan", () => ({ usePlan: () => undefined }));
+jest.mock("@/features/portfolio/queries", () => ({ openPortfolioLink: jest.fn() }));
+jest.mock("expo-image", () => ({ Image: () => null }));
 jest.mock("expo-document-picker", () => ({ getDocumentAsync: jest.fn() }));
 
 const profile = { data: emptyProfileData(), updatedAt: null };
@@ -90,6 +111,35 @@ const status = {
 	website: true,
 	account: { name: "Ayu Pratiwi", email: "ayu@example.test", image: null, githubUsername: null, providers: [] },
 };
+const availability = { linkedin: false, github: true, website: true, websiteImport: true };
+const work = (id: string, title: string) => ({
+	id,
+	sourceUrl: `https://ayu.design/work/${id}`,
+	title,
+	summary: "",
+	role: "Designer",
+	date: "2025",
+	tags: [],
+	description: "",
+	metrics: [],
+	cover: null,
+	gallery: [],
+	primaryLink: null,
+	links: [],
+	embeds: [],
+});
+const siteResult = () => ({
+	runId: "run-1",
+	url: "https://ayu.design/",
+	profile: found(),
+	works: [work("w1", "Kopi checkout"), work("w2", "Batik archive")],
+	notes: [],
+	free: false,
+	expiresAt: new Date(Date.now() + 86_400_000),
+});
+async function* stream(...events: unknown[]) {
+	yield* events;
+}
 const found = (): SourceResult => {
 	const data = emptyProfileData();
 	data.basics.name = "Ayu Pratiwi";
@@ -114,7 +164,9 @@ beforeEach(() => {
 	clearSavedOnboarding(Storage, SCOPE);
 	mockReads.profile = read(profile);
 	mockReads.preferences = read(preferences);
-	mockReads.status = read(status);
+	mockReads.sources = { status, availability };
+	mockApi.portfolio.mockResolvedValue({ limits: { works: 10 }, portfolio: null });
+	Storage.removeItemSync(`rezumi:website-import:${SCOPE}:last`);
 	mockApi.update.mockImplementation(async ({ data }: { data: unknown }) => ({ data, updatedAt: new Date() }));
 	mockApi.saveProfile.mockImplementation(async (value: unknown) => value);
 	mockApi.create.mockResolvedValue("resume-1");
@@ -216,7 +268,10 @@ describe("OnboardingScreen", () => {
 	});
 
 	it("still offers GitHub when the sources' status can't be read", async () => {
-		mockReads.status = read(undefined, true);
+		mockReads.sources = {
+			status: { ...status, website: false },
+			availability: { linkedin: false, github: true, website: false, websiteImport: false },
+		};
 		await renderScreen(<OnboardingScreen />);
 		expect(screen.getByTestId("source-github")).toBeOnTheScreen();
 		expect(screen.queryByTestId("source-website")).toBeNull();
@@ -272,5 +327,76 @@ describe("OnboardingScreen", () => {
 		});
 		await renderScreen(<OnboardingScreen />);
 		expect(screen.getByText("Bring what you have")).toBeOnTheScreen();
+	});
+
+	it("imports the person's own site and adds the works they keep to the portfolio", async () => {
+		mockApi.websiteImport.mockResolvedValue(
+			stream({ type: "found", pages: 2 }, { type: "done", result: siteResult() }),
+		);
+		mockApi.importSiteWorks.mockResolvedValue(
+			stream(
+				{ type: "picture", done: 1, total: 1 },
+				{ type: "done", added: 1, alreadyThere: 0, picturesSkipped: 0, storageFull: false, created: true },
+			),
+		);
+		await renderScreen(<OnboardingScreen />);
+		await fireEvent.changeText(screen.getByTestId("source-website"), "ayu.design");
+		await fireEvent.press(screen.getByTestId("source-website-own"));
+		await fireEvent.press(screen.getByTestId("onboarding-continue"));
+		expect(await screen.findByText("And 2 works for your portfolio")).toBeOnTheScreen();
+		expect(mockApi.website).not.toHaveBeenCalled();
+		expect(mockApi.websiteImport).toHaveBeenCalledWith(
+			{ url: "https://ayu.design/", own: true },
+			expect.objectContaining({ context: { scope: SCOPE } }),
+		);
+
+		await fireEvent.press(screen.getByText("Review what we found"));
+		expect(await screen.findByText("Works from your site")).toBeOnTheScreen();
+		await fireEvent.press(screen.getByTestId("site-work-w2"));
+		await fireEvent.press(screen.getByText("Save to my Profile"));
+		expect(await screen.findByText("1 work from your site is in your portfolio.")).toBeOnTheScreen();
+		expect(mockApi.importSiteWorks).toHaveBeenCalledWith(
+			{ runId: "run-1", workIds: ["w1"] },
+			{ context: { scope: SCOPE } },
+		);
+		// The Profile is saved before the works, which add their projects to it.
+		expect(mockApi.update.mock.invocationCallOrder[0]).toBeLessThan(
+			mockApi.importSiteWorks.mock.invocationCallOrder[0] ?? 0,
+		);
+	});
+
+	it("brings a finished import's works back after the app was closed, without importing again", async () => {
+		Storage.setItemSync(
+			`rezumi:website-import:${SCOPE}:last`,
+			JSON.stringify({ url: "https://ayu.design/", runId: "run-1" }),
+		);
+		mockApi.websiteImportResult.mockResolvedValue(siteResult());
+		storeSavedOnboarding(Storage, SCOPE, {
+			step: "review",
+			inputs: { linkedin: "", linkedinOwn: false, github: "", website: "ayu.design", websiteOwn: true },
+			answers: { targetRoles: [], locations: [], maxOfficeDays: null },
+			runs: { website: { status: "done", key: "https://ayu.design/#own", result: found() } },
+			excluded: [],
+			template: "meridian",
+			savedAt: null,
+		});
+		await renderScreen(<OnboardingScreen />);
+		expect(await screen.findByText("Kopi checkout")).toBeOnTheScreen();
+		expect(mockApi.websiteImport).not.toHaveBeenCalled();
+	});
+
+	it("stops the import when the screen closes, so its credits come back", async () => {
+		let signal: AbortSignal | undefined;
+		mockApi.websiteImport.mockImplementation((_input: unknown, options: { signal: AbortSignal }) => {
+			signal = options.signal;
+			return new Promise(() => {});
+		});
+		const { unmount } = await renderScreen(<OnboardingScreen />);
+		await fireEvent.changeText(screen.getByTestId("source-website"), "ayu.design");
+		await fireEvent.press(screen.getByTestId("source-website-own"));
+		await fireEvent.press(screen.getByTestId("onboarding-continue"));
+		expect(await screen.findByText("Reading your site…")).toBeOnTheScreen();
+		await unmount();
+		expect(signal?.aborted).toBe(true);
 	});
 });

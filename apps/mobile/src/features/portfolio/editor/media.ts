@@ -25,6 +25,7 @@ import { parseVideoUrl, youtubeThumbnailUrl } from "@rezumi/schema/portfolio/vid
 import { generateId } from "@rezumi/utils/string";
 import { pdfPages } from "../../../../modules/pdf-pages";
 import { client, portfolioUpload } from "@/api/client";
+import { askPermission } from "@/shell/permissions";
 
 export class MediaError extends Error {}
 
@@ -37,8 +38,14 @@ export function deleteTemporary(file: File) {
 }
 
 export async function pickPictures(camera: boolean, limit: number): Promise<ImagePickerAsset[]> {
-	if (camera && !(await ImagePicker.requestCameraPermissionsAsync()).granted)
-		throw new MediaError(t`Camera access is off. You can still choose a picture from your library.`);
+	if (
+		camera &&
+		!(await askPermission("camera", {
+			get: () => ImagePicker.getCameraPermissionsAsync(),
+			request: () => ImagePicker.requestCameraPermissionsAsync(),
+		}))
+	)
+		return [];
 	const options: ImagePicker.ImagePickerOptions = {
 		mediaTypes: ["images"],
 		allowsMultipleSelection: !camera && limit > 1,

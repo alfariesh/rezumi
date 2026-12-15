@@ -10,6 +10,7 @@ import { View } from "react-native";
 import { inputProblemMessage } from "./messages";
 import { initialsOf, photoUrl } from "./photo-url";
 import { useSession } from "@/auth/session";
+import { canUseRezumiAi } from "@/features/billing/ai-source";
 import {
 	Avatar,
 	Button,
@@ -44,6 +45,8 @@ type SourceFieldsProps = {
 	/** A file read before the app closed, shown until it's removed or replaced. */
 	restoredFile: boolean;
 	onRemoveRestoredFile: () => void;
+	/** Whether the account's next website import on Rezumi AI is its free first one. */
+	websiteImportFree: boolean;
 };
 
 export function SourceFields(props: SourceFieldsProps) {
@@ -107,17 +110,44 @@ export function SourceFields(props: SourceFieldsProps) {
 			) : null}
 
 			{availability.website ? (
-				<SourceTextField
-					icon="globe"
-					label={t`Personal website`}
-					placeholder="yourname.com"
-					value={inputs.website}
-					onChange={(website) => onChange({ website })}
-					error={problems.website ? inputProblemMessage("website", problems.website) : undefined}
-					description={t`Read with AI. Only what's on the page comes in.`}
-					keyboard="url"
-					testID="source-website"
-				/>
+				<View className="gap-3">
+					<SourceTextField
+						icon="globe"
+						label={t`Personal website`}
+						placeholder="yourname.com"
+						value={inputs.website}
+						onChange={(website) => onChange({ website })}
+						error={problems.website ? inputProblemMessage("website", problems.website) : undefined}
+						description={
+							availability.websiteImport && inputs.websiteOwn
+								? t`Read with AI: your home page and up to ten pages about your work.`
+								: t`Read with AI. Only what's on the page comes in.`
+						}
+						keyboard="url"
+						testID="source-website"
+					/>
+					{availability.websiteImport && inputs.website.trim() ? (
+						<ControlField
+							isSelected={inputs.websiteOwn === true}
+							onSelectedChange={(websiteOwn) => onChange({ websiteOwn })}
+							className="items-start"
+							testID="source-website-own"
+						>
+							<ControlField.Indicator className="mt-0.5">
+								<Checkbox />
+							</ControlField.Indicator>
+							<View className="flex-1 gap-0.5">
+								<Label>{t`This is my own site. Bring my works into my portfolio too.`}</Label>
+								<Description>
+									{/* The free import runs on Rezumi AI, which the iPhone app doesn't use. */}
+									{props.websiteImportFree && canUseRezumiAi()
+										? t`Your first website import is free. You check every work before it's saved.`
+										: t`You check every work before it's saved.`}
+								</Description>
+							</View>
+						</ControlField>
+					) : null}
+				</View>
 			) : null}
 		</View>
 	);
@@ -281,12 +311,19 @@ type SourcesNoteProps = { availability: SourceAvailability };
 export function SourcesNote({ availability }: SourcesNoteProps) {
 	const { t } = useLingui();
 	return (
-		<Typography type="body-xs" color="muted">
-			{availability.linkedin
-				? t`We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it.`
-				: availability.website
-					? t`We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it.`
-					: t`We only read what you add here, once you continue. Nothing goes into your Profile until you check it.`}
-		</Typography>
+		<View className="gap-1">
+			<Typography type="body-xs" color="muted">
+				{availability.linkedin
+					? t`We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it.`
+					: availability.website
+						? t`We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it.`
+						: t`We only read what you add here, once you continue. Nothing goes into your Profile until you check it.`}
+			</Typography>
+			{availability.websiteImport ? (
+				<Typography type="body-xs" color="muted">
+					{t`Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage.`}
+				</Typography>
+			) : null}
+		</View>
 	);
 }

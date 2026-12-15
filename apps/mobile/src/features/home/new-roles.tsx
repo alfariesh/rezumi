@@ -14,6 +14,7 @@ import { client, orpc } from "@/api/client";
 import { getServer, useSession } from "@/auth/session";
 import { withUndo } from "@/features/career/undo";
 import { arrangementLabel, salaryLabel } from "@/features/jobs/format";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { Button, Chip, EmptyState, Icon, Skeleton, Text, Typography, showToast } from "@/ui";
 
 const PAGE = 5;
@@ -165,7 +166,7 @@ export function NewRoles({ now, time, deleted, onOpenSchedule, onLayoutY, expand
 				count={rows ? visible.filter((row) => !tracked[row.id]).length : undefined}
 				testID="home-new-roles"
 			>
-				{opportunities.isError || schedules.isError ? (
+				{(opportunities.isError && !rows) || (schedules.isError && !schedules.data) ? (
 					<LoadError
 						onRetry={() => {
 							void opportunities.refetch();
@@ -173,7 +174,9 @@ export function NewRoles({ now, time, deleted, onOpenSchedule, onLayoutY, expand
 						}}
 					/>
 				) : !rows || !schedules.data ? (
-					<Skeleton variant="none" className="h-32 rounded-xl" />
+					<UnlessOffline kind="inline">
+						<Skeleton variant="none" className="h-32 rounded-xl" />
+					</UnlessOffline>
 				) : visible.length === 0 ? (
 					empty()
 				) : (

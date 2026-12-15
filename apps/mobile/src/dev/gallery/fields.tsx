@@ -282,6 +282,7 @@ export function FieldsGallery() {
 					title="Language"
 					closeLabel="Close"
 					searchLabel="Search languages"
+					clearLabel="Clear search"
 					emptyLabel={(query) => `No language matches “${query}”.`}
 					options={[
 						{ value: "en-US", label: "English", detail: "United States" },

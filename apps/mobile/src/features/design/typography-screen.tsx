@@ -134,6 +134,7 @@ function FontGroup({ data, write, disabled, prefix }: FontGroupProps) {
 				title={t`Font family`}
 				closeLabel={t`Close`}
 				searchLabel={t`Search fonts`}
+				clearLabel={t`Clear search`}
 				emptyLabel={(query) => t`No font matches “${query}”.`}
 				options={options}
 				value={item.fontFamily}

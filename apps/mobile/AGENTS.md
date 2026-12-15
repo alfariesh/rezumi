@@ -163,8 +163,14 @@ Prerequisites: Xcode with an iOS simulator runtime, CocoaPods, Docker (Postgres)
   `src/features/auth/use-auth-action.ts`, codes only); the screen shows the sentence from `errors.ts`.
 - Screen tests that mock a module with `jest.mock(path, () => mockObject)` get `undefined` when the factory runs
   before the test file's constants: delegate (`(...args) => mockObject.fn(...args)`), as `auth-screens.test.tsx` does.
-- `.github/workflows/mobile-release.yml` still names Blacksmith runners directly; without Blacksmith on the repository
-  its jobs never leave the queue (fix before Phase 16, like `mobile-forme-build.yml`).
+- Offline: mutations fail at once (`networkMode: "always"` in `src/api/query-client.ts`), queries pause. Wrap a skeleton
+  in `UnlessOffline` (`src/shell/unless-offline.tsx`), and show an error instead of content only for
+  `isError && !data`: a failed refresh keeps the data it had.
+- Every request has a time limit and fails as `ConnectionError`, already worded (`src/api/connection.ts`). A new RPC
+  the server takes long over (AI, files, reading a site) joins `LONG_OPERATIONS` there; a new AI RPC joins the consent
+  gate (`src/api/ai-consent.ts`) and `creditActionOf`.
+- A control inside a pressable `ListRow` can't be reached with VoiceOver: pass it as `accessory`, and say what
+  `trailing` shows with `trailingLabel`.
 - `heroui-native-pro` charts load `react-native-skia`, which does not load under Jest: mock the chart subpath in the
   test (`jest.mock("heroui-native-pro/bar-chart", …)`, see `src/ui/column-chart.test.tsx`).
 - Online state for screens: `useOnline`/`isOnline` from `@/api/online` (the query client's `onlineManager`). The user's

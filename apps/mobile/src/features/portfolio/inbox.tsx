@@ -72,6 +72,7 @@ export function PortfolioInboxScreen() {
 										description={item.body.replace(/\s+/g, " ").trim().slice(0, 72)}
 										value={new Date(item.createdAt).toLocaleDateString(i18n.locale, { month: "short", day: "numeric" })}
 										isSelected={tablet && item.id === selected}
+										trailingLabel={item.readAt ? undefined : t`Unread`}
 										trailing={
 											item.readAt ? undefined : (
 												<Chip size="sm" color="accent">

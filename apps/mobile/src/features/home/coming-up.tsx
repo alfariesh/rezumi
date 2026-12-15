@@ -7,6 +7,7 @@ import { useRouter } from "expo-router";
 import { View } from "react-native";
 import { useBriefings } from "./queries";
 import { HomeSection, LoadError } from "./section";
+import { useOnline } from "@/api/online";
 import { useApplications } from "@/features/applications/queries";
 import { collectInterviews } from "@/features/career/scheduling";
 import { routes } from "@/routes";
@@ -19,8 +20,9 @@ export function ComingUp({ now, time }: ComingUpProps) {
 	const router = useRouter();
 	const applications = useApplications();
 	const briefings = useBriefings();
+	const online = useOnline();
 
-	if (applications.isError || briefings.isError)
+	if ((applications.isError && !applications.data) || (briefings.isError && !briefings.data))
 		return (
 			<HomeSection title={t`Coming up`} icon="calendar-blank">
 				<LoadError
@@ -31,6 +33,8 @@ export function ComingUp({ now, time }: ComingUpProps) {
 				/>
 			</HomeSection>
 		);
+	// Offline with nothing kept: the strip above the tab says so.
+	if (!online && (applications.isPending || briefings.isPending)) return null;
 	if (applications.isPending) return <Skeleton variant="none" className="h-36 rounded-3xl" />;
 	const next = collectInterviews(applications.data ?? [], now)[0];
 	if (!next) return null;

@@ -20,6 +20,8 @@ export type EditableTitleProps = {
 	maxLength?: number | undefined;
 	/** Under the name: the save status. */
 	subtitle?: ReactNode;
+	/** Called as the name turns into a field and back, so a narrow bar can make room for it. */
+	onEditingChange?: ((editing: boolean) => void) | undefined;
 };
 
 export function EditableTitle({
@@ -30,6 +32,7 @@ export function EditableTitle({
 	isDisabled = false,
 	maxLength = 100,
 	subtitle,
+	onEditingChange,
 }: EditableTitleProps) {
 	const [draft, setDraft] = useState<string | null>(null);
 
@@ -37,6 +40,7 @@ export function EditableTitle({
 		if (draft === null) return;
 		const next = draft.trim();
 		setDraft(null);
+		onEditingChange?.(false);
 		if (next && next !== value) onSubmit(next);
 	};
 
@@ -65,7 +69,10 @@ export function EditableTitle({
 				accessibilityLabel={`${accessibilityLabel}: ${value}`}
 				accessibilityHint={isDisabled ? undefined : accessibilityHint}
 				disabled={isDisabled}
-				onPress={() => setDraft(value)}
+				onPress={() => {
+					setDraft(value);
+					onEditingChange?.(true);
+				}}
 				hitSlop={8}
 				className="min-w-0 flex-row items-center gap-1 self-start active:opacity-60"
 				testID="editable-title"

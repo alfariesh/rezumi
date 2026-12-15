@@ -25,12 +25,14 @@ import { portfolioFailure } from "../queries";
 import { AiField } from "./ai";
 import { Blocks } from "./blocks";
 import { Field, Group, Order, Toggle } from "./fields";
+import { FromSite } from "./from-site";
 import { blockFromLink, MediaError } from "./media";
 import { AddPictures, PicturePreview } from "./pictures";
 import { offerUndo, useEdit, useEditor, useWorkEdit } from "./store";
 import { client, orpc } from "@/api/client";
 import { useOnline } from "@/api/online";
 import { RichTextToolbar } from "@/features/entries/rich-text-field";
+import { useSources } from "@/features/onboarding/queries";
 import {
 	Button,
 	Card,
@@ -55,7 +57,7 @@ type WorkPaneProps = {
 	workId: string | null;
 	onOpen: (id: string | null) => void;
 };
-type WorkMode = "menu" | "import" | "link" | "pictures";
+type WorkMode = "menu" | "import" | "link" | "pictures" | "site";
 
 export function WorkPane({ portfolio, limit, workId, onOpen }: WorkPaneProps) {
 	const work = portfolio.data.works.items.find(({ id }) => id === workId);
@@ -76,6 +78,7 @@ function WorkList({ portfolio, limit, onOpen }: Omit<WorkPaneProps, "workId">) {
 	const [busy, setBusy] = useState(false);
 	const next = useRef<(() => void) | null>(null);
 	const queryClient = useQueryClient();
+	const sources = useSources();
 	const data = portfolio.data;
 	const works = data.works.items;
 	const room = workRoom(data, limit);
@@ -258,7 +261,9 @@ function WorkList({ portfolio, limit, onOpen }: Omit<WorkPaneProps, "workId">) {
 				onOpenChange={(open) => {
 					if (!open && !busy) setSheet(null);
 				}}
-				title={sheet === "import" ? t`Import from projects` : t`Add work`}
+				title={
+					sheet === "import" ? t`Import from projects` : sheet === "site" ? t`Import from your website` : t`Add work`
+				}
 				closeLabel={t`Close`}
 				onDidDismiss={() => {
 					const action = next.current;
@@ -274,6 +279,14 @@ function WorkList({ portfolio, limit, onOpen }: Omit<WorkPaneProps, "workId">) {
 							isDisabled={!online || !hasSource}
 							onPress={() => show("import")}
 						/>
+						{sources?.availability.websiteImport ? (
+							<ListRow
+								title={t`Import from your website`}
+								isDisabled={!online}
+								testID="portfolio-add-from-site"
+								onPress={() => show("site")}
+							/>
+						) : null}
 						<ListRow title={t`Start from pictures`} isDisabled={!online} onPress={() => show("pictures")} />
 						<ListRow
 							title={t`Paste a link`}
@@ -304,6 +317,16 @@ function WorkList({ portfolio, limit, onOpen }: Omit<WorkPaneProps, "workId">) {
 							/>
 						))}
 					</ListGroup>
+				) : null}
+				{sheet === "site" ? (
+					<FromSite
+						free={sources?.status.websiteImportFree === true}
+						onBusy={setBusy}
+						onDone={(workId) => {
+							if (workId) onOpen(workId);
+							setSheet(null);
+						}}
+					/>
 				) : null}
 				{sheet === "pictures" ? (
 					<View className="gap-3">

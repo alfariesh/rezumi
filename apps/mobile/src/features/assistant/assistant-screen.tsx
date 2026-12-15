@@ -183,7 +183,7 @@ function DocumentAssistantScreen(props: DocumentAssistantScreenProps) {
 				onPress: () =>
 					router.replace(props.kind === "letter" ? routes.letter(props.documentId) : routes.builder(props.documentId)),
 			})
-		) : threads.isError ? (
+		) : threads.isError && !threads.data ? (
 			notice(t`Conversations couldn't load.`, { label: t`Retry`, onPress: () => void threads.refetch() })
 		) : !threads.data ? (
 			waiting(t`Loading conversations…`)

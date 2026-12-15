@@ -38,6 +38,7 @@ jest.mock("expo-sqlite/kv-store", () => {
 			getItemSync: (key) => store.get(key) ?? null,
 			setItemSync: (key, value) => void store.set(key, value),
 			removeItemSync: (key) => void store.delete(key),
+			getAllKeysSync: () => [...store.keys()],
 		},
 	};
 });

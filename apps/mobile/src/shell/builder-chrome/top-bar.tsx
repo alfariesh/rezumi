@@ -6,10 +6,11 @@ import type { IconName, ThemeColor } from "@/ui";
 import type { SaveStatus } from "@rezumi/resume/draft";
 import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
+import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { slot } from "./slots";
-import { Alert, EditableTitle, Icon, IconButton, Spinner, Text } from "@/ui";
+import { Alert, EditableTitle, Icon, IconButton, Spinner, Text, cx } from "@/ui";
 
 type EditorTopBarProps = {
 	/** Shown until a screen sets `title`. */
@@ -29,6 +30,8 @@ export function EditorTopBar({ fallbackTitle, onBack, onExport, center, safeTop 
 	const slots = slot.useSlot();
 	const title = slots.title ?? fallbackTitle;
 	const locked = slots.save?.locked ?? false;
+	// While the name is being edited the field gets the bar: on a small phone the buttons leave it no room.
+	const [renaming, setRenaming] = useState(false);
 	const exportDocument = slots.onExport ?? onExport;
 	const barStyle = { paddingTop: safeTop ? insets.top : 0 };
 	// The side safe areas (a landscape notch). The phone headers sit inside the frame, which pads them and reports 0.
@@ -47,6 +50,7 @@ export function EditorTopBar({ fallbackTitle, onBack, onExport, center, safeTop 
 						accessibilityLabel={t`Document name`}
 						accessibilityHint={t`Renames the document`}
 						subtitle={slots.save ? <SaveStatusLine {...slots.save} /> : null}
+						onEditingChange={setRenaming}
 					/>
 				) : (
 					<View className="min-w-0 flex-1 justify-center">
@@ -56,8 +60,8 @@ export function EditorTopBar({ fallbackTitle, onBack, onExport, center, safeTop 
 						{slots.save ? <SaveStatusLine {...slots.save} /> : null}
 					</View>
 				)}
-				{center ? <View className="flex-1 items-center">{center}</View> : null}
-				<View className="flex-row items-center">
+				{center && !renaming ? <View className="flex-1 items-center">{center}</View> : null}
+				<View className={cx("flex-row items-center", renaming && "hidden")}>
 					{slots.history ? (
 						<>
 							<IconButton

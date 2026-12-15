@@ -1,4 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react-native";
+import { AccessibilityInfo } from "react-native";
 import { Alert, EmptyState, ProgressBar, Skeleton, Spinner } from "./feedback";
 import { renderUi } from "./test-utils";
 
@@ -58,6 +59,28 @@ describe("EmptyState", () => {
 });
 
 describe("Alert", () => {
+	it("is said out loud when it appears or changes, but not when it only informs", async () => {
+		const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => undefined);
+		const alert = (status: "danger" | "default", text: string) => (
+			<Alert status={status}>
+				<Alert.Indicator />
+				<Alert.Content>
+					<Alert.Title>Couldn't sign in</Alert.Title>
+					<Alert.Description>{text}</Alert.Description>
+				</Alert.Content>
+			</Alert>
+		);
+		const { rerender } = await renderUi(alert("danger", "Wrong password."));
+		expect(announce.mock.calls).toEqual([["Couldn't sign in Wrong password."]]);
+		await rerender(alert("danger", "Wrong password."));
+		expect(announce).toHaveBeenCalledTimes(1);
+		await rerender(alert("danger", "Too many tries."));
+		expect(announce).toHaveBeenLastCalledWith("Couldn't sign in Too many tries.");
+		await rerender(alert("default", "All good."));
+		expect(announce).toHaveBeenCalledTimes(2);
+		announce.mockRestore();
+	});
+
 	it("renders its title and description", async () => {
 		await renderUi(
 			<Alert status="warning">

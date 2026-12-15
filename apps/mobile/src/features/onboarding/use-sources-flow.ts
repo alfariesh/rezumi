@@ -3,6 +3,7 @@
 // in the API client, so nothing here shows them again.
 import type { PickedFile } from "./read-file";
 import type { SavedOnboarding } from "./saved-run";
+import type { SiteImportProgress } from "@rezumi/portfolio/site-import";
 import type {
 	PhotoCandidate,
 	SourceAvailability,
@@ -14,7 +15,9 @@ import type {
 } from "@rezumi/resume/profile-sources";
 import type { ProfileData } from "@rezumi/schema/profile/data";
 import type { SourceResult } from "@rezumi/schema/profile/sources";
-import { useEffect, useState } from "react";
+import type { WebsiteImportResult } from "@rezumi/schema/profile/website-import";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
 import {
 	applyReview,
 	clearEditedProblems,
@@ -29,8 +32,10 @@ import {
 	reviewGroups,
 	withKeptPhoto,
 } from "@rezumi/resume/profile-sources";
+import { refreshSources } from "./queries";
 import { readResumeFile } from "./read-file";
 import { client } from "@/api/client";
+import { importSite, keptImport } from "@/features/site-import/import-site";
 
 type SourcesFlowOptions = {
 	base: ProfileData;
@@ -43,9 +48,16 @@ type SourcesFlowOptions = {
 	aiAvailable: boolean;
 	/** An onboarding picked up again. */
 	restore: SavedOnboarding | null;
+	/** The account a website import belongs to. */
+	scope: string | null;
 };
 
-function fetchSource(request: SourceRequest<PickedFile>, aiAvailable: boolean): Promise<SourceResult> {
+/** The website import behind the website's run: its progress while it runs, then its result (the work drafts). */
+export type SiteImportState = { key: string; progress: SiteImportProgress | null; result: WebsiteImportResult | null };
+
+type SimpleRequest = Exclude<SourceRequest<PickedFile>, { id: "website" }> | { id: "website"; url: string };
+
+function fetchSource(request: SimpleRequest, aiAvailable: boolean): Promise<SourceResult> {
 	switch (request.id) {
 		case "file":
 			return readResumeFile(request.file, aiAvailable);
@@ -58,7 +70,9 @@ function fetchSource(request: SourceRequest<PickedFile>, aiAvailable: boolean): 
 	}
 }
 
-export function useSourcesFlow({ base, availability, accountImage, github, aiAvailable, restore }: SourcesFlowOptions) {
+export function useSourcesFlow(options: SourcesFlowOptions) {
+	const { base, availability, accountImage, github, aiAvailable, restore, scope } = options;
+	const queryClient = useQueryClient();
 	const [inputs, setInputs] = useState<SourceInputs<PickedFile>>(() =>
 		restore ? { ...restore.inputs, file: null } : emptySourceInputs<PickedFile>(github),
 	);
@@ -75,8 +89,46 @@ export function useSourcesFlow({ base, availability, accountImage, github, aiAva
 		}),
 	);
 
+	// A website the person owns is imported: one import at a time, and one no longer wanted (or the screen closing) stops,
+	// so its credits come back.
+	const [site, setSite] = useState<SiteImportState | null>(null);
+	const siteRun = useRef<{ key: string; controller: AbortController } | null>(null);
+	useEffect(() => () => siteRun.current?.controller.abort(), []);
+
+	const startSite = (key: string) => {
+		siteRun.current?.controller.abort();
+		const current = { key, controller: new AbortController() };
+		siteRun.current = current;
+		return {
+			signal: current.controller.signal,
+			update: (progress: SiteImportProgress | null, result: WebsiteImportResult | null = null) => {
+				if (siteRun.current === current) setSite({ key, progress, result });
+			},
+		};
+	};
+
+	const fetchSite = async (key: string, url: string): Promise<SourceResult> => {
+		if (!scope) throw new Error("Sign in to import a website.");
+		const { signal, update } = startSite(key);
+		update(null);
+		const result = await importSite(url, scope, update, signal);
+		update(null, result);
+		refreshSources(queryClient);
+		return result.profile;
+	};
+
 	// This render's reader: a connection set up meanwhile counts for the next run or retry.
-	const read = (request: SourceRequest<PickedFile>) => fetchSource(request, aiAvailable);
+	const read = (request: SourceRequest<PickedFile>) =>
+		request.id === "website" && request.own ? fetchSite(request.key, request.url) : fetchSource(request, aiAvailable);
+
+	const run = (wanted: SourceRequest<PickedFile>[]) => {
+		const own = wanted.find((request) => request.id === "website" && request.own);
+		if (siteRun.current && siteRun.current.key !== own?.key) {
+			siteRun.current.controller.abort();
+			siteRun.current = null;
+		}
+		runner.run(wanted, read);
+	};
 
 	// The restored file's result is asked for again under its own key, so the runner keeps it as found.
 	const restoredFileRequest = (): SourceRequest<PickedFile>[] =>
@@ -85,12 +137,23 @@ export function useSourcesFlow({ base, availability, accountImage, github, aiAva
 	// A run picked up again: sources still being read when the app closed are read again from what was entered
 	// (alongside the finished ones, which the runner keeps). A file can't be: it's chosen again on the first step.
 	useEffect(() => {
-		if (!restore?.rerun.length) return;
+		if (!restore) return;
 		const { requests } = readSourceInputs(inputs, availability);
+		// The finished import's works aren't kept on the device: the server still has them for a day.
+		const own = requests.find((request) => request.id === "website" && request.own);
+		if (own?.id === "website" && scope && restore.runs.website?.key === own.key) {
+			const { signal, update } = startSite(own.key);
+			keptImport(own.url, scope, signal).then(
+				(result) => {
+					if (result) update(null, result);
+				},
+				() => {}, // The screen closed meanwhile.
+			);
+		}
 		const again = requests.filter((request) => request.id !== "file" && restore.rerun.includes(request.id));
 		if (again.length === 0) return;
 		const kept = requests.filter((request) => restore.runs[request.id]?.status === "done");
-		runner.run([...restoredFileRequest(), ...kept, ...again], read);
+		run([...restoredFileRequest(), ...kept, ...again]);
 		// oxlint-disable-next-line react-hooks/exhaustive-deps -- once, for the run as it was restored
 	}, []);
 
@@ -103,6 +166,8 @@ export function useSourcesFlow({ base, availability, accountImage, github, aiAva
 		inputs,
 		problems,
 		runs,
+		/** The import behind the website's run, while that run is the latest one. */
+		site: site && runs.website?.key === site.key ? site : null,
 		fetching: isFetching(runs),
 		merged,
 		groups,
@@ -125,13 +190,13 @@ export function useSourcesFlow({ base, availability, accountImage, github, aiAva
 			const { requests, problems: found } = readSourceInputs(inputs, availability);
 			setProblems(found);
 			if (Object.keys(found).length > 0) return found;
-			runner.run([...restoredFileRequest(), ...requests], read);
+			run([...restoredFileRequest(), ...requests]);
 			return null;
 		},
 		/** Goes on with no source: nothing runs or gets merged. */
 		skip: () => {
 			setProblems({});
-			runner.run([], read);
+			run([]);
 		},
 		retry: (id: SourceId) => runner.retry(id, read),
 		setExcluded,

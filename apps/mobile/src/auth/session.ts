@@ -455,7 +455,10 @@ const scopedStoragePrefixes = [
 	"rezumi:career-draft:",
 	"rezumi:job-search:",
 	"rezumi:onboarding:",
+	"rezumi:portfolio-pending:",
+	"rezumi:preferences-pending:",
 	"rezumi:profile-pending:",
+	"rezumi:website-import:",
 ];
 
 /** Best-effort revocation of a refresh token on `server`, given up after `revokeTimeout`. */

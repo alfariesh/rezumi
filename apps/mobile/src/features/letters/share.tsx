@@ -407,7 +407,7 @@ function LetterHistory({ letter, offline, version: openVersion }: LetterHistoryP
 					{t`Save`}
 				</Button>
 			</View>
-			{list.isError ? (
+			{list.isError && !list.data ? (
 				<EmptyState
 					kind="page"
 					icon="warning-circle"
@@ -429,7 +429,7 @@ function LetterHistory({ letter, offline, version: openVersion }: LetterHistoryP
 								description={version.createdAt.toLocaleString(i18n.locale)}
 								isDisabled={disabled}
 								onPress={() => setSelected(version)}
-								trailing={
+								accessory={
 									version.kind === "named" ? (
 										<IconButton
 											icon="dots-three"
@@ -509,7 +509,7 @@ function VersionPage({ letter, versionId }: { letter: LetterDocument; versionId:
 		[letter, versionData, words],
 	);
 
-	if (version.isError)
+	if (version.isError && !version.data)
 		return (
 			<View className="gap-2">
 				<Notice status="danger" message={t`Couldn't load this version's page.`} />

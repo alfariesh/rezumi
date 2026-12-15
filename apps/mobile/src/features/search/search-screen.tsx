@@ -151,7 +151,7 @@ export function SearchScreen() {
 									if (term && first) go(first.href);
 								}}
 							/>
-							<SearchField.ClearButton />
+							<SearchField.ClearButton accessibilityLabel={t`Clear search`} />
 						</SearchField.Group>
 					</SearchField>
 					<IconButton icon="x" label={t`Close search`} onPress={close} />

@@ -2,12 +2,13 @@ import type { MessageContext } from "./chat";
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { formatList } from "@rezumi/utils/locale";
 import { useThreads } from "./chat";
 import { ChatView } from "./chat-view";
 import { ContextChip } from "./composer";
+import { useKeptMessage } from "./kept-message";
 import { PanelBar } from "./panel-bar";
 import { ModelButton, ModelSheet, ProviderGate, useConversationProvider } from "./provider";
 import { PastConversations, useThreadTitle } from "./threads";
@@ -49,7 +50,7 @@ function useCoachProfile() {
 	);
 	return {
 		isPending: facts.isPending || stories.isPending,
-		isError: facts.isError || stories.isError,
+		isError: (facts.isError && !facts.data) || (stories.isError && !stories.data),
 		retry: () => {
 			void facts.refetch();
 			void stories.refetch();
@@ -91,7 +92,9 @@ function CoachConversation({ offerIds = noOffers, initialThread, initialQuestion
 	const providers = useHasAIProvider();
 	const threads = useThreads();
 	const profile = useCoachProfile();
-	const [threadId, setThreadId] = useState<string | null>(initialThread ?? null);
+	const kept = useKeptMessage();
+	const [threadId, setThreadId] = useState<string | null>(() => kept?.read().threadId ?? initialThread ?? null);
+	useEffect(() => kept?.keep({ threadId }), [kept, threadId]);
 	const [draftKey, setDraftKey] = useState(0);
 	const [chips, setChips] = useState<Chips>(DEFAULT_CHIPS);
 	const [history, setHistory] = useState(false);
@@ -136,6 +139,7 @@ function CoachConversation({ offerIds = noOffers, initialThread, initialQuestion
 				...(chips.web ? [t`Search terms go to your web search service.`] : []),
 			].join(" ");
 	const open = (id: string | null) => {
+		kept?.keep({ text: "" });
 		setThreadId(id);
 		setChips(DEFAULT_CHIPS);
 		setDraftKey((key) => key + 1);
@@ -184,7 +188,7 @@ function CoachConversation({ offerIds = noOffers, initialThread, initialQuestion
 				onRetry={() => void refresh()}
 				notSetUp={t`The server operator needs to configure AI before Coach can start.`}
 			>
-				{threads.isError ? (
+				{threads.isError && !threads.data ? (
 					<EmptyState
 						kind="page"
 						icon="warning-circle"

@@ -15,7 +15,7 @@ import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { Stack, useIsFocused, useNavigation, useRouter, useSegments } from "expo-router";
 import { createContext, use, useEffect, useRef, useState } from "react";
-import { I18nManager, Platform, View } from "react-native";
+import { I18nManager, Platform, useWindowDimensions, View } from "react-native";
 import { SafeAreaInsetsContext, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useKeyCommands } from "../key-commands";
 import { useIsTablet } from "../use-is-tablet";
@@ -255,6 +255,7 @@ function badgeOf<T extends string>(tab: PaneTab<T>, badges: Partial<Record<strin
 /** The tablet mode switch in the top bar, with the screens' counts in the names ("Check, 3 issues"). */
 function TabletModes<T extends string>({ panes, active, onPick, label }: PaneBarProps<T>) {
 	const slots = slot.useSlot();
+	const { width } = useWindowDimensions();
 	return (
 		<Segment
 			size="sm"
@@ -262,10 +263,13 @@ function TabletModes<T extends string>({ panes, active, onPick, label }: PaneBar
 			value={active}
 			options={panes.map((tab) => ({
 				value: tab.pane,
-				label: badgeOf(tab, slots.badges).badgeLabel ?? tab.label,
+				label: tab.label,
+				spokenLabel: badgeOf(tab, slots.badges).badgeLabel,
 				icon: tab.icon,
 			}))}
 			onValueChange={onPick}
+			// Four names and the document's own only fit on a wide bar.
+			hideLabel={width < 1000}
 		/>
 	);
 }

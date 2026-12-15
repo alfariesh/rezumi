@@ -64,9 +64,29 @@ msgstr "“{value}” bukan alamat biasa seperti name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "“{value}” bermula selepas hari ini. Semak tahun, atau tandakannya sebagai semasa."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Tambah hasil kerja} other {Tambah # hasil kerja}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {Ditambah pada profil. Portfolio anda sudah mempunyai hasil kerja ini.} other {Profil dikemas kini dan # hasil kerja ditambah pada portfolio.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, other {# halaman}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, other {# gambar tidak dapat disalin. Hasil kerja disimpan tanpa gambar tersebut.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, other {# tawaran disimpan}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, other {# hasil kerja daripada laman anda ada dalam portfolio anda.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, other {# hasil kerja daripada laman anda ditambah.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, other {Dan # hasil kerja untuk portfolio anda}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {Untuk hari #} other {Untuk # hari}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, other {# halaman tentang hasil kerja anda ditemui}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} lebih"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} daripada {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -859,6 +910,10 @@ msgstr "{passedRules} daripada {totalRules} lulus cek."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# cadangan suntingan pada halaman ini · tiada perubahan sehingga anda menerima} other {# cadangan suntingan pada halaman ini · tiada perubahan sehingga anda menerima}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr "{radius} px"
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
@@ -1254,6 +1309,10 @@ msgstr ""
 #: src/features/profile/stories-parts.ts
 msgid "Action"
 msgstr "Tindakan"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Active"
@@ -1655,6 +1714,10 @@ msgstr "Tambah apa yang berlaku sebelum anda boleh menyimpan."
 msgid "Add work"
 msgstr "Tambah hasil kerja"
 
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Masukkan profil LinkedIn anda dalam medan LinkedIn."
+
 #: src/features/check/messages.ts
 msgid "Add your name"
 msgstr "Tambah nama anda"
@@ -1944,6 +2007,10 @@ msgstr "Sudah termasuk:"
 #: src/features/auth/create-account-screen.tsx
 msgid "Already have an account? Sign in"
 msgstr ""
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Sudah ada dalam portfolio anda"
 
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
@@ -2449,6 +2516,7 @@ msgstr "Azerbaijani"
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2508,6 +2576,10 @@ msgstr "Disokong oleh"
 msgid "Background color"
 msgstr "Warna latar belakang"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr "Rona latar belakang"
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Kod sandaran"
@@ -2561,6 +2633,10 @@ msgstr "Sebelum anda menghantar"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance dan Dribbble belum boleh dibaca. Gunakan alamat laman sendiri atau tambah hasil kerja dalam portfolio kemudian."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2634,6 +2710,14 @@ msgstr "Kedua-dua jawapan adalah pilihan. Jawapan anda membantu jurulatih mencar
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Kedua-dua tawaran merangkumi semua yang dibandingkan di sini."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr "Dok bawah"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr "Helaian bawah"
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2766,10 +2850,6 @@ msgstr "Paparan kalendar"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -3323,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Kosongkan penapis"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Kosongkan carian"
 
@@ -3605,6 +3700,10 @@ msgstr "Sahkan masa dengan {contact} sebelum menambah temu duga baharu."
 msgid "Confirm this is your own profile."
 msgstr "Sahkan bahawa ini profil anda sendiri."
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Sahkan bahawa ini laman anda sendiri."
+
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
 #: src/features/share/custom-domain.tsx
@@ -3771,6 +3870,10 @@ msgstr "Perbualan tidak dapat dimuatkan."
 msgid "Cooking"
 msgstr "Memasak"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr "Sejuk"
+
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
 msgstr "disalin"
@@ -3833,9 +3936,19 @@ msgstr "Salin teks daripada fail yang dieksport dan baca keseluruhannya; baiki a
 msgid "Copy transcript"
 msgstr "Salin transkrip"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Menyalin gambar {0} daripada {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
+msgstr "Kebulatan bucu"
 
 #: src/features/profile/facts-detail.tsx
 msgid "Correct"
@@ -4420,6 +4533,10 @@ msgstr "Tidak dapat menyimpan perubahan anda. Pengeditan anda masih pada peranti
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Tidak dapat menyimpan pilihan anda. Draf anda masih di sini."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Tidak dapat menyimpan profil anda, jadi hasil kerja tidak ditambah. Cuba lagi."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
 msgstr "Tidak dapat menyimpan profil anda, jadi langkah ini akan dipaparkan semula. Cuba lagi."
@@ -4431,6 +4548,14 @@ msgstr "Tidak dapat menyimpan profil anda. Cuba lagi."
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Tidak dapat menyimpan hasil kerja. Periksa sambungan dan cuba lagi daripada portfolio."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Tidak dapat menyimpan hasil kerja. Cuba lagi daripada portfolio."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4600,6 +4725,10 @@ msgstr "Mengira setiap permohonan kerja yang mencapai setiap peringkat, termasuk
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Penuhi bingkai"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -5437,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Buang kata ganti nama dan mulakan dengan kata kerja. Itu adalah konvensyen di kebanyakan pasaran."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr "Juntai bawah"
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -6040,6 +6173,10 @@ msgstr "Cari jawatan yang sesuai"
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Cari hasil kerja saya"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
 msgstr "Cari angka"
@@ -6114,6 +6251,10 @@ msgstr "Betulkan ini dalam editor"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Ratakan borang supaya teks menjadi sebahagian daripada halaman."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr "Terapung"
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6577,6 +6718,7 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Tersembunyi"
 
@@ -6620,6 +6762,11 @@ msgstr ""
 #: src/features/share/web-page.tsx
 msgid "Hide contact details"
 msgstr "Sembunyikan butiran hubungan"
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Sembunyikan butiran {0}"
 
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
@@ -6854,6 +7001,10 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Import daripada laman anda"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Import ia"
@@ -6882,6 +7033,11 @@ msgstr "Mengimport"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "Mengimportnya ke dalam resume baharu anda…"
+
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Import laman anda membaca sehingga sebelas halaman. Teks dihantar kepada AI, manakala gambar daripada hasil kerja yang anda pilih disalin ke storan portfolio."
 
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
@@ -8243,6 +8399,14 @@ msgstr "Sederhana"
 msgid "Meets: {0}"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr "Reka bentuk menu"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr "Menu pada telefon"
+
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
 msgstr ""
@@ -8431,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8442,9 +8607,17 @@ msgstr "Bergerak ke bawah"
 msgid "Move it to the main column"
 msgstr "Pindahkannya ke lajur utama"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Alihkan kandungan sebenar ke bahagian utama halaman; sesetengah perisian membuang jidar."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8487,6 +8660,7 @@ msgstr "Pindah ke…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8596,6 +8770,10 @@ msgstr ""
 #: src/features/account/licences-screen.tsx
 msgid "Native & fonts"
 msgstr "Komponen natif & fon"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr "Navigasi"
 
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
@@ -9139,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Tiada bahagian pengalaman kerja ditemui."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Tiada hasil kerja ditemui pada laman ini."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Tiada hasil kerja ditemui pada laman ini. Tambah satu demi satu atau cuba alamat lain."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9456,10 +9642,6 @@ msgstr ""
 #: src/features/portfolio/editor/screen.tsx
 msgid "Offline. Changes are waiting to save."
 msgstr ""
-
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Luar talian. Pengeditan disimpan pada peranti ini dan disegerakkan apabila anda menyambung semula."
 
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
@@ -10216,6 +10398,10 @@ msgstr ""
 msgid "Pictures"
 msgstr "Gambar"
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "Gambar disalin ke storan portfolio dan dikira dalam had storan."
+
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
 msgstr ""
@@ -10738,6 +10924,10 @@ msgstr "Penerbit"
 msgid "Publishing settings"
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr "Kelabu tulen"
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Letakkan alamat e-mel biasa berhampiran bahagian atas halaman pertama. Itulah yang digunakan kebanyakan sistem untuk memfailkan anda."
@@ -10866,6 +11056,10 @@ msgid "Read the resume"
 msgstr "Membaca resume"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Baca dengan AI: halaman utama dan sehingga sepuluh halaman tentang hasil kerja anda."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
 msgstr "Dibaca dengan AI. Hanya kandungan pada halaman diimport."
 
@@ -10922,9 +11116,19 @@ msgstr "Membaca fail ini dengan AI memerlukan pembekal AI yang diuji. Sediakan s
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Membaca hasil kerja {0} daripada {1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Membaca jawapan anda"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Membaca butiran anda…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10933,6 +11137,10 @@ msgstr "Membaca nota anda"
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
 msgstr "Membaca profil anda…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Membaca laman anda…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
@@ -11689,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -12065,6 +12273,10 @@ msgstr "Disimpan pada profil anda."
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Menyimpan hasil kerja anda…"
+
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -12290,6 +12502,10 @@ msgstr "Tajuk bahagian"
 msgid "Sections"
 msgstr "Bahagian"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr "Bahagian muncul semasa anda menatal"
+
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
 msgstr ""
@@ -12327,10 +12543,6 @@ msgstr "Pilih entri pada halaman {0}"
 #: src/preview/page.tsx
 msgid "Select entry {0}"
 msgstr "Pilih entri {0}"
-
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr "Dipilih"
 
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
@@ -12547,6 +12759,10 @@ msgstr "Warna bayang"
 msgid "Shadow width"
 msgstr "Lebar bayang"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr "Bentuk"
+
 #: app/builder/[id]/share.tsx
 msgid "Share"
 msgstr "Kongsi"
@@ -12705,6 +12921,11 @@ msgstr "Tunjukkan permohonan tertutup untuk melihat carian kerja anda yang lalu.
 msgid "Show contact form"
 msgstr ""
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Papar butiran {0}"
+
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
 msgstr "Tunjukkan rekod DNS"
@@ -12801,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12820,6 +13041,10 @@ msgstr ""
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
+msgstr "Laci sisi"
 
 #. Layout editor column label for the secondary sidebar area
 #: src/features/design/layout-screen.tsx
@@ -13046,6 +13271,10 @@ msgstr "Sesetengah glif tiada makna di luar fail ini."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Sesetengah baris disimpan di luar susunan bacaan."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Beberapa halaman tentang hasil kerja anda tidak dapat dibaca. Halaman lain telah diimport."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13330,6 +13559,10 @@ msgstr ""
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
+msgstr "Bar melekat"
 
 #: src/features/assistant/composer.tsx
 #: src/features/letters/write.tsx
@@ -13901,6 +14134,10 @@ msgstr "Penerangan tidak dapat dimuatkan."
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr "Dok mengekalkan semua pautan pada skrin, termasuk pada telefon, jadi tiada menu yang perlu dibuka."
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
 msgstr "Domain berubah semasa disemak. Semak semula."
@@ -13996,6 +14233,10 @@ msgstr "Halaman ini panjang, jadi hanya bahagian awal dibaca."
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "Halaman adalah gambar, tanpa teks di belakangnya."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "Teks halaman dihantar kepada AI. Gambar daripada hasil kerja yang anda tambah disalin ke storan portfolio."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14116,6 +14357,10 @@ msgstr "Versi yang anda hantar disimpan dalam Disimpan. Pengeditan di sini tidak
 #: src/features/search/search-screen.tsx
 msgid "Theme"
 msgstr "Tema"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr "Ikut tema"
 
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
@@ -14365,9 +14610,21 @@ msgstr "Ini adalah borang XFA, jadi kebanyakan perisian hanya membaca cengkerang
 msgid "This is my own profile"
 msgstr "Ini profil saya sendiri"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "Ini laman saya sendiri"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "Ini laman saya sendiri. Masukkan hasil kerja saya dalam portfolio juga."
+
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "Ini bukan saiz halaman resume yang biasa."
+
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
@@ -14575,6 +14832,10 @@ msgstr "Pelayan ini menggunakan http. Apl memerlukan https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Percubaan log masuk ini telah tamat tempoh atau telah digunakan. Log masuk semula."
@@ -14618,6 +14879,10 @@ msgstr "Nama pengguna ini telah pun diambil."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "Ini tidak disimpan. Teks anda disimpan pada peranti ini."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Import ini tidak lagi disimpan. Import laman anda semula untuk menambah hasil kerjanya."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14669,6 +14934,10 @@ msgstr "Zon waktu"
 msgid "Timing the plan"
 msgstr "Menetapkan masa pelan"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr "Diwarnai dengan warna saya"
+
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/profile/stories-editor.tsx
@@ -14715,11 +14984,11 @@ msgstr "Esok"
 
 #: src/features/design/color-group.tsx
 msgid "Too dark for headings on this background color. It may be hard to read."
-msgstr ""
+msgstr "Terlalu gelap untuk tajuk pada warna latar belakang ini. Mungkin sukar dibaca."
 
 #: src/features/design/color-group.tsx
 msgid "Too light for headings on this background color. It may be hard to read and print faintly."
-msgstr ""
+msgstr "Terlalu cerah untuk tajuk pada warna latar belakang ini. Mungkin sukar dibaca dan dicetak samar."
 
 #: src/features/design/color-group.tsx
 msgid "Too light for headings on white. It may be hard to read and print faintly."
@@ -15273,7 +15542,7 @@ msgstr "Gunakan nilai heks seperti #3E6B4F atau rgba(62, 107, 79, 1)."
 
 #: src/features/design/color-group.tsx
 msgid "Use a lighter shade"
-msgstr ""
+msgstr "Gunakan warna yang lebih cerah"
 
 #: src/features/portfolio/editor/media.ts
 msgid "Use a link to a web page."
@@ -15429,6 +15698,10 @@ msgstr ""
 #: src/features/check/messages.ts
 msgid "Use the standard heading"
 msgstr "Gunakan tajuk standard"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr "Guna bucu tema"
 
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
@@ -15726,6 +15999,10 @@ msgstr "Menunggu anda"
 msgid "Waiting to hear back"
 msgstr "Menunggu untuk mendengar kembali"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr "Hangat"
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 msgstr "Kami tidak dapat menyediakan lebih banyak domain sekarang. Masalah ini di pihak kami. Domain anda akan disambungkan secara automatik selepas masalah selesai."
@@ -15746,6 +16023,10 @@ msgstr "Selepas anda meneruskan, kami hanya membaca perkara yang ditambah di sin
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Kami membaca “{0}”. Pilih bulan supaya ia diisih dan dicetak secara konsisten."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Kami membaca halaman utama dan sehingga sepuluh halaman tentang hasil kerja anda, kemudian memaparkan maklumat yang ditemui. Anda memilih perkara yang hendak ditambah."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -16112,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Hasil kerja ditambah pada portfolio. Portfolio belum diterbitkan, jadi orang lain belum boleh melihatnya."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Hasil kerja ditambah pada portfolio yang diterbitkan dan dipaparkan serta-merta."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Hasil kerja daripada laman anda"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Hasil kerja dimasukkan ke dalam portfolio baharu yang belum diterbitkan. Anda memilih bila hendak menerbitkannya."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Berfungsi tanpa AI atau penyelidikan baharu"
@@ -16204,6 +16501,10 @@ msgstr "Penulisan"
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Bantuan menulis, cadangan yang disesuaikan dan penolong. Pembekal lalai digunakan di mana-mana anda tidak memilih satu. Kunci anda kekal disulitkan."
 
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Menulis cerita hasil kerja anda…"
+
 #: src/features/offers/cells.ts
 msgid "Written offer"
 msgstr "Tawaran bertulis"
@@ -16264,6 +16565,10 @@ msgstr "Anda masih boleh menyimpan jawatan daripada pautan, teks yang ditampal a
 msgid "You canceled the sign-in before it finished."
 msgstr "Anda membatalkan log masuk sebelum ia selesai."
 
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Anda menyemak setiap hasil kerja sebelum disimpan."
+
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
 msgstr ""
@@ -16298,6 +16603,8 @@ msgstr "Anda berkata: “{said}” Tanya sebelum membuat keputusan."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Anda berkata: “{said}” Tanya kedua-dua syarikat sebelum membuat keputusan."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
 msgstr "Anda nampaknya di luar talian. Periksa sambungan dan cuba lagi."
@@ -16329,6 +16636,7 @@ msgstr "Anda sedang melihat versi yang disimpan. Ia tidak boleh disunting."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16371,6 +16679,10 @@ msgstr "Anda di luar talian. Sejarah memerlukan sambungan. Muat turun PDF berfun
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Anda di luar talian. Isu dan Padanan kerja masih berfungsi; sambung semula untuk semakan Penulisan dan PDF."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Anda di luar talian. Perkongsian memerlukan sambungan."
@@ -16392,6 +16704,10 @@ msgstr "Anda di luar talian. Cuba lagi apabila anda menyambung semula."
 #: src/features/home/needs-you.tsx
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Had import laman untuk hari ini telah dicapai. Cuba lagi esok."
 
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
@@ -16519,6 +16835,15 @@ msgstr "E-mel, telefon, lokasi dan butiran pengepala lain anda, serta nombor tel
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Import laman pertama anda percuma."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Import laman pertama anda percuma. Anda menyemak setiap hasil kerja sebelum disimpan."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
 msgstr "Padanan anda dengan jawatan"
@@ -16551,6 +16876,10 @@ msgstr "Bahasa anda disimpan. Mulakan semula Rezumi untuk menggunakan reka letak
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Perubahan terkini belum disimpan, jadi hasil kerja tidak ditambah. Cuba lagi selepas perubahan disimpan."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16635,6 +16964,10 @@ msgstr "Nombor telefon anda ditulis dalam bentuk yang luar biasa."
 msgid "Your plan"
 msgstr "Pelan anda"
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Hasil kerja ini sudah ada dalam portfolio anda."
+
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
 msgstr ""
@@ -16658,6 +16991,10 @@ msgstr ""
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "Storan portfolio penuh, jadi beberapa hasil kerja disimpan tanpa gambar."
 
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
@@ -16809,6 +17146,10 @@ msgstr "Pautan pendek dan domain tersuai anda membuka resume ini."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "Pautan pendek dan domain tersuai anda menyatakan resume ini tidak dikongsi sehingga anda menerbitkannya semula."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Laman anda mempunyai lebih banyak hasil kerja daripada had satu import. Tambah selebihnya dalam portfolio."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
 msgstr "Sumber anda"
@@ -16835,6 +17176,7 @@ msgid "Your two-minute introduction"
 msgstr "Pengenalan diri dua minit anda"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
 msgstr "Laman web anda"
