@@ -3,6 +3,7 @@ import type { PortfolioViewInput } from "./view";
 import type { PortfolioDataInput } from "@rezumi/schema/portfolio/data";
 import type { CustomSection, ProjectItem, ResumeData } from "@rezumi/schema/resume/data";
 import { expect } from "vite-plus/test";
+import { parseAst } from "vite-plus";
 import { parseWritablePortfolioData } from "@rezumi/schema/portfolio/data";
 import { defaultResumeData } from "@rezumi/schema/resume/default";
 import { sampleResumeData } from "@rezumi/schema/resume/sample";
@@ -446,4 +447,45 @@ export function expectSoundPage(html: string, theme?: string) {
 	for (let index = 1; index < levels.length; index++)
 		expect(levels[index] as number, "heading level skipped").toBeLessThanOrEqual((levels[index - 1] as number) + 1);
 	expect(html, "empty heading").not.toMatch(/<h([1-6])[^>]*>\s*<\/h\1>/);
+}
+
+/**
+ * The names a script reads without declaring them anywhere inside itself (a flat, scope-blind check: any declaration
+ * counts everywhere), from its syntax tree.
+ */
+export function freeNames(source: string): string[] {
+	type Node = { type: string; [key: string]: unknown };
+	const declared = new Set<string>();
+	const used = new Set<string>();
+	const declare = (pattern: Node | null | undefined): void => {
+		if (!pattern) return;
+		if (pattern.type === "Identifier") declared.add(pattern.name as string);
+		else if (pattern.type === "ArrayPattern") (pattern.elements as (Node | null)[]).forEach(declare);
+		else if (pattern.type === "ObjectPattern")
+			for (const property of pattern.properties as Node[])
+				declare((property.type === "RestElement" ? property.argument : property.value) as Node);
+		else if (pattern.type === "AssignmentPattern") declare(pattern.left as Node);
+		else if (pattern.type === "RestElement") declare(pattern.argument as Node);
+	};
+	const walk = (node: unknown, parent?: Node, key?: string): void => {
+		if (!node || typeof node !== "object" || typeof (node as Node).type !== "string") return;
+		const current = node as Node;
+		if (current.type === "VariableDeclarator") declare(current.id as Node);
+		if (current.type === "CatchClause") declare(current.param as Node);
+		if (/Function/.test(current.type)) {
+			declare(current.id as Node);
+			for (const param of current.params as Node[]) declare(param);
+		}
+		if (current.type === "Identifier") {
+			const property = parent?.type === "MemberExpression" && key === "property" && !parent.computed;
+			const objectKey = parent?.type === "Property" && key === "key" && !parent.computed;
+			if (!property && !objectKey) used.add(current.name as string);
+			return;
+		}
+		for (const [childKey, value] of Object.entries(current))
+			if (Array.isArray(value)) for (const child of value) walk(child, current, childKey);
+			else walk(value, current, childKey);
+	};
+	walk(parseAst(source));
+	return [...used].filter((name) => !declared.has(name));
 }

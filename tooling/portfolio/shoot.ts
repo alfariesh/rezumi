@@ -20,7 +20,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { PORTFOLIO_THEME_INFO, PORTFOLIO_THEMES } from "@rezumi/schema/portfolio/themes";
-import { Camera, closePage, fullPageShot, horizontalOverflow, loadPictures } from "./browser";
+import { Camera, closePage, fullPageShot, horizontalOverflow, loadPictures, playEffects, stillScene } from "./browser";
 import { isPersonaId, PERSONA_LANGS, PERSONA_VARIANTS, THEME_PERSONAS } from "./persona";
 import { writePersonaPage } from "./render";
 
@@ -90,12 +90,17 @@ try {
 		const phone = width < 700;
 		const height = phone ? 844 : 900;
 		const tab = await camera.open(
-			{ viewport: { width, height }, deviceScaleFactor: 1, ...(phone ? { hasTouch: true, isMobile: true } : {}) },
+			{
+				...stillScene(theme),
+				viewport: { width, height },
+				deviceScaleFactor: 1,
+				...(phone ? { hasTouch: true, isMobile: true } : {}),
+			},
 			file,
 		);
 		await loadPictures(tab);
 		// The intro effect plays to its end.
-		await tab.clock.runFor(6000);
+		await playEffects(tab);
 		const overflow = await horizontalOverflow(tab);
 		if (overflow.px > 0) console.warn(`  ! scrolls sideways by ${overflow.px}px: ${overflow.culprits.join(", ")}`);
 		const base = join(out, `${label}-${width}`);
