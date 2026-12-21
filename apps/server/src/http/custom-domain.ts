@@ -8,6 +8,7 @@ import {
 	traefikConfiguration,
 } from "@rezumi/api/features/custom-domain";
 import { env } from "@rezumi/env/server";
+import { RESERVED_PROFILE_SEGMENTS } from "@rezumi/utils/app-paths";
 import {
 	customDomainWorkSlug,
 	portfolioRoutesEnabled,
@@ -42,9 +43,21 @@ const notConnected = () =>
 	});
 
 /**
+ * Whether an address belongs to the app itself: one of its sections or files, or a page under the account's own
+ * username. Anything else (`/about`, `/work`, an old site's `/blog/hello`) would on the app be the page of whoever has
+ * that username, so a visitor is never sent there from someone's domain.
+ */
+function isAppAddress(pathname: string, username: string): boolean {
+	const segments = pathname.split("/").filter(Boolean);
+	const first = segments[0]?.toLowerCase() ?? "";
+	if (first === username.toLowerCase() || RESERVED_PROFILE_SEGMENTS.has(first)) return true;
+	return segments.length > 1 && (segments.at(-1) ?? "").includes(".");
+}
+
+/**
  * A verified custom domain shows the account's published portfolio at `/` (and its works at `/work/<slug>`), or else
- * its primary resume, and nothing else of the app: the resume PDF downloads and the portfolio's own requests pass through, and any other address goes
- * to the app's own domain. Once the plan's grace is over, the whole domain redirects to the account's address on the
+ * its primary resume, and nothing else of the app: the resume PDF downloads and the portfolio's own requests pass
+ * through, an address of the app's goes to the app's own domain, and any other one to the page at `/`. Once the plan's grace is over, the whole domain redirects to the account's address on the
  * app. With Cloudflare for SaaS, traffic for any hostname can reach this Worker, so an address that isn't connected
  * (not verified, or just removed) gets a 404 rather than the app; without it, unknown hosts are left alone.
  */
@@ -73,10 +86,18 @@ export async function handleCustomDomain(request: Request, trustedClient: string
 	if (url.pathname === "/robots.txt")
 		return new Response("User-agent: *\nAllow: /\n", { headers: { "Content-Type": "text/plain; charset=UTF-8" } });
 	// A work's own page (Phase 13, B2) lives on the domain too, at `/work/<slug>`.
-	const workSlug = customDomainWorkSlug(url.pathname);
-	if (workSlug && portfolioRoutesEnabled() && (request.method === "GET" || request.method === "HEAD"))
+	const workPath = url.pathname.replace(/\/+$/, "");
+	const workSlug = customDomainWorkSlug(workPath);
+	if (workSlug && portfolioRoutesEnabled() && (request.method === "GET" || request.method === "HEAD")) {
+		// Written with a slash at the end, it moves to the address itself, as on the app (`trailing-slash.ts`).
+		if (workPath !== url.pathname)
+			return new Response(null, { status: 301, headers: { Location: `${workPath}${url.search}` } });
 		return servePortfolioWork(request, username, workSlug, trustedClient, { customDomain: url.hostname });
-	if (url.pathname !== "/") return Response.redirect(onAppDomain(url), 301);
+	}
+	if (url.pathname !== "/")
+		return isAppAddress(url.pathname, username)
+			? Response.redirect(onAppDomain(url), 301)
+			: new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
 
 	// Without a portfolio or a primary resume, the page says it isn't shared, as for any address that isn't.
 	return servePortfolioOrResume(request, username, trustedClient, { customDomain: url.hostname });

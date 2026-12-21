@@ -385,11 +385,14 @@ const cachedUnfurlSchema = z.discriminatedUnion("kind", [
 ]);
 
 /**
- * Whether a result is worth keeping for a day. A video whose oEmbed answer failed (timeout, refused, broken JSON) has
- * no title; it's still shown, but the next paste asks again instead of keeping it title-less for a day.
+ * Whether a result is worth keeping for a day. A video or an embed whose oEmbed answer failed (timeout, refused, broken
+ * JSON) has no title; it's still shown, but the next paste asks again instead of keeping it title-less for a day. A
+ * provider without oEmbed (Google Slides) never gives a title, so its embeds are complete without one.
  */
 function isCompleteUnfurl(value: PortfolioUnfurl): boolean {
-	return value.kind !== "video" || Boolean(value.title);
+	if (value.kind === "video") return Boolean(value.title);
+	if (value.kind === "embed") return Boolean(value.title) || !EMBED_OEMBED_ENDPOINTS[value.provider];
+	return true;
 }
 
 function cacheKey(input: string): string | null {
@@ -433,7 +436,7 @@ export async function readUnfurlCache(input: string, now = Date.now()): Promise<
 	return null;
 }
 
-/** Keeps a result for a day; a partial one (a video without its oEmbed title) isn't kept. */
+/** Keeps a result for a day; a partial one (`isCompleteUnfurl`) isn't kept. */
 export async function writeUnfurlCache(input: string, value: PortfolioUnfurl, now = Date.now()): Promise<void> {
 	const key = cacheKey(input);
 	if (!key || !isCompleteUnfurl(value)) return;
