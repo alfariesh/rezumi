@@ -1811,7 +1811,7 @@ msgstr "ប្លុករូបភាពផ្ទុករូបបានរហ
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "សំណុំស្នាដៃដាក់ស្នាដៃបានច្រើនបំផុត {maxWorks}។ ដកខ្លះមុនពេលបន្ថែម។"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "ប្រវត្តិរូបលើបណ្ដាញ (LinkedIn, GitHub…)"
 
@@ -3137,7 +3137,7 @@ msgstr "កំហុសដែលមិននឹកស្មានដល់មួ
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "មិនអាចប្រើ GIF មានចលនាបានទេ។ បង្ហោះរូបភាពស្ងៀម (JPG, PNG ឬ WebP)។"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "តំណផ្សេង"
 
@@ -5730,6 +5730,7 @@ msgstr "មិនអាចផ្ទុកសំណុំស្នាដៃនេ
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "មិនអាចផ្ទុកវាបានទេ។ ទិន្នន័យដែលបានរក្សាទុករបស់អ្នកមិនបានផ្លាស់ប្តូរទេ។"
@@ -7221,7 +7222,7 @@ msgstr "ទាញយកកូដ QR (SVG)"
 msgid "Download resume"
 msgstr "ទាញយកប្រវត្តិរូបសង្ខេប"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "ទាញយកប្រវត្តិរូបសង្ខេបជា PDF"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "ប្លង់ការអប់រំ"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "បន្ថែមលេខ WhatsApp ក្នុងផ្នែកទំនាក់ទំនងដើម្បីបង្ហាញលើទំព័រ។"
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "មិនបង្ហាញលើទំព័រ ព្រោះផ្នែកទំនាក់ទំនងត្រូវបានលាក់ ឬគ្មានខ្លឹមសារ។"
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "រក្សាទុកជាពាក្យសុំការងារ
 msgid "Save changes"
 msgstr "រក្សាទុកការផ្លាស់ប្តូរ"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "រក្សាទុកអ្នកទំនាក់ទំនង"
@@ -16913,7 +16922,7 @@ msgstr "ផ្ញើតំណជំនួសឯកសារភ្ជាប់"
 msgid "Send a message"
 msgstr "ផ្ញើសារ"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "ផ្ញើសារ (ទៅផ្នែកទំនាក់ទំនង)"
 
@@ -19916,6 +19925,10 @@ msgstr "សំណុំស្នាដៃនេះលែងមានទៀតហ
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "សំណុំស្នាដៃនេះលែងមានទៀតហើយ។ ម្ចាស់ប្រហែលបានលុបវា។"
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "សំណុំស្នាដៃនេះស្ថិតក្នុងស្ថានភាពនោះរួចហើយ។ ផ្ទុកទំព័រឡើងវិញដើម្បីមើលការផ្លាស់ប្ដូរ។"
@@ -19929,7 +19942,7 @@ msgstr "សំណុំស្នាដៃនេះជាឯកជន"
 msgid "This portfolio was taken down"
 msgstr "សំណុំស្នាដៃនេះត្រូវបានដកចេញ"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "ប្រវត្តិរូបសង្ខេបប្រភពនៃសំណុំស្នាដៃនេះនៅក្នុងធុងសំរាម។ ជ្រើសប្រភពផ្សេងក្នុង ផ្សាយ → ប្រភព។"
 
@@ -19996,10 +20009,6 @@ msgstr "មិនអាចផ្ទុកកំណែដែលបានរក្
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "កំណែដែលបានរក្សាទុកនេះលែងមានទៀតហើយ។"
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "ផ្នែកនេះមកពីប្រវត្តិរូបសង្ខេបប្រភពដែលនៅក្នុងធុងសំរាម។ ជ្រើសច្បាប់ផ្សេងក្នុង ផ្សាយ → ប្រភព។"
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "ប្រើចំណងជើងស្តង់ដារ"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "ប្រើចម្លើយទាំងនេះ"
@@ -21433,7 +21446,7 @@ msgstr "មើលប្រភពដើម"
 msgid "View posting"
 msgstr "មើលការប្រកាសការងារ"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "មើលប្រវត្តិរូបសង្ខេប"
@@ -21975,7 +21988,7 @@ msgstr "អ្វីដែលកំពុងដំណើរការ"
 msgid "What's wrong?"
 msgstr "មានបញ្ហាអ្វី?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "ទាក់ទងតាម WhatsApp"

@@ -86,8 +86,8 @@ export function cleanSlugHistory(history: readonly string[], active: ReadonlySet
 /**
  * Gives a work a new address (Phase 13 3.1). The old one goes to the front of `previousSlugs`, so links already
  * shared forward to the new one, but only when it was saved as this work's address: `saved` is the data the server
- * last took (`lastSavedData`), so the letters of a title being typed never pile up as old addresses. Without `saved`
- * (unknown) the old address is kept. No work keeps an old address another work now uses.
+ * had when typing began (`lastSavedData`, taken once: pauses in typing save too), so the letters of a title being
+ * typed never pile up as old addresses. Without `saved` (unknown) the old address is kept. No work keeps an old address another work now uses.
  */
 export function changeWorkSlug(
 	data: Pick<PortfolioData, "works">,

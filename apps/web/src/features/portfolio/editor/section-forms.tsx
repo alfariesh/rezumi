@@ -2,14 +2,17 @@ import type { PortfolioSectionKey } from "@rezumi/schema/portfolio/sections";
 import { Button, buttonVariants } from "@heroui/react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
+import { setSectionHidden } from "@rezumi/portfolio/editing";
 import { isResumeReferenceId, PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { Icon } from "@rezumi/ui/components/icon";
 import { CellSwitchRow } from "@rezumi/ui/components/switch";
 import { generateId } from "@rezumi/utils/string";
 import { ImageField } from "../images/image-field";
+import { buttonKindLabel } from "./button-kinds";
 import { usePortfolioSource } from "./context";
 import { RichTextField, TextInput, UrlInput } from "./fields";
-import { resumeSectionItems, setItemHidden, setSectionHidden } from "./sections";
+import { resumeSectionItems, setItemHidden } from "./sections";
+import { SourceMissing } from "./source-missing";
 import { editPortfolio, usePortfolioData, usePortfolioRecord } from "./store";
 import { useConfirm } from "@/hooks/use-confirm";
 
@@ -44,6 +47,7 @@ export function CustomSectionForm({ id }: { id: string }) {
 	const index = custom.findIndex((section) => section.id === id);
 	const section = custom[index];
 	if (!section) return null;
+	const opensAddress = !section.button || section.button.kind === "link" || section.button.kind === "profile";
 
 	const update = (change: (target: (typeof custom)[number]) => void, key?: string) =>
 		editPortfolio(
@@ -106,13 +110,15 @@ export function CustomSectionForm({ id }: { id: string }) {
 				onChange={(value) =>
 					update((target) => {
 						if (!value.trim() && !target.button?.url) delete target.button;
-						else target.button = { ...target.button, kind: "link", label: value };
+						// The assistant may have made it open Contact, WhatsApp…: new words don't change where it goes.
+						else target.button = { kind: "link", ...target.button, label: value };
 					}, "button.label")
 				}
 			/>
 			<UrlInput
 				label={t`Button link`}
 				value={section.button?.url}
+				placeholder={opensAddress ? undefined : buttonKindLabel(section.button?.kind ?? "link")}
 				onChange={(url) =>
 					update((target) => {
 						if (!url && !target.button?.label?.trim()) delete target.button;
@@ -124,7 +130,7 @@ export function CustomSectionForm({ id }: { id: string }) {
 					}, "button.url")
 				}
 			/>
-			{section.button?.label?.trim() && !section.button.url && (
+			{opensAddress && section.button?.label?.trim() && !section.button.url && (
 				// The page shows a button only with somewhere to go, as for services and intro buttons.
 				<p className="-mt-2 px-1 text-body-xs text-warning">
 					<Trans>Not on the page: add the address the button opens.</Trans>
@@ -177,16 +183,7 @@ export function ResumeItemsForm({ sectionKey }: { sectionKey: PortfolioSectionKe
 	const items = resumeSectionItems(source.data, sectionKey);
 	const hidden = new Set(data.sections.hiddenItems[sectionKey] ?? []);
 
-	if (!source.data)
-		return (
-			<p className="text-body-sm text-muted">
-				{source.isLoading ? null : (
-					<Trans>
-						This section comes from your source resume, which is in Trash. Choose another in Publish → Source.
-					</Trans>
-				)}
-			</p>
-		);
+	if (!source.data) return <SourceMissing status={source.status} />;
 
 	return (
 		<div className="grid gap-3">

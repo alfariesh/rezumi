@@ -10,6 +10,7 @@ import { sortSectionItemsByPeriod } from "@rezumi/resume/section-sort";
 import { defaultResumeData } from "@rezumi/schema/resume/default";
 import {
 	clearResumeDrafts,
+	isEditableElementFocused,
 	readUnsavedResumeData,
 	savePendingChanges,
 	useBuilderResumeUpdateSubscription,
@@ -866,5 +867,29 @@ describe("resume update stream subscription", () => {
 
 		expect(queryClientMock.setQueryData).toHaveBeenCalledWith(["resume", "getById", initial.id], remote);
 		expect(useResumeStore.getState().resume?.data.basics.name).toBe("Local Name");
+	});
+});
+
+describe("isEditableElementFocused", () => {
+	const focus = (html: string) => {
+		document.body.innerHTML = html;
+		document.querySelector<HTMLElement>("input, textarea, button")?.focus();
+		return isEditableElementFocused();
+	};
+	afterEach(() => {
+		document.body.innerHTML = "";
+	});
+
+	it("is true in fields that hold text, which have an undo of their own", () => {
+		expect(focus("<input>")).toBe(true);
+		expect(focus('<input type="search">')).toBe(true);
+		expect(focus("<textarea></textarea>")).toBe(true);
+	});
+
+	it("is false on switches, sliders and choices, so the editor's undo works right after them", () => {
+		expect(focus('<input type="checkbox">')).toBe(false);
+		expect(focus('<input type="range">')).toBe(false);
+		expect(focus('<input type="radio">')).toBe(false);
+		expect(focus("<button>OK</button>")).toBe(false);
 	});
 });

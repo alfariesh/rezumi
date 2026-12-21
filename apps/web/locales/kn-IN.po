@@ -1811,7 +1811,7 @@ msgstr "ಒಂದು ಚಿತ್ರಗಳ ಬ್ಲಾಕ್‌ನಲ್ಲಿ 
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿ ಗರಿಷ್ಠ {maxWorks} ಕೆಲಸಗಳಿರಬಹುದು. ಇನ್ನಷ್ಟು ಸೇರಿಸುವ ಮೊದಲು ಕೆಲವು ತೆಗೆದುಹಾಕಿ."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "ಒಂದು ಪ್ರೊಫೈಲ್ (LinkedIn, GitHub…)"
 
@@ -3137,7 +3137,7 @@ msgstr "ಅನಿರೀಕ್ಷಿತ ದೋಷದಿಂದಾಗಿ ಈ ಪು
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "ಚಲಿಸುವ GIF ಬಳಸಲಾಗುವುದಿಲ್ಲ. ಸ್ಥಿರ ಚಿತ್ರ (JPG, PNG ಅಥವಾ WebP) ಅಪ್‌ಲೋಡ್ ಮಾಡಿ."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "ಇನ್ನೊಂದು ಲಿಂಕ್"
 
@@ -5730,6 +5730,7 @@ msgstr "ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಲೋಡ್ ಮಾಡಲಾ
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "ಇದನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಉಳಿಸಿದ ಡೇಟಾ ಬದಲಾಗಿಲ್ಲ."
@@ -7221,7 +7222,7 @@ msgstr "QR ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (SVG)"
 msgid "Download resume"
 msgstr "ರೆಸ್ಯೂಮ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "ರೆಸ್ಯೂಮ್ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "ಶಿಕ್ಷಣದ ವಿನ್ಯಾಸ"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "ಪುಟದಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ: ಸಂಪರ್ಕದಲ್ಲಿ WhatsApp ಸಂಖ್ಯೆ ಸೇರಿಸಿ."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "ಪುಟದಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ: ಸಂಪರ್ಕ ವಿಭಾಗ ಮರೆಮಾಡಲಾಗಿದೆ ಅಥವಾ ಖಾಲಿಯಾಗಿದೆ."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "ಉದ್ಯೋಗ ಅರ್ಜಿಯಾಗಿ ಉಳಿಸಿ..."
 msgid "Save changes"
 msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "ಸಂಪರ್ಕ ಉಳಿಸಿ"
@@ -16913,7 +16922,7 @@ msgstr "ಲಗತ್ತಿನ ಬದಲು ಲಿಂಕ್ ಕಳುಹಿಸಿ
 msgid "Send a message"
 msgstr "ಸಂದೇಶ ಕಳುಹಿಸಿ"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "ಸಂದೇಶ ಕಳುಹಿಸಿ (ಸಂಪರ್ಕಕ್ಕೆ)"
 
@@ -19916,6 +19925,10 @@ msgstr "ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಇನ್ನು ಇಲ್ಲ
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಇನ್ನು ಇಲ್ಲ. ಮಾಲೀಕರು ಅಳಿಸಿರಬಹುದು."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಇದೇ ಸ್ಥಿತಿಯಲ್ಲಿದೆ. ಬದಲಾವಣೆ ನೋಡಲು ಪುಟ ಮರುಲೋಡ್ ಮಾಡಿ."
@@ -19929,7 +19942,7 @@ msgstr "ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಖಾಸಗಿ"
 msgid "This portfolio was taken down"
 msgstr "ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಪ್ರಕಟಣೆಗೆ ನಿರ್ಬಂಧ ಹೇರಲಾಗಿದೆ"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದ ಮೂಲ ರೆಸ್ಯೂಮ್ ಕಸದ ಬುಟ್ಟಿಯಲ್ಲಿದೆ. ಪ್ರಕಟಿಸಿ → ಮೂಲದಲ್ಲಿ ಇನ್ನೊಂದನ್ನು ಆರಿಸಿ."
 
@@ -19996,10 +20009,6 @@ msgstr "ಈ ಉಳಿಸಿದ ಆವೃತ್ತಿಯನ್ನು ಲೋಡ್
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "ಈ ಉಳಿಸಿದ ಆವೃತ್ತಿ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "ಈ ವಿಭಾಗ ಮೂಲ ರೆಸ್ಯೂಮ್‌ನಿಂದ ಬರುತ್ತದೆ. ಅದು ಕಸದ ಬುಟ್ಟಿಯಲ್ಲಿದೆ. ಪ್ರಕಟಿಸಿ → ಮೂಲದಲ್ಲಿ ಬೇರೊಂದನ್ನು ಆರಿಸಿ."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "ಪ್ರಮಾಣಿತ ಶೀರ್ಷಿಕೆಯನ್ನು ಬಳ�
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "ಈ ಉತ್ತರಗಳನ್ನು ಬಳಸಿ"
@@ -21433,7 +21446,7 @@ msgstr "ಮೂಲ ನೋಡಿ"
 msgid "View posting"
 msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟ್ ಅನ್ನು ವೀಕ್ಷಿಸಿ"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "ರೆಸ್ಯೂಮ್ ನೋಡಿ"
@@ -21975,7 +21988,7 @@ msgstr "ಏನು ಕೆಲಸ ಮಾಡುತ್ತಿದೆ"
 msgid "What's wrong?"
 msgstr "ಏನು ಸಮಸ್ಯೆ?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsApp ಸಂಪರ್ಕ"

@@ -1811,7 +1811,7 @@ msgstr "Egy Képek blokkba legfeljebb {most} kép fér. A további képekhez adj
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Egy portfólióba legfeljebb {maxWorks} munka fér. Újabbak hozzáadása előtt távolíts el néhányat."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
 
@@ -3137,7 +3137,7 @@ msgstr "Egy váratlan hiba miatt nem sikerült betölteni ezt az oldalt. Próbá
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Animált GIF nem használható. Tölts fel állóképet (JPG, PNG vagy WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Másik link"
 
@@ -5730,6 +5730,7 @@ msgstr "Nem sikerült betölteni ezt a portfóliót. Próbáld újra."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Nem sikerült betölteni. A mentett adataid nem változtak."
@@ -7221,7 +7222,7 @@ msgstr "QR-kód letöltése (SVG)"
 msgid "Download resume"
 msgstr "Önéletrajz letöltése"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Önéletrajz letöltése PDF-ben"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "Tanulmányok elrendezése"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Nem jelenik meg az oldalon. Add meg WhatsApp-számodat a Kapcsolatnál."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Nem jelenik meg az oldalon. A Kapcsolat szakasz rejtett vagy üres."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "Mentés álláspályázatként…"
 msgid "Save changes"
 msgstr "Módosítások mentése"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Kapcsolat mentése"
@@ -16913,7 +16922,7 @@ msgstr "Linket küldj melléklet helyett"
 msgid "Send a message"
 msgstr "Küldj üzenetet"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Üzenetküldés (Kapcsolathoz)"
 
@@ -19916,6 +19925,10 @@ msgstr "Ez a portfólió már nem létezik. Lehet, hogy másik lapon törölték
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Ez a portfólió már nem létezik. Lehet, hogy a tulajdonosa törölte."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "A portfólió már ebben az állapotban van. Töltsd újra az oldalt a változások megtekintéséhez."
@@ -19929,7 +19942,7 @@ msgstr "Ez a portfólió privát"
 msgid "This portfolio was taken down"
 msgstr "Ezt a portfóliót eltávolítottuk"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "A portfólió forrás-önéletrajza a kukában van. Válassz másik forrást a Közzététel → Forrás alatt."
 
@@ -19996,10 +20009,6 @@ msgstr "Ezt a mentett verziót nem sikerült betölteni."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Ez a mentett verzió már nem érhető el."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Ez a szakasz a kukában lévő forrás-önéletrajzból származik. Válassz másikat a Közzététel → Forrás alatt."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "Használja a szabványos címsort"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Ezeknek a válaszoknak a használata"
@@ -21433,7 +21446,7 @@ msgstr "Eredeti megtekintése"
 msgid "View posting"
 msgstr "Álláshirdetés megtekintése"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Önéletrajz megtekintése"
@@ -21975,7 +21988,7 @@ msgstr "Mi működik"
 msgid "What's wrong?"
 msgstr "Mi a probléma?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "Kapcsolat WhatsAppon"

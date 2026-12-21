@@ -94,8 +94,9 @@ function NumberText({
 	const [text, setText] = useDraftText(metricNumberText(value, locale));
 	const [touched, setTouched] = useState(false);
 	const parsed = parseMetricNumber(text, locale);
-	const inRange = parsed !== null && (min === undefined || parsed >= min) && (upper === undefined || parsed <= upper);
-	const valid = text.trim() === "" ? !isRequired : inRange;
+	const outOfRange = (number: number | undefined) =>
+		number !== undefined && ((min !== undefined && number < min) || (upper !== undefined && number > upper));
+	const valid = text.trim() === "" ? !isRequired : parsed !== null && !outOfRange(parsed);
 
 	const change = (next: string) => {
 		setText(next);
@@ -104,8 +105,7 @@ function NumberText({
 			return;
 		}
 		const number = parseMetricNumber(next, locale);
-		if (number !== null && (min === undefined || number >= min) && (upper === undefined || number <= upper))
-			onChange(number);
+		if (number !== null && !outOfRange(number)) onChange(number);
 	};
 
 	const input = { inputMode: "decimal", dir: "ltr", ...(placeholder ? { placeholder } : {}) } as const;
@@ -117,7 +117,8 @@ function NumberText({
 		<TextField
 			fullWidth
 			value={text}
-			isInvalid={touched && !valid}
+			// A stored number outside the range (another format allowed it) is marked at once: nobody is typing it.
+			isInvalid={(touched || outOfRange(value)) && !valid}
 			onChange={change}
 			onBlur={() => setTouched(true)}
 			className="gap-1.5"

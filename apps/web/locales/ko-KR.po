@@ -1811,7 +1811,7 @@ msgstr "이미지 블록 하나에는 최대 {most}개의 이미지를 넣을 �
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "포트폴리오에는 작업물을 최대 {maxWorks}개 넣을 수 있습니다. 더 추가하려면 기존 작업물을 삭제하세요."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "프로필(LinkedIn, GitHub 등…)"
 
@@ -3137,7 +3137,7 @@ msgstr "예기치 않은 오류로 이 페이지를 불러오지 못했습니다
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "움직이는 GIF는 사용할 수 없습니다. JPG, PNG 또는 WebP 정지 이미지를 업로드하세요."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "다른 링크"
 
@@ -5730,6 +5730,7 @@ msgstr "이 포트폴리오를 불러오지 못했습니다. 다시 시도하세
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "불러올 수 없습니다. 저장된 데이터는 변경되지 않았습니다."
@@ -7221,7 +7222,7 @@ msgstr "QR 코드 다운로드(SVG)"
 msgid "Download resume"
 msgstr "이력서 다운로드"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "이력서 PDF 다운로드"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "학력 레이아웃"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "페이지에 표시되지 않습니다. 문의 섹션에 WhatsApp 번호를 추가하세요."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "페이지에 표시되지 않습니다. 문의 섹션이 숨겨져 있거나 비어 있습니다."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "지원서로 저장…"
 msgid "Save changes"
 msgstr "변경사항 저장"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "연락처 저장"
@@ -16913,7 +16922,7 @@ msgstr "첨부 파일 대신 링크 보내기"
 msgid "Send a message"
 msgstr "메시지 보내기"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "메시지 보내기(문의)"
 
@@ -19916,6 +19925,10 @@ msgstr "이 포트폴리오가 더 이상 존재하지 않습니다. 다른 탭�
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "이 포트폴리오가 더 이상 존재하지 않습니다. 소유자가 삭제했을 수 있습니다."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "이 포트폴리오는 이미 해당 상태입니다. 페이지를 새로고침하여 변경 사항을 확인하세요."
@@ -19929,7 +19942,7 @@ msgstr "비공개 포트폴리오입니다"
 msgid "This portfolio was taken down"
 msgstr "이 포트폴리오의 게시가 중단되었습니다"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "이 포트폴리오의 원본 이력서가 휴지통에 있습니다. 공개 → 출처에서 다른 이력서를 선택하세요."
 
@@ -19996,10 +20009,6 @@ msgstr "이 저장된 버전을 불러올 수 없습니다."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "이 저장된 버전은 더 이상 사용할 수 없습니다."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "이 섹션의 원본 이력서가 휴지통에 있습니다. 공개 → 출처에서 다른 이력서를 선택하세요."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "표준 제목을 사용하세요"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "이 답변 사용"
@@ -21433,7 +21446,7 @@ msgstr "원본 보기"
 msgid "View posting"
 msgstr "채용 공고 보기"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "이력서 보기"
@@ -21975,7 +21988,7 @@ msgstr "무슨 일이 일어나고 있나요?"
 msgid "What's wrong?"
 msgstr "어떤 문제가 있나요?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsApp으로 문의"

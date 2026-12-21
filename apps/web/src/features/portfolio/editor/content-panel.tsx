@@ -5,6 +5,7 @@ import { Button, Chip } from "@heroui/react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useId, useRef } from "react";
+import { isSectionHidden, setSectionHidden } from "@rezumi/portfolio/editing";
 import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { Icon } from "@rezumi/ui/components/icon";
 import { IconButton } from "@rezumi/ui/components/icon-button";
@@ -24,7 +25,6 @@ import {
 	isStandardSection,
 	moveSection,
 	sectionLabel,
-	setSectionHidden,
 	setSectionTitle,
 } from "./sections";
 import { editPortfolio, usePortfolioData, usePortfolioEditorStore } from "./store";
@@ -95,8 +95,8 @@ function SectionsGroup() {
 							sectionKey={key}
 							index={index}
 							title={sectionLabel(key, data, source.data, messages)}
-							hidden={data.sections.hidden.includes(key)}
-							empty={!data.sections.hidden.includes(key) && !shown.has(key)}
+							hidden={isSectionHidden(data, key)}
+							empty={!isSectionHidden(data, key) && !shown.has(key)}
 							open={open === key}
 							onOpenChange={(next) => setOpen(next ? key : null)}
 						>
@@ -161,7 +161,7 @@ function SectionRow({ sectionKey, index, title, hidden, empty, open, onOpenChang
 	const detailsId = useId();
 	const sortable = useSortableItem({ id: sectionKey, list: "sections", index, label: title });
 	const fromResume = isResumeSection(sectionKey);
-	const fromProfile = usePortfolioSource().from === "profile";
+	const source = usePortfolioSource();
 	const renamable = !sectionKey.startsWith("custom:");
 	const toggle = useRef<HTMLButtonElement>(null);
 	const revealing = usePortfolioEditorUi((state) => state.revealing === sectionKey);
@@ -216,9 +216,9 @@ function SectionRow({ sectionKey, index, title, hidden, empty, open, onOpenChang
 						{title}
 					</span>
 					<span id={detailsId} className="contents">
-						{fromResume && (
+						{fromResume && source.status !== "none" && (
 							<Chip size="sm" variant="soft" className="shrink-0">
-								{fromProfile ? <Trans>From Profile</Trans> : <Trans>From resume</Trans>}
+								{source.from === "profile" ? <Trans>From Profile</Trans> : <Trans>From resume</Trans>}
 							</Chip>
 						)}
 						{empty && (

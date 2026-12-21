@@ -326,7 +326,7 @@ export function RichTextField({
 	);
 }
 
-type ChoiceOption<T extends string> = { id: T; label: string };
+export type ChoiceOption<T extends string> = { id: T; label: string };
 
 type ChoiceSelectProps<T extends string> = {
 	label: string;

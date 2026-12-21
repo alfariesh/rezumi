@@ -15,6 +15,7 @@ import {
 	PORTFOLIO_THEME_INFO,
 	PORTFOLIO_THEMES,
 } from "@rezumi/schema/portfolio/themes";
+import { isSectionHidden } from "../editing/sections";
 import { importableProjects } from "../initial";
 import { portfolioMessages, portfolioViewMessages } from "../messages";
 import { customSectionEntries, isResumeEntryKind, resumeEntries } from "../resume-entries";
@@ -158,7 +159,7 @@ function sectionsView(input: PortfolioAiViewInput, shown: ReadonlySet<string>, d
 		const customTitle = data.sections.titles[key];
 		const base = {
 			key,
-			hidden: data.sections.hidden.includes(key) ? true : undefined,
+			hidden: isSectionHidden(data, key) ? true : undefined,
 			onPage: shown.has(key),
 			customTitle: customTitle ? true : undefined,
 		};

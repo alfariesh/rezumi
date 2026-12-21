@@ -1811,7 +1811,7 @@ msgstr "ഒരു ചിത്ര ബ്ലോക്കിൽ {most} ചിത�
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "ഒരു പോർട്ട്ഫോളിയോയിൽ പരമാവധി {maxWorks} സൃഷ്ടികൾ വയ്ക്കാം. കൂടുതൽ ചേർക്കും മുമ്പ് ചിലത് നീക്കുക."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "ഒരു പ്രൊഫൈൽ (LinkedIn, GitHub…)"
 
@@ -3137,7 +3137,7 @@ msgstr "ഒരു അപ്രതീക്ഷിത പിശക് കാരണ
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "ചലിക്കുന്ന GIF ഉപയോഗിക്കാനാവില്ല. നിശ്ചല ചിത്രം (JPG, PNG അല്ലെങ്കിൽ WebP) അപ്ലോഡ് ചെയ്യുക."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "മറ്റൊരു ലിങ്ക്"
 
@@ -5730,6 +5730,7 @@ msgstr "ഈ പോർട്ട്ഫോളിയോ ലോഡ് ചെയ്യ
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "ഇത് ലോഡ് ചെയ്യാനായില്ല. നിങ്ങൾ സംരക്ഷിച്ച ഡാറ്റയ്ക്ക് മാറ്റമില്ല."
@@ -7221,7 +7222,7 @@ msgstr "QR ഡൗൺലോഡ് ചെയ്യുക (SVG)"
 msgid "Download resume"
 msgstr "റെസ്യൂമെ ഡൗൺലോഡ് ചെയ്യുക"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "റെസ്യൂമെ PDF ഡൗൺലോഡ് ചെയ്യുക"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "വിദ്യാഭ്യാസ ലേഔട്ട്"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "പേജിൽ കാണില്ല: കോൺടാക്റ്റിൽ WhatsApp നമ്പർ ചേർക്കുക."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "പേജിൽ കാണില്ല: കോൺടാക്റ്റ് വിഭാഗം മറച്ചിരിക്കുന്നു അല്ലെങ്കിൽ ശൂന്യമാണ്."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "ജോലി അപേക്ഷയായി സംരക്ഷിക്�
 msgid "Save changes"
 msgstr "മാറ്റങ്ങൾ സംരക്ഷിക്കുക"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "കോൺടാക്റ്റ് സേവ് ചെയ്യുക"
@@ -16913,7 +16922,7 @@ msgstr "അറ്റാച്ച്മെന്റിനു പകരം ലി�
 msgid "Send a message"
 msgstr "സന്ദേശം അയയ്ക്കുക"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "സന്ദേശം അയയ്ക്കുക (കോൺടാക്റ്റിലേക്ക്)"
 
@@ -19916,6 +19925,10 @@ msgstr "ഈ പോർട്ട്ഫോളിയോ ഇനി ഇല്ല. മ�
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "ഈ പോർട്ട്ഫോളിയോ ഇനി ഇല്ല. ഉടമ ഇല്ലാതാക്കിയതാവാം."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "ഈ പോർട്ട്ഫോളിയോ നിലവിൽ ആ നിലയിലാണ്. എന്തു മാറിയെന്നു കാണാൻ പേജ് റീലോഡ് ചെയ്യുക."
@@ -19929,7 +19942,7 @@ msgstr "ഈ പോർട്ട്ഫോളിയോ സ്വകാര്യമ�
 msgid "This portfolio was taken down"
 msgstr "ഈ പോർട്ട്ഫോളിയോയുടെ പ്രസിദ്ധീകരണം തടഞ്ഞു"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "പോർട്ട്ഫോളിയോയുടെ സ്രോതസ്സായ റെസ്യൂമെ ട്രാഷിലാണ്. പ്രസിദ്ധീകരിക്കുക → സ്രോതസ്സ് എന്നതിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക."
 
@@ -19996,10 +20009,6 @@ msgstr "ഈ സംരക്ഷിച്ച പതിപ്പ് ലോഡ് �
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "ഈ സംരക്ഷിച്ച പതിപ്പ് ഇനി ലഭ്യമല്ല."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "ഈ വിഭാഗം സ്രോതസ്സായ റെസ്യൂമെയിൽ നിന്നാണ്. അത് ട്രാഷിലാണ്. പ്രസിദ്ധീകരിക്കുക → സ്രോതസ്സ് എന്നതിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "സാധാരണ തലക്കെട്ട് ഉപയോഗിക�
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "ഈ ഉത്തരങ്ങൾ ഉപയോഗിക്കുക"
@@ -21433,7 +21446,7 @@ msgstr "യഥാർഥം കാണുക"
 msgid "View posting"
 msgstr "ജോലി പോസ്റ്റിംഗ് കാണുക"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "റെസ്യൂമെ കാണുക"
@@ -21975,7 +21988,7 @@ msgstr "എന്താണ് പ്രവർത്തിക്കുന്ന�
 msgid "What's wrong?"
 msgstr "എന്താണ് പ്രശ്നം?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsApp കോൺടാക്റ്റ്"

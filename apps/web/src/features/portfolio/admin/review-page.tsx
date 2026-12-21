@@ -18,6 +18,7 @@ import { AdminCard } from "@/features/billing/admin/parts";
 import { ReasonDialog } from "@/features/billing/admin/reason-dialog";
 import { useOwnOrigins } from "@/features/portfolio/editor/pictures";
 import { renderPortfolioPreview } from "@/features/portfolio/editor/preview";
+import { useContactFormAvailable } from "@/features/portfolio/editor/use-view";
 import { portfolioErrorMessage } from "@/features/portfolio/errors";
 import { client, orpc } from "@/libs/orpc/client";
 import { renderAsH1 } from "@/libs/typography";
@@ -31,6 +32,7 @@ type PendingAction =
 /** The portfolio as visitors would see it, drawn in the browser so a taken-down portfolio can still be reviewed. */
 function ReviewPreview({ review }: { review: Review }) {
 	const origins = useOwnOrigins();
+	const contactFormAvailable = useContactFormAvailable();
 	const [document, setDocument] = useState<string | null>(null);
 	// The review whose preview couldn't be drawn: a newer one (after an action) tries again.
 	const [failedFor, setFailedFor] = useState<Review | null>(null);
@@ -45,6 +47,7 @@ function ReviewPreview({ review }: { review: Review }) {
 			links: { resume: false, resumePdf: false },
 			origins,
 			canHideCredit: true,
+			contactFormAvailable,
 		})
 			.then((html) => {
 				if (current) setDocument(html);
@@ -56,7 +59,7 @@ function ReviewPreview({ review }: { review: Review }) {
 		return () => {
 			current = false;
 		};
-	}, [review, origins]);
+	}, [review, origins, contactFormAvailable]);
 
 	if (failed)
 		return (
