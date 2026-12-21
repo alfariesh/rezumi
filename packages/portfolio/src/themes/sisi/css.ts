@@ -206,11 +206,11 @@ export const SISI_CSS = String.raw`
 .pf[data-theme="sisi"][data-split][data-nav="bar"]{--ss-top:64px;--ss-scroll:96px}
 .pf[data-theme="sisi"][data-split][data-nav="floating"]{--ss-top:84px;--ss-scroll:104px}
 .pf[data-theme="sisi"][data-split][data-nav="dock"]{--ss-bottom:88px}
-.pf[data-theme="sisi"][data-split][data-nav] .ss-side__body{padding-bottom:4px}
 .pf[data-theme="sisi"] .pf-workpage{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--ss-gap);row-gap:0;max-width:none;align-items:start}
 .pf[data-theme="sisi"] .pf-workpage>*{grid-column:2;margin-bottom:40px}
 .pf[data-theme="sisi"] .pf-workpage>.pf-workpage__back{grid-column:1/-1;grid-row:1}
 .pf[data-theme="sisi"] .pf-workpage>.pf-detail__head{position:sticky;top:32px;grid-column:1;grid-row:2/span 4}
+.pf[data-theme="sisi"]:is([data-nav="bar"],[data-nav="floating"]) .pf-workpage>.pf-detail__head{top:104px}
 .pf[data-theme="sisi"] .pf-workpage>:last-child{margin-bottom:0}
 .pf[data-theme="sisi"] .pf-workpage .pf-detail__title{font-size:clamp(2rem,1.2rem + 1.6vw,2.875rem)}
 }

@@ -126,6 +126,8 @@ describe("scroll animation", () => {
 		expect(reveal.page.css).toMatch(
 			/@media screen and \(prefers-reduced-motion:no-preference\)\{@supports \(animation-timeline:view\(\)\)/,
 		);
+		// A section drawn lower while it waits would make a link to it stop too far: only what's in it moves.
+		expect(reveal.page.css).toContain("@keyframes pf-reveal{from{opacity:0}}");
 	});
 });
 

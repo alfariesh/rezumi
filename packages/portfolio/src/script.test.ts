@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import type { PortfolioDataInput } from "@rezumi/schema/portfolio/data";
-import { afterEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { fullPortfolioData, renderTestPage } from "./fixtures.test-helpers";
 import { PORTFOLIO_PAGE_SCRIPT } from "./script";
 
@@ -51,7 +51,7 @@ const inertParts = (except: Element) =>
 
 describe("page script: a work's page", () => {
 	it("holds no detail dialog to open: the script has no code for one, and arrow keys stay the browser's", () => {
-		expect(PORTFOLIO_PAGE_SCRIPT).not.toMatch(/pf-detail|pf-open|hashchange|data-close|data-next|data-previous/);
+		expect(PORTFOLIO_PAGE_SCRIPT).not.toMatch(/pf-detail|pf-open|data-close|data-next|data-previous/);
 		load({ workId: "w1" });
 		const step = $<HTMLAnchorElement>(".pf-workpage__step--next");
 		expect(step.getAttribute("href")).toBe("/nadia/work/no-cover");
@@ -146,5 +146,91 @@ describe("page script: small comforts", () => {
 		menu.open = true;
 		click($(".pf-menu__list a"));
 		expect(menu.open).toBe(false);
+	});
+});
+
+it("lets links glide only once the page has loaded, so one opened at a section lands on it", async () => {
+	delete document.documentElement.dataset.loaded;
+	load();
+	expect(document.documentElement.dataset.loaded).toBeUndefined();
+	window.dispatchEvent(new Event("load"));
+	await vi.waitFor(() => expect(document.documentElement.dataset.loaded).toBe(""));
+});
+
+describe("page script: the link of the section being read", () => {
+	/** Lays the page out for the script: each section's top on the page, the scroll position, and the page's height. */
+	function layOut(tops: Record<string, number>, height: number) {
+		let scroll = 0;
+		for (const section of document.querySelectorAll("main [id]")) {
+			const top = tops[section.id] ?? 4000;
+			section.getBoundingClientRect = () => new DOMRect(0, top - scroll, 800, 100);
+		}
+		vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(height);
+		vi.stubGlobal("innerHeight", 800);
+		vi.stubGlobal("requestAnimationFrame", (run: () => void) => {
+			run();
+			return 0;
+		});
+		return (to: number) => {
+			scroll = to;
+			vi.stubGlobal("scrollY", to);
+			window.dispatchEvent(new Event("scroll"));
+			return [
+				...new Set([...document.querySelectorAll<HTMLAnchorElement>(".pf-nav a[aria-current]")].map((a) => a.hash)),
+			];
+		};
+	}
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		vi.restoreAllMocks();
+	});
+
+	const page = () => {
+		load();
+		const linked = [
+			...new Set([...document.querySelectorAll<HTMLAnchorElement>(".pf-nav__links a")].map((a) => a.hash)),
+		];
+		const [first, short, next] = linked.map((hash) => hash.slice(1));
+		const last = linked.at(-1)?.slice(1);
+		if (!first || !short || !next || !last || linked.length < 4) throw new Error("the page links four sections");
+		return { first, short, next, last };
+	};
+
+	it("marks none over the intro, then the last section whose top passed the upper third", () => {
+		const { first, short, next, last } = page();
+		const scrollTo = layOut({ [first]: 900, [short]: 2000, [next]: 2150, [last]: 5000 }, 6000);
+		expect(scrollTo(0)).toEqual([]);
+		expect(scrollTo(700)).toEqual([`#${first}`]);
+		expect(scrollTo(3000)).toEqual([`#${next}`]);
+		expect(scrollTo(0)).toEqual([]);
+	});
+
+	it("marks a short section when it was jumped to, though the next one is already in the upper third", () => {
+		const { first, short, next, last } = page();
+		const scrollTo = layOut({ [first]: 900, [short]: 2000, [next]: 2150, [last]: 5000 }, 6000);
+		history.replaceState(null, "", `#${short}`);
+		expect(scrollTo(1920)).toEqual([`#${short}`]);
+		expect(scrollTo(2300)).toEqual([`#${next}`]);
+	});
+
+	it("marks none in a section the navigation doesn't link, and the linked one beside it when both start level", () => {
+		const { first, short, next, last } = page();
+		const linked = new Set([...document.querySelectorAll<HTMLAnchorElement>(".pf-nav a")].map((a) => a.hash.slice(1)));
+		const unlinked = [...document.querySelectorAll("main section[id]")].find((section) => !linked.has(section.id))?.id;
+		if (!unlinked) throw new Error("the page has a section its navigation doesn't link");
+		const scrollTo = layOut({ [first]: 900, [short]: 2000, [next]: 2150, [unlinked]: 3000, [last]: 5000 }, 6000);
+		expect(scrollTo(2300)).toEqual([`#${next}`]);
+		expect(scrollTo(2900)).toEqual([]);
+		const level = layOut({ [first]: 900, [short]: 2000, [next]: 3000, [unlinked]: 3000, [last]: 5000 }, 6000);
+		expect(level(2900)).toEqual([`#${next}`]);
+	});
+
+	it("reaches the last sections at the page's end, where they can't rise any further", () => {
+		const { first, short, next, last } = page();
+		const scrollTo = layOut({ [first]: 900, [short]: 2000, [next]: 5400, [last]: 5700 }, 6000);
+		expect(scrollTo(5200)).toEqual([`#${last}`]);
+		history.replaceState(null, "", `#${next}`);
+		expect(scrollTo(5200)).toEqual([`#${next}`]);
 	});
 });

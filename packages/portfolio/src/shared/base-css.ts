@@ -8,8 +8,10 @@
 const SOURCE = String.raw`
 *,*::before,*::after{box-sizing:border-box}
 :root{--pf-text-xs:.8125rem;--pf-text-sm:.9375rem;--pf-text-md:1.0625rem;--pf-text-lg:1.25rem;--pf-text-xl:1.625rem;--pf-text-2xl:clamp(1.875rem,1.4rem + 1.8vw,2.5rem);--pf-text-name:clamp(2.5rem,1.6rem + 4.2vw,4.5rem);--pf-leading-tight:1.08;--pf-leading-body:1.6;--pf-radius:12px;--pf-radius-xs:4px;--pf-radius-sm:8px;--pf-radius-lg:18px;--pf-radius-ctl:999px;--pf-max-width:1120px;--pf-space-1:4px;--pf-space-2:8px;--pf-space-3:12px;--pf-space-4:16px;--pf-space-5:24px;--pf-space-6:32px;--pf-space-7:48px;--pf-space-8:72px;--pf-space-9:112px;--pf-gutter:max(16px,env(safe-area-inset-left,0px))}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.pf :is(:hover,:focus-visible) img,.pf-video__open:is(:hover,:focus-visible) .pf-video__play>span{transform:none!important}}
+html{-webkit-text-size-adjust:100%}
+/* Smooth only once loaded (the page script says so): a link opened at a section would glide to where the section was before the fonts and pictures above it arrived, and stop beside it. */
+@media (prefers-reduced-motion:no-preference){html[data-loaded]{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.pf :is(:hover,:focus-visible) img,.pf-video__open:is(:hover,:focus-visible) .pf-video__play>span{transform:none!important}}
 .pf{overflow-wrap:anywhere}
 body{margin:0;background:var(--pf-bg);color:var(--pf-text);font-family:var(--pf-font-body);font-size:var(--pf-text-md);line-height:var(--pf-leading-body);overflow-wrap:break-word;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
