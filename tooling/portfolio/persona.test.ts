@@ -16,6 +16,8 @@ const BORROWED_ART: Partial<Record<PortfolioTheme, PortfolioTheme>> = {
 	balok: "sintaks",
 	kristal: "lugas",
 	kontur: "prima",
+	tenun: "warta",
+	sablon: "mozaik",
 };
 
 describe("portfolio sample art", () => {

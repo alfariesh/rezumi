@@ -41,8 +41,11 @@ type SceneFrame = {
 };
 
 type ScenePart = {
-	/** Draws one frame, and says whether the scene still moves by itself. */
-	draw: (frame: SceneFrame) => boolean;
+	/**
+	 * Draws one frame, and says whether the scene still moves by itself. Null while it waits for something it can't do
+	 * without (`again` draws it then): until its first frame the page keeps its own drawing.
+	 */
+	draw: (frame: SceneFrame) => boolean | null;
 	/** The canvas has a new size: measure the page again. */
 	resize?: () => void;
 	/** The page's colours changed (its mode, or an edit): read them again. */
@@ -69,6 +72,8 @@ type SceneKit = {
 	colour: (token: string) => SceneColour;
 	/** An element's box relative to the canvas, in CSS pixels. */
 	box: (element: Element) => { x: number; y: number; width: number; height: number };
+	/** Something the scene waited for has arrived (a picture): draw it again, also where the picture is still. */
+	again: () => void;
 	/** The same numbers for the same text, 0 to 1: a person's scene is their own, and the same on every visit. */
 	random: (text: string) => () => number;
 	/** Column-major 4x4 matrices. */
@@ -177,7 +182,8 @@ export const stage: Stage = (d, settled, make, antialias = true) => {
 		frame.scroll = still ? 0 : Math.min(1, Math.max(0, -box.top / Math.max(1, box.height)));
 		stale = false;
 		gl.viewport(0, 0, canvas.width, canvas.height);
-		const moving = part?.draw(frame) ?? false;
+		const moving = part?.draw(frame) ?? null;
+		if (moving === null) return false;
 		if (still || !("on" in host.dataset)) host.dataset.on = "";
 		return moving;
 	};
@@ -281,6 +287,10 @@ export const stage: Stage = (d, settled, make, antialias = true) => {
 			const own = host.getBoundingClientRect();
 			const box = element.getBoundingClientRect();
 			return { x: box.left - own.left, y: box.top - own.top, width: box.width, height: box.height };
+		},
+		again: () => {
+			stale = true;
+			wake();
 		},
 		random: (text) => {
 			let seed = 2166136261;

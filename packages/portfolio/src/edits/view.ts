@@ -44,6 +44,10 @@ export const PORTFOLIO_THEME_CHARACTER: Record<PortfolioTheme, string> = {
 		"A turning 3D crystal splits light into color beside the name, dark and spacious by default: designers, brand and product people.",
 	kontur:
 		"A 3D paper landscape made from the name, sections stacked like cut sheets, suits every field: finance, consulting, planning, research.",
+	tenun:
+		"A 3D woven cloth whose motif is made from the name, dark and warm with bands of the weave down the page: fashion, craft, hospitality, culture, community work.",
+	sablon:
+		"A screen-print poster: the photo in halftone dots, giant condensed type and full fields of two inks, light and loud: illustrators, graphic designers, musicians, event and campaign people.",
 };
 
 const RESUME_SECTIONS = new Set<string>(PORTFOLIO_RESUME_SECTIONS);

@@ -8,8 +8,10 @@ import { GALERI_PALETTE } from "./galeri/palette";
 import { KONTUR_PALETTE } from "./kontur/palette";
 import { KRISTAL_PALETTE } from "./kristal/palette";
 import { RANCANG_PALETTE } from "./rancang/palette";
+import { SABLON_PALETTE } from "./sablon/palette";
 import { SINTAKS_PALETTE } from "./sintaks/palette";
 import { SISI_PALETTE } from "./sisi/palette";
+import { TENUN_PALETTE } from "./tenun/palette";
 import { WARTA_PALETTE } from "./warta/palette";
 
 /**
@@ -77,6 +79,8 @@ export const THEME_PALETTES: Record<PortfolioTheme, ThemePalette> = {
 	balok: BALOK_PALETTE,
 	kristal: KRISTAL_PALETTE,
 	kontur: KONTUR_PALETTE,
+	tenun: TENUN_PALETTE,
+	sablon: SABLON_PALETTE,
 };
 
 /** The colour a warm or a cool tone leans toward. */

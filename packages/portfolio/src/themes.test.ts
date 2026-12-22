@@ -28,8 +28,10 @@ import { MOZAIK_CSS } from "./themes/mozaik/css";
 import { PAPER_CSS } from "./themes/paper/css";
 import { PRIMA_CSS } from "./themes/prima/css";
 import { RANCANG_CSS } from "./themes/rancang/css";
+import { SABLON_CSS } from "./themes/sablon/css";
 import { SINTAKS_CSS } from "./themes/sintaks/css";
 import { SISI_CSS } from "./themes/sisi/css";
+import { TENUN_CSS } from "./themes/tenun/css";
 import { WARTA_CSS } from "./themes/warta/css";
 
 describe("portfolio font pairs", () => {
@@ -142,6 +144,8 @@ describe("shared and theme rules", () => {
 		BALOK_CSS,
 		KRISTAL_CSS,
 		KONTUR_CSS,
+		TENUN_CSS,
+		SABLON_CSS,
 	];
 
 	it("draws the timeline on a list's own items only, so a job's roles get no dots or second rail", () => {

@@ -26,7 +26,8 @@ export class Camera {
 	private constructor(private readonly browser: Browser) {}
 
 	static async start(): Promise<Camera> {
-		return new Camera(await chromium.launch({ channel: "chrome" }));
+		// A scene reads the page's own photo (Sablon prints it), which Chrome refuses between files unless told otherwise.
+		return new Camera(await chromium.launch({ channel: "chrome", args: ["--allow-file-access-from-files"] }));
 	}
 
 	async close(): Promise<void> {
@@ -121,6 +122,10 @@ export async function loadPictures(page: Page, scroller?: string): Promise<void>
 		await sleep(30);
 	}
 	await scrollTo(box.height);
+	// A lazy picture further along a sideways strip never comes near the screen, and waiting for it would never end.
+	await page.evaluate(() => {
+		for (const image of document.images) image.loading = "eager";
+	});
 	const deadline = Date.now() + 15_000;
 	while (Date.now() < deadline) {
 		const pending = await page.evaluate(

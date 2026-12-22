@@ -3,13 +3,17 @@ import type { PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import { BALOK_SCENE } from "./balok";
 import { KONTUR_SCENE } from "./kontur";
 import { KRISTAL_SCENE } from "./kristal";
+import { SABLON_SCENE } from "./sablon";
 import { stage } from "./stage";
+import { TENUN_SCENE } from "./tenun";
 
 /** The themes with a 3D scene. A page of any other theme carries none of this. */
 export const THEME_SCENES: Partial<Record<PortfolioTheme, ThemeScene>> = {
 	balok: BALOK_SCENE,
 	kristal: KRISTAL_SCENE,
 	kontur: KONTUR_SCENE,
+	tenun: TENUN_SCENE,
+	sablon: SABLON_SCENE,
 };
 
 /** The scene of the theme a document's page is drawn in, when the page has a box for it (a work's own page has none). */

@@ -7,14 +7,22 @@ import { PORTFOLIO_PAGE_SCRIPT } from "../script";
 import { BALOK_CSS } from "../themes/balok/css";
 import { KONTUR_CSS } from "../themes/kontur/css";
 import { KRISTAL_CSS } from "../themes/kristal/css";
+import { SABLON_CSS } from "../themes/sablon/css";
+import { TENUN_CSS } from "../themes/tenun/css";
 import { playThemeScene, scenePictures, THEME_SCENES } from "./editor";
 import { glsl } from "./glsl";
 
-const SCENE_THEMES = ["balok", "kristal", "kontur"] as const;
-const CSS = { balok: BALOK_CSS, kristal: KRISTAL_CSS, kontur: KONTUR_CSS };
+const SCENE_THEMES = ["balok", "kristal", "kontur", "tenun", "sablon"] as const;
+const CSS = { balok: BALOK_CSS, kristal: KRISTAL_CSS, kontur: KONTUR_CSS, tenun: TENUN_CSS, sablon: SABLON_CSS };
 /** The theme's own drawing, shown wherever the scene isn't. */
-const MARKS = { balok: ".bl-stage__mark", kristal: ".kr-shard", kontur: ".kt-island" };
-const PREFIX = { balok: "bl", kristal: "kr", kontur: "kt" };
+const MARKS = {
+	balok: ".bl-stage__mark",
+	kristal: ".kr-shard",
+	kontur: ".kt-island",
+	tenun: ".tn-cloth",
+	sablon: ".sb-disc",
+};
+const PREFIX = { balok: "bl", kristal: "kr", kontur: "kt", tenun: "tn", sablon: "sb" };
 
 /** The language's own objects; everything of the browser comes from the document a scene is given. */
 const GLOBALS = new Set(
@@ -27,7 +35,7 @@ const pageOf = (data: PortfolioDataInput, options: Parameters<typeof renderTestP
 	renderTestPage(data, { resume: fullTestResume(), ...options });
 
 describe("3D scenes", () => {
-	it("belong to three themes, and only those themes' home pages carry a scene's script", () => {
+	it("belong to their own themes, and only those themes' home pages carry a scene's script", () => {
 		expect(Object.keys(THEME_SCENES).toSorted()).toEqual([...SCENE_THEMES].toSorted());
 		const still = { hero: { ...fullPortfolioData.hero, effect: { id: "none" } } } as const;
 		for (const theme of PORTFOLIO_THEMES) {
@@ -130,7 +138,9 @@ describe("the themes with a scene", () => {
 					/^(?:var\(--pf-radius(?:-xs|-sm|-lg|-ctl)?\)|calc\(var\(--pf-radius(?:-lg)?\) \* [\d.]+\)|min\(var\(--pf-radius(?:-xs|-sm)?\),\d+px\)|50%|inherit|0|[12]px)$/,
 				);
 			// A filter or a transform on the header would trap the phone's menu inside it.
-			expect(css).not.toMatch(/\.(?:bl|kr|kt)-top\{[^}]*(?:backdrop-filter|filter|transform|will-change|contain)/);
+			expect(css).not.toMatch(
+				/\.(?:bl|kr|kt|tn|sb)-top\{[^}]*(?:backdrop-filter|filter|transform|will-change|contain)/,
+			);
 			// Sideways rules are logical, so the page mirrors by itself.
 			expect(css).not.toMatch(/(?:margin|padding)-(?:left|right)|text-align:(?:left|right)/);
 			// Every way of laying out the intro and the works has its own rules.
