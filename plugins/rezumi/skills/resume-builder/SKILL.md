@@ -5,7 +5,7 @@ description: Builds a complete resume from scratch as Rezumi JSON that conforms 
 
 # Resume Builder for Rezumi
 
-Build professional resumes through conversational AI for [Rezumi](https://rezumi.app), a free and open-source resume builder.
+Build professional resumes through conversational AI for [Rezumi](https://rezumi.app), an open-source resume builder with a free plan.
 
 ## Core Principles
 
@@ -60,8 +60,9 @@ Ask about preferences:
 - Template preference. 36 templates; read the `resume://_meta/design` MCP resource for who each one suits, its layout, whether it needs a paid plan, and the look it was designed with:
   - One column (ATS-safe): meridian (default), sterling, aksara, atlas, tunas, summit, cendekia, wibawa, tenun, vector
   - Two columns: kirana, linen, horizon, jejak, purnama, senja
-  - Free plan: meridian, sterling, tunas, wibawa, kirana. Former IDs (azurill, onyx, …) are accepted and saved as their successor.
+  - Free plan: meridian, sterling, tunas, wibawa, kirana, cerah, teras, lintasan. Former IDs (azurill, onyx, …) are accepted and saved as their successor.
 - Icons (`metadata.design.icons`): on or off (`enabled`), a style for all of them (`standard`, `rounded`, `sharp`), and groups (`contact`, `sections`, `items`). Icon fields take names from the resume icon set listed in `resume://_meta/design`; never invent names. Profiles get their network's logo automatically; `logos: true` shows tool logos (React, Python, Figma, …) beside matching skills; switching it on needs a paid plan, while every other icon setting is free. Text always prints, so icons and logos never replace words.
+- Use the account's existing entitlements. Explain a locked option neutrally and offer an available alternative; do not display subscription offers, suggest an upgrade or link to checkout.
 - Page format: A4 or Letter
 - Which sections to include and their order
 

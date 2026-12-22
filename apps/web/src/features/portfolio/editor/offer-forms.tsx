@@ -1,4 +1,5 @@
-import type { PortfolioData, PortfolioService } from "@rezumi/schema/portfolio/data";
+import type { ChoiceOption } from "./fields";
+import type { PortfolioButton, PortfolioData, PortfolioService } from "@rezumi/schema/portfolio/data";
 import type { Draft } from "immer";
 import { Button, Checkbox, Label, Modal } from "@heroui/react";
 import { t } from "@lingui/core/macro";
@@ -11,6 +12,7 @@ import { CellSwitchRow } from "@rezumi/ui/components/switch";
 import { generateId } from "@rezumi/utils/string";
 import { useRemovalFocus } from "../blocks/list-focus";
 import { ImageField } from "../images/image-field";
+import { buttonKindLabel } from "./button-kinds";
 import { renameClient } from "./clients";
 import { usePortfolioSource } from "./context";
 import { ChoiceSelect, moveItem, SortableCard, SortableList, TextInput, UrlInput } from "./fields";
@@ -19,8 +21,6 @@ import { editPortfolio, usePortfolioData } from "./store";
 import { IconPicker } from "@/components/input/icon-picker";
 
 const { text: max } = PORTFOLIO_LIMITS;
-
-type ServiceAction = "whatsapp" | "contact" | "link";
 
 type OfferList = "services" | "testimonials" | "clients";
 type OfferItem<L extends OfferList> = Draft<PortfolioData[L]["items"][number]>;
@@ -61,11 +61,11 @@ export function ServicesForm() {
 	const { services, contact } = usePortfolioData();
 	const items = services.items;
 	const { itemProps, fallbackRef, removed } = useRemovalFocus();
-	const actions = [
+	const actions: readonly ChoiceOption<PortfolioButton["kind"]>[] = [
 		{ id: "whatsapp", label: t`WhatsApp, with a message naming the service` },
 		{ id: "contact", label: t`Go to Contact` },
 		{ id: "link", label: t`A link` },
-	] as const satisfies readonly { id: ServiceAction; label: string }[];
+	];
 
 	return (
 		<div className="grid gap-3">
@@ -75,8 +75,11 @@ export function ServicesForm() {
 			>
 				{items.map((service, index) => {
 					const name = service.title.trim() || t`Untitled service`;
-					const action: ServiceAction =
-						service.cta.kind === "whatsapp" || service.cta.kind === "link" ? service.cta.kind : "contact";
+					const action = service.cta.kind;
+					// The assistant may give an order button another kind (Email, say): it's listed while it's the one chosen.
+					const options = actions.some((offered) => offered.id === action)
+						? actions
+						: [...actions, { id: action, label: buttonKindLabel(action) }];
 					const update = (change: (target: PortfolioService) => void, key?: string) =>
 						editOffer("services", service.id, change, key);
 					return (
@@ -146,7 +149,7 @@ export function ServicesForm() {
 							<ChoiceSelect
 								label={t`Order button`}
 								value={action}
-								options={actions}
+								options={options}
 								warning={
 									action === "whatsapp" && !contact.whatsapp.number
 										? t`Add your WhatsApp number in Contact, or the button won't show.`

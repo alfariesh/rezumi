@@ -35,7 +35,16 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { PORTFOLIO_THEME_INFO, PORTFOLIO_THEMES, portfolioThemeSchema } from "@rezumi/schema/portfolio/themes";
-import { Camera, closePage, freezeAnimations, fullPageShot, horizontalOverflow, loadPictures } from "./browser";
+import {
+	Camera,
+	closePage,
+	freezeAnimations,
+	fullPageShot,
+	horizontalOverflow,
+	loadPictures,
+	playEffects,
+	stillScene,
+} from "./browser";
 import { isPersonaId, PERSONA_IDS, PERSONA_LANGS, THEME_PERSONAS } from "./persona";
 import { writePersonaPage } from "./render";
 
@@ -167,9 +176,9 @@ async function photograph(camera: Camera) {
 							tasks.push({ file: page.file, name: `${persona}-${letter}-${scheme}-${width}`, width });
 					}
 			await pool(tasks, async ({ file, name, width }) => {
-				const tab = await camera.open(device(width), file);
+				const tab = await camera.open(device(width, stillScene(theme)), file);
 				await loadPictures(tab);
-				await tab.clock.runFor(6000);
+				await playEffects(tab);
 				noteOverflow(`${theme}/${name}`, await horizontalOverflow(tab));
 				await saveJpeg(await fullPageShot(tab, scale), join(folders.shots, theme, `${name}.jpg`));
 				await closePage(tab);
@@ -192,9 +201,9 @@ async function photograph(camera: Camera) {
 						tasks.push({ file: work.file, name: `detail-${letter}-${scheme}-${width}`, width });
 				}
 			await pool(tasks, async ({ file, name, width }) => {
-				const tab = await camera.open(device(width), file);
+				const tab = await camera.open(device(width, stillScene(theme)), file);
 				await loadPictures(tab);
-				await tab.clock.runFor(6000);
+				await playEffects(tab);
 				noteOverflow(`${theme}/${name}`, await horizontalOverflow(tab));
 				await saveJpeg(await fullPageShot(tab, scale), join(folders.shots, theme, `${name}.jpg`));
 				await closePage(tab);

@@ -127,7 +127,7 @@ export function AtsCheckerGuide() {
 							<Typography type="h6" render={renderAsH3}>
 								{item.title}
 							</Typography>
-							<p className="text-sm text-pretty text-muted">{item.body}</p>
+							<p className="text-body-sm text-pretty text-muted">{item.body}</p>
 						</div>
 					))}
 				</div>

@@ -26,6 +26,7 @@ Aturan ini yang membuat pilihan pengguna berlaku di semua tema. Tema yang melang
 sesuai wataknya di `.pf[data-theme="x"]{…}`; `--pf-radius` harus sama dengan `PORTFOLIO_THEME_INFO[x].radius`.
 
 - Setiap `border-radius` di CSS tema memakai token itu, atau `calc(var(--pf-radius) * k)` untuk nilai di antaranya.
+- Kotak kecil boleh memberi batas atas, `min(var(--pf-radius-xs),4px)`, supaya sudut besar tidak menjadikannya lingkaran.
 - Pengecualian: lingkaran sejati (`50%`), dan hiasan ≤ 2 px (garis, titik).
 - Saat pengguna memilih sudut, `radiusCss` (`design.ts`) menimpa kelima token dengan
   `:root .pf[data-theme]{…}`. Tema tidak boleh menimpa token itu di selektor yang lebih kuat.
@@ -47,6 +48,11 @@ menata ulang `.pf-head` dengan `data-nav` / `data-menu` di akar `.pf`.
   itu menjadikannya kotak acuan untuk laci menu yang `position:fixed`. Kabut kaca ditaruh di `::before`.
 - Jangan beri `.pf` `overflow:hidden` (mematikan `position:sticky`); pakai `overflow-x:clip` bila perlu.
 - Tautan bagian yang sedang tampil mendapat `aria-current="location"` dari skrip halaman; tema boleh menatanya.
+- Skrip menandai bagian yang sedang dibaca (puncaknya sudah melewati sepertiga atas layar), bukan yang ada di tengah
+  layar; di bagian tanpa tautan tidak ada yang ditandai.
+- `bar` dan `floating` memberi semua sasaran tautan `scroll-margin-top:112px`. Elemen `sticky` milik tema di bawah
+  keduanya mulai dari 104px.
+- Gulir halus baru aktif setelah halaman selesai dimuat (`html[data-loaded]`, dari skrip).
 - Tema harus tetap rapi dengan `data-nav="bar|floating|dock"` dan `data-menu="drawer|sheet"`.
 
 ### 4. Lain-lain
@@ -55,7 +61,8 @@ menata ulang `.pf-head` dengan `data-nav` / `data-menu` di akar `.pf`.
 - Tidak ada gulir menyamping pada 390 px. Nama dan judul sangat panjang harus tetap muat.
 - `@media (prefers-reduced-motion:reduce)` mematikan gerak; `@media print` tetap terbaca.
 - Semua varian yang didaftarkan tema di `PORTFOLIO_THEME_INFO[x].variants` benar-benar digambar berbeda.
-- Tidak ada JavaScript baru: halaman hanya memuat satu skrip bersama (`script.ts`).
+- Tidak ada JavaScript baru: halaman hanya memuat satu skrip bersama (`script.ts`). Satu-satunya pengecualian adalah
+  adegan 3D di halaman utama Balok, Kristal, dan Kontur (`phase-16-tema-3d.md`).
 
 ## Alat cek tampilan
 

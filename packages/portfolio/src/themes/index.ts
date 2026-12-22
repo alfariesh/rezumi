@@ -1,13 +1,17 @@
 import type { ThemePalette } from "../design";
+import type { ThemeScene } from "../scenes";
 import type { FontWeight } from "@rezumi/fonts";
 import type { PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import type { ComponentType } from "react";
 import { AURORA_RENDERER } from "./aurora";
+import { BALOK_RENDERER } from "./balok";
 import { BRUTAL_CSS } from "./brutal/css";
 import { BrutalPage } from "./brutal/theme";
 import { GALERI_RENDERER } from "./galeri";
 import { KANVAS_CSS } from "./kanvas/css";
 import { KanvasPage } from "./kanvas/theme";
+import { KONTUR_RENDERER } from "./kontur";
+import { KRISTAL_RENDERER } from "./kristal";
 import { LUGAS_CSS } from "./lugas/css";
 import { LugasPage } from "./lugas/theme";
 import { MOZAIK_CSS } from "./mozaik/css";
@@ -43,6 +47,8 @@ export type ThemeRenderer = {
 	nameWeight?: FontWeight;
 	/** `optional` keeps a very large name from reflowing the first screen when its font arrives late (default swap). */
 	headingDisplay?: "swap" | "optional";
+	/** The 3D scene of the intro, drawn by a script only this theme's home page carries (`scenes/`). */
+	scene?: ThemeScene;
 };
 
 /** Every theme's renderer: the record is complete, so a new theme doesn't build without one. */
@@ -84,6 +90,9 @@ const RENDERERS: Record<PortfolioTheme, ThemeRenderer> = {
 	aurora: AURORA_RENDERER,
 	rancang: RANCANG_RENDERER,
 	galeri: GALERI_RENDERER,
+	balok: BALOK_RENDERER,
+	kristal: KRISTAL_RENDERER,
+	kontur: KONTUR_RENDERER,
 };
 
 /** The themes with a renderer, all of them; `@rezumi/portfolio/editor` lists the same ones without loading them. */

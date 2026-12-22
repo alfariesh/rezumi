@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { View } from "react-native";
-import { newMetric } from "@rezumi/portfolio/editing";
+import { isSectionHidden, newMetric, setSectionHidden } from "@rezumi/portfolio/editing";
 import { PORTFOLIO_BUTTON_KINDS, PORTFOLIO_JOB_TYPES } from "@rezumi/schema/portfolio/data";
 import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { PORTFOLIO_THEME_INFO } from "@rezumi/schema/portfolio/themes";
@@ -546,14 +546,8 @@ function Sections({ data }: Pick<ContentProps, "data">) {
 						<View className="flex-1">
 							<Toggle
 								label={label}
-								value={!data.sections.hidden.includes(key)}
-								onChange={(show) =>
-									edit((draft) => {
-										draft.sections.hidden = show
-											? draft.sections.hidden.filter((item) => item !== key)
-											: [...draft.sections.hidden, key];
-									})
-								}
+								value={!isSectionHidden(data, key)}
+								onChange={(show) => edit((draft) => setSectionHidden(draft, key, !show))}
 							/>
 						</View>
 						<Order

@@ -12,6 +12,12 @@
  *   are still the `<details>` menu, so they work without the page script; the dimmed ground and the close mark are
  *   parts of its `<summary>`, and a tap on either closes it.
  *
+ * The two designs that stick to the top cover what's under them, so a section jumped to stops below them: that margin
+ * outranks the themes' own, which are made for headers that scroll away.
+ *
+ * The dock covers the bottom instead: the page leaves room under its last line, and a control reached with the keyboard
+ * scrolls clear of it. Its links aren't printed, so on paper the home button turns back into the name.
+ *
  * The blur sits on a pseudo-element, never on the header: a filter on the header would make it the box the fixed
  * drawer is placed in. A theme may have used the header's pseudo-elements or animated it for its own header (Paper's
  * corner marks); a chosen design takes them over, so `::before` is set whole and `::after` is dropped.
@@ -21,11 +27,14 @@ const HEAD = ".pf-head.pf-head";
 const MENUS = '.pf:is([data-menu="drawer"],[data-menu="sheet"])';
 const ISLANDS = '.pf:is([data-nav="floating"],[data-nav="dock"])';
 
+const STICKY = '.pf.pf:is([data-nav="bar"],[data-nav="floating"])';
+
 const SOURCE = String.raw`
 .pf[data-nav]{overflow-x:clip}
 .pf[data-nav] ${HEAD}{z-index:40;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
 .pf[data-nav] ${HEAD}::before{content:"";position:absolute;z-index:-1;inset:0;width:auto;height:auto;border:0;border-radius:0;opacity:1;animation:none;pointer-events:none;${GROUND}}
 .pf[data-nav] ${HEAD}::after{content:none}
+${STICKY} main [id]{scroll-margin-top:112px}
 .pf[data-nav="bar"] ${HEAD}{position:sticky;top:0;border:0;box-shadow:none}
 .pf[data-nav="bar"] ${HEAD}::before{inset-block:0;inset-inline:-100vmax;background:color-mix(in oklab,var(--pf-bg) 82%,transparent);border-bottom:1px solid var(--pf-border)}
 .pf[data-nav="bar"] .pf-head .pf-nav{border:0}
@@ -69,11 +78,16 @@ ${MENUS} .pf-menu .pf-menu__list a[aria-current]{background:var(--pf-accent-soft
 .pf[data-menu="sheet"] .pf-menu .pf-menu__list::before{content:"";position:absolute;top:14px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--pf-border)}
 html:has(${MENUS}:not([data-nav="dock"]) .pf-menu[open]){overflow:hidden}
 }
+@media (prefers-reduced-motion:no-preference){.pf[data-nav="dock"] .pf-head .pf-nav__links{scroll-behavior:smooth}}
 @keyframes pf-menu-fade{from{opacity:0}}
 @keyframes pf-menu-drawer{from{transform:translateX(100%)}}
 @keyframes pf-menu-drawer-rtl{from{transform:translateX(-100%)}}
 @keyframes pf-menu-sheet{from{transform:translateY(100%)}}
-@media print{.pf[data-nav]{padding-bottom:0}.pf[data-nav] ${HEAD}{border:0;box-shadow:none;margin:0}.pf[data-nav] ${HEAD}::before{display:none}}
+html:has(.pf[data-nav="dock"]){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media print{.pf[data-nav]{padding-bottom:0}.pf[data-nav] ${HEAD}{border:0;box-shadow:none;margin:0}.pf[data-nav] ${HEAD}::before{display:none}
+.pf[data-nav="dock"] .pf-head .pf-nav__home{display:none}
+.pf[data-nav="dock"] .pf-head .pf-nav__brand{width:auto;height:auto;background:none;color:inherit}
+.pf[data-nav="dock"] .pf-head .pf-nav__brand>:last-child{position:static;width:auto;height:auto;clip-path:none}}
 `;
 
 export const NAVIGATION_CSS = SOURCE.trim()

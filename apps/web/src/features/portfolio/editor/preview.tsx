@@ -10,6 +10,7 @@ import { portfolioIconNames, renderPortfolioPage } from "@rezumi/portfolio";
 import { renderPortfolioDocument } from "@rezumi/portfolio/document";
 import { PREVIEW_STILL_CSS, replayIntroEffect } from "@rezumi/portfolio/effects";
 import { portfolioMessages, portfolioViewMessages } from "@rezumi/portfolio/messages";
+import { scenePictures } from "@rezumi/portfolio/scenes";
 import { buildPortfolioView, portfolioSourceResume } from "@rezumi/portfolio/view";
 import { themeEffect } from "@rezumi/schema/portfolio/themes";
 import { Icon } from "@rezumi/ui/components/icon";
@@ -18,7 +19,7 @@ import { pageLocaleOf, usePortfolioOwner, usePortfolioSource } from "./context";
 import { ownFileUrl, useOwnOrigins, withOwnPicture } from "./pictures";
 import { usePortfolioData, usePortfolioEditorStore } from "./store";
 import { usePortfolioEditorUi } from "./ui";
-import { useResumeLinks } from "./use-view";
+import { useContactFormAvailable, useResumeLinks } from "./use-view";
 import { usePlanFeature } from "@/features/billing/plan";
 // The page's own text, declared for translators; see the module.
 import "../page-text";
@@ -36,6 +37,8 @@ type PreviewInput = {
 	origins: readonly string[];
 	/** Whether the plan lets the page leave the badge out; the page itself decides from the plan on every view. */
 	canHideCredit: boolean;
+	/** Whether the server offers the contact form (`useContactFormAvailable`): without it the page has none. */
+	contactFormAvailable: boolean;
 };
 
 /** How far the preview is scrolled, or undefined when its frame has left the drawn document for another origin. */
@@ -67,6 +70,7 @@ export async function renderPortfolioPreview({
 	openWorkId,
 	origins,
 	canHideCredit,
+	contactFormAvailable,
 }: PreviewInput): Promise<string> {
 	const origin = window.location.origin;
 	const locale = pageLocaleOf(data, portfolioSourceResume(source));
@@ -81,6 +85,7 @@ export async function renderPortfolioPreview({
 		fileUrl: (key) => `${origin}/${key}`,
 		links: { resume: links.resume ? "#" : null, resumePdf: links.resumePdf ? "#" : null, vcard: "#contact" },
 		openWorkId: openWorkId ?? null,
+		contactFormAvailable,
 	});
 	// The work being edited shows as its own page (Phase 13 3.1), when the page has one for it.
 	const page: PortfolioPageKind =
@@ -114,7 +119,8 @@ type PortfolioPreviewProps = {
 
 /**
  * The editor's canvas: the portfolio as visitors see it, at a computer's width or a phone's. It follows the draft, so
- * every change shows here before it's saved, and nothing on it runs or calls out (`02-teknis.md` 5.4).
+ * every change shows here before it's saved, and nothing on it runs or calls out (`02-teknis.md` 5.4): the intro effect
+ * and a 3D theme's scene are drawn on it from here.
  */
 export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioPreviewProps) {
 	const data = usePortfolioData();
@@ -135,6 +141,7 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 	const shownPage = openWorkKey ?? "home";
 	const origins = useOwnOrigins();
 	const canHideCredit = usePlanFeature("hidePortfolioCredit");
+	const contactFormAvailable = useContactFormAvailable();
 	const frame = useRef<HTMLIFrameElement>(null);
 	const effectReplay = usePortfolioEditorUi((state) => state.effectReplay);
 	const replayEffect = usePortfolioEditorUi((state) => state.replayEffect);
@@ -160,6 +167,7 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 			openWorkId: openWorkKey,
 			origins,
 			canHideCredit,
+			contactFormAvailable,
 		})
 			.then((html) => {
 				if (!current) return;
@@ -192,8 +200,20 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 		shownPage,
 		origins,
 		canHideCredit,
+		contactFormAvailable,
 		attempt,
 	]);
+
+	// A 3D theme's scene shows as it ends up, still like the intro effect: a picture drawn from here.
+	const [scenes] = useState(scenePictures);
+	const stopScene = useRef<() => void>(undefined);
+	useEffect(
+		() => () => {
+			stopScene.current?.();
+			scenes.clear();
+		},
+		[scenes],
+	);
 
 	// Plays the intro effect in the preview's document from here: the preview itself runs no script (`02-teknis.md` 5.4).
 	const playEffect = () => {
@@ -263,6 +283,10 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 			return;
 		}
 		view.document.addEventListener("click", followPreviewLink);
+		// The page's own script says this once loaded; from then on a link to a section glides there.
+		view.document.documentElement.setAttribute("data-loaded", "");
+		stopScene.current?.();
+		stopScene.current = scenes.draw(view.document);
 		if (pendingReplay.current && playEffect()) {
 			pendingReplay.current = 0;
 			return;

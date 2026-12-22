@@ -1578,6 +1578,10 @@ msgstr "94 vérifications sur 100 réussies"
 msgid "95%"
 msgstr "95 %"
 
+#: src/features/portfolio/themes.ts
+msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
+msgstr "Un paysage de papier en 3D dessiné à partir de votre nom, avec des sections empilées comme des feuilles découpées."
+
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
 msgstr "A accepte et R rejette la modification ciblée. ↑ et ↓ se déplacent entre les modifications."
@@ -1811,7 +1815,7 @@ msgstr "Un bloc Images contient jusqu’à {most} images. Ajoutez un bloc pour e
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Un portfolio contient au maximum {maxWorks} projets. Retirez-en pour en ajouter d’autres."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Un profil (LinkedIn, GitHub…)"
 
@@ -1910,6 +1914,10 @@ msgstr "Un terminal pour votre présentation, des dépôts pour vos projets et u
 #: src/features/career/workspace/prepare.tsx
 msgid "A timed plan, your opening, the stories to bring and questions to ask. It becomes your checklist 10 minutes before the call."
 msgstr "Un plan minuté, votre accroche, les récits à apporter et les questions à poser. Il devient votre liste de vérification 10 minutes avant l'appel."
+
+#: src/features/portfolio/themes.ts
+msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
+msgstr "Un cristal 3D qui tourne et décompose la lumière en couleurs à côté de votre nom, sur une page sombre et aérée."
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -3141,7 +3149,7 @@ msgstr "Une erreur inattendue a empêché le chargement de cette page. Réessaye
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Les GIF animés ne sont pas pris en charge. Importez une image fixe (JPG, PNG ou WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Autre lien"
 
@@ -5758,6 +5766,7 @@ msgstr "Impossible de charger ce portfolio. Réessayez."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Impossible de charger cet élément. Vos données enregistrées n'ont pas changé."
@@ -7261,7 +7270,7 @@ msgstr "Télécharger le code QR (SVG)"
 msgid "Download resume"
 msgstr "Télécharger le CV"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Télécharger le CV en PDF"
 
@@ -7686,7 +7695,7 @@ msgid "Education layout"
 msgstr "Mise en page de la formation"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -8608,6 +8617,10 @@ msgid "For creators, freelancers and students."
 msgstr "Pour les créateurs, indépendants et étudiants."
 
 #: src/features/portfolio/themes.ts
+msgid "For designers, brand and product people who want to be remembered."
+msgstr "Pour le design, la marque et le produit, si vous voulez marquer les esprits."
+
+#: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
 msgstr "Pour les designers, ingénieurs du design et créateurs attentifs aux détails."
 
@@ -8622,6 +8635,10 @@ msgstr "Pour les spécialistes du développement et des données. Accroche, date
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people and IT."
 msgstr "Pour le développement, les données et l’informatique."
+
+#: src/features/portfolio/themes.ts
+msgid "For developers, data people, product designers and game makers."
+msgstr "Pour le développement, les données, le design produit et la création de jeux."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -12709,8 +12726,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Masqué sur la page. Ajoutez votre numéro WhatsApp dans Contact."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr "Masqué sur la page. Il faut un CV source. Choisissez-en un dans Publier → Source."
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Masqué sur la page. La section Contact est masquée ou vide."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr "Masqué sur la page. Votre profil ne contient pas d’adresse e-mail."
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16471,7 +16496,7 @@ msgstr "Enregistrer comme demande d'emploi…"
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Enregistrer le contact"
@@ -17029,7 +17054,7 @@ msgstr "Partager par lien"
 msgid "Send a message"
 msgstr "Envoyer un message"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Envoyer un message (vers Contact)"
 
@@ -18404,6 +18429,10 @@ msgstr "Idéal pour"
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
 msgstr "Convient à tous les domaines, des développeurs aux consultants."
+
+#: src/features/portfolio/themes.ts
+msgid "Suits every field, from finance and consulting to planning and research."
+msgstr "Convient à tous les secteurs, de la finance et du conseil à la planification et à la recherche."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -20052,6 +20081,10 @@ msgstr "Ce portfolio n’existe plus. Il a peut-être été supprimé dans un au
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Ce portfolio n’existe plus. Son propriétaire l’a peut-être supprimé."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr "Ce portfolio n’a pas de source. Choisissez votre profil ou un CV dans Publier → Source."
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Ce portfolio est déjà dans cet état. Rechargez la page pour voir les changements."
@@ -20065,7 +20098,7 @@ msgstr "Ce portfolio est privé"
 msgid "This portfolio was taken down"
 msgstr "Ce portfolio a été retiré"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Le CV source de ce portfolio est dans la corbeille. Choisissez une autre source dans Publier → Source."
 
@@ -20132,10 +20165,6 @@ msgstr "Impossible de charger cette version enregistrée."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Cette version enregistrée n'est plus disponible."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Cette section provient de votre CV source, qui est dans la corbeille. Choisissez-en un autre dans Publier → Source."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21300,6 +21329,10 @@ msgstr "Utilisez le titre standard"
 msgid "Use the theme's corners"
 msgstr "Utiliser les angles du thème"
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr "Utiliser le mode du thème"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Utiliser ces réponses"
@@ -21573,7 +21606,7 @@ msgstr "Voir l’original"
 msgid "View posting"
 msgstr "Voir l'offre d'emploi"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Voir le CV"
@@ -22119,7 +22152,7 @@ msgstr "Qu'est-ce qui fonctionne"
 msgid "What's wrong?"
 msgstr "Quel est le problème ?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsApp"
@@ -23013,6 +23046,10 @@ msgstr "Votre accroche"
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "Votre titre a changé sur le CV. La lettre a également été mise à jour."
+
+#: src/features/portfolio/themes.ts
+msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
+msgstr "Vos initiales en cubes 3D que les visiteurs peuvent renverser, sur une page de blocs épais qui s’enfoncent."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."

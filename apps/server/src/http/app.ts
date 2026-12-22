@@ -70,6 +70,7 @@ import {
 import { handlePublicResumePdf } from "./public-resume-pdf";
 import { handleResumePdfDownload } from "./resume-pdf";
 import { handleSumopodPaymentWebhook } from "./sumopod";
+import { handleTrailingSlash } from "./trailing-slash";
 
 type ServerEnvironment = { Bindings: HttpBindings | Http2Bindings };
 
@@ -112,6 +113,12 @@ export function createApp(options: AppOptions = {}) {
 	}
 	const client = (c: Context<ServerEnvironment>) => options.trustedClient?.(c.req.raw) ?? getTrustedClient(c, proxies);
 
+	// No address holds a NUL; PostgreSQL refuses one in text, so a scanner's `/name%00` would be a server error.
+	app.use("*", (c, next) =>
+		new URL(c.req.url).pathname.includes("%00")
+			? Promise.resolve(c.text("Bad Request", 400, { "Cache-Control": "no-store" }))
+			: next(),
+	);
 	// The alias domain serves the same public pages; only the signed-in app's sections move to APP_URL.
 	app.use("*", async (c, next) => handleAlias(c.req.raw) ?? (await next()));
 	// A verified custom domain shows its portfolio or primary resume; other hosts fall through.
@@ -268,12 +275,21 @@ export function createApp(options: AppOptions = {}) {
 	// A resume's web page, rendered here, and its password form; files with the same shape of address were served
 	// just above. `/<username>` is the account's published portfolio, or else its primary resume, on every domain the
 	// app answers.
+	app.get("/*", async (c, next) => handleTrailingSlash(c.req.raw) ?? (await next()));
 	// A portfolio work's own page (Phase 13, B2); while portfolios are off the address falls through as before.
 	app.get("/:username/work/:slug", (c, next) =>
 		isPortfolioWorkPath(c.req.path) && portfolioRoutesEnabled()
 			? servePortfolioWork(c.req.raw, c.req.param("username"), c.req.param("slug"), client(c))
 			: next(),
 	);
+	// `/<username>/work`, a work's address cut short, is the portfolio's Work section, unless a resume has that address.
+	app.get("/:username/work", async (c, next) => {
+		if (!isPublicResumePath(c.req.path) || !portfolioRoutesEnabled()) return next();
+		const username = c.req.param("username");
+		const resume = await serveResumePage(c.req.raw, { username, slug: "work" }, client(c));
+		if (resume.status !== 404) return resume;
+		return new Response(null, { status: 302, headers: { Location: `/${encodeURIComponent(username)}#work` } });
+	});
 	app.on(["GET", "POST"], "/:username/:slug", limitBody(16 * 1024), (c, next) =>
 		isPublicResumePath(c.req.path)
 			? serveResumePage(c.req.raw, { username: c.req.param("username"), slug: c.req.param("slug") }, client(c))

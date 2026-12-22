@@ -17,9 +17,12 @@ import {
 } from "./fixtures.test-helpers";
 import { BASE_CSS } from "./shared/base-css";
 import { AURORA_CSS } from "./themes/aurora/css";
+import { BALOK_CSS } from "./themes/balok/css";
 import { BRUTAL_CSS } from "./themes/brutal/css";
 import { GALERI_CSS } from "./themes/galeri/css";
 import { KANVAS_CSS } from "./themes/kanvas/css";
+import { KONTUR_CSS } from "./themes/kontur/css";
+import { KRISTAL_CSS } from "./themes/kristal/css";
 import { LUGAS_CSS } from "./themes/lugas/css";
 import { MOZAIK_CSS } from "./themes/mozaik/css";
 import { PAPER_CSS } from "./themes/paper/css";
@@ -136,6 +139,9 @@ describe("shared and theme rules", () => {
 		AURORA_CSS,
 		RANCANG_CSS,
 		GALERI_CSS,
+		BALOK_CSS,
+		KRISTAL_CSS,
+		KONTUR_CSS,
 	];
 
 	it("draws the timeline on a list's own items only, so a job's roles get no dots or second rail", () => {
@@ -172,7 +178,7 @@ describe("shared and theme rules", () => {
 		// Over a picture, "open to work" and trend colours take their dark-mode tones too, as text and accent do.
 		expect(BASE_CSS).toContain("--pf-positive:var(--pf-positive-dark);--pf-negative:var(--pf-negative-dark);");
 		for (const css of THEME_CSS.slice(1)) {
-			expect(css).toMatch(/\[data-bg\]:not\(\[data-bg="plain"\]\)\{[^}]*background:var\(--pf-hero-bg\)\}/);
+			expect(css).toMatch(/\[data-bg\]:not\(\[data-bg="plain"\]\)(?:::before)?\{[^}]*background:var\(--pf-hero-bg\)\}/);
 			expect(css).not.toMatch(/\[data-bg="(?:soft-gradient|pattern)"\]|--pf-text:#fff/);
 		}
 		// The shades each theme had, kept: Lugas and Kanvas use the shared one.

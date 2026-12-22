@@ -23,6 +23,7 @@ describe("WhatsApp numbers", () => {
 		expect(normalizeWhatsAppNumber("+62 812 5550 1824")).toBe("6281255501824");
 		expect(normalizeWhatsAppNumber("+1 (415) 555-0100")).toBe("14155550100");
 		expect(normalizeWhatsAppNumber("+44 (0)20 7946 0018")).toBe("442079460018");
+		expect(normalizeWhatsAppNumber("0044 20 7946 0018")).toBe("442079460018");
 		expect(normalizeWhatsAppNumber("812 5550 1824")).toBe("81255501824");
 		expect(normalizeWhatsAppNumber("")).toBe("");
 	});

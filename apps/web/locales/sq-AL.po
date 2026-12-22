@@ -1578,6 +1578,10 @@ msgstr "94 nga 100 kontrolle të kaluara"
 msgid "95%"
 msgstr "95 për qind"
 
+#: src/features/portfolio/themes.ts
+msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
+msgstr ""
+
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
 msgstr "A pranon dhe R refuzon modifikimin e fokusuar. ↑ dhe ↓ lëvizni ndërmjet modifikimeve."
@@ -1811,7 +1815,7 @@ msgstr "Blloku Figurat mban deri në {most} figura. Për të tjera shtoni një b
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Portofoli mban deri në {maxWorks} punime. Hiqni disa para se të shtoni të tjera."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
 
@@ -1910,6 +1914,10 @@ msgstr "Dritare terminali për hyrjen, depo për punimet dhe regjistër Git për
 #: src/features/career/workspace/prepare.tsx
 msgid "A timed plan, your opening, the stories to bring and questions to ask. It becomes your checklist 10 minutes before the call."
 msgstr "Një plan me kohë, hyrja juaj, historitë që do të sillni dhe pyetjet që do të bëni. 10 minuta para telefonatës bëhet lista juaj e kontrollit."
+
+#: src/features/portfolio/themes.ts
+msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -3141,7 +3149,7 @@ msgstr "Një gabim i papritur e ndaloi ngarkimin e kësaj faqeje. Provoni përs�
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "GIF-et e animuara nuk lejohen. Ngarkoni figurë statike (JPG, PNG ose WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Lidhje tjetër"
 
@@ -5758,6 +5766,7 @@ msgstr "Ky portofol nuk u ngarkua. Provoni përsëri."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Kjo nuk mund të ngarkohej. Të dhënat tuaja të ruajtura nuk kanë ndryshuar."
@@ -7261,7 +7270,7 @@ msgstr "Shkarko kodin QR (SVG)"
 msgid "Download resume"
 msgstr "Shkarko CV-në"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Shkarko PDF-në e CV-së"
 
@@ -7686,7 +7695,7 @@ msgid "Education layout"
 msgstr "Paraqitja e arsimit"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -8608,6 +8617,10 @@ msgid "For creators, freelancers and students."
 msgstr "Për krijues, profesionistë të pavarur dhe studentë."
 
 #: src/features/portfolio/themes.ts
+msgid "For designers, brand and product people who want to be remembered."
+msgstr ""
+
+#: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
 msgstr "Për dizajnerë, inxhinierë dizajni dhe krijues të kujdesshëm."
 
@@ -8622,6 +8635,10 @@ msgstr "Për zhvillues dhe specialistë të të dhënave: shkronja me gjerësi t
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people and IT."
 msgstr "Për zhvillues dhe specialistë të të dhënave e të IT-së."
+
+#: src/features/portfolio/themes.ts
+msgid "For developers, data people, product designers and game makers."
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -12709,8 +12726,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Nuk shfaqet në faqe. Shtoni numrin WhatsApp te Kontakti."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Nuk shfaqet në faqe: seksioni Kontakti është fshehur ose bosh."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16471,7 +16496,7 @@ msgstr "Ruaje si aplikim pune…"
 msgid "Save changes"
 msgstr "Ruaj ndryshimet"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Ruaj kontaktin"
@@ -17029,7 +17054,7 @@ msgstr "Dërgoni lidhje në vend të bashkëngjitjes"
 msgid "Send a message"
 msgstr "Dërgoni një mesazh"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Dërgo mesazh (te Kontakti)"
 
@@ -18403,6 +18428,10 @@ msgstr "I përshtatshëm për"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
+msgstr ""
+
+#: src/features/portfolio/themes.ts
+msgid "Suits every field, from finance and consulting to planning and research."
 msgstr ""
 
 #: src/features/portfolio/themes.ts
@@ -20052,6 +20081,10 @@ msgstr "Portofoli nuk ekziston më. Mund të jetë fshirë në një skedë tjet�
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Portofoli nuk ekziston më. Mund ta ketë fshirë pronari."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Portofoli është tashmë në këtë gjendje. Ringarkoni faqen për të parë çfarë ndryshoi."
@@ -20065,7 +20098,7 @@ msgstr "Ky portofol është privat"
 msgid "This portfolio was taken down"
 msgstr "Ky portofol u hoq nga publiku"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "CV-ja burimore e portofolit është në Kosh. Zgjidhni një burim tjetër te Publiko → Burimi."
 
@@ -20132,10 +20165,6 @@ msgstr "Ky version i ruajtur nuk mund të ngarkohej."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Ky version i ruajtur nuk është më i disponueshëm."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Seksioni vjen nga CV-ja burimore që është në Kosh. Zgjidhni një tjetër te Publiko → Burimi."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21300,6 +21329,10 @@ msgstr "Përdorni titullin standard"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Përdor këto përgjigje"
@@ -21573,7 +21606,7 @@ msgstr "Shih origjinalin"
 msgid "View posting"
 msgstr "Shikoni shpalljen e punës"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Shih CV-në"
@@ -22119,7 +22152,7 @@ msgstr "Çfarë funksionon"
 msgid "What's wrong?"
 msgstr "Çfarë nuk shkon?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "Kontakt me WhatsApp"
@@ -23013,6 +23046,10 @@ msgstr "Nëntitulli juaj"
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "Titulli juaj ndryshoi në rezyme. Letra u përditësua gjithashtu."
+
+#: src/features/portfolio/themes.ts
+msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
+msgstr ""
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
