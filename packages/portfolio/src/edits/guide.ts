@@ -151,7 +151,7 @@ Edits change the portfolio through \`edit_portfolio\`: \`{ "title": "<what they 
 - \`about.content\`: rich text (≤${max.about}).
 - \`sections.order\` and \`sections.hidden\`: lists of section keys (${list(PORTFOLIO_STANDARD_SECTIONS)}, \`custom:<id>\` (or \`custom:<ref>\` for a section added earlier in the call), \`resume:<id>\`); sections left out of the order go where the theme puts them. \`sections.titles.<key>\`: a custom title (≤${max.sectionTitle}), \`null\` restores the default. \`sections.hiddenItems.<key>\`: the ids of CV items hidden on the portfolio only (the whole list for that section; \`null\` shows all).
 - \`location.label\`, \`location.workModes\` (${list(PORTFOLIO_WORK_MODES)}), \`location.relocate\`, \`location.timezone\` (IANA, e.g. "Asia/Jakarta"), \`location.showLocalTime\`.
-- \`contact.email\`, \`contact.phone\`, \`contact.website\`, \`contact.profiles\`, \`contact.saveContact\`, \`contact.form\` (booleans: show the CV's detail), \`contact.note\` (≤${max.contactNote}), \`contact.whatsapp\` \`{"show":true,"number":"6281234567890"}\` (country code, digits only).
+- \`contact.email\`, \`contact.phone\`, \`contact.website\`, \`contact.profiles\`, \`contact.saveContact\`, \`contact.form\` (booleans: show the CV's detail), \`contact.note\` (≤${max.contactNote}), \`contact.whatsapp\` \`{"show":true,"number":"6281234567890"}\` (country code, digits only; leave \`number\` out to keep the stored one).
 - \`seo.title\` (≤${max.seoTitle}), \`seo.description\` (≤${max.seoDescription}); \`credit.show\` (the "Made with Rezumi" badge).
 - Lists with ids (\`hero.highlights\`, works, …) change only with add/update/remove/move; \`hero.buttons\` has no ids and is set whole.
 

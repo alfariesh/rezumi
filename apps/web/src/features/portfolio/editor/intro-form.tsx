@@ -1,3 +1,4 @@
+import type { PortfolioSource } from "@rezumi/portfolio/view";
 import type { PortfolioButton, PortfolioJobType } from "@rezumi/schema/portfolio/data";
 import { Button, Checkbox, CheckboxGroup, Label } from "@heroui/react";
 import { t } from "@lingui/core/macro";
@@ -11,6 +12,7 @@ import { ownPictureUrl } from "@rezumi/utils/own-picture";
 import { useRemovalFocus } from "../blocks/list-focus";
 import { ImageField } from "../images/image-field";
 import { MetricsEditor } from "../metrics/metric-form";
+import { buttonKindLabel } from "./button-kinds";
 import { pageLocaleOf, usePortfolioOwner, usePortfolioSource } from "./context";
 import { ChoiceSelect, moveItem, SortableCard, SortableList, TextInput, UrlInput } from "./fields";
 import { removeWithUndo } from "./list-undo";
@@ -26,18 +28,6 @@ const { text: max } = PORTFOLIO_LIMITS;
 
 /** Where the portfolio-only photo uploads (`ImageField`). */
 const PHOTO_UPLOAD = "basics.picture";
-
-const buttonKindLabel = (kind: PortfolioButton["kind"]) =>
-	({
-		resume: t`View resume`,
-		pdf: t`Download resume PDF`,
-		contact: t`Send a message (to Contact)`,
-		whatsapp: t`WhatsApp`,
-		email: t`Email`,
-		profile: t`A profile (LinkedIn, GitHub…)`,
-		link: t`Another link`,
-		vcard: t`Save contact`,
-	})[kind];
 
 /**
  * The intro, always first on the page: the name, headline and location the portfolio shows (empty follows its
@@ -259,8 +249,11 @@ function HeroHighlights() {
 	);
 }
 
-/** Why the page leaves a button off, and what makes it show. */
-function hiddenButtonReason(kind: PortfolioButton["kind"]): string {
+/** Why the page leaves a button off, and what makes it show; `from` is what the portfolio's content comes from. */
+function hiddenButtonReason(kind: PortfolioButton["kind"], from: PortfolioSource["from"] | null): string {
+	// Without a source resume there is none to open, download or make public.
+	if ((kind === "resume" || kind === "pdf") && from !== "resume")
+		return t`Not on the page: it needs a source resume. Choose one in Publish → Source.`;
 	switch (kind) {
 		case "resume":
 			return t`Not on the page: your source resume isn't public. Make it public in the resume's Share settings.`;
@@ -271,7 +264,9 @@ function hiddenButtonReason(kind: PortfolioButton["kind"]): string {
 		case "whatsapp":
 			return t`Not on the page: add your WhatsApp number in Contact.`;
 		case "email":
-			return t`Not on the page: your source resume has no email address.`;
+			return from === "resume"
+				? t`Not on the page: your source resume has no email address.`
+				: t`Not on the page: your Profile has no email address.`;
 		case "profile":
 		case "link":
 			return t`Not on the page: add the address below.`;
@@ -381,6 +376,7 @@ function HeroButtons() {
 	const { itemProps, fallbackRef, removed } = useRemovalFocus();
 	const view = useEditorView();
 	const messages = usePageMessages();
+	const source = usePortfolioSource();
 	// Whether the page shows the button: it leaves off ones that can't work yet, and says nothing about it.
 	const shows = (button: PortfolioButton) => {
 		const label = button.label?.trim() || messages.buttons[button.kind];
@@ -440,7 +436,7 @@ function HeroButtons() {
 								label={t`Opens`}
 								value={button.kind}
 								options={kindOptions}
-								warning={shows(button) ? undefined : hiddenButtonReason(button.kind)}
+								warning={shows(button) ? undefined : hiddenButtonReason(button.kind, source.from)}
 								onChange={(kind) =>
 									update(index, (draft) => {
 										draft.kind = kind;

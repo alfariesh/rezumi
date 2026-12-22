@@ -1815,7 +1815,7 @@ msgstr "Mỗi khối Ảnh chứa tối đa {most} ảnh. Hãy thêm khối khá
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Một portfolio chứa tối đa {maxWorks} tác phẩm. Hãy xóa bớt trước khi thêm."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Hồ sơ trực tuyến (LinkedIn, GitHub…)"
 
@@ -3145,7 +3145,7 @@ msgstr "Đã xảy ra lỗi không mong muốn khiến trang này không thể t
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Không dùng được GIF động. Hãy tải ảnh tĩnh lên (JPG, PNG hoặc WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Liên kết khác"
 
@@ -5738,6 +5738,7 @@ msgstr "Không thể tải portfolio này. Hãy thử lại."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Không thể tải nội dung này. Dữ liệu đã lưu của bạn không thay đổi."
@@ -7229,7 +7230,7 @@ msgstr "Tải mã QR (SVG)"
 msgid "Download resume"
 msgstr "Tải sơ yếu lý lịch"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Tải sơ yếu lý lịch dạng PDF"
 
@@ -7650,7 +7651,7 @@ msgid "Education layout"
 msgstr "Bố cục học vấn"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12621,8 +12622,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Hãy thêm số WhatsApp trong mục Liên hệ để hiển thị trên trang."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Chưa hiển thị vì mục Liên hệ đang ẩn hoặc chưa có nội dung."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16371,7 +16380,7 @@ msgstr "Lưu dưới dạng đơn xin việc…"
 msgid "Save changes"
 msgstr "Lưu thay đổi"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Lưu người liên hệ"
@@ -16929,7 +16938,7 @@ msgstr "Chia sẻ qua liên kết"
 msgid "Send a message"
 msgstr "Gửi tin nhắn"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Gửi tin nhắn (đến mục Liên hệ)"
 
@@ -19936,6 +19945,10 @@ msgstr "Portfolio này không còn tồn tại. Có thể nó đã bị xóa ở
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Portfolio này không còn tồn tại. Có thể chủ sở hữu đã xóa."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Portfolio này đã ở trạng thái đó. Hãy tải lại trang để xem thay đổi."
@@ -19949,7 +19962,7 @@ msgstr "Portfolio này ở chế độ riêng tư"
 msgid "This portfolio was taken down"
 msgstr "Portfolio này đã bị gỡ"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Sơ yếu lý lịch nguồn của portfolio đang trong Thùng rác. Hãy chọn nguồn khác trong Xuất bản → Nguồn."
 
@@ -20016,10 +20029,6 @@ msgstr "Không thể tải phiên bản đã lưu này."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Phiên bản đã lưu này không còn nữa."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Mục này lấy từ sơ yếu lý lịch nguồn đang trong Thùng rác. Hãy chọn bản khác trong Xuất bản → Nguồn."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21180,6 +21189,10 @@ msgstr "Sử dụng tiêu đề tiêu chuẩn"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Dùng các câu trả lời này"
@@ -21453,7 +21466,7 @@ msgstr "Xem bản gốc"
 msgid "View posting"
 msgstr "Xem tin tuyển dụng"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Xem sơ yếu lý lịch"
@@ -21995,7 +22008,7 @@ msgstr "Những gì đang hoạt động"
 msgid "What's wrong?"
 msgstr "Có vấn đề gì?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "Liên hệ qua WhatsApp"

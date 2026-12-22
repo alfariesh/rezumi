@@ -11,6 +11,8 @@ import { profileQueryOptions } from "@/features/profile/queries";
 import { authClient } from "@/libs/auth/client";
 import { orpc } from "@/libs/orpc/client";
 
+export type PortfolioSourceStatus = "ready" | "loading" | "failed" | "trash" | "none";
+
 /**
  * Where the page's career sections and contact details come from: the source resume while it exists outside Trash,
  * or, for a portfolio without one, the account's Profile (as resume data). A source resume in Trash leaves the page
@@ -27,15 +29,27 @@ export function usePortfolioSource() {
 	const profile = useQuery({ ...profileQueryOptions(), enabled: fromProfile });
 	const profileData = useMemo(() => (profile.data ? resumeDataFromProfile(profile.data.data) : null), [profile.data]);
 	const data = (id ? (query.data?.data ?? null) : fromProfile ? profileData : null) as ResumeData | null;
+	const isLoading = id !== null ? query.isPending : fromProfile && profile.isPending;
+	const from = (id ? "resume" : fromProfile ? "profile" : null) as PortfolioSource["from"] | null;
 	return {
 		/** The source's content as resume data, or null when there's none (yet). */
 		data,
 		/** What the content comes from; null while there's none. */
-		from: (id ? "resume" : fromProfile ? "profile" : null) as PortfolioSource["from"] | null,
+		from,
 		/** The source resume's data only: what may lend the page its language, accent and fonts. */
 		designData: id ? data : null,
 		resume: id ? query.data : undefined,
-		isLoading: id !== null ? query.isPending : fromProfile && profile.isPending,
+		isLoading,
+		/** Why there's no content: it's on its way, it couldn't be read, its resume is in Trash, or none was chosen. */
+		status: (data
+			? "ready"
+			: isLoading
+				? "loading"
+				: from
+					? "failed"
+					: sourceResumeId === null
+						? "none"
+						: "trash") as PortfolioSourceStatus,
 	};
 }
 

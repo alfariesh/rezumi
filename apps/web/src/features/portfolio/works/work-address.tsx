@@ -9,15 +9,10 @@ import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { Icon } from "@rezumi/ui/components/icon";
 import { usePortfolioPageUrl } from "../card/use-page-url";
 import { usePortfolioOwner } from "../editor/context";
-import {
-	editPortfolio,
-	lastSavedData,
-	usePortfolioData,
-	usePortfolioEditorStore,
-	usePortfolioRecord,
-} from "../editor/store";
+import { editPortfolio, usePortfolioData, usePortfolioEditorStore, usePortfolioRecord } from "../editor/store";
 import { useDraftText } from "../metrics/use-draft-text";
 import { isPortfolioLive } from "../status";
+import { useSavedBeforeTyping } from "./saved-before-typing";
 import { CopyLinkButton } from "@/features/resume/share/copy-link-button";
 
 /** What can be typed into an address: lowercase letters, digits and dashes; spaces become dashes as they're typed. */
@@ -49,6 +44,7 @@ export function WorkAddress({ work }: WorkAddressProps) {
 		setText(work.slug);
 	}
 	const [touched, setTouched] = useState(false);
+	const { savedBeforeTyping, endTyping } = useSavedBeforeTyping();
 	const problem = workSlugProblem(data, work.id, text);
 	const url = `${base}${work.slug}`;
 	const listed = isListedWork(work) && !data.sections.hidden.includes("work");
@@ -60,10 +56,11 @@ export function WorkAddress({ work }: WorkAddressProps) {
 		const now = usePortfolioEditorStore.getState().portfolio?.data ?? data;
 		if (workSlugProblem(now, work.id, slug)) return;
 		setShown(slug);
+		const saved = savedBeforeTyping();
 		editPortfolio(
 			(draft) => {
 				const target = draft.works.items.find((entry) => entry.id === work.id);
-				if (target) changeWorkSlug(draft, target as PortfolioWork, slug, lastSavedData());
+				if (target) changeWorkSlug(draft, target as PortfolioWork, slug, saved);
 			},
 			{ key: `works.${work.id}.slug` },
 		);
@@ -77,6 +74,7 @@ export function WorkAddress({ work }: WorkAddressProps) {
 				isInvalid={touched && problem !== null}
 				onChange={change}
 				onBlur={() => {
+					endTyping();
 					setTouched(true);
 					// Left half-typed: the field goes back to the address the work has.
 					if (problem) setText(work.slug);

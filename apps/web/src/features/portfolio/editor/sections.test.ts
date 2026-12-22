@@ -4,6 +4,7 @@ import type { Draft } from "immer";
 import { beforeAll, describe, expect, it } from "vite-plus/test";
 import { i18n } from "@lingui/core";
 import { produce } from "immer";
+import { setSectionHidden } from "@rezumi/portfolio/editing";
 import { portfolioMessages, portfolioViewMessages } from "@rezumi/portfolio/messages";
 import { buildPortfolioView } from "@rezumi/portfolio/view";
 import { parsePortfolioData } from "@rezumi/schema/portfolio/data";
@@ -16,7 +17,6 @@ import {
 	sectionLabel,
 	setBasicsText,
 	setItemHidden,
-	setSectionHidden,
 	setSectionTitle,
 } from "./sections";
 

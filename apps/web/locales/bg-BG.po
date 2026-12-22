@@ -1815,7 +1815,7 @@ msgstr "Блок „Изображения“ побира до {most} изоб�
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Портфолиото побира най-много {maxWorks} проекта. Премахнете някои, преди да добавите нови."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Профил (LinkedIn, GitHub…)"
 
@@ -3145,7 +3145,7 @@ msgstr "Неочаквана грешка спря зареждането на �
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Анимираните GIF не се поддържат. Качете статично изображение (JPG, PNG или WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Друга връзка"
 
@@ -5738,6 +5738,7 @@ msgstr "Портфолиото не можа да се зареди. Опита�
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Това не можа да се зареди. Запазените ви данни не са променени."
@@ -7229,7 +7230,7 @@ msgstr "Изтегляне на QR код (SVG)"
 msgid "Download resume"
 msgstr "Изтегляне на автобиографията"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Изтегляне на автобиографията като PDF"
 
@@ -7650,7 +7651,7 @@ msgid "Education layout"
 msgstr "Оформление на образованието"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12621,8 +12622,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "За да се покаже, добавете номера си за WhatsApp в „Контакти“."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Не се вижда: „Контакти“ е скрит или празен."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16371,7 +16380,7 @@ msgstr "Запазване като кандидатура за работа..."
 msgid "Save changes"
 msgstr "Запазване на промените"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Запазване на контакта"
@@ -16929,7 +16938,7 @@ msgstr "Изпратете връзка вместо прикачен файл"
 msgid "Send a message"
 msgstr "Изпратете съобщение"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Изпратете съобщение (към „Контакти“)"
 
@@ -19936,6 +19945,10 @@ msgstr "Портфолиото вече не съществува. Може да
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Портфолиото вече не съществува. Собственикът може да го е изтрил."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Портфолиото вече е в това състояние. Презаредете, за да видите промените."
@@ -19949,7 +19962,7 @@ msgstr "Това портфолио е частно"
 msgid "This portfolio was taken down"
 msgstr "Това портфолио е свалено от публикация"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Изходната автобиография е в кошчето. Изберете друга в Публикуване → Източник."
 
@@ -20016,10 +20029,6 @@ msgstr "Тази запазена версия не можа да се заре�
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Тази запазена версия вече не е налична."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Разделът е от изходната автобиография, която е в кошчето. Изберете друга в Публикуване → Източник."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21180,6 +21189,10 @@ msgstr "Използвайте стандартното заглавие"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Използване на тези отговори"
@@ -21453,7 +21466,7 @@ msgstr "Преглед на оригинала"
 msgid "View posting"
 msgstr "Вижте обявата за работа"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Преглед на автобиографията"
@@ -21995,7 +22008,7 @@ msgstr "Какво работи"
 msgid "What's wrong?"
 msgstr "Какъв е проблемът?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "Връзка чрез WhatsApp"

@@ -586,6 +586,16 @@ describe.skipIf(!databaseUrl)("custom domains with Cloudflare for SaaS", () => {
 			expect((await service.get("member"))?.plan.state).toBe("ok");
 		});
 
+		it("starts a domain connected after renewing without the old one's clock", async () => {
+			await check(8 * DAY);
+			expect((await rowOf()).planLapsedAt).not.toBeNull();
+			await grantPlus();
+			publishDns(await service.set("member", "new-site.example"));
+			await service.verify("member");
+			expect((await rowOf()).planLapsedAt).toBeNull();
+			expect((await service.get("member"))?.plan.state).toBe("ok");
+		});
+
 		it("clears the clock when the plan comes back within the grace", async () => {
 			await grantPlus();
 			await check(4 * HOUR);

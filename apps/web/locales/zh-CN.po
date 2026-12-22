@@ -1815,7 +1815,7 @@ msgstr "一个图片区块最多放 {most} 张图片。要放更多，可另加�
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "作品集最多放 {maxWorks} 个作品。请先移除部分作品，再添加新的作品。"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "个人主页（LinkedIn、GitHub 等…）"
 
@@ -3145,7 +3145,7 @@ msgstr "页面加载出现意外错误。请重试，或前往控制台。"
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "不支持动态 GIF。请上传 JPG、PNG 或 WebP 格式的静态图片。"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "其他链接"
 
@@ -5738,6 +5738,7 @@ msgstr "无法加载此作品集。请重试。"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "无法加载此内容。您已保存的数据没有变化。"
@@ -7229,7 +7230,7 @@ msgstr "下载二维码（SVG）"
 msgid "Download resume"
 msgstr "下载简历"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "下载 PDF 简历"
 
@@ -7650,7 +7651,7 @@ msgid "Education layout"
 msgstr "教育经历布局"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12621,8 +12622,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "未在页面上显示：请在“联系方式”中添加 WhatsApp 号码。"
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "未在页面上显示：“联系方式”栏目已隐藏或没有内容。"
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16371,7 +16380,7 @@ msgstr "另存为工作申请..."
 msgid "Save changes"
 msgstr "保存更改"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "保存联系人"
@@ -16929,7 +16938,7 @@ msgstr "用链接发送，省去附件"
 msgid "Send a message"
 msgstr "发送消息"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "发送消息（联系表单）"
 
@@ -19936,6 +19945,10 @@ msgstr "此作品集已不存在，可能在另一个标签页中被删除。"
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "此作品集已不存在，可能已被所有者删除。"
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "此作品集已处于该状态。请重新加载页面查看变化。"
@@ -19949,7 +19962,7 @@ msgstr "此作品集不公开"
 msgid "This portfolio was taken down"
 msgstr "此作品集已下架"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "此作品集的来源简历在回收站中。请在“发布 → 来源”中重新选择。"
 
@@ -20016,10 +20029,6 @@ msgstr "无法加载此已保存版本。"
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "此已保存版本已不可用。"
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "此栏目来自已移至回收站的来源简历。请在“发布 → 来源”中重新选择。"
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21180,6 +21189,10 @@ msgstr "使用标准标题"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "使用这些回答"
@@ -21453,7 +21466,7 @@ msgstr "查看原链接"
 msgid "View posting"
 msgstr "查看职位发布"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "查看简历"
@@ -21995,7 +22008,7 @@ msgstr "什么在起作用"
 msgid "What's wrong?"
 msgstr "出了什么问题？"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsApp 联系"

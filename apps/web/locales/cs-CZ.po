@@ -1815,7 +1815,7 @@ msgstr "Blok Obrázky pojme až {most} obrázků. Pro další přidejte nový bl
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "V portfoliu může být nejvýše {maxWorks} prací. Před přidáním dalších některé odeberte."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
 
@@ -3145,7 +3145,7 @@ msgstr "Načtení této stránky zastavila neočekávaná chyba. Zkuste to znovu
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Animované GIFy nelze použít. Nahrajte statický obrázek (JPG, PNG nebo WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Další odkaz"
 
@@ -5738,6 +5738,7 @@ msgstr "Portfolio se nepodařilo načíst. Zkuste to znovu."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Nepodařilo se načíst. Vaše uložená data se nezměnila."
@@ -7229,7 +7230,7 @@ msgstr "Stáhnout QR (SVG)"
 msgid "Download resume"
 msgstr "Stáhnout životopis"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Stáhnout PDF životopisu"
 
@@ -7650,7 +7651,7 @@ msgid "Education layout"
 msgstr "Rozvržení vzdělání"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12621,8 +12622,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Na stránce se nezobrazí, dokud v sekci Kontakt nepřidáte číslo WhatsApp."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Na stránce se nezobrazí, protože je sekce Kontakt skrytá nebo prázdná."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16371,7 +16380,7 @@ msgstr "Uložit jako žádost o zaměstnání…"
 msgid "Save changes"
 msgstr "Uložit změny"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Uložit kontakt"
@@ -16929,7 +16938,7 @@ msgstr "Pošlete odkaz místo přílohy"
 msgid "Send a message"
 msgstr "Poslat zprávu"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Poslat zprávu (přejít na Kontakt)"
 
@@ -19936,6 +19945,10 @@ msgstr "Portfolio už neexistuje. Možná bylo smazáno v jiné kartě."
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Portfolio už neexistuje. Možná ho smazal vlastník."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Portfolio je už v tomto stavu. Načtěte stránku znovu a podívejte se, co se změnilo."
@@ -19949,7 +19962,7 @@ msgstr "Toto portfolio je soukromé"
 msgid "This portfolio was taken down"
 msgstr "Toto portfolio bylo staženo z webu"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Zdrojový životopis tohoto portfolia je v koši. Vyberte jiný zdroj v části Zveřejnit → Zdroj."
 
@@ -20016,10 +20029,6 @@ msgstr "Tuto uloženou verzi se nepodařilo načíst."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Tato uložená verze už není k dispozici."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Sekce pochází ze zdrojového životopisu, který je v koši. Vyberte jiný v části Zveřejnit → Zdroj."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21180,6 +21189,10 @@ msgstr "Použijte standardní nadpis"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Použít tyto odpovědi"
@@ -21453,7 +21466,7 @@ msgstr "Zobrazit originál"
 msgid "View posting"
 msgstr "Zobrazit nabídku práce"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Zobrazit životopis"
@@ -21995,7 +22008,7 @@ msgstr "Co funguje"
 msgid "What's wrong?"
 msgstr "Co je špatně?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "Kontakt přes WhatsApp"

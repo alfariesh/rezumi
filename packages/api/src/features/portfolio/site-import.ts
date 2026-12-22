@@ -89,11 +89,15 @@ export async function* importSiteWorks(
 	if (!drafts.length) throw new ORPCError("BAD_REQUEST", { message: "Choose at least one work from this import." });
 	yield { type: "saving" };
 
+	// With no portfolio yet every draft is new: too many are refused before the Profile or a portfolio is written.
+	if (!(await readPortfolio(userId))) await assertRoom(userId, 0, drafts.length);
 	const projectIds = await profileService.projectsForDrafts(userId, drafts);
 	let created = false;
 	if (!(await readPortfolio(userId))) {
 		try {
-			await portfolioService.create(userId, { sourceResumeId: null });
+			// It starts with no works, not with the Profile's projects: those stay importable, and an import that stops while
+			// its pictures are copied leaves nothing behind that a second try would take for the works themselves.
+			await portfolioService.create(userId, { sourceResumeId: null, withoutWorks: true });
 			created = true;
 		} catch (error) {
 			// Another tab made it in the meantime: add to that one.
@@ -105,8 +109,7 @@ export async function* importSiteWorks(
 	// Links to Profile projects mean something only while the Profile is the portfolio's source.
 	const fromProfile = !portfolio.sourceResumeId && portfolio.data.useProfileSource !== false;
 	const projectOf = (draft: WorkDraft) => (fromProfile ? projectIds.get(draft.id) : undefined);
-	// A portfolio this import made starts with only its works: the Profile's other projects stay importable.
-	const kept = created ? [] : portfolio.data.works.items;
+	const kept = portfolio.data.works.items;
 	const pending = drafts.filter((draft) => !hasWork(kept, draft, projectOf(draft)));
 	await assertRoom(userId, kept.length, pending.length);
 
@@ -140,13 +143,13 @@ export async function* importSiteWorks(
 
 	let added = 0;
 	await portfolioService.saveBuiltWorks(userId, (current) => {
-		const works = created ? [] : current.works.items;
+		const works = current.works.items;
 		const taken = new Set(works.map((work) => work.slug));
 		const additions = pending
 			.filter((draft) => !hasWork(works, draft, projectOf(draft)))
 			.map((draft) => workFromDraft(draft, pictures, taken, projectOf(draft)));
 		added = additions.length;
-		if (!additions.length && !created) return null;
+		if (!additions.length) return null;
 		return [...works, ...additions];
 	});
 

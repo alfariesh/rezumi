@@ -415,6 +415,8 @@ export const portfolioService = {
 			sourceResumeId?: string | null | undefined;
 			theme?: PortfolioTheme | undefined;
 			startEmpty?: boolean | undefined;
+			/** Leaves the source's projects out of the works: a website import adds its own (`site-import.ts`). */
+			withoutWorks?: boolean | undefined;
 			basics?: { name?: string | undefined; headline?: string | undefined; location?: string | undefined } | undefined;
 		},
 	): Promise<PortfolioDto> => {
@@ -435,6 +437,7 @@ export const portfolioService = {
 			basics,
 		});
 		if (input.startEmpty) initial.useProfileSource = false;
+		if (input.withoutWorks) initial.works.items = [];
 		// A source with more projects than the plan's works starts with the first ones, instead of refusing the portfolio.
 		const maxWorks = (await getEntitlements(userId)).limits.portfolioWorks;
 		if (maxWorks !== null) initial.works.items = initial.works.items.slice(0, maxWorks);
