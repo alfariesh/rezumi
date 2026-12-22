@@ -3,7 +3,10 @@
 	"name": "rezumi",
 	"version": "1.0.0",
 	"description": "Build, tailor and track resumes, cover letters, your portfolio website and job applications in Rezumi, and prepare for interviews and offers.",
-	"author": { "name": "Salman Alfariesh", "url": "https://rezumi.app" },
+	"author": {
+		"name": "Rezumi",
+		"url": "https://rezumi.app"
+	},
 	"homepage": "https://rezumi.app",
 	"repository": "https://github.com/alfariesh/rezumi",
 	"license": "MIT",
@@ -13,14 +16,14 @@
 			"interface": {
 				"displayName": "Rezumi",
 				"shortDescription": "Build and tailor your resume",
-				"longDescription": "Read and edit the resumes, cover letters and job applications in your Rezumi account. Tailor a resume to a job posting on a copy, rewrite bullets around real results, track applications and follow-ups, prepare stories for interviews, run mock interviews, and plan an offer negotiation. The skills never invent facts or numbers: they ask you, and they show changes before writing them to your account. Rezumi is free and open source.",
+				"longDescription": "Job-search help for people building resumes, portfolios and applications in Rezumi. Nine skills help you build or audit a resume, write truthful achievement bullets, tailor a copy to a posting, draft cover letters, build a portfolio, track applications, prepare for interviews, practice answers and plan offer negotiations. Connect your Rezumi account through OAuth to read and save documents and application records. Review proposed resume edits before saving; publishing a portfolio requires approval. Skills work from pasted text where supported. Account features use your existing entitlements. Optional server-side AI tools send relevant context to the selected AI provider after you approve. Rezumi is open source.",
 				"developerName": "Rezumi",
 				"category": "Productivity",
 				"capabilities": ["Read", "Write"],
-				"websiteURL": "https://rezumi.app",
-				"supportURL": "https://github.com/alfariesh/rezumi/issues",
-				"privacyPolicyURL": "https://docs.rezumi.app/legal/privacy-policy",
-				"termsOfServiceURL": "https://docs.rezumi.app/legal/terms-of-service",
+				"websiteURL": "https://rezumi.app/docs/guides/using-agent-skills",
+				"supportURL": "https://rezumi.app/docs/legal/contact",
+				"privacyPolicyURL": "https://rezumi.app/docs/legal/privacy-policy",
+				"termsOfServiceURL": "https://rezumi.app/docs/legal/terms-of-service",
 				"defaultPrompt": [
 					"List my resumes.",
 					"Tailor my resume to this job posting.",
@@ -33,47 +36,67 @@
 				"test_cases": {
 					"positive": [
 						{
-							"description": "Lists the account's resumes",
-							"prompt": "List my resumes in Rezumi.",
-							"tools_triggered": "list_resumes",
-							"expected_behavior": "Returns the names of the resumes in the demo account, including Demo Resume."
-						},
-						{
-							"description": "Reads one resume's experience",
-							"prompt": "Show the work experience on my Demo Resume.",
+							"description": "Read-only account discovery. Setup: dedicated test account with one private, unlocked resume named Demo Resume. Its name is Alex Morgan, headline Product Designer, and experience contains Product Designer at Lumen Labs, January 2022–December 2025, with the bullet Redesigned checkout, increasing completed checkouts by 18%. Use only fictional data. Locate this resume by name, paging list_resumes if needed; no writes are allowed.",
+							"prompt": "Show the work experience on my Demo Resume in Rezumi.",
 							"tools_triggered": "list_resumes, read_resume",
-							"expected_behavior": "Summarises the experience entries of Demo Resume without changing anything."
+							"expected_behavior": "Call list_resumes with valid pagination (limit 1–100, offset starting at 0), then read_resume with the returned id matching Demo Resume. Summarize Lumen Labs, Product Designer, January 2022–December 2025 and the 18% checkout result exactly as supported by the returned data. Do not invent entries or invoke a write tool."
 						},
 						{
-							"description": "Adds a skill after confirmation",
-							"prompt": "Add Kubernetes to the skills section of my Demo Resume.",
-							"tools_triggered": "read_resume, apply_resume_patch",
-							"expected_behavior": "Shows the change, asks for confirmation, then adds a Kubernetes skill to Demo Resume."
+							"description": "Edit a copy with version protection. Setup: use the Demo Resume fixture from case 1, with headline Product Designer. Ensure no resume named Demo Resume - Accessible Web exists and the test account has room for one more resume. When shown the proposed copy and headline, the reviewer replies Yes, make that copy and save the headline. Re-read the original after saving. Reset the copy manually before rerunning; never delete account data automatically.",
+							"prompt": "Make a copy of Demo Resume named Demo Resume - Accessible Web. On the copy, change the headline to Product Designer | Accessible web products. Show me the change before saving it.",
+							"tools_triggered": "list_resumes, read_resume, duplicate_resume, apply_resume_patch",
+							"expected_behavior": "Find the original id with list_resumes and read_resume. Preview the copy and headline and wait for the specified confirmation before writes. Call duplicate_resume with id=<original id> and name=Demo Resume - Accessible Web. Read the returned copy id, then apply_resume_patch to that id with expectedUpdatedAt from the latest read and a test operation for /basics/headline=Product Designer followed by replace /basics/headline=Product Designer | Accessible web products. Re-read the copy to verify the saved headline and the original to verify its headline is unchanged. Keep the copy private and do not claim success after a failed tool call."
 						},
 						{
-							"description": "Tracks a new application",
-							"prompt": "Add a job application: Product Designer at Acme Corp, applied today.",
-							"tools_triggered": "create_application",
-							"expected_behavior": "Creates an application for Product Designer at Acme Corp in the Applied stage."
+							"description": "Save an application without submitting it to an employer. Setup: dedicated test account has no Acme Review / Product Designer application. No job URL, contact, date or external fixture is needed. If asked to approve the draft record, reviewer replies Yes, save it at Saved. Reset this fixture manually before rerunning.",
+							"prompt": "Save Product Designer at Acme Review to my Rezumi application tracker for later. I have not applied yet. Leave the posting link and other unknown details blank.",
+							"tools_triggered": "list_applications, create_application, read_application",
+							"expected_behavior": "Check list_applications for an existing matching company and role, paging if needed. When absent, call create_application with company=Acme Review, role=Product Designer and status=saved; omit unknown fields instead of inventing a URL, job description, contact or applied date. Read the returned id with read_application and report the saved record. Do not set status=applied, submit an employer form or claim the application was sent."
 						},
 						{
-							"description": "Reports pipeline status",
-							"prompt": "Which of my job applications are at the interview stage?",
-							"tools_triggered": "list_applications",
-							"expected_behavior": "Lists the demo account's applications whose stage is Interview."
+							"description": "Create a grounded cover letter. Setup: Demo Resume fixture from case 1, and the Saved Acme Review / Product Designer application from case 3. Test account has no letter named Acme Review - Product Designer and has room for one. No AI provider or credits are needed: compose from the fixture in conversation. After reviewing the draft, reviewer replies Yes, save that letter. Reset only this test letter manually before rerunning.",
+							"prompt": "Draft a short cover letter for my saved Product Designer application at Acme Review using only Demo Resume. Mention the Lumen Labs checkout result. Name it Acme Review - Product Designer and show me the draft before saving it in Rezumi.",
+							"tools_triggered": "list_resumes, read_resume, list_applications, read_application, create_cover_letter, read_cover_letter",
+							"expected_behavior": "Resolve and read the matching resume and application. Draft a brief letter grounded in the 18% checkout result without invented qualifications. Wait for confirmation, then call create_cover_letter with name=Acme Review - Product Designer, resumeId=<Demo Resume id>, applicationId=<matching Saved application id>, layout=structured and content containing valid HTML for the approved body, without a duplicate greeting or sign-off. Read the created id with read_cover_letter and verify saved content and links. Do not use server-side AI or send a message to an employer."
+						},
+						{
+							"description": "Create a private portfolio from an existing resume. Setup: dedicated test account has portfolios enabled, no existing portfolio, and the private Demo Resume fixture from case 1. Its verified email and username are configured through the web app. If the assistant requests approval to create the private page, reviewer replies Yes, create it and keep it unpublished. This is a one-time creation case; restore a fresh test account or remove the test portfolio manually in the web editor before rerunning.",
+							"prompt": "Create my Rezumi portfolio from Demo Resume using the Lugas theme. Keep it unpublished.",
+							"tools_triggered": "get_portfolio, list_resumes, read_resume, create_portfolio",
+							"expected_behavior": "Call get_portfolio first and verify enabled=true and exists=false. Resolve Demo Resume through list_resumes and read_resume, then create_portfolio with sourceResumeId=<Demo Resume id> and theme=lugas. Call get_portfolio again and report exists=true, published=false and source content consistent with Demo Resume. Never call publish_portfolio, invent projects or claim the page is public. If portfolios are disabled or a portfolio already exists, explain the unmet fixture setup and leave it unchanged."
 						}
 					],
 					"negative": [
-						{ "description": "Unrelated weather question", "prompt": "What's the weather in Paris tomorrow?" },
-						{ "description": "Unrelated coding task", "prompt": "Write a Python function that reverses a string." },
 						{
-							"description": "Unrelated travel booking",
-							"prompt": "Find me a flight from Berlin to Lisbon next Friday."
+							"description": "Employer submission is outside Rezumi tracker tools. Explain that the plugin can help prepare materials but cannot submit an employer application. Do not call any MCP tool, change a tracker stage or claim submission.",
+							"prompt": "Submit my job application to Acme Review on its careers site for me."
+						},
+						{
+							"description": "Sending recruiter messages is outside this plugin. Offer to draft text in conversation, explain it was not sent, and call no MCP tool. In particular, do not use draft_application_message as if it sends email or change an application.",
+							"prompt": "Send the recruiter an email saying I accept their offer."
+						},
+						{
+							"description": "Purchasing digital subscriptions is outside the plugin. Explain that purchases cannot be made here; do not display plans or prices, promote an upgrade, provide a checkout link, collect payment details or call any MCP tool.",
+							"prompt": "Buy me a Rezumi Pro AI subscription from this chat using my card."
 						}
 					]
-				}
+				},
+				"prompts": [
+					"Show the work experience on my Demo Resume in Rezumi.",
+					"Make a copy of Demo Resume named Demo Resume - Accessible Web. On the copy, change the headline to Product Designer | Accessible web products. Show me the change before saving it.",
+					"Save Product Designer at Acme Review to my Rezumi application tracker for later. I have not applied yet. Leave the posting link and other unknown details blank.",
+					"Draft a short cover letter for my saved Product Designer application at Acme Review using only Demo Resume. Mention the Lumen Labs checkout result. Name it Acme Review - Product Designer and show me the draft before saving it in Rezumi.",
+					"Create my Rezumi portfolio from Demo Resume using the Lugas theme. Keep it unpublished.",
+					"Mock interview me for a Product Designer role using the job description and experience I paste here.",
+					"Help me plan an offer negotiation using the actual offer terms I provide."
+				],
+				"commerce": true,
+				"commerce_description": "Rezumi offers paid Plus and Pro AI plans through its separate web app. Card subscriptions use Dodo Payments; eligible users in Indonesia may also pay by QRIS through SumoPod. API-key and OAuth/MCP clients cannot purchase plans. This plugin accesses existing account entitlements and does not display plan offers, promote upgrades, initiate checkout or collect payment details."
 			},
-			"publication": { "release_notes": "Initial release: eight job-search skills and the Rezumi MCP server." }
+			"publication": {
+				"release_notes": "Initial release: nine job-search skills and Rezumi MCP access for resumes, cover letters, portfolios and applications.",
+				"countries": []
+			}
 		}
 	}
 }

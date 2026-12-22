@@ -38,7 +38,7 @@ For a link, video or embed block, giving the `url` is enough: the server reads t
 
 ### 4. Design
 
-Choose a theme from the view's catalog that suits the user's field, then an accent colour and fonts. Themes and intro effects marked Plus need a paid plan: suggest, don't apply, when the plan locks them.
+Choose a theme from the view's catalog that suits the user's field, then an accent colour and fonts. Use themes and intro effects available under the account's existing entitlements. When a requested option is locked, explain the limit and offer an available alternative; do not display subscription offers, suggest an upgrade or link to checkout.
 
 ### 5. Publish
 
