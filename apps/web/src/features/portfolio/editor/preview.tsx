@@ -10,6 +10,7 @@ import { portfolioIconNames, renderPortfolioPage } from "@rezumi/portfolio";
 import { renderPortfolioDocument } from "@rezumi/portfolio/document";
 import { PREVIEW_STILL_CSS, replayIntroEffect } from "@rezumi/portfolio/effects";
 import { portfolioMessages, portfolioViewMessages } from "@rezumi/portfolio/messages";
+import { scenePictures } from "@rezumi/portfolio/scenes";
 import { buildPortfolioView, portfolioSourceResume } from "@rezumi/portfolio/view";
 import { themeEffect } from "@rezumi/schema/portfolio/themes";
 import { Icon } from "@rezumi/ui/components/icon";
@@ -118,7 +119,8 @@ type PortfolioPreviewProps = {
 
 /**
  * The editor's canvas: the portfolio as visitors see it, at a computer's width or a phone's. It follows the draft, so
- * every change shows here before it's saved, and nothing on it runs or calls out (`02-teknis.md` 5.4).
+ * every change shows here before it's saved, and nothing on it runs or calls out (`02-teknis.md` 5.4): the intro effect
+ * and a 3D theme's scene are drawn on it from here.
  */
 export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioPreviewProps) {
 	const data = usePortfolioData();
@@ -202,6 +204,17 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 		attempt,
 	]);
 
+	// A 3D theme's scene shows as it ends up, still like the intro effect: a picture drawn from here.
+	const [scenes] = useState(scenePictures);
+	const stopScene = useRef<() => void>(undefined);
+	useEffect(
+		() => () => {
+			stopScene.current?.();
+			scenes.clear();
+		},
+		[scenes],
+	);
+
 	// Plays the intro effect in the preview's document from here: the preview itself runs no script (`02-teknis.md` 5.4).
 	const playEffect = () => {
 		const doc = frame.current?.contentDocument;
@@ -272,6 +285,8 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 		view.document.addEventListener("click", followPreviewLink);
 		// The page's own script says this once loaded; from then on a link to a section glides there.
 		view.document.documentElement.setAttribute("data-loaded", "");
+		stopScene.current?.();
+		stopScene.current = scenes.draw(view.document);
 		if (pendingReplay.current && playEffect()) {
 			pendingReplay.current = 0;
 			return;

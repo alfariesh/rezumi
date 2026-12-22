@@ -5,10 +5,12 @@
  * across pages.
  */
 import type { Browser, BrowserContext, BrowserContextOptions, Page } from "@playwright/test";
+import type { PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
+import { THEME_SCENES } from "@rezumi/portfolio/scenes";
 
 /** 14.05 in Jakarta, the time the mockups show. */
 const PAGE_TIME = new Date("2026-11-06T07:05:00Z");
@@ -72,6 +74,27 @@ export class Camera {
 	}
 }
 
+/**
+ * How to open a page of `theme` for a still picture. A 3D scene is drawn once as it ends (the frame of someone who asks
+ * for less motion): playing its entrance would take minutes where Chromium draws WebGL in software.
+ */
+export const stillScene = (theme: PortfolioTheme): BrowserContextOptions =>
+	THEME_SCENES[theme] ? { reducedMotion: "reduce" } : {};
+
+/**
+ * Lets the page's stopped clock run until its scripted effects are over. A 3D scene waits for its shaders, which
+ * compile in real time: the clock keeps ticking until the scene has drawn.
+ */
+export async function playEffects(page: Page): Promise<void> {
+	await page.clock.runFor(6000);
+	const deadline = Date.now() + 20_000;
+	while (await page.evaluate(() => Boolean(document.querySelector("[data-pf-scene]:not([data-on])")))) {
+		if (Date.now() > deadline) throw new Error(`The 3D scene of ${page.url()} was not drawn.`);
+		await sleep(50);
+		await page.clock.runFor(100);
+	}
+}
+
 /** Closes a page from {@link Camera.open} with its context. */
 export async function closePage(page: Page): Promise<void> {
 	await page.context().close();
@@ -106,6 +129,12 @@ export async function loadPictures(page: Page, scroller?: string): Promise<void>
 		if (pending === 0) break;
 		await sleep(100);
 	}
+	// Loaded isn't drawn yet: `decoding="async"` leaves a blank where a picture is still being decoded, also when the
+	// browser dropped a decoded one before the shot.
+	await page.evaluate(async () => {
+		for (const image of document.images) image.decoding = "sync";
+		await Promise.allSettled([...document.images].map((image) => image.decode()));
+	});
 	await scrollTo(0);
 }
 

@@ -41,12 +41,13 @@ describe("corner radius", () => {
 		it(`${theme}: declares the radius the editor shows as its own, and draws corners from the tokens`, () => {
 			const { css } = themeRenderer(theme);
 			expect(css).toContain(`--pf-radius:${PORTFOLIO_THEME_INFO[theme].radius}px`);
-			// Circles, the tokens and their multiples only: a fixed radius would ignore the person's choice.
+			// Circles, the tokens, their multiples and a cap on them (small boxes, as in the shared rules) only: a fixed
+			// radius would ignore the person's choice.
 			const fixed = [...css.matchAll(/border(?:-[a-z]+)*-radius:([^;}]+)/g)]
 				.map((match) => (match[1] as string).trim())
 				.filter(
 					(value) =>
-						!/^(?:(?:50%|0|[012]px|inherit|var\(--pf-radius[a-z-]*\)|calc\([^)]*var\(--pf-radius[a-z-]*\)[^)]*\))\s*)+$/.test(
+						!/^(?:(?:50%|0|[012]px|inherit|var\(--pf-radius[a-z-]*\)|calc\([^)]*var\(--pf-radius[a-z-]*\)[^)]*\)|min\(var\(--pf-radius[a-z-]*\),\d+px\))\s*)+$/.test(
 							value,
 						),
 				);
