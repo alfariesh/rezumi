@@ -22,9 +22,14 @@ function numberFormat(locale: string, options: Intl.NumberFormatOptions): Intl.N
 
 /**
  * A number in a metric's format, in the page's language: "2,8%" and "Rp1,2 M" in Indonesian, "2.8%" and "1.2M" in
- * English. A currency or duration stored without its unit reads as a plain number.
+ * English. A currency or duration stored without its unit reads as a plain number. Intl's no-break spaces become plain
+ * ones: a value is set large, and where it doesn't fit one line it would otherwise break inside a word ("1,2 j|t").
  */
 export function formatMetricNumber(value: number, metric: NumberFormat, locale: string): string {
+	return intlMetricNumber(value, metric, locale).replace(/[\u00a0\u202f]/g, " ");
+}
+
+function intlMetricNumber(value: number, metric: NumberFormat, locale: string): string {
 	if (!Number.isFinite(value)) return "";
 	switch (metric.format) {
 		case "percent":

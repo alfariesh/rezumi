@@ -61,11 +61,6 @@ export function moveSection(
 	draft.sections.order = next;
 }
 
-export function setSectionHidden(draft: Draft<PortfolioData>, key: PortfolioSectionKey, hidden: boolean): void {
-	const rest = draft.sections.hidden.filter((entry) => entry !== key);
-	draft.sections.hidden = hidden ? [...rest, key] : rest;
-}
-
 /** A custom section title; an empty one goes back to the default in the page's language. */
 export function setSectionTitle(draft: Draft<PortfolioData>, key: PortfolioSectionKey, title: string): void {
 	const trimmed = title.trim();

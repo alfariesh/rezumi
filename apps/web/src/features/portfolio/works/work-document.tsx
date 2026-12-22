@@ -15,10 +15,11 @@ import { AiRewriteMenu } from "../ai/rewrite-menu";
 import { BlockList, editWork } from "../blocks/block-list";
 import { pageLocaleOf, usePortfolioSource } from "../editor/context";
 import { ChoiceSelect, TextInput, UrlInput } from "../editor/fields";
-import { editPortfolio, lastSavedData, usePortfolioData, usePortfolioEditorStore } from "../editor/store";
+import { editPortfolio, usePortfolioData, usePortfolioEditorStore } from "../editor/store";
 import { usePortfolioEditorUi } from "../editor/ui";
 import { ImageField, portfolioImageSrc } from "../images/image-field";
 import { focusTextBlock, focusWorkSummary } from "./doc-focus";
+import { useSavedBeforeTyping } from "./saved-before-typing";
 import { WorkAddress } from "./work-address";
 import { ChipInput } from "@/components/input/chip-input";
 import { useConfirm } from "@/hooks/use-confirm";
@@ -212,6 +213,7 @@ const BARE_FIELD =
 
 /** The title, as big as on the page. Renaming moves the work's address along until the address is set by hand. */
 function TitleInput({ work }: { work: PortfolioWork }) {
+	const { savedBeforeTyping, endTyping } = useSavedBeforeTyping();
 	return (
 		<div className="text-3xl leading-tight font-semibold tracking-tight">
 			<textarea
@@ -229,14 +231,16 @@ function TitleInput({ work }: { work: PortfolioWork }) {
 				}}
 				onChange={(event) => {
 					const value = event.currentTarget.value.replace(/\s*\n\s*/g, " ");
+					const saved = savedBeforeTyping();
 					editPortfolio(
 						(draft) => {
 							const target = draft.works.items.find((entry) => entry.id === work.id);
-							if (target) retitleWork(draft, target as PortfolioWork, value, lastSavedData());
+							if (target) retitleWork(draft, target as PortfolioWork, value, saved);
 						},
 						{ key: `works.${work.id}.title` },
 					);
 				}}
+				onBlur={endTyping}
 				className={BARE_FIELD}
 			/>
 		</div>
@@ -405,7 +409,8 @@ function Details({ work, locale, update }: DetailsProps) {
 					</div>
 					<ChoiceSelect
 						label={t`Metric on the card`}
-						value={work.highlightMetricId ?? "none"}
+						// A chosen metric that lost its label isn't on the card, so it isn't in the list either.
+						value={metrics.find((metric) => metric.id === work.highlightMetricId)?.id ?? "none"}
 						options={[
 							{ id: "none", label: t`None` },
 							...metrics.map((metric) => ({

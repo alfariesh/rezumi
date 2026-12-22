@@ -90,14 +90,17 @@ export function storyHtml(text: string): string {
 
 /**
  * A result as the page wrote it ("40%", "-12%", "3x", "#1") as a metric the page can draw: percentages and
- * multipliers as numbers, anything else short enough as text. Null for what doesn't fit a metric.
+ * multipliers as numbers, anything else short enough as text. A separator before exactly three digits ("1,200%",
+ * "3.250x") groups thousands on one site and marks decimals on another, so that number stays as written, in text. Null
+ * for what doesn't fit a metric.
  */
 export function metricFromText(label: string, value: string): PortfolioMetric | null {
 	const name = cutText(label.trim(), max.metricLabel);
 	const written = value.trim().replace(/\s+/g, " ");
 	if (!name || !written) return null;
 	const base = { id: generateId(), label: name };
-	const percent = /^([+\-−]?)\s*(\d+(?:[.,]\d+)?)\s*%$/.exec(written);
+	const ambiguous = /[1-9]\d*[.,]\d{3}(?!\d)/.test(written);
+	const percent = ambiguous ? null : /^([+\-−]?)\s*(\d+(?:[.,]\d+)?)\s*%$/.exec(written);
 	if (percent) {
 		const number = Number.parseFloat((percent[2] ?? "").replace(",", "."));
 		const sign = percent[1] === "−" ? "-" : percent[1];
@@ -108,7 +111,7 @@ export function metricFromText(label: string, value: string): PortfolioMetric | 
 			...(sign ? { prefix: sign } : {}),
 		};
 	}
-	const multiplier = /^(\d+(?:[.,]\d+)?)\s*[x×]$/i.exec(written);
+	const multiplier = ambiguous ? null : /^(\d+(?:[.,]\d+)?)\s*[x×]$/i.exec(written);
 	if (multiplier)
 		return {
 			...base,

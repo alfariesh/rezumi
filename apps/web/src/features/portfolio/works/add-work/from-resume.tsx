@@ -7,6 +7,7 @@ import { useState } from "react";
 import { workRoom } from "@rezumi/portfolio/editing";
 import { importableProjects } from "@rezumi/portfolio/initial";
 import { usePortfolioSource } from "../../editor/context";
+import { SourceMissing } from "../../editor/source-missing";
 import { usePortfolioData, usePortfolioEditorStore } from "../../editor/store";
 import { usePortfolioEditorUi } from "../../editor/ui";
 import { portfolioErrorMessage } from "../../errors";
@@ -67,9 +68,11 @@ export function FromResume({ onBack, onClose, onBusy }: StepProps) {
 		<>
 			<Modal.Body className="grid gap-3">
 				{!source.data ? (
-					<p className="text-body-sm text-muted">
-						<Trans>This portfolio's source resume is in Trash. Choose another source in Publish → Source.</Trans>
-					</p>
+					source.status === "loading" ? (
+						<Spinner size="sm" className="mx-auto" />
+					) : (
+						<SourceMissing status={source.status} />
+					)
 				) : projects.length === 0 ? (
 					<p className="text-body-sm text-muted">
 						{source.from === "profile" ? (

@@ -1811,7 +1811,7 @@ msgstr "画像ブロックには最大{most}枚の画像を追加できます。
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "ポートフォリオの作品は最大{maxWorks}件です。追加するには既存の作品を削除してください。"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "プロフィール（LinkedIn、GitHubなど…）"
 
@@ -3137,7 +3137,7 @@ msgstr "予期せぬエラーが発生したため、このページを読み込
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "アニメーションGIFは使用できません。JPG、PNG、WebPの静止画をアップロードしてください。"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "別のリンク"
 
@@ -5730,6 +5730,7 @@ msgstr "ポートフォリオを読み込めませんでした。もう一度お
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "読み込めませんでした。保存済みのデータは変更されていません。"
@@ -7221,7 +7222,7 @@ msgstr "QRコードをダウンロード（SVG）"
 msgid "Download resume"
 msgstr "履歴書をダウンロード"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "履歴書のPDFをダウンロード"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "学歴のレイアウト"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "ページには非表示です。「お問い合わせ」にWhatsApp番号を追加してください。"
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "ページには非表示です。「お問い合わせ」セクションが非表示か、内容がありません。"
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "求人応募として保存…"
 msgid "Save changes"
 msgstr "変更を保存"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "連絡先を保存"
@@ -16913,7 +16922,7 @@ msgstr "添付ファイルの代わりにリンクを送る"
 msgid "Send a message"
 msgstr "メッセージを送る"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "メッセージを送る（お問い合わせ）"
 
@@ -19916,6 +19925,10 @@ msgstr "このポートフォリオは存在しません。別のタブで削除
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "このポートフォリオは存在しません。所有者が削除した可能性があります。"
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "このポートフォリオはすでにその状態です。ページを再読み込みして変更を確認してください。"
@@ -19929,7 +19942,7 @@ msgstr "このポートフォリオは非公開です"
 msgid "This portfolio was taken down"
 msgstr "このポートフォリオは公開停止になりました"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "ポートフォリオの参照元履歴書はゴミ箱にあります。「公開 → 参照元」で別の参照元を選択してください。"
 
@@ -19996,10 +20009,6 @@ msgstr "この保存済みの版を読み込めませんでした。"
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "この保存済みの版は利用できなくなりました。"
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "このセクションは参照元の履歴書を使っていますが、その履歴書はゴミ箱にあります。「公開 → 参照元」で別の履歴書を選択してください。"
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "標準の見出しを使用する"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "この回答を使用"
@@ -21433,7 +21446,7 @@ msgstr "元のページを見る"
 msgid "View posting"
 msgstr "求人情報を見る"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "履歴書を見る"
@@ -21975,7 +21988,7 @@ msgstr "何が機能しているのか"
 msgid "What's wrong?"
 msgstr "問題の内容は？"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsAppで連絡"

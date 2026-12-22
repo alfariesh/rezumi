@@ -251,6 +251,7 @@ describe("unfurlUrl: embeds (Phase 13, B17)", () => {
 			url: `https://www.loom.com/share/${LOOM}`,
 			provider: "loom" as const,
 			ref: LOOM,
+			title: "Walkthrough",
 		};
 		await writeUnfurlCache(`https://www.loom.com/share/${LOOM}`, value);
 		await expect(readUnfurlCache(`https://www.loom.com/share/${LOOM}`)).resolves.toEqual(value);
@@ -529,6 +530,24 @@ describe("the unfurl cache", () => {
 		const complete = await unfurlUrl("https://youtu.be/dQw4w9WgXcQ", options);
 		await writeUnfurlCache("https://youtu.be/dQw4w9WgXcQ", complete, now);
 		await expect(readUnfurlCache("https://youtu.be/dQw4w9WgXcQ", now + 1000)).resolves.toEqual(complete);
+	});
+
+	it("doesn't keep an embed whose oEmbed answer failed, unless its provider never gives one", async () => {
+		const now = Date.now();
+		const loom = { kind: "embed" as const, url: "https://www.loom.com/share/a", provider: "loom" as const };
+		const partial = { ...loom, ref: "5f2c8a71d04e4b93a6e1c07d8b25f3a9" };
+		await writeUnfurlCache("https://www.loom.com/share/partial", partial, now);
+		await expect(readUnfurlCache("https://www.loom.com/share/partial", now + 1000)).resolves.toBeNull();
+
+		const deck = "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOpQrStUvWxYz_0123456789/edit";
+		const slides = {
+			kind: "embed" as const,
+			url: deck,
+			provider: "google-slides" as const,
+			ref: "1AbCdEfGhIjKlMnOpQrStUvWxYz_0123456789",
+		};
+		await writeUnfurlCache(deck, slides, now);
+		await expect(readUnfurlCache(deck, now + 1000)).resolves.toEqual(slides);
 	});
 });
 

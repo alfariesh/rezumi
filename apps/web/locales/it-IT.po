@@ -1811,7 +1811,7 @@ msgstr "Un blocco Immagini può contenere fino a {most} immagini. Aggiungi un bl
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Un portfolio contiene al massimo {maxWorks} progetti. Rimuovine alcuni prima di aggiungerne altri."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Un profilo (LinkedIn, GitHub…)"
 
@@ -3137,7 +3137,7 @@ msgstr "Un errore imprevisto ha impedito il caricamento di questa pagina. Riprov
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Le GIF animate non sono supportate. Carica un’immagine fissa (JPG, PNG o WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Altro link"
 
@@ -5730,6 +5730,7 @@ msgstr "Impossibile caricare questo portfolio. Riprova."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Impossibile caricare il contenuto. I dati salvati non sono cambiati."
@@ -7221,7 +7222,7 @@ msgstr "Scarica codice QR (SVG)"
 msgid "Download resume"
 msgstr "Scarica curriculum"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Scarica il curriculum in PDF"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "Impaginazione della formazione"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Nascosto sulla pagina. Aggiungi il numero WhatsApp in Contatti."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Nascosto sulla pagina. La sezione Contatti è nascosta o vuota."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "Salva come domanda di lavoro..."
 msgid "Save changes"
 msgstr "Salva modifiche"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Salva contatto"
@@ -16913,7 +16922,7 @@ msgstr "Condividi tramite link"
 msgid "Send a message"
 msgstr "Invia un messaggio"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Invia un messaggio (a Contatti)"
 
@@ -19916,6 +19925,10 @@ msgstr "Il portfolio non esiste più. Potrebbe essere stato eliminato in un’al
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Il portfolio non esiste più. Il titolare potrebbe averlo eliminato."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Il portfolio è già in questo stato. Ricarica la pagina per vedere le modifiche."
@@ -19929,7 +19942,7 @@ msgstr "Questo portfolio è privato"
 msgid "This portfolio was taken down"
 msgstr "Questo portfolio è stato ritirato"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Il curriculum di origine è nel cestino. Scegli un’altra fonte in Pubblica → Origine."
 
@@ -19996,10 +20009,6 @@ msgstr "Impossibile caricare questa versione salvata."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Questa versione salvata non è più disponibile."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "La sezione proviene dal curriculum di origine, che è nel cestino. Scegline un altro in Pubblica → Origine."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "Utilizza l'intestazione standard"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Usa queste risposte"
@@ -21433,7 +21446,7 @@ msgstr "Vedi originale"
 msgid "View posting"
 msgstr "Visualizza l'annuncio di lavoro"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Vedi curriculum"
@@ -21975,7 +21988,7 @@ msgstr "Cosa funziona"
 msgid "What's wrong?"
 msgstr "Qual è il problema?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsApp"

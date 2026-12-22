@@ -18,7 +18,7 @@ import { pageLocaleOf, usePortfolioOwner, usePortfolioSource } from "./context";
 import { ownFileUrl, useOwnOrigins, withOwnPicture } from "./pictures";
 import { usePortfolioData, usePortfolioEditorStore } from "./store";
 import { usePortfolioEditorUi } from "./ui";
-import { useResumeLinks } from "./use-view";
+import { useContactFormAvailable, useResumeLinks } from "./use-view";
 import { usePlanFeature } from "@/features/billing/plan";
 // The page's own text, declared for translators; see the module.
 import "../page-text";
@@ -36,6 +36,8 @@ type PreviewInput = {
 	origins: readonly string[];
 	/** Whether the plan lets the page leave the badge out; the page itself decides from the plan on every view. */
 	canHideCredit: boolean;
+	/** Whether the server offers the contact form (`useContactFormAvailable`): without it the page has none. */
+	contactFormAvailable: boolean;
 };
 
 /** How far the preview is scrolled, or undefined when its frame has left the drawn document for another origin. */
@@ -67,6 +69,7 @@ export async function renderPortfolioPreview({
 	openWorkId,
 	origins,
 	canHideCredit,
+	contactFormAvailable,
 }: PreviewInput): Promise<string> {
 	const origin = window.location.origin;
 	const locale = pageLocaleOf(data, portfolioSourceResume(source));
@@ -81,6 +84,7 @@ export async function renderPortfolioPreview({
 		fileUrl: (key) => `${origin}/${key}`,
 		links: { resume: links.resume ? "#" : null, resumePdf: links.resumePdf ? "#" : null, vcard: "#contact" },
 		openWorkId: openWorkId ?? null,
+		contactFormAvailable,
 	});
 	// The work being edited shows as its own page (Phase 13 3.1), when the page has one for it.
 	const page: PortfolioPageKind =
@@ -135,6 +139,7 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 	const shownPage = openWorkKey ?? "home";
 	const origins = useOwnOrigins();
 	const canHideCredit = usePlanFeature("hidePortfolioCredit");
+	const contactFormAvailable = useContactFormAvailable();
 	const frame = useRef<HTMLIFrameElement>(null);
 	const effectReplay = usePortfolioEditorUi((state) => state.effectReplay);
 	const replayEffect = usePortfolioEditorUi((state) => state.replayEffect);
@@ -160,6 +165,7 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 			openWorkId: openWorkKey,
 			origins,
 			canHideCredit,
+			contactFormAvailable,
 		})
 			.then((html) => {
 				if (!current) return;
@@ -192,6 +198,7 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 		shownPage,
 		origins,
 		canHideCredit,
+		contactFormAvailable,
 		attempt,
 	]);
 
@@ -263,6 +270,8 @@ export default function PortfolioPreview({ showDeviceSwitch = true }: PortfolioP
 			return;
 		}
 		view.document.addEventListener("click", followPreviewLink);
+		// The page's own script says this once loaded; from then on a link to a section glides there.
+		view.document.documentElement.setAttribute("data-loaded", "");
 		if (pendingReplay.current && playEffect()) {
 			pendingReplay.current = 0;
 			return;

@@ -1811,7 +1811,7 @@ msgstr "Şəkil bloku {most} şəklə qədər tutur. Daha çox şəkil üçün y
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Portfel ən çox {maxWorks} iş tutur. Yeni iş əlavə etməzdən əvvəl bəzilərini silin."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profil (LinkedIn, GitHub…)"
 
@@ -3137,7 +3137,7 @@ msgstr "Gözlənilməz xəta bu səhifənin yüklənməsinə mane oldu. Yenidən
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Animasiyalı GIF-lər dəstəklənmir. Hərəkətsiz şəkil (JPG, PNG və ya WebP) yükləyin."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Başqa keçid"
 
@@ -5730,6 +5730,7 @@ msgstr "Bu portfeli yükləmək mümkün olmadı. Yenidən cəhd edin."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Bunu yükləmək mümkün olmadı. Saxlanılmış məlumatlarınız dəyişməyib."
@@ -7221,7 +7222,7 @@ msgstr "QR kodu endir (SVG)"
 msgid "Download resume"
 msgstr "CV-ni endir"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "CV-ni PDF kimi endir"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "Təhsil bölməsinin tərtibatı"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Səhifədə görünmür: WhatsApp nömrənizi Əlaqə bölməsinə əlavə edin."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Səhifədə görünmür: Əlaqə bölməsi gizlidir və ya boşdur."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "İş ərizəsi kimi yadda saxlayın..."
 msgid "Save changes"
 msgstr "Dəyişiklikləri yadda saxla"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Əlaqəni saxla"
@@ -16913,7 +16922,7 @@ msgstr "Qoşma əvəzinə keçid göndərin"
 msgid "Send a message"
 msgstr "Mesaj göndər"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Mesaj göndər (Əlaqəyə)"
 
@@ -19916,6 +19925,10 @@ msgstr "Bu portfel artıq mövcud deyil. Başqa vərəqdə silinmiş ola bilər.
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Bu portfel artıq mövcud deyil. Sahibi onu silmiş ola bilər."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Bu portfel artıq həmin statusdadır. Dəyişikliyi görmək üçün səhifəni yenidən yükləyin."
@@ -19929,7 +19942,7 @@ msgstr "Bu portfel məxfidir"
 msgid "This portfolio was taken down"
 msgstr "Bu portfel yayımdan götürülüb"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Bu portfelin mənbə CV-si zibil qutusundadır. Dərc et → Mənbə bölməsində başqa mənbə seçin."
 
@@ -19996,10 +20009,6 @@ msgstr "Bu saxlanılmış versiyanı yükləmək mümkün olmadı."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Bu saxlanılmış versiya artıq mövcud deyil."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Bu bölmə zibil qutusundakı mənbə CV-nizdən gəlir. Dərc et → Mənbə bölməsində başqasını seçin."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "Standart başlıqdan istifadə edin"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Bu cavablardan istifadə et"
@@ -21433,7 +21446,7 @@ msgstr "Orijinala bax"
 msgid "View posting"
 msgstr "İş elanına baxın"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "CV-yə bax"
@@ -21975,7 +21988,7 @@ msgstr "Nə işləyir"
 msgid "What's wrong?"
 msgstr "Problem nədir?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "WhatsApp əlaqəsi"

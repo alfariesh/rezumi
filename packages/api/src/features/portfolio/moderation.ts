@@ -133,7 +133,10 @@ export async function getPortfolioForAdmin(portfolioId: string) {
 					.limit(1)
 					.then(([found]) => found)
 			: undefined,
-		row.sourceResumeId ? undefined : profileService.read(row.ownerId),
+		// Like the page itself: a blank portfolio doesn't read the Profile, so the admin isn't sent it either.
+		row.sourceResumeId || parsePortfolioData(row.data).useProfileSource === false
+			? undefined
+			: profileService.read(row.ownerId),
 		db
 			.select({
 				id: report.id,

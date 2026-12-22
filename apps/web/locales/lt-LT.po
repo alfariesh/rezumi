@@ -1811,7 +1811,7 @@ msgstr "Į bloką „Vaizdai“ telpa iki {most} vaizdų. Jei reikia daugiau, pr
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Portfelyje telpa iki {maxWorks} darbų. Prieš pridėdami daugiau, pašalinkite kelis."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Profilis (LinkedIn, GitHub…)"
 
@@ -3137,7 +3137,7 @@ msgstr "Dėl netikėtos klaidos šis puslapis neįsikėlė. Bandykite dar kartą
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Animuotų GIF naudoti negalima. Įkelkite nejudantį vaizdą (JPG, PNG arba WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Kita nuoroda"
 
@@ -5730,6 +5730,7 @@ msgstr "Nepavyko įkelti šio portfelio. Bandykite dar kartą."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Nepavyko įkelti. Jūsų išsaugoti duomenys nepasikeitė."
@@ -7221,7 +7222,7 @@ msgstr "Atsisiųsti QR kodą (SVG)"
 msgid "Download resume"
 msgstr "Atsisiųsti gyvenimo aprašymą"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Atsisiųsti gyvenimo aprašymo PDF"
 
@@ -7642,7 +7643,7 @@ msgid "Education layout"
 msgstr "Išsilavinimo išdėstymas"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -12605,8 +12606,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Puslapyje nerodoma. Pridėkite „WhatsApp“ numerį skiltyje „Kontaktai“."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Puslapyje nerodoma, nes kontaktų skiltis paslėpta arba tuščia."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -16355,7 +16364,7 @@ msgstr "Išsaugoti kaip darbo paraišką…"
 msgid "Save changes"
 msgstr "Išsaugoti pakeitimus"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Išsaugoti kontaktą"
@@ -16913,7 +16922,7 @@ msgstr "Siųskite nuorodą vietoj priedo"
 msgid "Send a message"
 msgstr "Siųsti žinutę"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Siųsti žinutę (į kontaktus)"
 
@@ -19916,6 +19925,10 @@ msgstr "Portfelio nebėra. Galbūt jis ištrintas kitame skirtuke."
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Portfelio nebėra. Galbūt jį ištrynė savininkas."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Portfelis jau yra tokios būsenos. Įkelkite puslapį iš naujo ir peržiūrėkite pakeitimus."
@@ -19929,7 +19942,7 @@ msgstr "Šis portfelis privatus"
 msgid "This portfolio was taken down"
 msgstr "Šis portfelis pašalintas iš viešumos"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Portfelio šaltinio gyvenimo aprašymas yra šiukšlinėje. Pasirinkite kitą šaltinį skiltyje Skelbti → Šaltinis."
 
@@ -19996,10 +20009,6 @@ msgstr "Nepavyko įkelti šios išsaugotos versijos."
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Ši išsaugota versija nebepasiekiama."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Ši skiltis paimta iš šaltinio gyvenimo aprašymo šiukšlinėje. Pasirinkite kitą skiltyje Skelbti → Šaltinis."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -21160,6 +21169,10 @@ msgstr "Naudokite standartinę antraštę"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Naudoti šiuos atsakymus"
@@ -21433,7 +21446,7 @@ msgstr "Peržiūrėti originalą"
 msgid "View posting"
 msgstr "Peržiūrėkite darbo skelbimą"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Peržiūrėti gyvenimo aprašymą"
@@ -21975,7 +21988,7 @@ msgstr "Kas veikia"
 msgid "What's wrong?"
 msgstr "Kokia problema?"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "Susisiekti per „WhatsApp“"

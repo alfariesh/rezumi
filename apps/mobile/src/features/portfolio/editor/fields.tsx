@@ -13,8 +13,9 @@ type FieldProps = {
 	keyboard?: TextInputProps["keyboardType"];
 	action?: ReactNode;
 	testID?: string;
+	onBlur?: (() => void) | undefined;
 };
-export function Field({ label, value, onChange, max, multiline, keyboard, action, testID }: FieldProps) {
+export function Field({ label, value, onChange, max, multiline, keyboard, action, testID, onBlur }: FieldProps) {
 	const props = {
 		value,
 		onChangeText: onChange,
@@ -22,6 +23,7 @@ export function Field({ label, value, onChange, max, multiline, keyboard, action
 		accessibilityLabel: label,
 		keyboardType: keyboard,
 		testID,
+		onBlur,
 	};
 	return (
 		<TextField>

@@ -47,6 +47,11 @@ menata ulang `.pf-head` dengan `data-nav` / `data-menu` di akar `.pf`.
   itu menjadikannya kotak acuan untuk laci menu yang `position:fixed`. Kabut kaca ditaruh di `::before`.
 - Jangan beri `.pf` `overflow:hidden` (mematikan `position:sticky`); pakai `overflow-x:clip` bila perlu.
 - Tautan bagian yang sedang tampil mendapat `aria-current="location"` dari skrip halaman; tema boleh menatanya.
+- Skrip menandai bagian yang sedang dibaca (puncaknya sudah melewati sepertiga atas layar), bukan yang ada di tengah
+  layar; di bagian tanpa tautan tidak ada yang ditandai.
+- `bar` dan `floating` memberi semua sasaran tautan `scroll-margin-top:112px`. Elemen `sticky` milik tema di bawah
+  keduanya mulai dari 104px.
+- Gulir halus baru aktif setelah halaman selesai dimuat (`html[data-loaded]`, dari skrip).
 - Tema harus tetap rapi dengan `data-nav="bar|floating|dock"` dan `data-menu="drawer|sheet"`.
 
 ### 4. Lain-lain
