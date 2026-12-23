@@ -8,6 +8,7 @@ import { BALOK_RENDERER } from "./balok";
 import { BRUTAL_CSS } from "./brutal/css";
 import { BrutalPage } from "./brutal/theme";
 import { GALERI_RENDERER } from "./galeri";
+import { IRAMA_RENDERER } from "./irama";
 import { KANVAS_CSS } from "./kanvas/css";
 import { KanvasPage } from "./kanvas/theme";
 import { KONTUR_RENDERER } from "./kontur";
@@ -32,6 +33,7 @@ import { RANCANG_RENDERER } from "./rancang";
 import { SABLON_RENDERER } from "./sablon";
 import { SINTAKS_RENDERER } from "./sintaks";
 import { SISI_RENDERER } from "./sisi";
+import { TAMAN_RENDERER } from "./taman";
 import { TENUN_RENDERER } from "./tenun";
 import { WARTA_RENDERER } from "./warta";
 
@@ -91,6 +93,8 @@ const RENDERERS: Record<PortfolioTheme, ThemeRenderer> = {
 	sisi: SISI_RENDERER,
 	aurora: AURORA_RENDERER,
 	rancang: RANCANG_RENDERER,
+	irama: IRAMA_RENDERER,
+	taman: TAMAN_RENDERER,
 	galeri: GALERI_RENDERER,
 	balok: BALOK_RENDERER,
 	kristal: KRISTAL_RENDERER,

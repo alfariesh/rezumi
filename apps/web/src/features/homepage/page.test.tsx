@@ -5,6 +5,7 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
+import { portfolioThemeLineup } from "@rezumi/schema/portfolio/themes";
 import { Homepage } from "./page";
 import { testimonials } from "./testimonial-list";
 import { ThemeProvider } from "@/features/theme/provider";
@@ -47,7 +48,7 @@ describe("the portfolio on the landing page", () => {
 		const nav = screen.getByRole("navigation", { name: "Sections" });
 		expect(nav.querySelector('a[href="#portfolio"]')?.textContent).toBe("01Portfolio");
 		expect(nav.querySelector('a[href="#pricing"]')?.textContent).toBe("04Pricing");
-		for (const theme of ["Lugas", "Prima", "Kanvas", "Mozaik", "Paper", "Brutal", "Sintaks", "Warta"]) {
+		for (const { name: theme } of portfolioThemeLineup) {
 			expect(screen.getByRole("img", { name: `${theme} portfolio theme preview` })).toBeTruthy();
 			expect(screen.getByRole("button", { name: `Preview the ${theme} theme` })).toBeTruthy();
 		}

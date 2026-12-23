@@ -20,6 +20,7 @@ import { AURORA_CSS } from "./themes/aurora/css";
 import { BALOK_CSS } from "./themes/balok/css";
 import { BRUTAL_CSS } from "./themes/brutal/css";
 import { GALERI_CSS } from "./themes/galeri/css";
+import { IRAMA_CSS } from "./themes/irama/css";
 import { KANVAS_CSS } from "./themes/kanvas/css";
 import { KONTUR_CSS } from "./themes/kontur/css";
 import { KRISTAL_CSS } from "./themes/kristal/css";
@@ -31,6 +32,7 @@ import { RANCANG_CSS } from "./themes/rancang/css";
 import { SABLON_CSS } from "./themes/sablon/css";
 import { SINTAKS_CSS } from "./themes/sintaks/css";
 import { SISI_CSS } from "./themes/sisi/css";
+import { TAMAN_CSS } from "./themes/taman/css";
 import { TENUN_CSS } from "./themes/tenun/css";
 import { WARTA_CSS } from "./themes/warta/css";
 
@@ -78,6 +80,19 @@ describe("every theme draws a sound page (`expectSoundPage`)", () => {
 				expectSoundPage(html, theme);
 			}
 		});
+});
+
+describe("illustrated themes", () => {
+	it.each(["irama", "taman"] as const)(
+		"%s keeps its illustration on the app origin even without a portrait",
+		(theme) => {
+			const resume = testResume();
+			resume.picture.url = "";
+			const { html } = renderTestPage({ theme }, { resume });
+			expect(html).toContain(`src="https://rezumi.example/portfolio-themes/${theme}.webp" alt=""`);
+			expect(html).not.toContain(theme === "irama" ? 'class="ir-label"' : 'class="tm-photo"');
+		},
+	);
 });
 
 describe("every theme draws a sound work page", () => {
@@ -146,6 +161,8 @@ describe("shared and theme rules", () => {
 		KONTUR_CSS,
 		TENUN_CSS,
 		SABLON_CSS,
+		TAMAN_CSS,
+		IRAMA_CSS,
 	];
 
 	it("draws the timeline on a list's own items only, so a job's roles get no dots or second rail", () => {

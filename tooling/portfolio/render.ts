@@ -8,7 +8,7 @@
 import type { PersonaId, PersonaLang, PersonaVariant } from "./persona";
 import type { PortfolioDataInput } from "@rezumi/schema/portfolio/data";
 import type { PortfolioHeroEffect, PortfolioScheme, PortfolioTheme } from "@rezumi/schema/portfolio/themes";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { portfolioIconNames, renderPortfolioPage } from "@rezumi/portfolio";
 import { renderPortfolioDocument } from "@rezumi/portfolio/document";
@@ -88,6 +88,13 @@ export async function writePersonaPage(dir: string, name: string, options: PageO
 	await mkdir(imageDir, { recursive: true });
 	for (const file of [...persona.files, photo]) await copyOnce(join(imageDir, file.name), file.read);
 
+	if (!options.sample && (options.theme === "irama" || options.theme === "taman")) {
+		for (const art of [options.theme + ".webp", options.theme + "-detail.webp"]) {
+			await copyOnce(join(imageDir, art), () =>
+				readFile(join(import.meta.dirname, "../../apps/web/public/portfolio-themes", art)),
+			);
+		}
+	}
 	const resume = persona.resume;
 	resume.picture.url = assetUrl(photo.name);
 	let data = persona.portfolio;
@@ -150,6 +157,7 @@ export async function writePersonaPage(dir: string, name: string, options: PageO
 		messages,
 		icons: Object.fromEntries(iconNames.flatMap((icon) => (shapes[icon] ? [[icon, shapes[icon]]] : []))),
 		year: 2026,
+		themeArtBase: options.sample ? "/portfolio-themes/" : assetBase,
 		creditUrl: "https://rezumi.app",
 		page: pageKind,
 	});
