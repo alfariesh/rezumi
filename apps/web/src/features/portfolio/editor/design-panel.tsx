@@ -41,6 +41,7 @@ import { ImageField } from "../images/image-field";
 import { ThemeGallery } from "../theme-gallery";
 import { usePortfolioSource } from "./context";
 import { ChoiceSelect, PanelGroup } from "./fields";
+import { fontChoice } from "./font-choice";
 import { IntroEffectPicker } from "./intro-effect";
 import { editPortfolio, usePortfolioData } from "./store";
 import { useEditorView } from "./use-view";
@@ -264,6 +265,21 @@ function ColorsGroup() {
 						<Trans>Device</Trans>
 					</Segment.Item>
 				</Segment>
+				{design.scheme !== undefined && (
+					<Button
+						size="sm"
+						variant="ghost"
+						className="justify-self-start"
+						onPress={() =>
+							editPortfolio((draft) => {
+								delete draft.design.scheme;
+							})
+						}
+					>
+						<Icon name="arrow-counter-clockwise" size={14} aria-hidden />
+						<Trans>Use the theme's mode</Trans>
+					</Button>
+				)}
 			</div>
 
 			<div className="grid gap-2">
@@ -434,7 +450,6 @@ function FontsGroup() {
 	const { design, theme } = usePortfolioData();
 	const info = PORTFOLIO_THEME_INFO[theme];
 	const themeDefault = PORTFOLIO_FONT_PAIRS[themeFontPair(theme, undefined)];
-	const value = design.fonts.source === "pair" ? design.fonts.id : design.fonts.source;
 	const options = [
 		{ id: "theme", label: t`Theme default (${themeDefault.label})` },
 		{ id: "resume", label: t`Same as my resume` },
@@ -445,7 +460,7 @@ function FontsGroup() {
 		<PanelGroup id="portfolio-design-fonts" icon="text-aa" title={<Trans>Fonts</Trans>}>
 			<ChoiceSelect
 				label={t`Font pair`}
-				value={value}
+				value={fontChoice(theme, design.fonts)}
 				options={options}
 				onChange={(next) =>
 					editPortfolio((draft) => {

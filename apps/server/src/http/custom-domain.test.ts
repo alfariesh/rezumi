@@ -68,19 +68,33 @@ describe("custom domain pages", () => {
 		expect(mocks.servePortfolioWork).toHaveBeenCalledWith(expect.any(Request), "nadia", "kopi", "1.1.1.1", {
 			customDomain: "nadia.dev",
 		});
-		expect((await visit("/work/Not-A-Slug"))?.status).toBe(301);
+		const slash = await visit("/work/kopi/?utm_source=ig");
+		expect(slash?.status).toBe(301);
+		expect(slash?.headers.get("location")).toBe("/work/kopi?utm_source=ig");
 		mocks.routesOn = false;
 		mocks.servePortfolioWork.mockClear();
-		expect((await visit("/work/kopi"))?.status).toBe(301);
+		expect((await visit("/work/kopi"))?.headers.get("location")).toBe("/");
 		expect(mocks.servePortfolioWork).not.toHaveBeenCalled();
 	});
 
-	it("lets the resume PDF and the portfolio's own requests through, and sends everything else to the app", async () => {
+	it("lets the resume PDF and the portfolio's own requests through, and sends the app's own addresses to the app", async () => {
 		mocks.customDomainDestination.mockResolvedValue(nadia);
 		expect(await visit("/api/portfolio/nadia/message")).toBeNull();
 		expect(await visit("/api/resumes/nadia/cv/pdf")).toBeNull();
-		const other = await visit("/dashboard");
-		expect(other?.status).toBe(301);
+		for (const path of ["/dashboard", "/nadia", "/nadia/cv", "/assets/index-1a2b.js", "/favicon-32.png/x.png"]) {
+			const other = await visit(path);
+			expect(other?.status).toBe(301);
+			expect(other?.headers.get("location")).toBe(`https://rezumi.app${path}`);
+		}
+	});
+
+	it("never sends a visitor to the page of whoever has that username on the app", async () => {
+		mocks.customDomainDestination.mockResolvedValue(nadia);
+		for (const path of ["/about", "/work", "/work/", "/work/Not-A-Slug", "/blog/hello", "/a/b/c/d", "//evil.example"]) {
+			const response = await visit(path);
+			expect(response?.status).toBe(302);
+			expect(response?.headers.get("location")).toBe("/");
+		}
 	});
 
 	it("sends the whole domain to the account's address once the plan's grace is over", async () => {

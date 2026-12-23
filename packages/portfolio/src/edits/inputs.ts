@@ -741,6 +741,8 @@ export function setInput(path: string, value: unknown, env: InputEnv): unknown {
 			const whatsapp = asObject(value, "contact.whatsapp");
 			checkFields(whatsapp, ["show", "number"], "contact.whatsapp");
 			return {
+				// The model never sees the number (only `numberSet`), so showing or hiding the button must not lose it.
+				number: data.contact.whatsapp.number,
 				...whatsapp,
 				...(typeof whatsapp.number === "string" ? { number: whatsapp.number.replace(/[\s().+-]/g, "") } : {}),
 			};

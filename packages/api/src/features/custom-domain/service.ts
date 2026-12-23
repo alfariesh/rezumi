@@ -188,6 +188,9 @@ export const customDomainService = {
 			verifiedAt: null,
 			lastCheckedAt: null,
 			failingSince: null,
+			// The plan covers it now, so a clock left from an earlier lapse ends with the old domain.
+			planLapsedAt: null,
+			planCheckedAt: null,
 			...clearedHostname,
 		};
 		const domain = await db.transaction(async (tx) => {
@@ -246,6 +249,8 @@ export const customDomainService = {
 								verifiedAt: current.verifiedAt ?? now,
 								lastCheckedAt: now,
 								failingSince: null,
+								// Proven for the first time, which the plan allowed above: no clock from an earlier lapse.
+								...(current.verifiedAt ? {} : { planLapsedAt: null, planCheckedAt: null }),
 								...(movedHostname ? { cfHostnameId: movedHostname } : {}),
 							}
 						: {

@@ -41,12 +41,13 @@ describe("corner radius", () => {
 		it(`${theme}: declares the radius the editor shows as its own, and draws corners from the tokens`, () => {
 			const { css } = themeRenderer(theme);
 			expect(css).toContain(`--pf-radius:${PORTFOLIO_THEME_INFO[theme].radius}px`);
-			// Circles, the tokens and their multiples only: a fixed radius would ignore the person's choice.
+			// Circles, the tokens, their multiples and a cap on them (small boxes, as in the shared rules) only: a fixed
+			// radius would ignore the person's choice.
 			const fixed = [...css.matchAll(/border(?:-[a-z]+)*-radius:([^;}]+)/g)]
 				.map((match) => (match[1] as string).trim())
 				.filter(
 					(value) =>
-						!/^(?:(?:50%|0|[012]px|inherit|var\(--pf-radius[a-z-]*\)|calc\([^)]*var\(--pf-radius[a-z-]*\)[^)]*\))\s*)+$/.test(
+						!/^(?:(?:50%|0|[012]px|inherit|var\(--pf-radius[a-z-]*\)|calc\([^)]*var\(--pf-radius[a-z-]*\)[^)]*\)|min\(var\(--pf-radius[a-z-]*\),\d+px\))\s*)+$/.test(
 							value,
 						),
 				);
@@ -126,6 +127,8 @@ describe("scroll animation", () => {
 		expect(reveal.page.css).toMatch(
 			/@media screen and \(prefers-reduced-motion:no-preference\)\{@supports \(animation-timeline:view\(\)\)/,
 		);
+		// A section drawn lower while it waits would make a link to it stop too far: only what's in it moves.
+		expect(reveal.page.css).toContain("@keyframes pf-reveal{from{opacity:0}}");
 	});
 });
 

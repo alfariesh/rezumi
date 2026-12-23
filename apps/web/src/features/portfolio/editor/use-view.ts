@@ -24,6 +24,12 @@ export function useResumeLinks(): { resume: boolean; resumePdf: boolean } {
 	return { resume: shown, resumePdf: shown && resume?.showDownloadButtons !== false && !resume?.hasPassword };
 }
 
+/** Whether this server offers the contact form at all (it needs its keys), as the page is told. */
+export function useContactFormAvailable(): boolean {
+	const { data } = useQuery(orpc.portfolio.get.queryOptions());
+	return data?.contactFormAvailable ?? false;
+}
+
 /**
  * The page as the renderer sees it, from the draft: which sections show, the accent and fonts "follow the resume"
  * resolves to, the title search engines get. Panels read it; the preview draws its own, debounced.
@@ -35,8 +41,7 @@ export function useEditorView() {
 	const messages = usePageMessages();
 	const origins = useOwnOrigins();
 	const canHideCredit = usePlanFeature("hidePortfolioCredit");
-	const { data: portfolio } = useQuery(orpc.portfolio.get.queryOptions());
-	const contactFormAvailable = portfolio?.contactFormAvailable ?? false;
+	const contactFormAvailable = useContactFormAvailable();
 	const links = useResumeLinks();
 	const showResume = links.resume;
 	const showPdf = links.resumePdf;

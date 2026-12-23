@@ -1,6 +1,6 @@
 # Rezumi
 
-Job-search help for your AI agent, built around [Rezumi](https://rezumi.app), the free and open-source resume builder. The plugin bundles nine skills and the Rezumi MCP server, so your agent can read and edit the resumes, cover letters, portfolio and job applications in your account.
+Job-search help for your AI agent, built around [Rezumi](https://rezumi.app), the open-source resume builder with a free plan. The plugin bundles nine skills and the Rezumi MCP server, so your agent can read and edit the resumes, cover letters, portfolio and job applications in your account.
 
 ## Skills
 
@@ -22,7 +22,7 @@ The skills never invent employers, dates, numbers or results. They ask, label es
 
 The plugin connects to `https://rezumi.app/mcp`. The first time a skill needs your data, your agent asks you to sign in to Rezumi and approve access; no API key is stored in the plugin. Without signing in, the skills still work on text you paste.
 
-Data goes only to your Rezumi account, under its [privacy policy](https://docs.rezumi.app/legal/privacy-policy). Tools that use AI (match scores, tailored summaries, drafted messages) run on the AI provider you configured in Rezumi, and the skills ask before calling them.
+Account reads and writes go to Rezumi under its [privacy policy](https://rezumi.app/docs/legal/privacy-policy). Optional server-side AI tools send relevant document and job context to the selected AI provider after approval. Account features use existing entitlements; this plugin does not offer plan purchases or upgrades.
 
 Self-hosting Rezumi? Install the skills on their own and connect your own server instead: `npx add-mcp <your-app-url>/mcp --name rezumi`.
 
@@ -41,7 +41,7 @@ codex plugin marketplace add alfariesh/rezumi
 codex plugin add rezumi@rezumi
 ```
 
-Then ask in plain language, for example "Tailor my resume to this job posting" or "Mock interview me for this role". Full guide: [Using agent skills](https://docs.rezumi.app/guides/using-agent-skills).
+Then ask in plain language, for example "Tailor my resume to this job posting" or "Mock interview me for this role". Full guide: [Using agent skills](https://rezumi.app/docs/guides/using-agent-skills).
 
 ## License
 

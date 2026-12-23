@@ -10,12 +10,19 @@ const metric = (overrides: Partial<PortfolioMetric>): PortfolioMetric => ({
 	...overrides,
 });
 
-// Intl separates numbers and units with no-break spaces; compare with ordinary ones.
-const plain = (text: string) => text.replace(/[  ]/g, " ");
-const format = (value: Partial<PortfolioMetric>, locale: string) => plain(formatMetric(metric(value), locale));
+const format = (value: Partial<PortfolioMetric>, locale: string) => formatMetric(metric(value), locale);
 const number = (n: number) => ({ kind: "number" as const, number: n });
 
 describe("formatMetric", () => {
+	it("keeps ordinary spaces, so a value too wide for one line breaks between words", () => {
+		for (const locale of ["id-ID", "en-US", "de-DE", "fr-FR", "ar-SA", "sv-SE"])
+			for (const value of [1_234_567, 1_200_000_000])
+				for (const format of ["currency", "compact", "plain", "percent"] as const)
+					expect(formatMetric(metric({ value: number(value), format, currency: "IDR" }), locale)).not.toMatch(
+						/[\u00a0\u202f]/,
+					);
+	});
+
 	it("formats each kind of number in Indonesian", () => {
 		expect(format({ value: number(2.8), format: "percent" }, "id-ID")).toBe("2,8%");
 		expect(format({ value: number(1_200_000), format: "compact" }, "id-ID")).toBe("1,2 jt");
@@ -58,9 +65,7 @@ describe("formatMetric", () => {
 
 describe("before → after", () => {
 	it("formats the value before like the value after", () => {
-		expect(
-			plain(formatMetricBefore(metric({ value: number(2.8), before: 2.1, format: "percent" }), "id-ID") ?? ""),
-		).toBe("2,1%");
+		expect(formatMetricBefore(metric({ value: number(2.8), before: 2.1, format: "percent" }), "id-ID")).toBe("2,1%");
 		expect(formatMetricBefore(metric({ value: { kind: "text", text: "#1" }, before: 3 }), "en-US")).toBeNull();
 	});
 

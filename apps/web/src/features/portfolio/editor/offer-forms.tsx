@@ -1,4 +1,5 @@
-import type { PortfolioData, PortfolioService } from "@rezumi/schema/portfolio/data";
+import type { ChoiceOption } from "./fields";
+import type { PortfolioButton, PortfolioData, PortfolioService } from "@rezumi/schema/portfolio/data";
 import type { Draft } from "immer";
 import { Button, Checkbox, Label, Modal } from "@heroui/react";
 import { t } from "@lingui/core/macro";
@@ -6,21 +7,19 @@ import { Trans } from "@lingui/react/macro";
 import { useId, useRef, useState } from "react";
 import { getBrandIcon } from "@rezumi/resume/icons";
 import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
-import { Icon } from "@rezumi/ui/components/icon";
 import { CellSwitchRow } from "@rezumi/ui/components/switch";
 import { generateId } from "@rezumi/utils/string";
 import { useRemovalFocus } from "../blocks/list-focus";
 import { ImageField } from "../images/image-field";
+import { buttonKindLabel } from "./button-kinds";
 import { renameClient } from "./clients";
 import { usePortfolioSource } from "./context";
-import { ChoiceSelect, moveItem, SortableCard, SortableList, TextInput, UrlInput } from "./fields";
+import { AddRowButton, ChoiceSelect, moveItem, SortableCard, SortableList, TextInput, UrlInput } from "./fields";
 import { removeWithUndo } from "./list-undo";
 import { editPortfolio, usePortfolioData } from "./store";
 import { IconPicker } from "@/components/input/icon-picker";
 
 const { text: max } = PORTFOLIO_LIMITS;
-
-type ServiceAction = "whatsapp" | "contact" | "link";
 
 type OfferList = "services" | "testimonials" | "clients";
 type OfferItem<L extends OfferList> = Draft<PortfolioData[L]["items"][number]>;
@@ -61,22 +60,44 @@ export function ServicesForm() {
 	const { services, contact } = usePortfolioData();
 	const items = services.items;
 	const { itemProps, fallbackRef, removed } = useRemovalFocus();
-	const actions = [
+	const actions: readonly ChoiceOption<PortfolioButton["kind"]>[] = [
 		{ id: "whatsapp", label: t`WhatsApp, with a message naming the service` },
 		{ id: "contact", label: t`Go to Contact` },
 		{ id: "link", label: t`A link` },
-	] as const satisfies readonly { id: ServiceAction; label: string }[];
+	];
 
 	return (
 		<div className="grid gap-3">
 			<SortableList
 				ids={items.map((item) => item.id)}
 				onMove={(from, to) => editPortfolio((draft) => moveItem(draft.services.items, from, to), { structural: true })}
+				footerRef={fallbackRef}
+				footer={
+					items.length < PORTFOLIO_LIMITS.services && (
+						<AddRowButton
+							onPress={() =>
+								editPortfolio((draft) => {
+									draft.services.items.push({
+										id: generateId(),
+										title: "",
+										description: "",
+										cta: { kind: contact.whatsapp.number ? "whatsapp" : "contact" },
+									});
+								})
+							}
+						>
+							<Trans>Add a service</Trans>
+						</AddRowButton>
+					)
+				}
 			>
 				{items.map((service, index) => {
 					const name = service.title.trim() || t`Untitled service`;
-					const action: ServiceAction =
-						service.cta.kind === "whatsapp" || service.cta.kind === "link" ? service.cta.kind : "contact";
+					const action = service.cta.kind;
+					// The assistant may give an order button another kind (Email, say): it's listed while it's the one chosen.
+					const options = actions.some((offered) => offered.id === action)
+						? actions
+						: [...actions, { id: action, label: buttonKindLabel(action) }];
 					const update = (change: (target: PortfolioService) => void, key?: string) =>
 						editOffer("services", service.id, change, key);
 					return (
@@ -86,6 +107,7 @@ export function ServicesForm() {
 							list="services"
 							index={index}
 							name={name}
+							defaultOpen={!service.title.trim()}
 							itemProps={itemProps}
 							onRemove={() => {
 								removed(index);
@@ -146,7 +168,7 @@ export function ServicesForm() {
 							<ChoiceSelect
 								label={t`Order button`}
 								value={action}
-								options={actions}
+								options={options}
 								warning={
 									action === "whatsapp" && !contact.whatsapp.number
 										? t`Add your WhatsApp number in Contact, or the button won't show.`
@@ -176,27 +198,6 @@ export function ServicesForm() {
 					);
 				})}
 			</SortableList>
-			<div ref={fallbackRef} className="contents">
-				{items.length < PORTFOLIO_LIMITS.services && (
-					<Button
-						variant="secondary"
-						className="w-fit"
-						onPress={() =>
-							editPortfolio((draft) => {
-								draft.services.items.push({
-									id: generateId(),
-									title: "",
-									description: "",
-									cta: { kind: contact.whatsapp.number ? "whatsapp" : "contact" },
-								});
-							})
-						}
-					>
-						<Icon name="plus" size={18} />
-						<Trans>Add a service</Trans>
-					</Button>
-				)}
-			</div>
 		</div>
 	);
 }
@@ -217,6 +218,14 @@ export function TestimonialsForm() {
 				ids={items.map((item) => item.id)}
 				onMove={(from, to) =>
 					editPortfolio((draft) => moveItem(draft.testimonials.items, from, to), { structural: true })
+				}
+				footerRef={fallbackRef}
+				footer={
+					items.length < PORTFOLIO_LIMITS.testimonials && (
+						<AddRowButton onPress={() => setAdding(true)}>
+							<Trans>Add a testimonial</Trans>
+						</AddRowButton>
+					)
 				}
 			>
 				{items.map((item, index) => {
@@ -275,14 +284,6 @@ export function TestimonialsForm() {
 					);
 				})}
 			</SortableList>
-			<div ref={fallbackRef} className="contents">
-				{items.length < PORTFOLIO_LIMITS.testimonials && (
-					<Button variant="secondary" className="w-fit" onPress={() => setAdding(true)}>
-						<Icon name="plus" size={18} />
-						<Trans>Add a testimonial</Trans>
-					</Button>
-				)}
-			</div>
 			{adding && <AddTestimonialDialog onClose={() => setAdding(false)} />}
 		</div>
 	);
@@ -429,6 +430,36 @@ export function ClientsForm() {
 			<SortableList
 				ids={items.map((item) => item.id)}
 				onMove={(from, to) => editPortfolio((draft) => moveItem(draft.clients.items, from, to), { structural: true })}
+				footerRef={fallbackRef}
+				footer={
+					items.length < PORTFOLIO_LIMITS.clients && (
+						<>
+							<AddRowButton
+								onPress={() =>
+									editPortfolio((draft) => {
+										draft.clients.items.push({ id: generateId(), name: "" });
+									})
+								}
+							>
+								<Trans>Add a client</Trans>
+							</AddRowButton>
+							{companies.length > 0 && (
+								<AddRowButton
+									icon="briefcase"
+									onPress={() =>
+										editPortfolio((draft) => {
+											const room = PORTFOLIO_LIMITS.clients - draft.clients.items.length;
+											for (const company of companies.slice(0, room))
+												draft.clients.items.push({ id: generateId(), name: company, ...withBrand(company) });
+										})
+									}
+								>
+									<Trans>Add from Experience</Trans>
+								</AddRowButton>
+							)}
+						</>
+					)
+				}
 			>
 				{items.map((client, index) => {
 					const name = client.name.trim() || t`Untitled client`;
@@ -443,6 +474,7 @@ export function ClientsForm() {
 							list="clients"
 							index={index}
 							name={name}
+							defaultOpen={!client.name.trim()}
 							itemProps={itemProps}
 							onRemove={() => {
 								removed(index);
@@ -512,36 +544,6 @@ export function ClientsForm() {
 			<p className="px-1 text-body-xs text-muted">
 				<Trans>By adding a logo, you confirm you have the right to show it.</Trans>
 			</p>
-			<div ref={fallbackRef} className="flex flex-wrap gap-2">
-				{items.length < PORTFOLIO_LIMITS.clients && (
-					<Button
-						variant="secondary"
-						onPress={() =>
-							editPortfolio((draft) => {
-								draft.clients.items.push({ id: generateId(), name: "" });
-							})
-						}
-					>
-						<Icon name="plus" size={18} />
-						<Trans>Add a client</Trans>
-					</Button>
-				)}
-				{companies.length > 0 && items.length < PORTFOLIO_LIMITS.clients && (
-					<Button
-						variant="secondary"
-						onPress={() =>
-							editPortfolio((draft) => {
-								const room = PORTFOLIO_LIMITS.clients - draft.clients.items.length;
-								for (const company of companies.slice(0, room))
-									draft.clients.items.push({ id: generateId(), name: company, ...withBrand(company) });
-							})
-						}
-					>
-						<Icon name="briefcase" size={18} />
-						<Trans>Add from Experience</Trans>
-					</Button>
-				)}
-			</div>
 		</div>
 	);
 }

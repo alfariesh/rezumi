@@ -167,6 +167,11 @@ export const THEME_PERSONAS: Record<PortfolioTheme, PersonaId> = {
 	aurora: "citra",
 	rancang: "anindya",
 	galeri: "bayu",
+	balok: "raka",
+	kristal: "nadia",
+	kontur: "anindya",
+	tenun: "laras",
+	sablon: "citra",
 };
 
 /** A stored file the persona's portfolio uses. */
@@ -244,11 +249,16 @@ const COVER_STYLES: Record<PortfolioTheme, CoverStyle> = {
 	brutal: { font: SANS, weight: 900, glyph: 0.72, upper: true, art: 359 },
 	sintaks: { font: "Menlo, Courier New, monospace", weight: 700, glyph: 0.61, art: 444 },
 	warta: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
-	// These four show their persona's own art, whose files carry another theme's name, so these are never drawn with.
+	// The rest show their persona's own art, whose files carry another theme's name, so these are never drawn with.
 	sisi: { font: SANS, weight: 700, glyph: 0.56, art: 364 },
 	aurora: { font: SANS, weight: 700, glyph: 0.56, art: 359 },
 	rancang: { font: SERIF, weight: 700, glyph: 0.55, art: 370 },
 	galeri: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
+	balok: { font: SANS, weight: 700, glyph: 0.56, art: 364 },
+	kristal: { font: SERIF, weight: 700, glyph: 0.55, art: 363 },
+	kontur: { font: SERIF, weight: 700, glyph: 0.55, art: 370 },
+	tenun: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
+	sablon: { font: SANS, weight: 700, glyph: 0.56, art: 359 },
 };
 
 /** Breaks `text` into lines of at most `chars` characters, at spaces. */

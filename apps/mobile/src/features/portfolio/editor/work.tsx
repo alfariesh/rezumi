@@ -367,6 +367,8 @@ function WorkEditor({ work, onBack }: WorkEditorProps) {
 	const change = useWorkEdit(work.id);
 	const revision = store((state) => state.revision);
 	const metrics = workMetrics(work);
+	// What was saved when typing in the title began: pauses save half-typed titles, whose addresses aren't old ones.
+	const savedBeforeTyping = useRef<ReturnType<typeof lastSavedData>>(null);
 	return (
 		<>
 			<RichTextToolbar />
@@ -378,9 +380,13 @@ function WorkEditor({ work, onBack }: WorkEditorProps) {
 						testID="portfolio-work-title"
 						value={work.title}
 						max={max.workTitle}
-						onChange={(title) =>
-							change((target, draft) => retitleWork(draft, target, title, lastSavedData()), { key: work.id + ":title" })
-						}
+						onChange={(title) => {
+							const saved = (savedBeforeTyping.current ??= lastSavedData());
+							change((target, draft) => retitleWork(draft, target, title, saved), { key: work.id + ":title" });
+						}}
+						onBlur={() => {
+							savedBeforeTyping.current = null;
+						}}
 					/>
 					<WorkSlug key={`${work.slug}:${revision}`} work={work} />
 					<AiField

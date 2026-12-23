@@ -1,9 +1,9 @@
 /**
  * Renders the theme gallery pictures: each theme with its fictional persona (`THEME_PERSONAS` in `persona.ts`: Lugas and
- * Paper Nadia, Prima Anindya, Kanvas Bayu, Mozaik and Brutal Citra, Sintaks Raka, Warta Laras), in every language
+ * Paper Nadia, Prima Anindya, Kanvas Bayu, Mozaik and Brutal Citra, Sintaks Raka, Warta Laras, and so on), in every language
  * with samples (`PERSONA_LANGS`), photographed in the system Chrome at twice the pixels. The picture is the top of the
  * page on a 1440×900 desktop screen, in the theme's own mode (`defaultScheme`) and accent (`fallbackAccent`), with the
- * intro effect finished.
+ * intro effect finished and a 3D scene at rest.
  *
  *   pnpm --filter @rezumi/tooling portfolio:previews [themes…] [--lang <folder>…] [--out <dir>]
  *
@@ -19,7 +19,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { PORTFOLIO_THEME_INFO, portfolioThemeSchema } from "@rezumi/schema/portfolio/themes";
-import { Camera, closePage, loadPictures } from "./browser";
+import { Camera, closePage, loadPictures, playEffects, stillScene } from "./browser";
 import { PERSONA_LANGS, THEME_PERSONAS } from "./persona";
 import { writePersonaPage } from "./render";
 
@@ -55,10 +55,10 @@ try {
 				lang,
 				scheme: PORTFOLIO_THEME_INFO[theme].defaultScheme,
 			});
-			const tab = await camera.open({ viewport, deviceScaleFactor: 2 }, page.file);
+			const tab = await camera.open({ ...stillScene(theme), viewport, deviceScaleFactor: 2 }, page.file);
 			await loadPictures(tab);
 			// The intro effect plays to its end, so the picture shows the name as visitors read it.
-			await tab.clock.runFor(6000);
+			await playEffects(tab);
 			// Loading the pictures scrolled the page, and the navigation marks the section on screen from an observer that
 			// reports after a frame is drawn: draw one and give it a moment, so the picture shows the page at its top.
 			await tab.screenshot({ type: "jpeg", quality: 1 });

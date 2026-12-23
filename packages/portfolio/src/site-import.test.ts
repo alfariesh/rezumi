@@ -114,6 +114,9 @@ describe("metricFromText", () => {
 			value: { kind: "number", number: 2.5 },
 			format: "multiplier",
 		});
+		for (const written of ["1,200%", "+1,500%", "10,000x", "1.200 %", "3.250x"])
+			expect(metricFromText("Growth", written)).toMatchObject({ value: { kind: "text", text: written } });
+		expect(metricFromText("Error rate", "0.125%")).toMatchObject({ value: { kind: "number", number: 0.125 } });
 		expect(metricFromText("Rank", "#1")).toMatchObject({ value: { kind: "text", text: "#1" }, format: "plain" });
 		expect(metricFromText("Revenue", "Rp 200 billion a year")).toBeNull();
 		expect(metricFromText("", "40%")).toBeNull();

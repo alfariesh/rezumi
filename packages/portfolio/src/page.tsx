@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { designCss, fontFaceCss, portfolioFontFaces, preloadFont } from "./design";
 import { effectAssets } from "./effects";
 import { PORTFOLIO_LIVE_SCRIPT } from "./live-script";
+import { sceneScript } from "./scenes";
 import { PORTFOLIO_PAGE_SCRIPT } from "./script";
 import { BASE_CSS } from "./shared/base-css";
 import { RenderContextValue } from "./shared/context";
@@ -75,7 +76,10 @@ export type PortfolioPage = {
 	head: string;
 	/** Font faces, tokens, shared and theme rules. */
 	css: string;
-	/** The page script (allowed by hash): the same text on every page, plus the intro effect's when it needs one. */
+	/**
+	 * The page script (allowed by hash): the same text on every page, plus the intro effect's when it needs one and the
+	 * 3D scene's on the home page of a theme that has one.
+	 */
 	script: string;
 	/** A font file worth preloading. */
 	preloadFont: string | null;
@@ -117,13 +121,15 @@ const customNavigation = (view: PortfolioView) => view.design.navigation !== "th
 
 /**
  * Sections that rise into view while scrolling, by a scroll-driven animation: no script, and only where the browser
- * has one and the visitor hasn't asked for less motion. Elsewhere, and in print, sections are simply there.
+ * has one and the visitor hasn't asked for less motion. Elsewhere, and in print, sections are simply there. The section
+ * only fades and what's in it rises: a link jumps to where the section is drawn, so one drawn lower would stop too far.
  */
 const REVEAL_CSS =
 	"@media screen and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){" +
 	// Every theme's sections name themselves by their heading (`Section`, `ExtraSection`); the intro does not.
-	'.pf[data-motion="reveal"] main section[aria-labelledby]{animation:pf-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 32%}' +
-	"@keyframes pf-reveal{from{opacity:0;translate:0 28px}}}}";
+	'.pf[data-motion="reveal"] main section[aria-labelledby]{view-timeline:--pf-section block;animation:pf-reveal linear both;animation-timeline:--pf-section;animation-range:entry 0% entry 32%}' +
+	'.pf[data-motion="reveal"] main section[aria-labelledby]>*{animation:pf-rise linear both;animation-timeline:--pf-section;animation-range:entry 0% entry 32%}' +
+	"@keyframes pf-reveal{from{opacity:0}}@keyframes pf-rise{from{translate:0 28px}}}}";
 
 /** The page to draw: a work's page finds the work and its neighbours in `view.works`, the order the page lists them. */
 function resolvePage(view: PortfolioView, page: PortfolioPageKind): RenderContext["page"] {
@@ -175,6 +181,8 @@ export function renderPortfolioPage(input: RenderPortfolioPageInput): PortfolioP
 	const faces = portfolioFontFaces(view, theme.headingWeights, theme.headingItalics);
 	// A work's page has no intro, so it plays no intro effect.
 	const effect = page.kind === "home" ? effectAssets(view, palette) : { css: "", script: "" };
+	// The scene lives in the intro too. It comes after the page's own script: the menu and the works answer first.
+	const scene = page.kind === "home" && theme.scene ? sceneScript(theme.scene) : "";
 	return {
 		lang: view.locale,
 		dir: view.dir,
@@ -193,7 +201,7 @@ export function renderPortfolioPage(input: RenderPortfolioPageInput): PortfolioP
 		]
 			.filter(Boolean)
 			.join("\n"),
-		script: PORTFOLIO_PAGE_SCRIPT + effect.script + (input.live ? PORTFOLIO_LIVE_SCRIPT : ""),
+		script: PORTFOLIO_PAGE_SCRIPT + effect.script + scene + (input.live ? PORTFOLIO_LIVE_SCRIPT : ""),
 		preloadFont: preloadFont(view, faces, theme.nameWeight),
 		themeColors: { light: palette.light.bg, dark: palette.dark.bg },
 	};

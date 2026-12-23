@@ -252,6 +252,16 @@ describe("createApp", () => {
 		}
 	}, 30_000);
 
+	it("refuses an address holding a NUL before any route reads the database with it", async () => {
+		const { createApp } = await import("./app");
+		const app = createApp();
+		for (const path of ["/nadia%00", "/nadia/cv%00", "/api/portfolio/nadia%00/vcard"]) {
+			const response = await app.fetch(new Request(`http://localhost:3001${path}`));
+			expect(response.status, path).toBe(400);
+		}
+		expect(mocks.handleWebApp).not.toHaveBeenCalled();
+	});
+
 	it("routes GET / to the web app before static files", async () => {
 		const { createApp } = await import("./app");
 		const app = createApp();

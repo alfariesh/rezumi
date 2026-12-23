@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Link } from "@tanstack/react-router";
 import { AtsChecker } from "./checker";
+import { AtsCheckerGuide } from "./guide";
 
 type AtsCheckerPageProps = { signedIn: boolean; importPending: boolean };
 
@@ -13,6 +14,7 @@ export function AtsCheckerPage({ signedIn, importPending }: AtsCheckerPageProps)
 		// The marketing header is fixed and 65px tall, so the page makes room for it.
 		<main id="main-content" className="min-h-svh bg-background pt-20">
 			<AtsChecker signedIn={signedIn} importPending={importPending} />
+			<AtsCheckerGuide />
 			<p className="mx-auto max-w-3xl px-6 pb-12 text-center text-muted">
 				<Link to="/resume-templates" className="text-accent-soft-foreground underline underline-offset-4">
 					{t`Browse free resume templates and sample PDFs`}

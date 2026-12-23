@@ -168,11 +168,15 @@ function getResumeQueryKey(id: string): QueryKey {
 	return orpc.resume.getById.queryOptions({ input: { id } }).queryKey as QueryKey;
 }
 
+/** Inputs that hold no text to edit: switches, checkboxes, sliders and the like keep no undo of their own. */
+const TEXTLESS_INPUTS = new Set(["button", "checkbox", "color", "file", "image", "radio", "range", "reset", "submit"]);
+
+/** Whether the focus is in something text is typed into, where keys belong to the field and not to the page. */
 export function isEditableElementFocused(): boolean {
 	const element = document.activeElement as HTMLElement | null;
 	if (!element) return false;
 	return (
-		element.tagName === "INPUT" ||
+		(element instanceof HTMLInputElement && !TEXTLESS_INPUTS.has(element.type)) ||
 		element.tagName === "TEXTAREA" ||
 		element.tagName === "SELECT" ||
 		element.isContentEditable ||

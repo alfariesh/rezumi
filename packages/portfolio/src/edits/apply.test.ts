@@ -138,6 +138,9 @@ describe("set", () => {
 		expect(result.failed).toEqual([]);
 		expect(result.data.hero.greeting).toBe("");
 		expect(result.data.contact.whatsapp).toEqual({ show: true, number: "6281255501824" });
+		// The model sees only whether there is a number, so hiding and showing the button leaves it out.
+		const hidden = strict(result.data, [{ op: "set", path: "contact.whatsapp", value: { show: false } }]);
+		expect(hidden.data.contact.whatsapp).toEqual({ show: false, number: "6281255501824" });
 	});
 
 	it("refuses paths it can't set and values the write schema refuses, naming the field", () => {

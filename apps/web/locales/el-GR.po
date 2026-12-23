@@ -1578,6 +1578,10 @@ msgstr "Πέρασαν 94 από τους 100 ελέγχους"
 msgid "95%"
 msgstr "95 %"
 
+#: src/features/portfolio/themes.ts
+msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
+msgstr ""
+
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
 msgstr "Ο A αποδέχεται και ο R απορρίπτει την εστιασμένη επεξεργασία. ↑ και ↓ μετακινηθείτε μεταξύ των επεξεργασιών."
@@ -1748,6 +1752,10 @@ msgid "A live page beside every edit"
 msgstr "Η σελίδα ενημερώνεται με κάθε αλλαγή"
 
 #: src/features/portfolio/themes.ts
+msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
+msgstr ""
+
+#: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
 msgstr "Στιλ περιοδικού. Το όνομά σας ως τίτλος έκδοσης, κεντρική ιστορία και άρθρα με χρόνο ανάγνωσης."
 
@@ -1811,7 +1819,7 @@ msgstr "Ένα μπλοκ εικόνων χωρά έως {most} εικόνες. 
 msgid "A portfolio holds at most {maxWorks} works. Remove some before adding more."
 msgstr "Το portfolio χωρά έως {maxWorks} έργα. Καταργήστε μερικά πριν προσθέσετε άλλα."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "A profile (LinkedIn, GitHub…)"
 msgstr "Προφίλ (LinkedIn, GitHub…)"
 
@@ -1838,6 +1846,14 @@ msgstr "Η ενεργή πρόσβαση λήγει τώρα. Η πρόσβασ�
 #: src/features/career/coach-chat.tsx
 msgid "A saved offer"
 msgstr "Μια αποθηκευμένη προσφορά"
+
+#: src/features/ats-checker/guide.tsx
+msgid "A scan or a picture of text"
+msgstr "Σαρωμένη σελίδα ή κείμενο ως εικόνα"
+
+#: src/features/portfolio/themes.ts
+msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
+msgstr ""
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1906,6 +1922,10 @@ msgstr "Παράθυρο τερματικού για την εισαγωγή, α
 #: src/features/career/workspace/prepare.tsx
 msgid "A timed plan, your opening, the stories to bring and questions to ask. It becomes your checklist 10 minutes before the call."
 msgstr "Ένα χρονομετρημένο πλάνο, η εισαγωγή σας, οι ιστορίες που θα φέρετε και ερωτήσεις που μπορείτε να κάνετε. 10 λεπτά πριν από την κλήση γίνεται η λίστα ελέγχου σας."
+
+#: src/features/portfolio/themes.ts
+msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -3137,7 +3157,7 @@ msgstr "Ένα απρόσμενο σφάλμα εμπόδισε τη φόρτω�
 msgid "Animated GIFs can't be used. Upload a still picture (JPG, PNG or WebP)."
 msgstr "Δεν υποστηρίζονται κινούμενα GIF. Μεταφορτώστε στατική εικόνα (JPG, PNG ή WebP)."
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Another link"
 msgstr "Άλλος σύνδεσμος"
 
@@ -3226,6 +3246,10 @@ msgstr "Όποιος έχει τον σύνδεσμο βλέπει ξανά το
 #: src/features/resume/share/share-panel.tsx
 msgid "Anyone with the link will be able to view your resume."
 msgstr "Οποιοσδήποτε διαθέτει τον σύνδεσμο θα μπορεί να δει το βιογραφικό σας."
+
+#: src/features/ats-checker/guide.tsx
+msgid "Anything the conversion drops or scrambles can't be found, however well it's written. Most problems come from how the file was made, not from the words in it, which is why the checker reads the text out of your PDF exactly as it is stored."
+msgstr "Ό,τι χάνεται ή ανακατεύεται κατά τη μετατροπή δεν μπορεί να εντοπιστεί, όσο καλά κι αν είναι γραμμένο. Τα περισσότερα προβλήματα οφείλονται στον τρόπο που δημιουργήθηκε το αρχείο και όχι στις λέξεις του. Γι' αυτό ο έλεγχος διαβάζει το κείμενο από το PDF σας ακριβώς όπως είναι αποθηκευμένο."
 
 #: src/features/applications/components/application-notes.tsx
 msgid "Anything to remember about this job"
@@ -3323,7 +3347,7 @@ msgstr "Apple"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Τα συστήματα παρακολούθησης των αιτούντων μετατρέπουν το PDF σε απλό κείμενο πριν το διαβάσει κάποιος. Το πούλι κάνει το ίδιο, με τη βιβλιοθήκη PDF.js στο πρόγραμμα περιήγησής σας και, στη συνέχεια, βαθμολογεί πόσο από το βιογραφικό σας επιβιώνει: 0 έως 100, από το πόσο αξιόπιστα βγαίνει το κείμενο, όχι από τις πιθανότητές σας να βρείτε τη δουλειά."
+msgstr "Τα συστήματα παρακολούθησης των αιτούντων μετατρέπουν το PDF σε απλό κείμενο πριν το διαβάσει κάποιος. Ο έλεγχος κάνει το ίδιο, με τη βιβλιοθήκη PDF.js στο πρόγραμμα περιήγησής σας και, στη συνέχεια, βαθμολογεί πόσο από το βιογραφικό σας επιβιώνει: 0 έως 100, από το πόσο αξιόπιστα βγαίνει το κείμενο, όχι από τις πιθανότητές σας να βρείτε τη δουλειά."
 
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -3566,7 +3590,7 @@ msgstr "Έλεγχος ATS και βασική αντιστοίχιση λέξε
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/footer.tsx
 msgid "ATS checker"
-msgstr "ATS πούλι"
+msgstr "Έλεγχος ATS"
 
 #: src/features/homepage/resume.tsx
 msgid "ATS readable"
@@ -4115,6 +4139,10 @@ msgstr "Μπορώ να πληρώσω μέσω QRIS;"
 msgid "Can I use my own AI key?"
 msgstr "Μπορώ να χρησιμοποιήσω δικό μου κλειδί ΤΝ;"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Can it check a Word file?"
+msgstr "Μπορεί να ελέγξει αρχείο Word;"
+
 #: src/features/ats-checker/checker.tsx
 msgid "Can software read your resume?"
 msgstr "Μπορεί το λογισμικό να διαβάσει το βιογραφικό σας;"
@@ -4218,6 +4246,10 @@ msgstr "Μελέτη περίπτωσης (δημόσια έκδοση)"
 #: src/libs/locale.ts
 msgid "Catalan"
 msgstr "Καταλανικά"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Cells and boxes are read in storage order, which can separate a role from its dates. Use plain paragraphs and bullet lists instead."
+msgstr "Τα κελιά και τα πλαίσια διαβάζονται με τη σειρά αποθήκευσης, κάτι που μπορεί να χωρίσει μια θέση από τις ημερομηνίες της. Χρησιμοποιήστε αντί γι' αυτά απλές παραγράφους και λίστες με κουκκίδες."
 
 #: src/features/portfolio/page-text.ts
 #: src/libs/resume/section.tsx
@@ -4484,6 +4516,10 @@ msgstr "Έλεγχος κατάστασης"
 #: src/features/career/workspace/prepare.tsx
 msgid "Check the details"
 msgstr "Ελέγξτε τις λεπτομέρειες"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Check the exact PDF you plan to send, exported from your resume editor."
+msgstr "Ελέγξτε ακριβώς το PDF που σκοπεύετε να στείλετε, όπως το εξαγάγατε από το πρόγραμμα επεξεργασίας του βιογραφικού σας."
 
 #: src/features/ats-checker/messages.ts
 msgid "Check the exported file contains everything you expect, and that all of it is selectable text."
@@ -4936,6 +4972,10 @@ msgstr "Η στήλη {header} πηγαίνει στο"
 msgid "Columns"
 msgstr "Στήλες"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Columns and sidebars"
+msgstr "Στήλες και πλευρικές στήλες"
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Οι στήλες μπορούν να ανακατέψουν το κείμενο της σειράς που διαβάζεται."
@@ -4958,6 +4998,10 @@ msgstr "Παλέτα εντολών"
 #: src/features/command-palette/content.tsx
 msgid "Command palette: {currentPage}"
 msgstr "Παλέτα εντολών: {currentPage}"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Common reasons a resume reads badly"
+msgstr "Συνηθισμένοι λόγοι για τους οποίους ένα βιογραφικό σημείωμα διαβάζεται λάθος"
 
 #: src/features/portfolio/editor/design-panel.tsx
 #: src/features/resume/editor/design/fit.ts
@@ -5734,6 +5778,7 @@ msgstr "Δεν φορτώθηκε το portfolio. Δοκιμάστε ξανά."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/load-state.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Couldn't load this. Your saved data hasn't changed."
 msgstr "Δεν ήταν δυνατή η φόρτωση. Τα αποθηκευμένα δεδομένα σας δεν άλλαξαν."
@@ -6580,6 +6625,10 @@ msgstr "Μορφή ημερομηνίας"
 msgid "Dates"
 msgstr "Ημερομηνίες"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Dates in mixed formats"
+msgstr "Ημερομηνίες σε διαφορετικές μορφές"
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Dates run backwards"
 msgstr "Οι ημερομηνίες τρέχουν αντίστροφα"
@@ -6934,6 +6983,10 @@ msgstr "Λεπτομέρειες για {0}"
 msgid "Details from the provider:"
 msgstr "Λεπτομέρειες από τον πάροχο:"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Details in the header or footer"
+msgstr "Στοιχεία στην κεφαλίδα ή στο υποσέλιδο"
+
 #: src/features/portfolio/blocks/pdf-block.tsx
 msgid "Details saved inside the file, such as the author's name, are published with it."
 msgstr "Στοιχεία μέσα στο αρχείο, όπως το όνομα του δημιουργού, δημοσιεύονται μαζί του."
@@ -7108,6 +7161,10 @@ msgstr "Η Dodo Payments δεν έχει ακόμη στοιχεία για τη
 msgid "Dodo Payments hasn't confirmed it yet. Check the status in a moment."
 msgstr "Η Dodo Payments δεν την έχει επιβεβαιώσει ακόμη. Ελέγξτε την κατάσταση σε λίγο."
 
+#: src/features/ats-checker/guide.tsx
+msgid "Does it work for resumes in other languages?"
+msgstr "Λειτουργεί για βιογραφικά σημειώματα σε άλλες γλώσσες;"
+
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Dollar ($1.2M)"
 msgstr "Δολάρια (1,2 εκατ. $)"
@@ -7225,7 +7282,7 @@ msgstr "Λήψη κωδικού QR (SVG)"
 msgid "Download resume"
 msgstr "Λήψη βιογραφικού"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Download resume PDF"
 msgstr "Λήψη βιογραφικού σε PDF"
 
@@ -7435,6 +7492,10 @@ msgstr "Π.χ. ερευνητής UX"
 #: src/features/career/workspace/practise.tsx
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "Κάθε απάντηση για την οποία λαμβάνετε ανατροφοδότηση φυλάσσεται εδώ, με τη νεότερη πρώτη."
+
+#: src/features/ats-checker/guide.tsx
+msgid "Each issue comes with a fix to make in the program you wrote your resume in. You can also import the file into a free Rezumi account, where the same checks run as you edit."
+msgstr "Κάθε πρόβλημα συνοδεύεται από μια διόρθωση που κάνετε στο πρόγραμμα όπου γράψατε το βιογραφικό σας. Μπορείτε επίσης να εισαγάγετε το αρχείο σε έναν δωρεάν λογαριασμό Rezumi, όπου οι ίδιοι έλεγχοι εκτελούνται καθώς κάνετε αλλαγές."
 
 #: src/features/billing/admin/customer.tsx
 msgid "Each replaces the plan's number for this account while it lasts."
@@ -7646,7 +7707,7 @@ msgid "Education layout"
 msgstr "Διάταξη εκπαίδευσης"
 
 #: src/features/billing/admin/overview.tsx
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/check/parser-view.tsx
@@ -8430,6 +8491,10 @@ msgstr "Διορθώστε την ημερομηνία"
 msgid "Fix the dates"
 msgstr "Διορθώστε τις ημερομηνίες"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Fix the issues at the top of the list first, then export again and check the new file."
+msgstr "Διορθώστε πρώτα τα προβλήματα στην κορυφή της λίστας, έπειτα κάντε ξανά εξαγωγή και ελέγξτε το νέο αρχείο."
+
 #: src/features/ats-checker/checker.tsx
 msgid "Fix these in a few minutes"
 msgstr "Διορθώστε τα σε λίγα λεπτά"
@@ -8564,8 +8629,20 @@ msgid "For creators, freelancers and students."
 msgstr "Για δημιουργούς, ελεύθερους επαγγελματίες και φοιτητές."
 
 #: src/features/portfolio/themes.ts
+msgid "For culture, craft, fashion and hospitality people, writers and photographers."
+msgstr ""
+
+#: src/features/portfolio/themes.ts
+msgid "For designers, brand and product people who want to be remembered."
+msgstr ""
+
+#: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
 msgstr "Για σχεδιαστές, μηχανικούς σχεδιασμού και προσεκτικούς δημιουργούς."
+
+#: src/features/portfolio/themes.ts
+msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
+msgstr ""
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8578,6 +8655,10 @@ msgstr "Για προγραμματιστές και ειδικούς δεδομ
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people and IT."
 msgstr "Για προγραμματιστές, ειδικούς δεδομένων και πληροφορικής."
+
+#: src/features/portfolio/themes.ts
+msgid "For developers, data people, product designers and game makers."
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -9290,6 +9371,10 @@ msgstr "Κρυφό από τις Νέες θέσεις"
 msgid "Hidden from the page"
 msgstr "Κρυφό στη σελίδα"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Hidden keywords"
+msgstr "Κρυφές λέξεις-κλειδιά"
+
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
 msgstr "Οι κρυφοί όροι επιστρέφουν"
@@ -9403,6 +9488,10 @@ msgstr "Ώρες"
 msgid "How"
 msgstr "Πώς"
 
+#: src/features/ats-checker/guide.tsx
+msgid "How applicant tracking systems read a resume"
+msgstr "Πώς διαβάζουν ένα βιογραφικό σημείωμα τα συστήματα παρακολούθησης υποψηφίων"
+
 #: src/features/homepage/faq.tsx
 msgid "How can I pay?"
 msgstr "Πώς μπορώ να πληρώσω;"
@@ -9414,6 +9503,10 @@ msgstr "Πώς πήγε;"
 #: src/features/career/workspace/debrief.tsx
 msgid "How did it land?"
 msgstr "Πώς έγινε δεκτό;"
+
+#: src/features/ats-checker/guide.tsx
+msgid "How do I fix the problems it finds?"
+msgstr "Πώς διορθώνω τα προβλήματα που εντοπίζει;"
 
 #: src/features/homepage/faq.tsx
 msgid "How does a subscription work?"
@@ -9462,6 +9555,10 @@ msgstr "Πώς να επιλέξετε ένα πρότυπο"
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "Πώς να εμφανίσετε το αρχείο"
+
+#: src/features/ats-checker/guide.tsx
+msgid "How to use your result"
+msgstr "Πώς να αξιοποιήσετε το αποτέλεσμα"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
@@ -9550,6 +9647,10 @@ msgstr "Κατηγορία εικονιδίων"
 msgid "Icon color"
 msgstr "Χρώμα εικονιδίου"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Icon fonts and decorative characters"
+msgstr "Γραμματοσειρές εικονιδίων και διακοσμητικοί χαρακτήρες"
+
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Icon for {name}"
 msgstr "Εικονίδιο για {name}"
@@ -9570,6 +9671,10 @@ msgstr "Εικόνισμα…"
 msgid "Icons"
 msgstr "Εικονίδια"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Icons, ligatures and unusual bullet symbols can turn into stray or missing characters. Write contact details as plain text and use your editor's normal bullets."
+msgstr "Τα εικονίδια, τα συμπλέγματα χαρακτήρων και τα ασυνήθιστα σύμβολα κουκκίδων μπορεί να γίνουν λάθος ή χαμένοι χαρακτήρες. Γράψτε τα στοιχεία επικοινωνίας ως απλό κείμενο και χρησιμοποιήστε τις κανονικές κουκκίδες του προγράμματος επεξεργασίας σας."
+
 #: src/features/ats-checker/messages.ts
 msgid "If it came from a scan, that is expected. Otherwise remove it; recruiters read it as keyword stuffing."
 msgstr "Αν προέρχεται από σάρωση, αυτό είναι αναμενόμενο. Διαφορετικά, αφαιρέστε το· οι υπεύθυνοι προσλήψεων το εκλαμβάνουν ως υπερφόρτωση λέξεων-κλειδιών."
@@ -9585,6 +9690,10 @@ msgstr "Εάν κάποιος σας έστειλε αυτόν τον σύνδε
 #: src/routes/auth/native-callback.tsx
 msgid "If the app did not open, try again on a device where it is installed."
 msgstr "Εάν η εφαρμογή δεν άνοιξε, δοκιμάστε ξανά σε μια συσκευή όπου είναι εγκατεστημένη."
+
+#: src/features/ats-checker/guide.tsx
+msgid "If the page is an image, there is no text to extract. Export from the original document instead of scanning it or taking a screenshot."
+msgstr "Αν η σελίδα είναι εικόνα, δεν υπάρχει κείμενο για εξαγωγή. Κάντε εξαγωγή από το αρχικό έγγραφο αντί να το σαρώσετε ή να τραβήξετε στιγμιότυπο οθόνης."
 
 #: src/hooks/use-form-blocker.tsx
 msgid "If you close this dialog, your changes are lost."
@@ -9921,6 +10030,18 @@ msgstr "Τα τιμολόγια εκδίδονται από την Dodo Payments
 msgid "Is equity part of the offer?"
 msgstr "Περιλαμβάνει η προσφορά μετοχές;"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Is my resume uploaded anywhere?"
+msgstr "Ανεβαίνει κάπου το βιογραφικό μου;"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Is PDF or Word better for applicant tracking systems?"
+msgstr "Τι είναι καλύτερο για τα συστήματα παρακολούθησης υποψηφίων, PDF ή Word;"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Is the ATS checker free?"
+msgstr "Είναι δωρεάν ο έλεγχος ATS;"
+
 #: src/features/homepage/faq.tsx
 msgid "Is the portfolio website free?"
 msgstr "Είναι δωρεάν ο ιστότοπος portfolio;"
@@ -9997,6 +10118,10 @@ msgstr "Ζήτησε περισσότερα δικαιώματα από όσα �
 #: src/features/portfolio/editor/publish-panel.tsx
 msgid "It can't be published right now."
 msgstr "Δεν μπορεί να δημοσιευτεί αυτή τη στιγμή."
+
+#: src/features/ats-checker/guide.tsx
+msgid "It checks PDFs. Save a Word resume as a PDF to check it, then send whichever format the job posting asks for."
+msgstr "Ελέγχει αρχεία PDF. Αποθηκεύστε ένα βιογραφικό από το Word ως PDF για να το ελέγξετε και, στη συνέχεια, στείλτε τη μορφή που ζητά η αγγελία εργασίας."
 
 #: src/features/billing/subscription-actions.tsx
 msgid "It couldn't be cancelled. Try again in a moment."
@@ -11616,6 +11741,10 @@ msgstr "Τα περισσότερα εργαλεία βιογραφικού φτ
 msgid "Most systems file candidates by email address."
 msgstr "Τα περισσότερα συστήματα αρχειοθετούν τους υποψηφίους μέσω διεύθυνσης email."
 
+#: src/features/ats-checker/guide.tsx
+msgid "Most systems read a text-based PDF well, and a PDF keeps your layout. Some older systems and application forms ask for Word; when a posting names a format, use it."
+msgstr "Τα περισσότερα συστήματα διαβάζουν καλά ένα PDF με κείμενο, και το PDF διατηρεί τη διάταξή σας. Ορισμένα παλαιότερα συστήματα και φόρμες αιτήσεων ζητούν Word· όταν μια αγγελία ορίζει μορφή, χρησιμοποιήστε αυτήν."
+
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
@@ -12468,6 +12597,10 @@ msgstr "Δεν βρέθηκαν έργα στον ιστότοπο. Προσθέ
 msgid "No works yet"
 msgstr "Δεν υπάρχουν ακόμη έργα"
 
+#: src/features/ats-checker/guide.tsx
+msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
+msgstr "Όχι. Το PDF διαβάζεται στο πρόγραμμα περιήγησής σας με τη βιβλιοθήκη PDF.js και το αρχείο δεν φεύγει ποτέ από τη συσκευή σας. Η αγγελία εργασίας που επικολλάτε συγκρίνεται κι αυτή στο πρόγραμμα περιήγησής σας."
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12478,6 +12611,10 @@ msgstr "Κανένας"
 msgctxt "Entry header accent"
 msgid "None"
 msgstr "Κανένα"
+
+#: src/features/ats-checker/guide.tsx
+msgid "None in particular. Workday, Greenhouse, Lever, Taleo and other systems each read files their own way, so the checker reads your PDF the way PDF software does and looks for the problems that commonly break parsing in all of them."
+msgstr "Κανένα συγκεκριμένο. Τα Workday, Greenhouse, Lever, Taleo και άλλα συστήματα διαβάζουν το καθένα τα αρχεία με τον δικό του τρόπο, γι' αυτό ο έλεγχος διαβάζει το PDF σας όπως ένα πρόγραμμα PDF και αναζητά τα προβλήματα που συνήθως χαλούν την ανάγνωση σε όλα αυτά."
 
 #: src/features/billing/admin/customer.tsx
 msgid "None."
@@ -12609,8 +12746,16 @@ msgid "Not on the page: add your WhatsApp number in Contact."
 msgstr "Για να εμφανιστεί στη σελίδα, προσθέστε αριθμό WhatsApp στην «Επικοινωνία»."
 
 #: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: it needs a source resume. Choose one in Publish → Source."
+msgstr ""
+
+#: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: the Contact section is hidden or has nothing in it."
 msgstr "Δεν εμφανίζεται: η ενότητα «Επικοινωνία» είναι κενή ή κρυφή."
+
+#: src/features/portfolio/editor/intro-form.tsx
+msgid "Not on the page: your Profile has no email address."
+msgstr ""
 
 #: src/features/portfolio/editor/intro-form.tsx
 msgid "Not on the page: your source resume has no email address."
@@ -13629,6 +13774,10 @@ msgstr "Επικολλήστε το email ή το μήνυμα χωρίς την
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Paste the full job description here…"
 msgstr "Επικολλήστε εδώ ολόκληρη την περιγραφή θέσης…"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Paste the job posting to see which of its terms your resume already uses. Add a missing term only where it truly describes your experience."
+msgstr "Επικολλήστε την αγγελία εργασίας για να δείτε ποιους από τους όρους της χρησιμοποιεί ήδη το βιογραφικό σας. Προσθέστε έναν όρο που λείπει μόνο εκεί όπου περιγράφει πραγματικά την εμπειρία σας."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Paste the posting to see which of its terms your resume already has."
@@ -14776,6 +14925,10 @@ msgstr "Η ερώτηση αφαιρέθηκε"
 msgid "Questions"
 msgstr "Ερωτήσεις"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Questions about the ATS checker"
+msgstr "Ερωτήσεις για τον έλεγχο ATS"
+
 #: src/features/career/offers.tsx
 msgid "Questions copied"
 msgstr "Οι ερωτήσεις αντιγράφηκαν"
@@ -14878,6 +15031,10 @@ msgstr "Διαβάστε τον οδηγό «Εφαρμογή προσαρμοσ
 #: src/features/assistant/conversation.tsx
 msgid "Read the attachment"
 msgstr "Διαβάστε το συνημμένο"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Read the extracted text: everything should be there, in the order you wrote it."
+msgstr "Διαβάστε το κείμενο που εξήχθη: όλα πρέπει να υπάρχουν, με τη σειρά που τα γράψατε."
 
 #: src/features/assistant/conversation.tsx
 msgid "Read the letter"
@@ -16359,7 +16516,7 @@ msgstr "Αποθήκευση ως αίτηση εργασίας…"
 msgid "Save changes"
 msgstr "Αποθήκευση αλλαγών"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "Save contact"
 msgstr "Αποθήκευση επαφής"
@@ -16917,7 +17074,7 @@ msgstr "Στείλτε σύνδεσμο αντί για συνημμένο"
 msgid "Send a message"
 msgstr "Στείλτε μήνυμα"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 msgid "Send a message (to Contact)"
 msgstr "Στείλτε μήνυμα (στην Επικοινωνία)"
 
@@ -17662,6 +17819,10 @@ msgstr "Τα μικρά καθημερινά βήματα φέρνουν απο�
 msgid "Soft gradient"
 msgstr "Απαλή διαβάθμιση"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Software looks for headings such as Experience, Education and Skills. A creative heading can leave a whole section unrecognized."
+msgstr "Τα προγράμματα αναζητούν επικεφαλίδες όπως Επαγγελματική εμπειρία, Εκπαίδευση και Δεξιότητες. Μια δημιουργική επικεφαλίδα μπορεί να κάνει μια ολόκληρη ενότητα να μην αναγνωριστεί."
+
 #. Story outline for developers and engineers
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Software or engineering"
@@ -17702,6 +17863,10 @@ msgstr "Κάποιες σελίδες για τα έργα σας δεν δια�
 #: src/features/portfolio/editor/publish-panel.tsx
 msgid "Some parts are still to fill in"
 msgstr "Μένουν ορισμένα μέρη για συμπλήρωση"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Some systems discard the page margins. Put your name, email address and phone number in the body of the first page."
+msgstr "Ορισμένα συστήματα αγνοούν τα περιθώρια της σελίδας. Βάλτε το όνομα, τη διεύθυνση ηλεκτρονικού ταχυδρομείου και τον αριθμό τηλεφώνου σας στο κυρίως κείμενο της πρώτης σελίδας."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -18286,6 +18451,10 @@ msgid "Suits every field, from developers to consultants."
 msgstr ""
 
 #: src/features/portfolio/themes.ts
+msgid "Suits every field, from finance and consulting to planning and research."
+msgstr ""
+
+#: src/features/portfolio/themes.ts
 msgid "Suits every field."
 msgstr "Ταιριάζει σε κάθε κλάδο."
 
@@ -18419,6 +18588,10 @@ msgstr "Το Systems σας καταχωρεί με το όνομα στο επ�
 #: src/features/resume/editor/check/issues.ts
 msgid "Systems look for an experience section. Projects or volunteering can show the same history."
 msgstr "Τα συστήματα αναζητούν μια ενότητα εμπειρίας. Τα έργα ή ο εθελοντισμός μπορεί να δείχνουν το ίδιο ιστορικό."
+
+#: src/features/ats-checker/guide.tsx
+msgid "Tables and text boxes"
+msgstr "Πίνακες και πλαίσια κειμένου"
 
 #: src/features/portfolio/statistics/parts.tsx
 msgid "Tablets"
@@ -18683,6 +18856,10 @@ msgstr "Μορφοποίηση κειμένου"
 #: src/features/homepage/features.tsx
 msgid "Text in reading order"
 msgstr "Κείμενο με τη σειρά ανάγνωσης"
+
+#: src/features/ats-checker/guide.tsx
+msgid "Text is often extracted in the order it was stored, not the order it reads, so two columns can come out interleaved. Keep your work history in a single column; a side column suits short lists."
+msgstr "Το κείμενο συχνά εξάγεται με τη σειρά που αποθηκεύτηκε και όχι με τη σειρά ανάγνωσης, οπότε δύο στήλες μπορεί να βγουν ανακατεμένες. Κρατήστε την επαγγελματική σας πορεία σε μία στήλη· μια πλευρική στήλη ταιριάζει σε σύντομες λίστες."
 
 #: src/features/ats-checker/messages.ts
 msgid "Text is written one character at a time."
@@ -19383,6 +19560,10 @@ msgstr "Η βαθμολογία περιορίζεται λόγω ενός απ�
 msgid "The score reflects how reliably text is extracted, not your chances."
 msgstr "Η βαθμολογία αντικατοπτρίζει πόσο αξιόπιστα εξάγεται το κείμενο, όχι τις πιθανότητές σας."
 
+#: src/features/ats-checker/guide.tsx
+msgid "The score, from 0 to 100, measures how reliably software can read your resume: 80 and above reads cleanly, 50 to 79 is mostly readable, and below 50 is hard for software to read. It doesn't predict whether you'll be shortlisted."
+msgstr "Η βαθμολογία, από 0 έως 100, μετρά πόσο αξιόπιστα μπορεί ένα πρόγραμμα να διαβάσει το βιογραφικό σας: από 80 και πάνω διαβάζεται καθαρά, από 50 έως 79 διαβάζεται ως επί το πλείστον, και κάτω από 50 διαβάζεται δύσκολα από λογισμικό. Δεν προβλέπει αν θα περάσετε στην επόμενη φάση."
+
 #: src/features/portfolio/media/pdf.ts
 msgid "The server couldn't read this PDF. Save it again as a PDF."
 msgstr "Ο διακομιστής δεν διάβασε το PDF. Αποθηκεύστε το ξανά ως PDF."
@@ -19920,6 +20101,10 @@ msgstr "Αυτό το portfolio δεν υπάρχει πια. Ίσως διαγ�
 msgid "This portfolio doesn't exist anymore. Its owner may have deleted it."
 msgstr "Αυτό το portfolio δεν υπάρχει πια. Ίσως το διέγραψε ο κάτοχός του."
 
+#: src/features/portfolio/editor/source-missing.tsx
+msgid "This portfolio has no source. Choose your Profile or a resume in Publish → Source."
+msgstr ""
+
 #: src/features/portfolio/errors.ts
 msgid "This portfolio is already in that state. Reload the page to see what changed."
 msgstr "Το portfolio βρίσκεται ήδη σε αυτήν την κατάσταση. Ανανεώστε για να δείτε τις αλλαγές."
@@ -19933,7 +20118,7 @@ msgstr "Αυτό το portfolio είναι ιδιωτικό"
 msgid "This portfolio was taken down"
 msgstr "Αυτό το portfolio αποσύρθηκε"
 
-#: src/features/portfolio/works/add-work/from-resume.tsx
+#: src/features/portfolio/editor/source-missing.tsx
 msgid "This portfolio's source resume is in Trash. Choose another source in Publish → Source."
 msgstr "Το βιογραφικό προέλευσης είναι στον Κάδο. Επιλέξτε άλλο στο Δημοσίευση → Πηγή."
 
@@ -20000,10 +20185,6 @@ msgstr "Δεν ήταν δυνατή η φόρτωση αυτής της απο�
 #: src/features/career/workspace/shell.tsx
 msgid "This saved version is no longer available."
 msgstr "Αυτή η αποθηκευμένη έκδοση δεν είναι πλέον διαθέσιμη."
-
-#: src/features/portfolio/editor/section-forms.tsx
-msgid "This section comes from your source resume, which is in Trash. Choose another in Publish → Source."
-msgstr "Αυτή η ενότητα προέρχεται από βιογραφικό στον Κάδο. Επιλέξτε άλλο στο Δημοσίευση → Πηγή."
 
 #: src/features/auth/pages/error.tsx
 msgid "This server isn't accepting new accounts. Sign in with an existing account."
@@ -20537,7 +20718,7 @@ msgstr "Δοκιμάστε δωρεάν το Plus"
 
 #: src/features/homepage/faq.tsx
 msgid "Try the ATS checker"
-msgstr "Δοκιμάστε το πούλι ATS"
+msgstr "Δοκιμάστε τον έλεγχο ATS"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Try this opening"
@@ -20872,6 +21053,10 @@ msgstr "Σύσταση χωρίς τίτλο"
 msgid "Untitled work"
 msgstr "Έργο χωρίς τίτλο"
 
+#: src/features/ats-checker/guide.tsx
+msgid "Unusual section headings"
+msgstr "Ασυνήθιστες επικεφαλίδες ενοτήτων"
+
 #: src/features/portfolio/images/upload.ts
 msgid "Up to {MAX_BATCH_PICTURES} pictures are uploaded at a time. Add the others afterwards."
 msgstr "Μεταφορτώνονται έως {MAX_BATCH_PICTURES} εικόνες ταυτόχρονα. Προσθέστε τις υπόλοιπες μετά."
@@ -21176,6 +21361,10 @@ msgstr "Χρησιμοποιήστε την τυπική επικεφαλίδα"
 msgid "Use the theme's corners"
 msgstr ""
 
+#: src/features/portfolio/editor/design-panel.tsx
+msgid "Use the theme's mode"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Χρήση αυτών των απαντήσεων"
@@ -21449,7 +21638,7 @@ msgstr "Προβολή πρωτοτύπου"
 msgid "View posting"
 msgstr "Προβολή αγγελίας εργασίας"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "View resume"
 msgstr "Προβολή βιογραφικού"
@@ -21805,6 +21994,10 @@ msgstr "Τι μάθατε από τους χρήστες ή τα δεδομέν�
 msgid "What did you say, as close as you remember?"
 msgstr "Τι είπατε, όσο πιο πιστά μπορείτε να θυμηθείτε;"
 
+#: src/features/ats-checker/guide.tsx
+msgid "What does the score mean?"
+msgstr "Τι σημαίνει η βαθμολογία;"
+
 #: src/features/jobs/admin/costs-page.tsx
 msgid "What each provider call cost, as Rezumi recorded it."
 msgstr "Το κόστος κάθε κλήσης παρόχου όπως καταγράφηκε από το Rezumi."
@@ -21991,7 +22184,7 @@ msgstr "Τι λειτουργεί"
 msgid "What's wrong?"
 msgstr "Ποιο είναι το πρόβλημα;"
 
-#: src/features/portfolio/editor/intro-form.tsx
+#: src/features/portfolio/editor/button-kinds.ts
 #: src/features/portfolio/page-text.ts
 msgid "WhatsApp"
 msgstr "Επικοινωνία μέσω WhatsApp"
@@ -22024,6 +22217,10 @@ msgstr "Όταν λήγει το πλάνο, κάθε έγγραφο παραμ�
 #: src/features/career/offers.tsx
 msgid "When do they need your answer?"
 msgstr "Πότε χρειάζονται την απάντησή σας;"
+
+#: src/features/ats-checker/guide.tsx
+msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
+msgstr "Όταν κάνετε αίτηση μέσω διαδικτύου, το σύστημα παρακολούθησης υποψηφίων (ATS) του εργοδότη αποθηκεύει το αρχείο σας, το μετατρέπει σε απλό κείμενο και κατανέμει αυτό το κείμενο σε πεδία: όνομα, στοιχεία επικοινωνίας, τίτλοι θέσεων, εργοδότες, ημερομηνίες, εκπαίδευση και δεξιότητες. Στη συνέχεια, οι υπεύθυνοι προσλήψεων κάνουν αναζητήσεις και φιλτράρουν με βάση αυτά τα πεδία."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22077,6 +22274,10 @@ msgstr "Αν το βιογραφικό είναι τμηματοποιημένο
 msgid "Whether your timeline can be reconstructed."
 msgstr "Αν το χρονολόγιό σας μπορεί να ανασυσταθεί."
 
+#: src/features/ats-checker/guide.tsx
+msgid "Which applicant tracking systems does it imitate?"
+msgstr "Ποια συστήματα παρακολούθησης υποψηφίων μιμείται;"
+
 #: src/features/career/coach.tsx
 msgid "Which opportunities best match my priorities?"
 msgstr "Ποιες ευκαιρίες ταιριάζουν καλύτερα με τις προτεραιότητές μου;"
@@ -22092,6 +22293,10 @@ msgstr "Όσο διαβάζουμε τα στοιχεία σας"
 #: src/dialogs/resume/template/data.ts
 msgid "White and airy: an elegant serif name, the sidebar on the right set apart by a single hairline, and no fills anywhere."
 msgstr "Λευκό και ανάλαφρο. Κομψό όνομα με πατούρες, δεξιά στήλη χωρισμένη με λεπτή γραμμή και χωρίς χρωματιστά γεμίσματα."
+
+#: src/features/ats-checker/guide.tsx
+msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
+msgstr "Το λευκό ή αόρατο κείμενο διαβάζεται από το λογισμικό, και οι υπεύθυνοι προσλήψεων το θεωρούν απόπειρα χειραγώγησης της αναζήτησης. Ο έλεγχος το επισημαίνει."
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22430,6 +22635,14 @@ msgstr "Ναι. Η πρώτη συνδρομή Plus ξεκινά με {plusTrial
 #: src/features/homepage/faq.tsx
 msgid "Yes. Import a PDF, a LinkedIn data export or a JSON Resume file, then pick up where it left off."
 msgstr "Ναι. Εισαγάγετε PDF, εξαγωγή δεδομένων από LinkedIn ή αρχείο JSON Resume και συνεχίστε από εκεί."
+
+#: src/features/ats-checker/guide.tsx
+msgid "Yes. It's free, needs no account and checks as many files as you like."
+msgstr "Ναι. Είναι δωρεάν, δεν χρειάζεται λογαριασμό και ελέγχει όσα αρχεία θέλετε."
+
+#: src/features/ats-checker/guide.tsx
+msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
+msgstr "Ναι. Οι έλεγχοι αναγνωσιμότητας, διάταξης και στοιχείων επικοινωνίας λειτουργούν σε κάθε γλώσσα, και οι ημερομηνίες που γράφονται με αριθμούς, όπως 03/2022, διαβάζονται σε κάθε γλώσσα. Οι έλεγχοι των επικεφαλίδων ενοτήτων εκτελούνται μόνο σε βιογραφικά γραμμένα στα αγγλικά."
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. The free plan covers {freeResumes} active resumes and {freeCoverLetters} cover letters, {freeTemplateCount} templates, PDF downloads without a watermark, the ATS check and the job tracker. No card is needed to sign up."
@@ -22865,6 +23078,10 @@ msgstr "Ο υπότιτλός σας"
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "Η επικεφαλίδα σας άλλαξε στο βιογραφικό. Η επιστολή ενημερώθηκε επίσης."
+
+#: src/features/portfolio/themes.ts
+msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
+msgstr ""
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23339,6 +23556,10 @@ msgstr "Η συνδρομή έχει προγραμματιστεί να λήξ�
 #: src/routes/dashboard/profile/career.tsx
 msgid "Your summary, experience, education, skills and the rest. New resumes and your portfolio start from here."
 msgstr "Σύνοψη, εμπειρία, εκπαίδευση, δεξιότητες και τα υπόλοιπα στοιχεία σας. Από εδώ ξεκινούν νέα βιογραφικά και portfolio."
+
+#: src/features/ats-checker/guide.tsx
+msgid "Your timeline is rebuilt from your dates. Write them one way throughout, such as \"01/2020 - 03/2022\", and use \"Present\" for your current role."
+msgstr "Το χρονολόγιό σας ανασυνθέτεται από τις ημερομηνίες σας. Γράψτε τις με τον ίδιο τρόπο παντού, για παράδειγμα «01/2020 - 03/2022», και χρησιμοποιήστε το «Σήμερα» για την τρέχουσα θέση σας."
 
 #: src/features/portfolio/blocks/story-templates.ts
 msgid "Your title, the team, and what you owned."

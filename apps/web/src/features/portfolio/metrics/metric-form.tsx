@@ -28,7 +28,7 @@ import { Icon } from "@rezumi/ui/components/icon";
 import { CellSwitchRow } from "@rezumi/ui/components/switch";
 import { useRemovalFocus } from "../blocks/list-focus";
 import { ChunkBoundary, retryableLazy } from "../editor/chunk-boundary";
-import { ChoiceSelect, moveItem, SortableCard, SortableList, TextInput } from "../editor/fields";
+import { AddRowButton, ChoiceSelect, moveItem, SortableCard, SortableList, TextInput } from "../editor/fields";
 import { FindMetricsButton } from "./find-metrics";
 import { useDraftText } from "./use-draft-text";
 import { IconPicker } from "@/components/input/icon-picker";
@@ -94,8 +94,9 @@ function NumberText({
 	const [text, setText] = useDraftText(metricNumberText(value, locale));
 	const [touched, setTouched] = useState(false);
 	const parsed = parseMetricNumber(text, locale);
-	const inRange = parsed !== null && (min === undefined || parsed >= min) && (upper === undefined || parsed <= upper);
-	const valid = text.trim() === "" ? !isRequired : inRange;
+	const outOfRange = (number: number | undefined) =>
+		number !== undefined && ((min !== undefined && number < min) || (upper !== undefined && number > upper));
+	const valid = text.trim() === "" ? !isRequired : parsed !== null && !outOfRange(parsed);
 
 	const change = (next: string) => {
 		setText(next);
@@ -104,8 +105,7 @@ function NumberText({
 			return;
 		}
 		const number = parseMetricNumber(next, locale);
-		if (number !== null && (min === undefined || number >= min) && (upper === undefined || number <= upper))
-			onChange(number);
+		if (number !== null && !outOfRange(number)) onChange(number);
 	};
 
 	const input = { inputMode: "decimal", dir: "ltr", ...(placeholder ? { placeholder } : {}) } as const;
@@ -117,7 +117,8 @@ function NumberText({
 		<TextField
 			fullWidth
 			value={text}
-			isInvalid={touched && !valid}
+			// A stored number outside the range (another format allowed it) is marked at once: nobody is typing it.
+			isInvalid={(touched || outOfRange(value)) && !valid}
 			onChange={change}
 			onBlur={() => setTouched(true)}
 			className="gap-1.5"
@@ -517,7 +518,7 @@ type MetricsEditorProps = {
 	onRemoveLast?: () => void;
 };
 
-/** A list of metrics, each a draggable card with its fields and Remove, plus "Add". */
+/** A list of metrics, each a row that opens its fields, plus "Add" and "Find numbers" as the last row. */
 export function MetricsEditor({
 	metrics,
 	edit,
@@ -535,6 +536,27 @@ export function MetricsEditor({
 			<SortableList
 				ids={metrics.map((metric) => metric.id)}
 				onMove={(from, to) => edit((list) => moveItem(list, from, to), { structural: true })}
+				footerRef={fallbackRef}
+				footer={
+					metrics.length < maxItems && (
+						<>
+							<AddRowButton
+								onPress={() =>
+									edit((list) => {
+										list.push(newMetric());
+									})
+								}
+							>
+								{addLabel}
+							</AddRowButton>
+							<FindMetricsButton
+								room={maxItems - metrics.length}
+								locale={locale}
+								onAdd={(found) => edit((list) => void list.push(...found), { structural: true })}
+							/>
+						</>
+					)
+				}
 			>
 				{metrics.map((metric, index) => {
 					const name = metric.label.trim() || t`Metric ${index + 1}`;
@@ -545,6 +567,7 @@ export function MetricsEditor({
 							list="metrics"
 							index={index}
 							name={name}
+							defaultOpen={!isMetricComplete(metric)}
 							onRemove={() => {
 								if (metrics.length <= minItems) {
 									onRemoveLast?.();
@@ -584,29 +607,6 @@ export function MetricsEditor({
 					);
 				})}
 			</SortableList>
-			<div ref={fallbackRef} className="contents">
-				{metrics.length < maxItems && (
-					<div className="flex flex-wrap gap-2">
-						<Button
-							variant="secondary"
-							className="w-fit"
-							onPress={() =>
-								edit((list) => {
-									list.push(newMetric());
-								})
-							}
-						>
-							<Icon name="plus" size={18} />
-							{addLabel}
-						</Button>
-						<FindMetricsButton
-							room={maxItems - metrics.length}
-							locale={locale}
-							onAdd={(found) => edit((list) => void list.push(...found), { structural: true })}
-						/>
-					</div>
-				)}
-			</div>
 		</div>
 	);
 }

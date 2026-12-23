@@ -295,6 +295,51 @@ describe.skipIf(!databaseUrl)("saving a website import's works", () => {
 		expect(outcome(await save(runId, ["kopi"]))).toMatchObject({ added: 1 });
 	});
 
+	it("adds every work on a second try when the first import stopped while pictures were copied", async () => {
+		const runId = await saveRun([draft("kopi", "Kopi checkout"), draft("bank", "Bank app")]);
+		const stop = new AbortController();
+		const stopped = async () => {
+			for await (const event of importSiteWorks("dewi", { runId, workIds: ["kopi", "bank"] }, stop.signal))
+				if (event.type === "picture") stop.abort();
+		};
+		await expect(stopped()).rejects.toThrow();
+		expect((await portfolioOf()).data.works.items).toEqual([]);
+
+		expect(outcome(await save(runId, ["kopi", "bank"]))).toMatchObject({ added: 2, alreadyThere: 0 });
+		const works = (await portfolioOf()).data.works.items;
+		expect(works.map((work) => [work.title, work.role, work.cover !== undefined])).toEqual([
+			["Kopi checkout", "Designer", true],
+			["Bank app", "Designer", true],
+		]);
+	});
+
+	it("keeps a work saved in another tab while the first import copies pictures", async () => {
+		const runId = await saveRun([draft("kopi", "Kopi checkout")]);
+		let saved = false;
+		for await (const event of importSiteWorks("dewi", { runId, workIds: ["kopi"] })) {
+			if (event.type !== "picture" || saved) continue;
+			saved = true;
+			const { data, updatedAt } = await portfolioOf();
+			const mine = { id: "mine", slug: "hand-made", title: "Hand made", blocks: [] };
+			await service.update("dewi", {
+				data: parseWritablePortfolioData({ ...data, works: { items: [...data.works.items, mine] } }),
+				expectedUpdatedAt: updatedAt,
+			});
+		}
+		expect((await portfolioOf()).data.works.items.map((work) => work.title)).toEqual(["Hand made", "Kopi checkout"]);
+	});
+
+	it("makes nothing when the first import holds more works than the plan", async () => {
+		const drafts = Array.from({ length: 7 }, (_, index) => draft(`w${index}`, `Work number ${index}`));
+		const ids = drafts.map(({ id }) => id);
+		await expect(save(await saveRun(drafts), ids)).rejects.toMatchObject({
+			code: "PLAN_LIMIT_REACHED",
+			data: expect.objectContaining({ limit: "portfolioWorks", max: 6, used: 0 }),
+		});
+		expect((await service.get("dewi")).portfolio).toBeNull();
+		expect((await profile.read("dewi")).data.sections.projects).toEqual([]);
+	});
+
 	it("saves the works without the pictures that can't be read", async () => {
 		fixture.pictures.set("https://dewi.design/img/kopi-a.jpg", "missing");
 		const result = outcome(await save(await saveRun([draft("kopi", "Kopi checkout")]), ["kopi"]));

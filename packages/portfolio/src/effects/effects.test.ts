@@ -1,14 +1,15 @@
 import type { PortfolioView } from "../view";
 import type { PortfolioHeroEffect, PortfolioTheme } from "@rezumi/schema/portfolio/themes";
 import { describe, expect, it } from "vite-plus/test";
-import { parseAst } from "vite-plus";
 import { parseWritablePortfolioData } from "@rezumi/schema/portfolio/data";
 import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
 import { PORTFOLIO_ACCENTS, PORTFOLIO_THEME_INFO, PORTFOLIO_THEMES } from "@rezumi/schema/portfolio/themes";
 import { contrastRatio } from "@rezumi/utils/contrast";
-import { testResume } from "../fixtures.test-helpers";
+import { freeNames, testResume } from "../fixtures.test-helpers";
 import { portfolioMessages, portfolioViewMessages } from "../messages";
 import { renderPortfolioPage } from "../page";
+import { sceneScript } from "../scenes";
+import { THEME_SCENES } from "../scenes/editor";
 import { PORTFOLIO_PAGE_SCRIPT } from "../script";
 import { THEME_PALETTES } from "../themes/palettes";
 import { buildPortfolioView } from "../view";
@@ -60,47 +61,6 @@ const GLOBALS = new Set(["document", "undefined", "Array", "Intl", "JSON", "Map"
  */
 const shippedSize = (source: string) => source.replace(/\s+/g, "").length;
 
-/**
- * The names a script reads without declaring them anywhere inside itself (a flat, scope-blind check: any declaration
- * counts everywhere), from its syntax tree.
- */
-function freeNames(source: string): string[] {
-	type Node = { type: string; [key: string]: unknown };
-	const declared = new Set<string>();
-	const used = new Set<string>();
-	const declare = (pattern: Node | null | undefined): void => {
-		if (!pattern) return;
-		if (pattern.type === "Identifier") declared.add(pattern.name as string);
-		else if (pattern.type === "ArrayPattern") (pattern.elements as (Node | null)[]).forEach(declare);
-		else if (pattern.type === "ObjectPattern")
-			for (const property of pattern.properties as Node[])
-				declare((property.type === "RestElement" ? property.argument : property.value) as Node);
-		else if (pattern.type === "AssignmentPattern") declare(pattern.left as Node);
-		else if (pattern.type === "RestElement") declare(pattern.argument as Node);
-	};
-	const walk = (node: unknown, parent?: Node, key?: string): void => {
-		if (!node || typeof node !== "object" || typeof (node as Node).type !== "string") return;
-		const current = node as Node;
-		if (current.type === "VariableDeclarator") declare(current.id as Node);
-		if (current.type === "CatchClause") declare(current.param as Node);
-		if (/Function/.test(current.type)) {
-			declare(current.id as Node);
-			for (const param of current.params as Node[]) declare(param);
-		}
-		if (current.type === "Identifier") {
-			const property = parent?.type === "MemberExpression" && key === "property" && !parent.computed;
-			const objectKey = parent?.type === "Property" && key === "key" && !parent.computed;
-			if (!property && !objectKey) used.add(current.name as string);
-			return;
-		}
-		for (const [childKey, value] of Object.entries(current))
-			if (Array.isArray(value)) for (const child of value) walk(child, current, childKey);
-			else walk(value, current, childKey);
-	};
-	walk(parseAst(source));
-	return [...used].filter((name) => !declared.has(name));
-}
-
 /** The name as a reader gets it: the h1's text without tags. */
 const nameText = (html: string) =>
 	/<h1[^>]*>([\s\S]*?)<\/h1>/
@@ -115,12 +75,15 @@ describe("intro effects", () => {
 		for (const effect of PORTFOLIO_THEME_INFO[theme].effects)
 			it(`${theme} × ${effect}: the real text is in the page and only that effect's code ships`, () => {
 				const page = render(effect, { theme, phrases: ["UX Researcher", "Mentor"] });
+				// A theme's 3D scene comes after the effect's code (`scenes/scenes.test.ts`).
+				const scene = THEME_SCENES[theme];
+				const ending = scene ? sceneScript(scene) : "";
 				expect(nameText(page.html)).toBe("Nadia Rahmawati");
 				expect(page.html).not.toMatch(/undefined|NaN/);
 				if (effect === "none") {
 					expect(page.html).not.toContain("data-pfx");
 					expect(page.css).not.toContain("pfx");
-					expect(page.script).toBe(PORTFOLIO_PAGE_SCRIPT);
+					expect(page.script).toBe(PORTFOLIO_PAGE_SCRIPT + ending);
 					return;
 				}
 				expect(page.html).toContain(`data-pfx="${effect}"`);
@@ -128,7 +91,8 @@ describe("intro effects", () => {
 				for (const other of Object.keys(EFFECT_CSS) as (keyof typeof EFFECT_CSS)[])
 					if (other !== effect && !EFFECT_CSS[effect].includes(EFFECT_CSS[other].trim()))
 						expect(page.css).not.toContain(EFFECT_CSS[other].trim());
-				const extra = page.script.slice(PORTFOLIO_PAGE_SCRIPT.length);
+				expect(page.script.endsWith(ending)).toBe(true);
+				const extra = page.script.slice(PORTFOLIO_PAGE_SCRIPT.length, page.script.length - ending.length);
 				expect(page.script.startsWith(PORTFOLIO_PAGE_SCRIPT)).toBe(true);
 				if ((SCRIPT_EFFECTS as readonly string[]).includes(effect)) expect(extra.length).toBeGreaterThan(0);
 				else expect(extra).toBe("");

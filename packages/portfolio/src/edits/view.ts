@@ -15,6 +15,7 @@ import {
 	PORTFOLIO_THEME_INFO,
 	PORTFOLIO_THEMES,
 } from "@rezumi/schema/portfolio/themes";
+import { isSectionHidden } from "../editing/sections";
 import { importableProjects } from "../initial";
 import { portfolioMessages, portfolioViewMessages } from "../messages";
 import { customSectionEntries, isResumeEntryKind, resumeEntries } from "../resume-entries";
@@ -37,6 +38,16 @@ export const PORTFOLIO_THEME_CHARACTER: Record<PortfolioTheme, string> = {
 		"Blueprint: drafting grid, dimension lines and stamped labels: engineers, architects, product and project people.",
 	galeri:
 		"Quiet luxury gallery: fine serif type, lots of space, large pictures: photographers, designers, fashion, art.",
+	balok:
+		"3D cubes spell the person's initials and can be knocked over, thick buttons and cards to press: developers, data, product designers, game makers.",
+	kristal:
+		"A turning 3D crystal splits light into color beside the name, dark and spacious by default: designers, brand and product people.",
+	kontur:
+		"A 3D paper landscape made from the name, sections stacked like cut sheets, suits every field: finance, consulting, planning, research.",
+	tenun:
+		"A 3D woven cloth whose motif is made from the name, dark and warm with bands of the weave down the page: fashion, craft, hospitality, culture, community work.",
+	sablon:
+		"A screen-print poster: the photo in halftone dots, giant condensed type and full fields of two inks, light and loud: illustrators, graphic designers, musicians, event and campaign people.",
 };
 
 const RESUME_SECTIONS = new Set<string>(PORTFOLIO_RESUME_SECTIONS);
@@ -158,7 +169,7 @@ function sectionsView(input: PortfolioAiViewInput, shown: ReadonlySet<string>, d
 		const customTitle = data.sections.titles[key];
 		const base = {
 			key,
-			hidden: data.sections.hidden.includes(key) ? true : undefined,
+			hidden: isSectionHidden(data, key) ? true : undefined,
 			onPage: shown.has(key),
 			customTitle: customTitle ? true : undefined,
 		};

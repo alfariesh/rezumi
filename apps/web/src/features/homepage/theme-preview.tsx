@@ -3,7 +3,7 @@ import { buttonVariants, Chip, Modal, Spinner, ToggleButton, ToggleButtonGroup }
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { portfolioThemeLineup } from "@rezumi/schema/portfolio/themes";
 import { Icon } from "@rezumi/ui/components/icon";
 import { IconButton } from "@rezumi/ui/components/icon-button";
@@ -51,6 +51,33 @@ function followSampleLink(event: MouseEvent, home: string, onNavigate: (page: Sa
 	onNavigate(page);
 }
 
+const SCENE_MARK = "data-pf-scene=";
+
+/**
+ * A 3D theme's sample needs a frame that allows scripts, because a browser shows no canvas in one that doesn't. Its own
+ * document then forbids them instead: the samples carry none, and the scene is drawn by this page (`playSampleScene`).
+ */
+const withoutScripts = (sample: string) =>
+	sample.replace("<head>", `<head><meta http-equiv="Content-Security-Policy" content="script-src 'none'">`);
+
+/**
+ * Plays a 3D theme's scene in its sample. The scene's code is loaded only for a sample that has one, and until then (or
+ * without it) the sample shows the theme's own drawing. Returns what stops it.
+ */
+function playSampleScene(sample: Document): () => void {
+	let stop: (() => void) | undefined;
+	let left = false;
+	void import("@rezumi/portfolio/scenes")
+		.then(({ playThemeScene }) => {
+			if (!left) stop = playThemeScene(sample);
+		})
+		.catch(() => {});
+	return () => {
+		left = true;
+		stop?.();
+	};
+}
+
 type ThemeSampleFrameProps = {
 	sample: string;
 	title: string;
@@ -61,6 +88,10 @@ type ThemeSampleFrameProps = {
 
 function ThemeSampleFrame({ sample, title, home, anchor, onNavigate }: ThemeSampleFrameProps) {
 	const [ready, setReady] = useState(false);
+	const stopScene = useRef<() => void>(undefined);
+	const hasScene = sample.includes(SCENE_MARK);
+
+	useEffect(() => () => stopScene.current?.(), []);
 
 	return (
 		<>
@@ -71,15 +102,17 @@ function ThemeSampleFrame({ sample, title, home, anchor, onNavigate }: ThemeSamp
 			)}
 			<iframe
 				title={title}
-				srcDoc={sample}
+				srcDoc={hasScene ? withoutScripts(sample) : sample}
 				onLoad={(event) => {
 					const document = event.currentTarget.contentDocument;
 					if (document?.URL !== "about:srcdoc") return;
 					document.addEventListener("click", (click) => followSampleLink(click, home, onNavigate));
 					if (anchor) document.getElementById(anchor)?.scrollIntoView();
+					stopScene.current?.();
+					if (hasScene) stopScene.current = playSampleScene(document);
 					setReady(true);
 				}}
-				sandbox="allow-same-origin"
+				sandbox={hasScene ? "allow-same-origin allow-scripts" : "allow-same-origin"}
 				className={cn("size-full border-0", !ready && "invisible")}
 			/>
 		</>
@@ -88,7 +121,8 @@ function ThemeSampleFrame({ sample, title, home, anchor, onNavigate }: ThemeSamp
 
 /**
  * A theme's whole sample page in a dialog, scrollable as a visitor reads it, on a desktop or a phone width, with the
- * other themes one arrow away. The page is a still document (`themeSample`) in a sandboxed frame: nothing on it runs.
+ * other themes one arrow away. The page is a still document (`themeSample`) in a sandboxed frame: nothing on it runs;
+ * a 3D theme's scene is drawn on it from here (`playSampleScene`).
  */
 export function ThemePreview({ theme, onThemeChange, billingEnabled }: ThemePreviewProps) {
 	const { i18n } = useLingui();

@@ -15,12 +15,13 @@ const { text: max } = PORTFOLIO_LIMITS;
 
 /**
  * Digits only, without a leading 0 or +: "0812-5550-1824" in Indonesia becomes "6281255501824". A trunk "(0)" written
- * after the country code ("+44 (0)20…") is left out.
+ * after the country code ("+44 (0)20…") is left out, and so is the "00" some countries dial instead of the +.
  */
 export function normalizeWhatsAppNumber(text: string, defaultCountryCode = "62"): string {
 	const digits = text.replace(/\(0\)/g, "").replace(/\D/g, "");
 	if (!digits) return "";
 	if (text.trim().startsWith("+")) return digits;
+	if (digits.startsWith("00")) return digits.replace(/^0+/, "");
 	if (digits.startsWith("0")) return `${defaultCountryCode}${digits.replace(/^0+/, "")}`;
 	return digits;
 }
