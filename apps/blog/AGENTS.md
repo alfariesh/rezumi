@@ -66,7 +66,7 @@ The seed is applied once, at setup. On a live site, change the model in the admi
 
 ## Adding a language
 
-Add the code to `src/i18n/config.ts` (Astro and EmDash read it), a catalog to `src/i18n/messages.ts`, the app's `?locale=` value and a date locale in `src/lib/app-links.ts` and `src/lib/dates.ts`, a copy of `src/pages/id/` as `src/pages/<code>/`, `public/og/<code>.png`, and the admin locale in `astro.config.ts`. Then translate the topics and tags in the admin.
+Add the code to `src/i18n/config.ts` (Astro and EmDash read it), a catalog to `src/i18n/messages.ts`, the app's `?locale=` value and a date locale in `src/lib/app-links.ts` and `src/lib/dates.ts`, a copy of `src/pages/id/` as `src/pages/<code>/`, `public/og/<code>.png`, and the admin locale in `astro.config.ts`. Then translate the topics and tags in the admin. Once the language has published articles, add it to `BLOG_LOCALES` in `apps/web/src/libs/links.ts`, so the app's Blog links open it.
 
 ## Managing content with an agent (EmDash MCP)
 

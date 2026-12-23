@@ -7,13 +7,13 @@ import { BrandIcon } from "@rezumi/ui/components/brand-icon";
 import { hreflangFor, localizedPath } from "@rezumi/utils/locale";
 import { Container } from "./ui";
 import { nativeLocaleName, sortedLocales } from "@/features/locale/locale-options";
-import { BLOG_URL } from "@/libs/links";
+import { blogUrl } from "@/libs/links";
 
 type FooterLink =
 	| { label: string; href: string }
 	| { label: string; to: "/ats-checker" | "/auth/register" | "/resume-templates" };
 
-const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
+const getColumns = (locale: string): { id: string; title: string; links: FooterLink[] }[] => [
 	{
 		id: "product",
 		title: t`Product`,
@@ -29,7 +29,7 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 		title: t`Help`,
 		links: [
 			{ label: t`Guides`, href: "/docs" },
-			{ label: t`Blog`, href: BLOG_URL },
+			{ label: t`Blog`, href: blogUrl(locale) },
 			{ label: t`Contact`, href: LEGAL_URLS.contact },
 		],
 	},
@@ -101,6 +101,7 @@ function FooterLanguages() {
 
 /** The footer: the brand and its promise, the links, the languages, and the build. */
 export function LandingFooter() {
+	const { i18n } = useLingui();
 	return (
 		<footer className="border-t border-separator">
 			<Container className="grid gap-12 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -115,7 +116,7 @@ export function LandingFooter() {
 				</div>
 
 				<div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
-					{getColumns().map((column) => (
+					{getColumns(i18n.locale).map((column) => (
 						<nav key={column.id} aria-labelledby={`footer-${column.id}`} className="flex flex-col gap-3 text-sm">
 							<h2 id={`footer-${column.id}`} className="font-semibold">
 								{column.title}

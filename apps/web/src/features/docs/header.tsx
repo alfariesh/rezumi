@@ -1,10 +1,11 @@
 import { buttonVariants } from "@heroui/react";
 import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { Link } from "@tanstack/react-router";
 import { BrandIcon } from "@rezumi/ui/components/brand-icon";
 import { IconButton } from "@rezumi/ui/components/icon-button";
 import { ThemeToggleButton } from "@/features/theme/toggle-button";
-import { BLOG_URL } from "@/libs/links";
+import { blogUrl } from "@/libs/links";
 
 type DocsHeaderProps = {
 	signedIn: boolean;
@@ -13,6 +14,7 @@ type DocsHeaderProps = {
 
 /** The docs' top bar: the brand, the docs' own home, the theme and the one next step, to the app. */
 export function DocsHeader({ signedIn, onOpenMenu }: DocsHeaderProps) {
+	const { i18n } = useLingui();
 	return (
 		<header className="sticky top-0 z-40 bg-background/80 backdrop-blur-lg">
 			<div className="mx-auto flex h-16 max-w-360 items-center gap-2 px-4 sm:gap-3 sm:px-6">
@@ -26,7 +28,10 @@ export function DocsHeader({ signedIn, onOpenMenu }: DocsHeaderProps) {
 				<Link to="/docs" className="text-sm font-medium text-muted hover:text-foreground">
 					{t`Docs`}
 				</Link>
-				<a href={BLOG_URL} className="hidden text-sm font-medium text-muted hover:text-foreground sm:inline">
+				<a
+					href={blogUrl(i18n.locale)}
+					className="hidden text-sm font-medium text-muted hover:text-foreground sm:inline"
+				>
 					{t`Blog`}
 				</a>
 

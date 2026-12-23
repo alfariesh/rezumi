@@ -1,5 +1,6 @@
 import { buttonVariants } from "@heroui/react";
 import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { Link } from "@tanstack/react-router";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
@@ -7,9 +8,10 @@ import { BrandIcon } from "@rezumi/ui/components/brand-icon";
 import { Icon } from "@rezumi/ui/components/icon";
 import { LocaleCombobox } from "@/features/locale/combobox";
 import { ThemeToggleButton } from "@/features/theme/toggle-button";
-import { BLOG_URL } from "@/libs/links";
+import { blogUrl } from "@/libs/links";
 
 export function Header() {
+	const { i18n } = useLingui();
 	const [hidden, setHidden] = useState(false);
 	const { scrollY } = useScroll();
 
@@ -27,7 +29,10 @@ export function Header() {
 					<BrandIcon className="size-10" />
 				</Link>
 
-				<a href={BLOG_URL} className="text-sm font-medium text-muted transition-colors hover:text-foreground">
+				<a
+					href={blogUrl(i18n.locale)}
+					className="text-sm font-medium text-muted transition-colors hover:text-foreground"
+				>
 					{t`Blog`}
 				</a>
 
