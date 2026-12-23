@@ -108,8 +108,8 @@ const alternates =
 			});
 const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLocale);
 
-// Google's tag reports a `q` in the address as a site search, text included, whatever `page_location` says. The privacy
-// policy promises search text stays here, so search results load no tag.
+// With "Site search" on in GA, Google's tag reports a `q` in the address, text included, whatever `page_location` says.
+// The privacy policy promises search text stays here, so search results load no tag, however GA is set.
 const measured = import.meta.env.PROD && !Astro.url.searchParams.has("q");
 ---
 
