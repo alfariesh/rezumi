@@ -7,6 +7,7 @@ import { BrandIcon } from "@rezumi/ui/components/brand-icon";
 import { hreflangFor, localizedPath } from "@rezumi/utils/locale";
 import { Container } from "./ui";
 import { nativeLocaleName, sortedLocales } from "@/features/locale/locale-options";
+import { BLOG_URL } from "@/libs/links";
 
 type FooterLink =
 	| { label: string; href: string }
@@ -28,7 +29,7 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 		title: t`Help`,
 		links: [
 			{ label: t`Guides`, href: "/docs" },
-			{ label: t`Blog`, href: "https://blog.rezumi.app" },
+			{ label: t`Blog`, href: BLOG_URL },
 			{ label: t`Contact`, href: LEGAL_URLS.contact },
 		],
 	},

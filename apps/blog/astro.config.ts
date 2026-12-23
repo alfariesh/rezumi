@@ -38,6 +38,7 @@ export default defineConfig({
 		...Object.assign({}, ...locales.map((locale) => localizedRules(locale === defaultLocale ? "" : `/${locale}`))),
 		"/sitemap.xml": page("posts"),
 		"/sitemap-[collection].xml": page("posts"),
+		"/sitemap-topics.xml": page("posts"),
 		"/robots.txt": page("emdash:settings"),
 		"/llms.txt": page("posts"),
 	},

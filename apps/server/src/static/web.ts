@@ -191,10 +191,11 @@ const CONSENT_REGIONS = [
 /**
  * The Google Analytics 4 tag for `id`. Advertising storage and signals stay off everywhere; analytics cookies are off in
  * the consent regions. Automatic page views are off: the app sends its own with the route's pattern for an address
- * (apps/web/src/libs/analytics.ts), so resume names and ids in titles and paths never reach Google. That needs two
- * settings in GA: turn off "page changes based on browser history events" in the stream's enhanced measurement, and
- * "Ignore duplicate instances of on-page configuration" in the Google tag's settings (while it is on, Google drops this
- * `config`, `send_page_view: false` included, and sends its own page views with the real address).
+ * (apps/web/src/libs/analytics.ts), so resume names and ids in titles and paths never reach Google. That needs three
+ * settings in GA: turn off "page changes based on browser history events" and "Site search" (it sends the text of `?q=`
+ * and `?query=`) in the stream's enhanced measurement, and "Ignore duplicate instances of on-page configuration" in the
+ * Google tag's settings (while it is on, Google drops this `config`, `send_page_view: false` included, and sends its own
+ * page views with the real address).
  */
 function analyticsTag(id: string, locale?: Locale) {
 	const consent = JSON.stringify({

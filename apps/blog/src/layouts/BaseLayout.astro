@@ -107,6 +107,10 @@ const alternates =
 				return href ? [{ hreflang: other, href: absoluteUrl(href) }] : [];
 			});
 const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLocale);
+
+// With "Site search" on in GA, Google's tag reports a `q` in the address, text included, whatever `page_location` says.
+// The privacy policy promises search text stays here, so search results load no tag, however GA is set.
+const measured = import.meta.env.PROD && !Astro.url.searchParams.has("q");
 ---
 
 <!doctype html>
@@ -134,7 +138,7 @@ const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLo
 			})();
 		</script>
 		{
-			import.meta.env.PROD && (
+			measured && (
 				<>
 					<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`} />
 					<script is:inline define:vars={{ id: GOOGLE_ANALYTICS_ID, siteLanguage: locale }}>
@@ -159,17 +163,23 @@ const xDefault = alternates.find((alternate) => alternate.hreflang === defaultLo
 							],
 						});
 						gtag("js", new Date());
-						// Only campaign parameters of the query are kept, so search terms never reach Google.
+						// Only campaign parameters of the query are kept.
 						const params = new URLSearchParams(location.search);
 						const kept = new URLSearchParams(
 							[...params].filter(([key]) => /^(utm_[a-z_]+|gclid|gbraid|wbraid|ref)$/.test(key)),
 						).toString();
-						// The page's language rides on every event, as on the app (`site_language`, a custom dimension in GA).
+						const page_location = location.origin + location.pathname + (kept ? `?${kept}` : "");
+						// `set` carries the cleaned address onto the tag's automatic events (scroll, outbound click).
+						gtag("set", { page_location });
 						gtag("config", id, {
 							allow_google_signals: false,
+							send_page_view: false,
 							site_language: siteLanguage,
-							page_location: location.origin + location.pathname + (kept ? `?${kept}` : ""),
+							page_location,
 						});
+						// The blog shares its Google tag with the app, whose container turns the automatic page view off, so each page
+						// sends its own. The language rides on the event (`site_language`, a custom dimension in GA), as on the app.
+						gtag("event", "page_view", { site_language: siteLanguage, page_location });
 					</script>
 				</>
 			)
