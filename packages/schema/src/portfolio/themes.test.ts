@@ -36,6 +36,8 @@ describe("portfolio themes", () => {
 			"kontur",
 			"tenun",
 			"sablon",
+			"irama",
+			"taman",
 		]);
 		expect(PORTFOLIO_THEMES.filter(isFreePortfolioTheme)).toEqual(["lugas", "prima"]);
 		expect(defaultPortfolioTheme).toBe("lugas");
@@ -66,6 +68,8 @@ describe("portfolio themes", () => {
 			kontur: ["light", "fade-up", "big", "schibsted"],
 			tenun: ["dark", "fade-up", "big", "fraunces-inter"],
 			sablon: ["light", "none", "big", "sofia-instrument"],
+			irama: ["dark", "fade-up", "big", "bricolage-dm"],
+			taman: ["light", "fade-up", "big", "fraunces-inter"],
 		});
 	});
 

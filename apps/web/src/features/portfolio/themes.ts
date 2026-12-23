@@ -34,6 +34,8 @@ export const themeDescription = (theme: PortfolioTheme) =>
 		kontur: t`A 3D paper landscape made from your name, with sections stacked like cut sheets.`,
 		tenun: t`A living 3D cloth woven from your name, with bands of its pattern all the way down the page.`,
 		sablon: t`A screen-printed poster: your photo in giant dots of two inks, your name as large as the page.`,
+		taman: t`A painted garden surrounds your introduction, with arched frames for your work.`,
+		irama: t`A vinyl record frames your portrait and your projects form a numbered track list.`,
 	})[theme];
 
 /** Whom each theme suits (`01-desain.md` section 5). */
@@ -56,6 +58,8 @@ export const themeAudience = (theme: PortfolioTheme) =>
 		kontur: t`Suits every field, from finance and consulting to planning and research.`,
 		tenun: t`For culture, craft, fashion and hospitality people, writers and photographers.`,
 		sablon: t`For designers, illustrators, musicians, marketers and anyone who wants to stand out.`,
+		taman: t`For illustrators, writers and floral designers.`,
+		irama: t`For musicians, producers and visual creators.`,
 	})[theme];
 
 /** The intro effects' names and what they do (`01-desain.md` section 18). */

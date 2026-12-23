@@ -25,6 +25,8 @@ export type RenderPortfolioPageInput = {
 	 * doesn't.
 	 */
 	imageUrl?: (src: string) => string | undefined;
+	/** Directory for theme illustrations in standalone previews. Defaults to the app origin. */
+	themeArtBase?: string;
 	/** The footer's year. Given rather than read from the clock, so a render is a pure function of its input. */
 	year: number;
 	/** Where the "Made with Rezumi" badge links: the app's home. */
@@ -165,6 +167,7 @@ export function renderPortfolioPage(input: RenderPortfolioPageInput): PortfolioP
 			const shape = name && Object.hasOwn(icons, name) ? icons[name] : undefined;
 			return typeof shape === "string" ? shape : null;
 		},
+		themeArtBase: input.themeArtBase ?? `${input.creditUrl}/portfolio-themes/`,
 		imageUrl: input.imageUrl ?? pageImageUrl,
 		nextId: (prefix) => `${prefix}-${++counter}`,
 		...(input.live ? { live: input.live } : {}),

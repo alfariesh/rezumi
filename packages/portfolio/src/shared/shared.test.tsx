@@ -25,6 +25,7 @@ function draw(
 		messages,
 		locale: view.locale,
 		icon: () => null,
+		themeArtBase: "/portfolio-themes/",
 		imageUrl,
 		nextId: (prefix) => `${prefix}-1`,
 		page: { kind: "home" },

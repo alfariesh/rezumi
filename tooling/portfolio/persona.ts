@@ -172,6 +172,8 @@ export const THEME_PERSONAS: Record<PortfolioTheme, PersonaId> = {
 	kontur: "anindya",
 	tenun: "laras",
 	sablon: "citra",
+	taman: "laras",
+	irama: "citra",
 };
 
 /** A stored file the persona's portfolio uses. */
@@ -259,6 +261,8 @@ const COVER_STYLES: Record<PortfolioTheme, CoverStyle> = {
 	kontur: { font: SERIF, weight: 700, glyph: 0.55, art: 370 },
 	tenun: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
 	sablon: { font: SANS, weight: 700, glyph: 0.56, art: 359 },
+	taman: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
+	irama: { font: SANS, weight: 700, glyph: 0.56, art: 359 },
 };
 
 /** Breaks `text` into lines of at most `chars` characters, at spaces. */

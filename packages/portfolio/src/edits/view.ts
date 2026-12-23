@@ -48,6 +48,10 @@ export const PORTFOLIO_THEME_CHARACTER: Record<PortfolioTheme, string> = {
 		"A 3D woven cloth whose motif is made from the name, dark and warm with bands of the weave down the page: fashion, craft, hospitality, culture, community work.",
 	sablon:
 		"A screen-print poster: the photo in halftone dots, giant condensed type and full fields of two inks, light and loud: illustrators, graphic designers, musicians, event and campaign people.",
+	irama:
+		"A vinyl record frames your portrait and your projects form a numbered track list. For musicians, producers and visual creators.",
+	taman:
+		"A painted garden surrounds your introduction, with arched frames for your work. For illustrators, writers and floral designers.",
 };
 
 const RESUME_SECTIONS = new Set<string>(PORTFOLIO_RESUME_SECTIONS);
