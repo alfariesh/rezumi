@@ -62,7 +62,7 @@ menata ulang `.pf-head` dengan `data-nav` / `data-menu` di akar `.pf`.
 - `@media (prefers-reduced-motion:reduce)` mematikan gerak; `@media print` tetap terbaca.
 - Semua varian yang didaftarkan tema di `PORTFOLIO_THEME_INFO[x].variants` benar-benar digambar berbeda.
 - Tidak ada JavaScript baru: halaman hanya memuat satu skrip bersama (`script.ts`). Satu-satunya pengecualian adalah
-  adegan 3D di halaman utama Balok, Kristal, dan Kontur (`phase-16-tema-3d.md`).
+  adegan 3D di halaman utama Balok, Kristal, dan Kontur (`phase-16-tema-3d.md`), serta Tenun dan Sablon (`phase-17-tema-tenun-sablon.md`).
 
 ## Alat cek tampilan
 

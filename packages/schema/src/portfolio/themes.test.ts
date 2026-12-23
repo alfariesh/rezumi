@@ -34,6 +34,8 @@ describe("portfolio themes", () => {
 			"balok",
 			"kristal",
 			"kontur",
+			"tenun",
+			"sablon",
 		]);
 		expect(PORTFOLIO_THEMES.filter(isFreePortfolioTheme)).toEqual(["lugas", "prima"]);
 		expect(defaultPortfolioTheme).toBe("lugas");
@@ -62,6 +64,8 @@ describe("portfolio themes", () => {
 			balok: ["light", "none", "kpi", "rubik"],
 			kristal: ["dark", "none", "big", "geologica"],
 			kontur: ["light", "fade-up", "big", "schibsted"],
+			tenun: ["dark", "fade-up", "big", "fraunces-inter"],
+			sablon: ["light", "none", "big", "sofia-instrument"],
 		});
 	});
 

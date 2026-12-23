@@ -29,8 +29,10 @@ import { PaperPage } from "./paper/theme";
 import { PRIMA_CSS } from "./prima/css";
 import { PrimaPage } from "./prima/theme";
 import { RANCANG_RENDERER } from "./rancang";
+import { SABLON_RENDERER } from "./sablon";
 import { SINTAKS_RENDERER } from "./sintaks";
 import { SISI_RENDERER } from "./sisi";
+import { TENUN_RENDERER } from "./tenun";
 import { WARTA_RENDERER } from "./warta";
 
 /** A theme as the renderer uses it: its page component, its rules, and its neutral colours per mode. */
@@ -93,6 +95,8 @@ const RENDERERS: Record<PortfolioTheme, ThemeRenderer> = {
 	balok: BALOK_RENDERER,
 	kristal: KRISTAL_RENDERER,
 	kontur: KONTUR_RENDERER,
+	tenun: TENUN_RENDERER,
+	sablon: SABLON_RENDERER,
 };
 
 /** The themes with a renderer, all of them; `@rezumi/portfolio/editor` lists the same ones without loading them. */
