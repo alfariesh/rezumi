@@ -23,7 +23,7 @@ const BRIGHT = 4;
 /** Half of one repeat, in crossings: every figure is woven mirrored, so the other half follows from it. */
 export const HALF = 24;
 /** How many of the last rows go on for as long as the cloth is. */
-export const REPEAT = 12;
+const REPEAT = 12;
 
 type Row = number[];
 
