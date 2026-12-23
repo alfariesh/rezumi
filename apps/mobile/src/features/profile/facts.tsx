@@ -17,6 +17,7 @@ import { FACT_CATEGORIES, categoryLabel, categoryOf, factExcerpt, sourceLabel } 
 import { client, orpc } from "@/api/client";
 import { getServer, useSession } from "@/auth/session";
 import { useCareerQueries, useUndoRows } from "@/features/career/hooks";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { useIsTablet } from "@/shell/use-is-tablet";
 import {
 	Button,
@@ -119,7 +120,12 @@ function FactsContent() {
 				action={{ label: t`Retry`, onPress: () => void facts.refetch() }}
 			/>
 		);
-	else if (!facts.data) body = <FactRowsSkeleton />;
+	else if (!facts.data)
+		body = (
+			<UnlessOffline>
+				<FactRowsSkeleton />
+			</UnlessOffline>
+		);
 	else if (all.length === 0)
 		body = (
 			<EmptyState

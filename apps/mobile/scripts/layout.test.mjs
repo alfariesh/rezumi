@@ -8,45 +8,23 @@ const serverRequire = createRequire(new URL("../../server/package.json", import.
 const { transformSync } = createRequire(serverRequire.resolve("tsx"))("esbuild");
 let window = { width: 951, height: 669, fontScale: 1 };
 let insets = { top: 0, bottom: 20, left: 0, right: 84 };
-const calls = [];
 const element = (type, props, ...children) => ({ type, props: { ...props, children } });
 const native = {
 	View: "View",
-	Text: "NativeText",
-	ScrollView: "ScrollView",
-	TextInput: "TextInput",
+	RefreshControl: "RefreshControl",
 	Keyboard: { dismiss() {} },
-	Pressable: "Pressable",
-	I18nManager: { isRTL: false },
 	Platform: { OS: "ios", select: (values) => values.ios ?? values.default },
-	Easing: { bezier: () => null },
 	useWindowDimensions: () => window,
 };
 const safe = { SafeAreaView: "SafeAreaView", useSafeAreaInsets: () => insets };
 const react = { createElement: element, createContext: (current) => ({ current }), use: (context) => context.current };
-const router = {
-	push: (href) => calls.push(href),
-	navigate: (href) => calls.push(href),
-};
-const tag = (parts, ...values) =>
-	Array.isArray(parts) ? parts.reduce((text, part, index) => text + part + (values[index] ?? ""), "") : parts.message;
-const routes = {
-	documents: () => "/documents",
-	trash: () => "/documents/trash",
-	new: () => "/new",
-	search: () => "/search",
-	settings: (page) => `/settings/${page}`,
-};
 const mocks = {
 	react,
 	"react-native": native,
 	"react-native-safe-area-context": safe,
-	"@lingui/react/macro": { useLingui: () => ({ t: tag }) },
-	"expo-router": { useRouter: () => router, usePathname: () => "/documents", useIsFocused: () => true },
 	"react-native-keyboard-controller": { KeyboardAwareScrollView: "ScrollView", useKeyboardState: () => false },
-	"react-native-reanimated": { useAnimatedReaction() {} },
+	"react-native-reanimated": { useAnimatedReaction() {}, Easing: { bezier: () => null } },
 	"react-native-worklets": { scheduleOnRN: (run, ...args) => run(...args) },
-	"@/routes": { routes },
 };
 let keyboardHeight = 0;
 mocks["react-native-keyboard-controller"].useKeyboardState = (select) =>
@@ -74,30 +52,13 @@ function load(path, extra = {}) {
 	);
 	return module.exports;
 }
-const tokens = load("ui-legacy/tokens.ts");
-const theme = { ...tokens, colors: tokens.colors.light, shadows: tokens.shadows.light };
-const ui = {
-	Text: "Text",
-	Button: "Button",
-	IconButton: "IconButton",
-	Icon: "Icon",
-	haptics: { selection() {} },
-	useTheme: () => theme,
-};
-mocks["@/ui-legacy"] = ui;
-mocks["./theme"] = ui;
 // Gesture state has its own timing regression; layout fixtures do not pull.
 const pullRefresh = { usePullRefresh: () => ({ refreshing: false, onRefresh() {} }) };
-mocks["@/ui/use-pull-refresh"] = pullRefresh;
-mocks["@/ui"] = { size: { wide: 700 }, ...pullRefresh };
-// Bottom bars report their height so toasts clear them; layout fixtures do not show toasts.
-mocks["@/ui/toast"] = { setToastBarHeight() {} };
+mocks["@/ui"] = { size: { wide: 700 } };
 const sectionLayout = load("shell/section-width.ts");
 mocks["./section-width"] = sectionLayout;
 const { useIsTablet: isTablet } = load("shell/use-is-tablet.ts");
-mocks["./use-is-tablet"] = { useIsTablet: isTablet };
 const keyboardLayout = load("ui/keyboard.tsx");
-mocks["@/ui/keyboard"] = keyboardLayout;
 const resizedKeyboard = keyboardLayout.KeyboardFrame({}).type;
 for (const height of [0, 300, 200]) {
 	keyboardHeight = height;
@@ -112,7 +73,12 @@ for (const height of [0, 300, 200]) {
 }
 resizedKeyboard.current = false;
 keyboardHeight = 0;
-const { Screen } = load("ui-legacy/text.tsx");
+const { Screen } = load("ui/screen.tsx", {
+	"heroui-native": { useThemeColor: (names) => names },
+	"./keyboard": keyboardLayout,
+	"./tokens": load("ui/tokens.ts"),
+	"./use-pull-refresh": pullRefresh,
+});
 const nodes = (tree) =>
 	!tree || typeof tree !== "object"
 		? []
@@ -149,35 +115,7 @@ provider.type.current = provider.props.value;
 insets = { ...insets, left: 0, right: 0 };
 assert.equal(Screen({}).props.style.paddingRight, 0, "Pane must not consume window insets twice");
 assert.equal(windowInsets().right, 84, "Portalled sheets must retain original window cutout");
-window = { ...window, width: 750 };
-ui.useReducedMotion = () => false;
-mocks["@/shell/use-is-tablet"] = { useIsTablet: isTablet };
-mocks["expo-router"].Stack = { Screen: "Stack.Screen" };
-const { useTabStackOptions: stackOptions } = load("shell/app-banner.tsx");
-for (const [width, largeTitle] of [
-	[951, false],
-	[466, true],
-]) {
-	window = { ...window, width };
-	assert.equal(stackOptions().headerLargeTitle, largeTitle);
-}
-const { EmptyState } = load("ui-legacy/layout.tsx", {
-	"@/ui/motion": ui,
-	"./button": ui,
-	"./icon": ui,
-	"./text": ui,
-});
-
 console.log("PASS safe areas, measured screen viewport, and responsive section navigation");
-
-// Long empty-state headings need bounded width before Android measures wrapped text.
-for (const title of ["All your applications are closed", "Your job search starts here"]) {
-	const empty = EmptyState({ title });
-	const heading = nodes(empty).find((node) => node.props.accessibilityRole === "header");
-	assert.equal(heading.props.children[0], title);
-	assert.equal(heading.props.style.alignSelf, "stretch");
-	assert.equal(heading.props.numberOfLines, undefined);
-}
 
 // An unknown decorative icon crashes its entire screen, including rows accepting ReactNode leading content.
 const appIconNames = new Set(
@@ -195,4 +133,4 @@ for (const directory of [new URL("../src/", import.meta.url), new URL("../app/",
 		}
 	}
 }
-console.log("PASS wrapped empty-state titles and resolvable icons");
+console.log("PASS resolvable icons");

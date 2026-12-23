@@ -10,6 +10,9 @@ import { useSourcesFlow } from "./use-sources-flow";
 jest.mock("@/api/client", () => ({
 	client: { profile: { sources: { adoptPhoto: jest.fn(async ({ url }: { url: string }) => ({ url })) } } },
 }));
+jest.mock("./queries", () => ({ refreshSources: jest.fn() }));
+jest.mock("@/features/site-import/import-site", () => ({ importSite: jest.fn(), keptImport: jest.fn() }));
+jest.mock("@tanstack/react-query", () => ({ useQueryClient: () => ({}) }));
 jest.mock("./read-file", () => ({ readResumeFile: jest.fn() }));
 
 const project = (id: string, name: string) =>
@@ -50,6 +53,7 @@ const flowFor = (base: ProfileData, excluded: string[] = []) =>
 			github: "",
 			aiAvailable: false,
 			restore: { ...restore, excluded },
+			scope: "account",
 		}),
 	);
 

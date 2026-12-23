@@ -7,6 +7,7 @@ import { useUserTime } from "@/features/applications/date";
 import { creditCount, describeCreditEntry, useCreditHistory } from "@/features/billing/credits";
 import { usePlanQuery } from "@/features/billing/plan";
 import { PlanCard } from "@/features/billing/plan-card";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { Button, EmptyState, ListRow, ListSection, Skeleton } from "@/ui";
 
 export default function PlanScreen() {
@@ -43,7 +44,11 @@ export default function PlanScreen() {
 
 	return (
 		<SettingsPage title={t`Plan`} onRefresh={refresh}>
-			{query.isPending ? <Skeleton className="h-32 rounded-2xl" variant="none" /> : null}
+			{query.isPending ? (
+				<UnlessOffline kind="inline">
+					<Skeleton className="h-32 rounded-2xl" variant="none" />
+				</UnlessOffline>
+			) : null}
 			{query.isError ? (
 				<EmptyState
 					kind="inline"

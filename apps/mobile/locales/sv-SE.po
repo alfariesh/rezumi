@@ -64,9 +64,29 @@ msgstr "\"{value}\" är inte en vanlig adress som name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "\"{value}\" börjar efter idag. Kontrollera årtalet eller markera det som aktuellt."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Lägg till projekt} one {Lägg till # projekt} other {Lägg till # projekt}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {Tillagt i din profil. Projekten fanns redan i portfolion.} one {Tillagt i din profil, och # projekt i portfolion.} other {Tillagt i din profil, och # projekt i portfolion.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# sida} other {# sidor}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# bild kunde inte kopieras. Projekten sparades utan den.} other {# bilder kunde inte kopieras. Projekten sparades utan dem.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# sparat erbjudande} other {# sparade erbjudanden}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {# projekt från din webbplats finns nu i din portfolio.} other {# projekt från din webbplats finns nu i din portfolio.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {Lade till # projekt från din webbplats.} other {Lade till # projekt från din webbplats.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {Och # projekt till din portfolio} other {Och # projekt till din portfolio}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {För # dag} other {För # dagar}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {Hittade # sida om dina projekt} other {Hittade # sidor om dina projekt}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -286,23 +331,23 @@ msgstr ""
 #. placeholder {1}: TRIAL_CREDITS.validDays
 #: src/features/account/plan-screen.tsx
 msgid "{0} come with your first use of Rezumi AI, valid for {1} days."
-msgstr ""
+msgstr "{0} ingår första gången du använder Rezumi AI, giltiga i {1} dagar."
 
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "{0} didn't answer in time. Try again in a moment."
-msgstr ""
+msgstr "{0} svarade inte i tid. Försök igen om en stund."
 
 #. placeholder {0}: company.size
 #: src/features/jobs/listing-detail.tsx
 msgid "{0} employees"
-msgstr ""
+msgstr "{0} anställda"
 
 #. placeholder {0}: creditCount(credits.nextExpiry.credits)
 #. placeholder {1}: formatDate(credits.nextExpiry.at)
 #: src/features/account/plan-screen.tsx
 msgid "{0} expire on {1}"
-msgstr ""
+msgstr "{0} löper ut den {1}"
 
 #. placeholder {0}: draft.time
 #. placeholder {1}: draft.timezone
@@ -344,7 +389,7 @@ msgstr ""
 #. placeholder {0}: face.weight
 #: src/features/design/uploaded-fonts.tsx
 msgid "{0} italic"
-msgstr ""
+msgstr "{0} kursiv"
 
 #. placeholder {0}: i18n.number(bytes.data / 1024, { maximumFractionDigits: 1 })
 #: src/features/account/storage-screen.tsx
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} mer"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} av {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -477,7 +528,7 @@ msgstr "{count, plural, one {# kolumn} other {# kolumner}}"
 #: src/features/billing/ai-source.ts
 #: src/features/billing/credits.ts
 msgid "{count, plural, one {# credit} other {# credits}}"
-msgstr ""
+msgstr "{count, plural, one {# kredit} other {# krediter}}"
 
 #: src/features/write/add-section.tsx
 #: src/features/write/section-row.tsx
@@ -494,11 +545,11 @@ msgstr ""
 
 #: src/features/jobs/jobs-header.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
-msgstr ""
+msgstr "{count, plural, one {# jobb} other {# jobb}}"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
-msgstr ""
+msgstr "{count, plural, one {# markerad} other {# markerade}}"
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "{count, plural, one {Apply # change} other {Apply # changes}}"
@@ -679,7 +730,7 @@ msgstr ""
 #. placeholder {0}: keys.length
 #: src/features/onboarding/source-review.tsx
 msgid "{kept} of {0}"
-msgstr ""
+msgstr "{kept} av {0}"
 
 #: src/features/applications/detail/interviews.tsx
 #: src/features/applications/next-step.ts
@@ -712,7 +763,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "{left, plural, one {# left, expires on {expires}} other {# left, expires on {expires}}}"
-msgstr ""
+msgstr "{left, plural, one {# kvar, löper ut {expires}} other {# kvar, löper ut {expires}}}"
 
 #. placeholder {0}: quota.max
 #. placeholder {1}: quota.max
@@ -766,7 +817,7 @@ msgstr "{minutes} min"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{missing} missing"
-msgstr ""
+msgstr "{missing} saknas"
 
 #: src/features/check/messages.ts
 msgid "{name} added to page 1"
@@ -799,7 +850,7 @@ msgstr "{name} skriver aldrig ut"
 
 #: src/features/applications/detail/contacts.tsx
 msgid "{name} removed"
-msgstr ""
+msgstr "{name} togs bort"
 
 #: src/features/check/messages.ts
 msgid "{name} sits in the sidebar"
@@ -807,11 +858,11 @@ msgstr "{name} sitter i sidofältet"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style"
-msgstr ""
+msgstr "Stilen {name}"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style applied"
-msgstr ""
+msgstr "Stilen {name} tillämpades"
 
 #: src/features/check/messages.ts
 msgid "{name} uses one column"
@@ -837,7 +888,7 @@ msgstr "{open, plural, one {# sak att granska.} other {# saker att granska.}}"
 
 #: src/features/write/profile-link.tsx
 msgid "{others, plural, one {Saved to your Profile. # other resume was updated too.} other {Saved to your Profile. # other resumes were updated too.}}"
-msgstr ""
+msgstr "{others, plural, one {Sparat i din profil. # annat CV uppdaterades också.} other {Sparat i din profil. # andra CV:n uppdaterades också.}}"
 
 #: src/features/letters/write.tsx
 msgid "{pairingName} type"
@@ -845,7 +896,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{partial} partly"
-msgstr ""
+msgstr "{partial} delvis"
 
 #: src/features/check/issues-tab.tsx
 msgid "{passed} of {total}"
@@ -859,20 +910,24 @@ msgstr "{passedRules} av {totalRules} kontroller godkänns."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# föreslagen ändring på den här sidan · inget ändras förrän du godkänner} other {# föreslagna ändringar på den här sidan · inget ändras förrän du godkänner}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
-msgstr ""
+msgstr "{range} i månaden"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a year"
-msgstr ""
+msgstr "{range} om året"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} an hour"
-msgstr ""
+msgstr "{range} i timmen"
 
 #: src/features/design/gallery-filters.tsx
 msgid "{shown} of {listed} shown"
@@ -896,7 +951,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{supported} supported"
-msgstr ""
+msgstr "{supported} stöds"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "{supported} supported · {partial} partly · {missing} missing"
@@ -1045,7 +1100,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
-msgstr ""
+msgstr "En CAA-post på domänen blockerar HTTPS-certifikatet. Ta bort posten eller tillåt certifikatutfärdaren och kontrollera igen."
 
 #: src/features/check/messages.ts
 msgid "A city and country let roles be matched to where you are."
@@ -1073,7 +1128,7 @@ msgstr "Ett datum kommer inte att läsas"
 
 #: src/features/share/custom-domain.tsx
 msgid "A domain without www needs a DNS provider that allows it"
-msgstr ""
+msgstr "Domäner utan www kräver att DNS-leverantören stöder det"
 
 #: src/features/profile/stories-reader.tsx
 #: src/features/profile/stories.tsx
@@ -1098,7 +1153,7 @@ msgstr "Ett mellanrum är inget problem. Lägg till en enradig förklaring om du
 
 #: src/features/career/schedule-fields.tsx
 msgid "A job title works best, such as “Product designer”."
-msgstr ""
+msgstr "En jobbtitel fungerar bäst, till exempel ”produktdesigner”."
 
 #: src/features/check/messages.ts
 msgid "A link isn't a full address"
@@ -1118,7 +1173,7 @@ msgstr "En modells åsikt, inte en dom. Det kan vara fel."
 
 #: src/features/documents/library-states.tsx
 msgid "A new letter takes its sender details and design from your latest resume."
-msgstr ""
+msgstr "Ett nytt brev hämtar avsändaruppgifter och design från ditt senaste CV."
 
 #: src/features/ats-checker/messages.ts
 msgid "A numeric date reads differently in different countries."
@@ -1184,7 +1239,7 @@ msgstr "Om den här appen"
 #. placeholder {0}: company.name
 #: src/features/jobs/listing-detail.tsx
 msgid "About {0}"
-msgstr ""
+msgstr "Om {0}"
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "About 90 seconds when spoken"
@@ -1192,7 +1247,7 @@ msgstr "Ungefär 90 sekunder när det sägs högt"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "About me"
-msgstr ""
+msgstr "Om mig"
 
 #: src/features/account/help-screen.tsx
 msgid "About Rezumi"
@@ -1200,16 +1255,16 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "About the job"
-msgstr ""
+msgstr "Om jobbet"
 
 #. Template gallery filter: research, teaching and scholarships
 #: src/features/design/preset-names.ts
 msgid "Academic"
-msgstr ""
+msgstr "Akademisk"
 
 #: src/features/design/entries-group.tsx
 msgid "Accent"
-msgstr ""
+msgstr "Accent"
 
 #: src/features/design/color-group.tsx
 msgid "Accent color"
@@ -1255,22 +1310,26 @@ msgstr ""
 msgid "Action"
 msgstr "Handling"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Active"
 msgstr "Aktiv"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active cover letters"
-msgstr ""
+msgstr "Aktiva följebrev"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active resumes"
-msgstr ""
+msgstr "Aktiva CV:n"
 
 #. placeholder {0}: formatDate(end)
 #: src/features/billing/plan-card.tsx
 msgid "Active until {0}"
-msgstr ""
+msgstr "Aktivt till {0}"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Activity"
@@ -1304,7 +1363,7 @@ msgstr "Lägg till ett faktum"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a label"
-msgstr ""
+msgstr "Lägg till en etikett"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a link"
@@ -1352,7 +1411,7 @@ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Add a role to look for."
-msgstr ""
+msgstr "Lägg till en roll att söka efter."
 
 #: src/features/profile/preferences.tsx
 msgid "Add a role, then Return"
@@ -1399,7 +1458,7 @@ msgstr "Lägg till AI-leverantör"
 #. placeholder {0}: missing.length
 #: src/features/write/add-row.tsx
 msgid "Add all ({0})"
-msgstr ""
+msgstr "Lägg till alla ({0})"
 
 #: src/features/entries/text-fields.tsx
 msgid "Add an @ and the domain, like name@example.com"
@@ -1432,7 +1491,7 @@ msgstr "Lägg till en intervju för att planera inför den"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Add any of these and we'll fill in your Profile. You check everything before it's saved."
-msgstr ""
+msgstr "Lägg till något av det här, så fyller vi i din profil. Du granskar allt innan det sparas."
 
 #: src/features/profile/bring-screen.tsx
 msgid "Add any of these and we'll find what your Profile is missing. You check everything before it's added."
@@ -1444,7 +1503,7 @@ msgstr "Lägg till pris"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add block"
-msgstr ""
+msgstr "Lägg till block"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add blocks to show what you did and what changed."
@@ -1494,7 +1553,7 @@ msgstr "Lägg till erfarenhet"
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
 msgid "Add fact"
-msgstr ""
+msgstr "Lägg till faktauppgift"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
@@ -1502,7 +1561,7 @@ msgstr "Lägg till siffror där du har dem: volymer, procentandelar, tidsramar, 
 
 #: src/features/write/add-row.tsx
 msgid "Add from Profile"
-msgstr ""
+msgstr "Lägg till från Profil"
 
 #: src/features/entries/fields.ts
 msgid "Add interest"
@@ -1543,7 +1602,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures"
-msgstr ""
+msgstr "Lägg till bilder"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures to this work"
@@ -1593,7 +1652,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Add testimonial"
-msgstr ""
+msgstr "Lägg till omdöme"
 
 #: src/features/entries/fields.ts
 msgid "Add text"
@@ -1613,7 +1672,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Add the roles you want"
-msgstr ""
+msgstr "Lägg till rollerna du vill ha"
 
 #: src/features/share/custom-domain.tsx
 msgid "Add these records where you manage the domain, then check. Changes can take a few hours to reach everyone."
@@ -1653,7 +1712,11 @@ msgstr "Lägg till vad som hände innan du kan spara."
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Add work"
-msgstr ""
+msgstr "Lägg till projekt"
+
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Lägg i stället till din LinkedIn-profil i LinkedIn-fältet."
 
 #: src/features/check/messages.ts
 msgid "Add your name"
@@ -1661,7 +1724,7 @@ msgstr "Lägg till ditt namn"
 
 #: src/features/onboarding/messages.ts
 msgid "Add your own AI connection in Settings, or choose Rezumi AI."
-msgstr ""
+msgstr "Lägg till en egen AI-anslutning i Inställningar eller välj Rezumi AI."
 
 #: src/features/assistant/provider.tsx
 msgid "Add your own connection to start a conversation."
@@ -1669,7 +1732,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Added by Rezumi"
-msgstr ""
+msgstr "Tillagt av Rezumi"
 
 #: src/features/profile/facts-labels.ts
 #: src/features/workspace/fit/requirement-card.tsx
@@ -1730,7 +1793,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Adds your own public projects."
-msgstr ""
+msgstr "Lägger till dina egna offentliga projekt."
 
 #: src/features/design/design-pane.tsx
 msgid "Advanced"
@@ -1775,7 +1838,7 @@ msgstr "Mot dina krav"
 #. Icon picker category: artificial intelligence
 #: src/features/design/preset-names.ts
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 #: src/features/account/ai-screen.tsx
 #: src/features/account/preferences-screen.tsx
@@ -1854,7 +1917,7 @@ msgstr ""
 
 #: src/features/check/writing-tab.tsx
 msgid "AI review"
-msgstr ""
+msgstr "AI-granskning"
 
 #: src/features/assistant/provider.tsx
 msgid "AI settings"
@@ -1887,15 +1950,15 @@ msgstr "Alla ansökningar"
 
 #: src/features/design/icon-picker.tsx
 msgid "All categories"
-msgstr ""
+msgstr "Alla kategorier"
 
 #: src/features/home/recent-documents.tsx
 msgid "All documents"
-msgstr ""
+msgstr "Alla dokument"
 
 #: src/features/design/gallery-filters.tsx
 msgid "All fields"
-msgstr ""
+msgstr "Alla branscher"
 
 #: src/features/account/plan-screen.tsx
 msgid "All portfolio intro effects"
@@ -1911,7 +1974,7 @@ msgstr "Alla taggar"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "All work"
-msgstr ""
+msgstr "Alla projekt"
 
 #: src/features/applications/list/list-states.tsx
 msgid "All your applications are closed"
@@ -1945,6 +2008,10 @@ msgstr "Redan täckt:"
 msgid "Already have an account? Sign in"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Finns redan i din portfolio"
+
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
 msgstr "Kontrollera även den exporterade PDF"
@@ -1964,7 +2031,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Also filtered by: {list}"
-msgstr ""
+msgstr "Filtreras även efter: {list}"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -2021,7 +2088,7 @@ msgstr "Svarsläge"
 
 #: src/features/billing/credits.ts
 msgid "Answer draft"
-msgstr ""
+msgstr "Svarsutkast"
 
 #: src/features/assistant/messages.tsx
 msgid "Answer in your own words"
@@ -2044,7 +2111,7 @@ msgstr "Obegränsat"
 #: src/features/jobs/filters-sheet.tsx
 msgctxt "Job search filter: any work arrangement"
 msgid "Any"
-msgstr ""
+msgstr "Valfritt"
 
 #: src/features/design/type-group.tsx
 msgid "Any font, with its weights and sizes"
@@ -2052,7 +2119,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Any level"
-msgstr ""
+msgstr "Alla nivåer"
 
 #: src/features/portfolio/publish.tsx
 msgid "Anyone with the link can open your published portfolio."
@@ -2075,7 +2142,7 @@ msgstr "Någonstans"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Anywhere in the country"
-msgstr ""
+msgstr "Var som helst i landet"
 
 #: src/features/account/api-keys.tsx
 #: src/features/billing/plan-alert.ts
@@ -2084,7 +2151,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "API and MCP for other apps"
-msgstr ""
+msgstr "API och MCP för andra appar"
 
 #: src/features/ai/provider-editor.tsx
 msgid "API key"
@@ -2101,7 +2168,7 @@ msgstr "API nycklar"
 #: src/features/account/preferences-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "App settings"
-msgstr ""
+msgstr "Appinställningar"
 
 #: src/features/account/help-screen.tsx
 msgid "App version"
@@ -2443,13 +2510,13 @@ msgstr "Utmärkelser"
 msgid "Azerbaijani"
 msgstr "Azerbajdzjanska"
 
-#: app/(auth)/server.tsx
 #: src/features/auth/frame.tsx
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2509,6 +2576,10 @@ msgstr "Stöds av"
 msgid "Background color"
 msgstr "Bakgrundsfärg"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Säkerhetskopieringskod"
@@ -2520,12 +2591,12 @@ msgstr "Balanserad"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a tinted background behind the header"
 msgid "Band"
-msgstr ""
+msgstr "Färgband"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
-msgstr ""
+msgstr "Stapel"
 
 #: src/features/offers/cells.ts
 msgid "Base salary"
@@ -2562,6 +2633,10 @@ msgstr "Innan du skickar in"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance och Dribbble kan inte läsas in ännu. Använd din egen webbadress eller lägg till projekt i portfolion senare."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2618,7 +2693,7 @@ msgstr "Bonus"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Bonus and equity depend on conditions, and equity value is uncertain for both. Read the original offer documents before comparing totals."
-msgstr ""
+msgstr "Bonus och ägarandelar är villkorade, och andelarnas värde är osäkert i båda fallen. Läs de ursprungliga erbjudandena innan du jämför totalsummorna."
 
 #: src/features/write/picture-screen.tsx
 msgid "Border color"
@@ -2630,11 +2705,19 @@ msgstr "Kantbredd"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Both are optional. They help the coach find roles that fit you."
-msgstr ""
+msgstr "Båda frågorna är frivilliga. De hjälper coachen att hitta tjänster som passar dig."
 
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Båda erbjudandena täcker allt som jämförs här."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2684,7 +2767,7 @@ msgstr ""
 #: src/features/profile/bring-screen.tsx
 #: src/features/profile/career.tsx
 msgid "Bring what you have"
-msgstr ""
+msgstr "Utgå från det du har"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Bring your LinkedIn or an old resume, pick a template, and download a clean PDF."
@@ -2700,7 +2783,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Buildings"
-msgstr ""
+msgstr "Byggnader"
 
 #: src/features/account/locale-names.ts
 msgid "Bulgarian"
@@ -2726,12 +2809,12 @@ msgstr "Bourgogne"
 
 #: src/features/design/preset-names.ts
 msgid "Business"
-msgstr ""
+msgstr "Företag"
 
 #: src/features/portfolio/card.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Business card"
-msgstr ""
+msgstr "Visitkort"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Button label"
@@ -2763,14 +2846,10 @@ msgstr "Kalender"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Calendar view"
-msgstr ""
+msgstr "Kalendervy"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -2804,7 +2883,6 @@ msgstr ""
 #: src/features/profile/stories.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 #: src/linking/open.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -2822,7 +2900,7 @@ msgstr ""
 
 #: src/features/profile/profile-screen.tsx
 msgid "Career"
-msgstr ""
+msgstr "Karriär"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Carousel"
@@ -2900,7 +2978,7 @@ msgstr "Det gick inte att spara ändringarna. Försöka igen innan du fortsätte
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Changes made here stay in this resume."
-msgstr ""
+msgstr "Ändringar här gäller bara det här CV:t."
 
 #: src/features/design/page-group.tsx
 msgid "Changes section titles and date words only, not your content."
@@ -2916,7 +2994,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Charts and dashboards"
-msgstr ""
+msgstr "Diagram och kontrollpaneler"
 
 #: app/builder/[id]/_layout.tsx
 msgctxt "Editor mode"
@@ -2947,7 +3025,7 @@ msgstr "Kontrollera DNS"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Check each requirement against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "Jämför varje krav med faktauppgifterna och berättelserna i din profil. Luckor betyder att belägg saknas, inte att du saknar förmågan."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Check every claim, date and result against your experience."
@@ -3001,7 +3079,7 @@ msgstr "Kontrollera vyer"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Check what we found"
-msgstr ""
+msgstr "Granska vad vi hittade"
 
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/applications/list/list-states.tsx
@@ -3046,7 +3124,7 @@ msgstr "Kontrollerar {name}"
 
 #: src/features/workspace/working.ts
 msgid "Checking against your Profile"
-msgstr ""
+msgstr "Jämför med din profil"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Checking layout and content"
@@ -3087,12 +3165,12 @@ msgstr "Kinesiska (traditionell)"
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet-pages.tsx
 msgid "Chips"
-msgstr ""
+msgstr "Etiketter"
 
 #: src/features/offers/offer-header.tsx
 #: src/features/onboarding/source-fields.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Välj"
 
 #: src/features/applications/interview/when-fields.tsx
 msgid "Choose a date"
@@ -3182,10 +3260,6 @@ msgstr ""
 msgid "Choose a time"
 msgstr "Välj en tid"
 
-#: src/draft/conflict-sheet.tsx
-msgid "Choose a version to continue. Back will not close this sheet."
-msgstr "Välj en version för att fortsätta. Back kommer inte att stänga detta ark."
-
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Välj en WebM-, MP4-, MP3-, WAV- eller Ogg-fil på upp till 2 MB."
@@ -3212,7 +3286,7 @@ msgstr ""
 
 #: src/features/billing/plan-alert.ts
 msgid "Choose any of the fonts in Design instead."
-msgstr ""
+msgstr "Välj ett annat teckensnitt under Design."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Choose background picture"
@@ -3245,7 +3319,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Choose pictures"
-msgstr ""
+msgstr "Välj bilder"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Choose preview picture"
@@ -3277,15 +3351,15 @@ msgstr "Cirkel"
 
 #: src/features/onboarding/questions.tsx
 msgid "Cities or countries. Leave it empty for anywhere."
-msgstr ""
+msgstr "Städer eller länder. Lämna tomt för att söka överallt."
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "City"
-msgstr ""
+msgstr "Stad"
 
 #: src/features/career/schedule-fields.tsx
 msgid "City (optional)"
-msgstr ""
+msgstr "Stad (valfritt)"
 
 #: src/features/applications/interview/zone-list.tsx
 msgid "City or region"
@@ -3329,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Rensa filter"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Rensa sökning"
 
@@ -3362,7 +3451,7 @@ msgstr "Rensar dess poster; avsnittet stannar. Du kan ångra."
 
 #: src/features/portfolio/statistics.tsx
 msgid "Clicks"
-msgstr ""
+msgstr "Klick"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Client name"
@@ -3370,7 +3459,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Clients"
-msgstr ""
+msgstr "Kunder"
 
 #: src/features/account/preferences-screen.tsx
 #: src/features/account/profile.tsx
@@ -3503,7 +3592,7 @@ msgstr "Coach"
 
 #: src/features/profile/preferences.tsx
 msgid "Coach memory"
-msgstr ""
+msgstr "Coachens minne"
 
 #: src/features/auth/two-factor-screen.tsx
 msgid "Codes look like a1b2c-d3e4f."
@@ -3521,7 +3610,7 @@ msgstr "Färg"
 #: src/features/design/advanced-group.tsx
 #: src/features/design/colors-screen.tsx
 msgid "Colors and levels"
-msgstr ""
+msgstr "Färger och nivåer"
 
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet.tsx
@@ -3544,7 +3633,7 @@ msgstr "Kompakt"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Compact"
-msgstr ""
+msgstr "Kompakt"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Compact number"
@@ -3585,7 +3674,7 @@ msgstr "Komprimera eller ta bort stora bilder för att hålla uppladdningar snab
 
 #: src/features/portfolio/statistics.tsx
 msgid "Computers"
-msgstr ""
+msgstr "Datorer"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Confirm applied"
@@ -3609,7 +3698,11 @@ msgstr "Bekräfta tiden med {contact} innan du lägger till en ny intervju."
 
 #: src/features/onboarding/messages.ts
 msgid "Confirm this is your own profile."
-msgstr ""
+msgstr "Bekräfta att det är din egen profil."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Bekräfta att det är din egen webbplats."
 
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
@@ -3653,7 +3746,7 @@ msgstr "Ansluten · {milliseconds} ms"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your portfolio."
-msgstr ""
+msgstr "Ansluten. Din domän öppnar portfolion."
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -3665,7 +3758,7 @@ msgstr "Knyter ihop trådarna"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connection progress"
-msgstr ""
+msgstr "Anslutningsstatus"
 
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/publish.tsx
@@ -3674,7 +3767,7 @@ msgstr "Kontakta"
 
 #: src/features/account/help-screen.tsx
 msgid "Contact & complaints"
-msgstr ""
+msgstr "Kontakt och klagomål"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/messages.ts
@@ -3683,7 +3776,7 @@ msgstr "Kontaktuppgifter"
 
 #: src/features/design/icons-group.tsx
 msgid "Contact line"
-msgstr ""
+msgstr "Kontaktrad"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contact note"
@@ -3745,7 +3838,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contract"
-msgstr ""
+msgstr "Kontrakt"
 
 #. placeholder {0}: ratio.toFixed(1)
 #: src/features/design/color-group.tsx
@@ -3776,6 +3869,10 @@ msgstr "Det gick inte att läsa in konversationer."
 #: src/features/workspace/working.ts
 msgid "Cooking"
 msgstr "Puttrar"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
@@ -3839,8 +3936,18 @@ msgstr "Kopiera texten från den exporterade filen och läs igenom den; åtgärd
 msgid "Copy transcript"
 msgstr "Kopiera avskrift"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Kopierar bild {0} av {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -3862,7 +3969,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Correction by Rezumi"
-msgstr ""
+msgstr "Korrigering av Rezumi"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Couldn't add the block. Try again."
@@ -3917,7 +4024,6 @@ msgid "Couldn't complete the request. Check your connection and try again."
 msgstr "Det gick inte att slutföra begäran. Kontrollera din anslutning och försök igen."
 
 #: src/features/documents/queries.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Couldn't complete this action. Try again."
 msgstr "Det gick inte att slutföra den här åtgärden. Försök igen."
 
@@ -3939,7 +4045,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't copy the photo. You can add one later in your Profile."
-msgstr ""
+msgstr "Det gick inte att kopiera fotot. Du kan lägga till ett i din profil senare."
 
 #: src/features/offers/open-questions.tsx
 msgid "Couldn't copy the questions. Try again."
@@ -3955,7 +4061,7 @@ msgstr "Det gick inte att skapa brevet. Försök igen."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't create the resume. Try again."
-msgstr ""
+msgstr "Det gick inte att skapa CV:t. Försök igen."
 
 #: src/features/workspace/saved/saved-part.tsx
 msgid "Couldn't delete it. It's back in Saved."
@@ -3971,7 +4077,7 @@ msgstr "Det gick inte att ta bort intervjun. Försök igen."
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Couldn't delete this job alert. Try again."
-msgstr ""
+msgstr "Det gick inte att ta bort jobbevakningen. Försök igen."
 
 #: src/features/home/home-screen.tsx
 msgid "Couldn't delete this schedule. Try again."
@@ -4190,7 +4296,7 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Couldn't move the interview. Try again."
-msgstr ""
+msgstr "Det gick inte att flytta intervjun. Försök igen."
 
 #: src/features/account/notification-settings.tsx
 msgid "Couldn't open system settings."
@@ -4253,7 +4359,7 @@ msgstr "Det gick inte att läsa ”{0}”. Ange datumen så att de sorteras och 
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "Couldn't read {0}. Try again."
-msgstr ""
+msgstr "Det gick inte att läsa {0}. Försök igen."
 
 #: src/features/ats-checker/check.ts
 #: src/features/ats-checker/checker.tsx
@@ -4351,7 +4457,7 @@ msgstr "Det gick inte att spara ändringen. Objektet har återställts; försök
 #: src/features/workspace/debrief/review-card.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "Couldn't save that to your Profile. Try again."
-msgstr ""
+msgstr "Det gick inte att spara i din profil. Försök igen."
 
 #: src/features/check/save-posting-sheet.tsx
 msgid "Couldn't save the application. Try again."
@@ -4375,7 +4481,7 @@ msgstr "Det gick inte att spara jobbeskrivningen. Försök igen."
 
 #: src/features/applications/error.ts
 msgid "Couldn't save the job. Your details are still here. Try again."
-msgstr ""
+msgstr "Det gick inte att spara jobbet. Dina uppgifter finns kvar här. Försök igen."
 
 #: src/features/applications/detail/notes.tsx
 msgid "Couldn't save the notes. Your text is still here."
@@ -4395,7 +4501,7 @@ msgstr "Det gick inte att spara tidszonen. Försök igen."
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save this resume first, so nothing was sent. Try again."
-msgstr ""
+msgstr "Det gick inte att spara CV:t först, så inget skickades. Försök igen."
 
 #: src/features/home/new-roles.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -4403,11 +4509,11 @@ msgstr "Det gick inte att spara rollen i Ansökningar. Försök igen."
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save to your Profile. Try again."
-msgstr ""
+msgstr "Det gick inte att spara i din profil. Försök igen."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your answers. You can add them later in Profile → Preferences."
-msgstr ""
+msgstr "Det gick inte att spara svaren. Du kan lägga till dem senare i Profil → Preferenser."
 
 #: src/features/letters/write.tsx
 msgid "Couldn't save your changes, so drafting didn't start. Nothing on the page changed."
@@ -4427,17 +4533,29 @@ msgstr "Det gick inte att spara dina ändringar. Dina redigeringar finns fortfar
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Det gick inte att spara dina inställningar. Ditt utkast finns fortfarande kvar."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Det gick inte att spara din profil, så projekten lades inte till. Försök igen."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
-msgstr ""
+msgstr "Det gick inte att spara profilen, så det här steget skulle öppnas igen. Försök igen."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile. Try again."
-msgstr ""
+msgstr "Det gick inte att spara profilen. Försök igen."
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Det gick inte att spara projekten. Kontrollera anslutningen och försök igen från portfolion."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Det gick inte att spara projekten. Försök igen från din portfolio."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4560,7 +4678,7 @@ msgstr "Det gick inte att ladda upp filen. Försök igen."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Couldn't upload the font. Try again."
-msgstr ""
+msgstr "Det gick inte att ladda upp teckensnittet. Försök igen."
 
 #: src/features/account/profile.tsx
 #: src/features/entries/photo-field.tsx
@@ -4598,7 +4716,7 @@ msgstr "Länder"
 #: src/features/career/schedule-fields.tsx
 #: src/features/jobs/filters-sheet.tsx
 msgid "Country"
-msgstr ""
+msgstr "Land"
 
 #: src/features/applications/insights/insights-cards.tsx
 msgid "Counts every application that reached each stage, including ones now closed."
@@ -4607,6 +4725,10 @@ msgstr "Räknar varje jobbansökan som nådde varje steg, inklusive de som nu ä
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Fyll"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -4625,7 +4747,7 @@ msgstr "Följebrev — {0}"
 
 #: src/features/billing/credits.ts
 msgid "Cover letter draft"
-msgstr ""
+msgstr "Utkast till följebrev"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "Cover letter file"
@@ -4653,7 +4775,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Create my resume"
-msgstr ""
+msgstr "Skapa mitt CV"
 
 #: src/features/documents/new-copy.tsx
 msgid "Create or import a resume first, then return to copy it for this job."
@@ -4662,7 +4784,7 @@ msgstr "Skapa eller importera ett CV först och återvänd sedan för att kopier
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Create portfolio"
-msgstr ""
+msgstr "Skapa portfolio"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Create work from link"
@@ -4670,7 +4792,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Create your portfolio"
-msgstr ""
+msgstr "Skapa din portfolio"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -4697,7 +4819,7 @@ msgstr ""
 #. Template gallery filter: creative jobs such as design and writing
 #: src/features/design/preset-names.ts
 msgid "Creative"
-msgstr ""
+msgstr "Kreativ"
 
 #: src/features/account/plan-screen.tsx
 msgid "Credit history"
@@ -4714,7 +4836,7 @@ msgstr "Valuta"
 
 #: src/features/entries/rich-text-toolbar.tsx
 msgid "Current"
-msgstr ""
+msgstr "Nuvarande"
 
 #: src/features/design/type-group.tsx
 #: src/features/letters/design.tsx
@@ -4732,7 +4854,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Custom domains aren't available here."
-msgstr ""
+msgstr "Egna domäner är inte tillgängliga här."
 
 #: src/features/write/add-section.tsx
 msgid "Custom section"
@@ -4765,7 +4887,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily numbers"
-msgstr ""
+msgstr "Dagens siffror"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily views"
@@ -4818,12 +4940,12 @@ msgstr "Datum"
 
 #: src/features/design/preset-names.ts
 msgid "Date and time"
-msgstr ""
+msgstr "Datum och tid"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Date column"
-msgstr ""
+msgstr "Datumkolumn"
 
 #: src/features/design/advanced-group.tsx
 msgid "Date format"
@@ -4849,7 +4971,7 @@ msgstr "Datum kommer inte att läsas"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Day"
-msgstr ""
+msgstr "Dag"
 
 #: src/features/share/letter.ts
 msgid "Dear {name},"
@@ -4896,6 +5018,7 @@ msgid "Decrease vertical spacing"
 msgstr ""
 
 #: src/features/ai/provider-list.tsx
+#: src/features/write/picture-screen.tsx
 msgid "Default"
 msgstr "Standard"
 
@@ -4981,7 +5104,7 @@ msgstr "Ta bort det. Dolda nyckelord betraktas som ett avsiktligt försök att m
 
 #: src/features/portfolio/inbox.tsx
 msgid "Delete message"
-msgstr ""
+msgstr "Ta bort meddelande"
 
 #: src/features/design/layout-screen.tsx
 msgid "Delete page"
@@ -4989,7 +5112,7 @@ msgstr "Radera sida"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete portfolio"
-msgstr ""
+msgstr "Ta bort portfolio"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Delete provider"
@@ -5035,7 +5158,7 @@ msgstr "Radera version"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete your portfolio?"
-msgstr ""
+msgstr "Vill du ta bort din portfolio?"
 
 #: src/features/applications/detail/detail-header.tsx
 #: src/features/applications/list/bulk-bar.tsx
@@ -5105,7 +5228,7 @@ msgstr "Design återställd till standardinställningar"
 
 #: src/features/portfolio/preview.tsx
 msgid "Desktop"
-msgstr ""
+msgstr "Dator"
 
 #. placeholder {0}: index + 1
 #: src/features/entries/custom-fields.tsx
@@ -5118,7 +5241,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Detailed portfolio statistics"
-msgstr ""
+msgstr "Detaljerad portfoliostatistik"
 
 #: src/features/applications/detail/facts.tsx
 #: src/features/documents/document-menu.tsx
@@ -5133,7 +5256,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Devices"
-msgstr ""
+msgstr "Enheter"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Didn't land"
@@ -5154,7 +5277,7 @@ msgstr "Annan löneperiod, jämförs inte"
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Differs from your Profile"
-msgstr ""
+msgstr "Skiljer sig från din profil"
 
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -5165,12 +5288,7 @@ msgstr ""
 msgid "Discard"
 msgstr "Släng"
 
-#: src/ui-legacy/overlays.tsx
-msgid "Discard changes"
-msgstr "Släng ändringar"
-
 #: src/features/career/schedule-sheet.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Discard changes?"
 msgstr "Släng ändringarna?"
 
@@ -5199,21 +5317,20 @@ msgstr "Koppla från"
 #. placeholder {0}: current.hostname
 #: src/features/share/custom-domain.tsx
 msgid "Disconnect {0}?"
-msgstr ""
+msgstr "Vill du koppla från {0}?"
 
 #: src/features/letters/write.tsx
 #: src/features/write/write-header.tsx
-#: src/ui-legacy/layout.tsx
 msgid "Dismiss"
 msgstr "Avfärda"
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS is right. HTTPS is being set up, which usually takes a few minutes."
-msgstr ""
+msgstr "DNS är rätt inställt. HTTPS konfigureras, vilket brukar ta några minuter."
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS points to Rezumi"
-msgstr ""
+msgstr "DNS pekar på Rezumi"
 
 #: src/features/account/help-screen.tsx
 msgid "Docs"
@@ -5225,7 +5342,7 @@ msgstr "Dokumentmeny"
 
 #: src/shell/builder-chrome/top-bar.tsx
 msgid "Document name"
-msgstr ""
+msgstr "Dokumentnamn"
 
 #: src/features/documents/document-menu.tsx
 msgid "Document options"
@@ -5245,7 +5362,7 @@ msgstr "Dokument för detta jobb"
 
 #: src/features/account/plan-screen.tsx
 msgid "Documents in Trash don't count."
-msgstr ""
+msgstr "Dokument i papperskorgen räknas inte."
 
 #: src/features/documents/segment-header.tsx
 msgid "Documents sections"
@@ -5346,7 +5463,7 @@ msgstr "Utkast · använder endast platsannonsen"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your Profile"
-msgstr ""
+msgstr "Utkast · utgår bara från din profil"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your resume"
@@ -5378,7 +5495,7 @@ msgstr "Utkast från platsannonsen"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your Profile"
-msgstr ""
+msgstr "Utkast från din profil"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your resume"
@@ -5449,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Ta bort pronomen och börja med verbet. Det är konventionen på de flesta marknader."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -5473,7 +5594,7 @@ msgstr "Duplicerade ”{0}”"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Duration"
-msgstr ""
+msgstr "Varaktighet"
 
 #: src/features/account/locale-names.ts
 msgid "Dutch"
@@ -5489,7 +5610,7 @@ msgstr ""
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "Varje krav i annonsen jämförs med faktauppgifter och berättelser i din profil. Luckor betyder att belägg saknas, inte att du saknar förmågan."
 
 #: src/features/entries/photo-field.tsx
 msgid "Each resume decides whether to show it."
@@ -5497,7 +5618,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Each run looks for jobs that appeared since the last one. New ones wait in Home for your review; applications and documents are never created for you."
-msgstr ""
+msgstr "Varje körning söker efter jobb som publicerats sedan sist. Nya jobb väntar på startsidan för granskning. Ansökningar och dokument skapas aldrig åt dig."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Each send starts fresh with this message and selected files. Previous conversation history stays here."
@@ -5546,7 +5667,7 @@ msgstr "Redigera intervju"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Edit job alert"
-msgstr ""
+msgstr "Redigera jobbevakning"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Edit link"
@@ -5559,7 +5680,7 @@ msgstr "Redigera anteckning"
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Edit portfolio"
-msgstr ""
+msgstr "Redigera portfolio"
 
 #: src/features/workspace/apply/answer-menu.tsx
 msgid "Edit question"
@@ -5571,7 +5692,7 @@ msgstr "Redigera schema"
 
 #: src/features/profile/stories.tsx
 msgid "Edit story"
-msgstr ""
+msgstr "Redigera berättelse"
 
 #: src/features/check/messages.ts
 msgid "Edit the email"
@@ -5655,7 +5776,7 @@ msgstr "Maila rekryteraren"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Embed"
-msgstr ""
+msgstr "Bädda in"
 
 #: src/features/ats-checker/messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
@@ -5692,7 +5813,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Enter a domain such as resume.example.com."
-msgstr ""
+msgstr "Ange en domän som resume.example.com."
 
 #: src/features/profile/preferences.tsx
 msgid "Enter a full amount, such as 95000. Your previous amount is unchanged."
@@ -5700,7 +5821,7 @@ msgstr "Ange ett helt belopp, till exempel 95000. Ditt tidigare belopp är oför
 
 #: src/features/onboarding/messages.ts
 msgid "Enter a GitHub username, like octocat."
-msgstr ""
+msgstr "Ange ett GitHub-användarnamn, till exempel octocat."
 
 #: src/features/account/profile.tsx
 msgid "Enter a name, up to 64 characters."
@@ -5762,11 +5883,11 @@ msgstr "Ange ditt lösenord."
 
 #: src/features/onboarding/messages.ts
 msgid "Enter your site's address, like yourname.com."
-msgstr ""
+msgstr "Ange din webbadress, till exempel yourname.com."
 
 #: src/features/design/design-pane.tsx
 msgid "Entries"
-msgstr ""
+msgstr "Poster"
 
 #: src/features/entries/entry-editor.tsx
 msgid "Entry"
@@ -5779,7 +5900,7 @@ msgstr "Posten raderad"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Entry level"
-msgstr ""
+msgstr "Ingångsnivå"
 
 #: src/features/write/entry-sheet.tsx
 msgid "Entry options"
@@ -5819,7 +5940,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Every template"
-msgstr ""
+msgstr "Alla mallar"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
@@ -5832,7 +5953,7 @@ msgstr "Allt tränaren skrev för {company}, det senaste först."
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Executive"
-msgstr ""
+msgstr "Chef"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx
@@ -5852,15 +5973,15 @@ msgstr "Erfarenhet"
 
 #: src/features/design/entries-group.tsx
 msgid "Experience, Education and more"
-msgstr ""
+msgstr "Erfarenhet, utbildning med mera"
 
 #: src/features/billing/credits.ts
 msgid "Expired on {expires}"
-msgstr ""
+msgstr "Gick ut {expires}"
 
 #: src/features/billing/credits.ts
 msgid "Expires on {expires}"
-msgstr ""
+msgstr "Går ut den {expires}"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Export a smaller PDF and check it again, or start a blank resume and fix these there."
@@ -5889,7 +6010,7 @@ msgstr "Extraherat från PDF på sidan · läsordning"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Eyebrow"
-msgstr ""
+msgstr "Överrubrik"
 
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
@@ -5935,7 +6056,7 @@ msgstr ""
 
 #: src/features/design/gallery-filters.tsx
 msgid "Field of work"
-msgstr ""
+msgstr "Bransch"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "File attached"
@@ -6015,26 +6136,26 @@ msgstr "Filtrera efter tagg"
 #: src/features/jobs/filters-sheet.tsx
 #: src/features/jobs/search-bar.tsx
 msgid "Filters"
-msgstr ""
+msgstr "Filter"
 
 #. The job search filters button with the place searched
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place}"
-msgstr ""
+msgstr "Filter · {place}"
 
 #. The job search filters button: the place searched and how many other filters are set
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place} ({filters})"
-msgstr ""
+msgstr "Filter · {place} ({filters})"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Filters ({filters})"
-msgstr ""
+msgstr "Filter ({filters})"
 
 #. Template gallery filter: finance, banking, law and consulting jobs
 #: src/features/design/preset-names.ts
 msgid "Finance"
-msgstr ""
+msgstr "Finans"
 
 #: src/features/portfolio/create.tsx
 msgid "Find a resume"
@@ -6046,15 +6167,19 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Find jobs that fit"
-msgstr ""
+msgstr "Hitta jobb som passar"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Hitta mina projekt"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
-msgstr ""
+msgstr "Hitta siffror"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -6078,7 +6203,7 @@ msgstr "Finska"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "First resume"
-msgstr ""
+msgstr "Första CV:t"
 
 #: src/features/career/schedule-fields.tsx
 msgid "First run"
@@ -6101,7 +6226,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Fitness"
-msgstr ""
+msgstr "Träning"
 
 #: src/preview/page-parts.tsx
 msgid "Fits the page to the width"
@@ -6126,6 +6251,10 @@ msgstr "Fixa dessa i editorn"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Platta till formuläret så att texten blir en del av sidan."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6171,7 +6300,7 @@ msgstr ""
 
 #: src/features/design/type-group.tsx
 msgid "Font"
-msgstr ""
+msgstr "Teckensnitt"
 
 #: src/features/design/typography-screen.tsx
 msgid "Font family"
@@ -6179,7 +6308,7 @@ msgstr "Typsnittsfamilj"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Font limit reached"
-msgstr ""
+msgstr "Gränsen för teckensnitt är nådd"
 
 #: src/features/letters/design.tsx
 msgid "Font pairing"
@@ -6199,7 +6328,7 @@ msgstr "Typsnittsvarianter"
 
 #: src/features/design/preset-names.ts
 msgid "Food and drink"
-msgstr ""
+msgstr "Mat och dryck"
 
 #: src/features/letters/write.tsx
 msgid "For"
@@ -6227,7 +6356,7 @@ msgstr "Till exempel: \"{name}: Jag gjorde ... vid ... 2024, och det ledde till 
 
 #: src/features/onboarding/questions.tsx
 msgid "For example: Product designer, Data analyst."
-msgstr ""
+msgstr "Till exempel: produktdesigner, dataanalytiker."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -6288,11 +6417,11 @@ msgstr "Hittad i går"
 
 #: src/features/onboarding/messages.ts
 msgid "Found: {list}"
-msgstr ""
+msgstr "Hittade: {list}"
 
 #: src/features/billing/plan.ts
 msgid "Free"
-msgstr ""
+msgstr "Gratis"
 
 #: src/features/auth/create-account-screen.tsx
 msgid "Free to start. You can add a photo, username and more later."
@@ -6301,7 +6430,7 @@ msgstr ""
 #. A recent job search that opens again today without counting
 #: src/features/jobs/recent-searches.tsx
 msgid "Free today"
-msgstr ""
+msgstr "Gratis i dag"
 
 #: src/features/design/page-group.tsx
 #: src/features/letters/design.tsx
@@ -6310,7 +6439,7 @@ msgstr "Fri form"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Freelance"
-msgstr ""
+msgstr "Frilans"
 
 #: src/features/account/locale-names.ts
 msgid "French"
@@ -6319,7 +6448,7 @@ msgstr "Franska"
 #. Template gallery filter: a first job or internship
 #: src/features/design/preset-names.ts
 msgid "Fresh graduate"
-msgstr ""
+msgstr "Nyutexaminerad"
 
 #: src/features/letters/write.tsx
 msgid "From"
@@ -6329,7 +6458,7 @@ msgstr "Från"
 #. placeholder {1}: formatDate(next.endsAt)
 #: src/features/billing/plan-card.tsx
 msgid "From {0} until {1}"
-msgstr ""
+msgstr "Från {0} till {1}"
 
 #: src/features/profile/facts-labels.ts
 msgid "From a debrief"
@@ -6349,7 +6478,7 @@ msgstr "från assistenten eller API"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your account"
-msgstr ""
+msgstr "Från ditt konto"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your cover letter"
@@ -6361,7 +6490,7 @@ msgstr "Från dina erfarenhetsposter"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your GitHub sign-in."
-msgstr ""
+msgstr "Från din GitHub-inloggning."
 
 #: src/features/profile/facts-labels.ts
 msgid "From your message"
@@ -6369,11 +6498,11 @@ msgstr "Från ditt meddelande"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "From your preferences:"
-msgstr ""
+msgstr "Från dina preferenser:"
 
 #: src/features/write/add-section.tsx
 msgid "From your Profile"
-msgstr ""
+msgstr "Från din profil"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your resume"
@@ -6401,11 +6530,11 @@ msgstr "Full bredd"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Full-time"
-msgstr ""
+msgstr "Heltid"
 
 #: src/features/design/preset-names.ts
 msgid "Games and sports"
-msgstr ""
+msgstr "Spel och sport"
 
 #: src/features/portfolio/create.tsx
 msgid "Generate draft"
@@ -6413,7 +6542,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Gentle fade-in"
-msgstr ""
+msgstr "Mjuk intoning"
 
 #: src/features/account/locale-names.ts
 msgid "German"
@@ -6433,11 +6562,11 @@ msgstr "\"Få feedback\" skickar frågan, ditt svar, den här annonsen och dina 
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Get job alerts"
-msgstr ""
+msgstr "Aktivera jobbevakningar"
 
 #: src/features/home/new-roles.tsx
 msgid "Get new jobs for your search here every morning"
-msgstr ""
+msgstr "Här får du nya matchande jobb varje morgon"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Get started"
@@ -6450,7 +6579,7 @@ msgstr "Blir lång. Försök med \"Kortare\" eller klipp av det minst specifika 
 #. Icon picker category: the Git version control tool
 #: src/features/design/preset-names.ts
 msgid "Git"
-msgstr ""
+msgstr "Git"
 
 #: src/features/auth/welcome-screen.tsx
 msgid "GitHub"
@@ -6458,7 +6587,7 @@ msgstr "GitHub"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "GitHub username"
-msgstr ""
+msgstr "GitHub-användarnamn"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
@@ -6479,7 +6608,7 @@ msgstr "Gå till…"
 #. Template gallery filter: civil service and state-owned companies (Indonesian: Pemerintahan & BUMN)
 #: src/features/design/preset-names.ts
 msgid "Government & state-owned"
-msgstr ""
+msgstr "Offentlig sektor och statliga bolag"
 
 #: src/features/entries/fields.ts
 msgid "Grade"
@@ -6526,7 +6655,7 @@ msgstr "Har du redan ett CV?"
 
 #: src/features/design/entries-group.tsx
 msgid "Header layout"
-msgstr ""
+msgstr "Layout för sidhuvud"
 
 #: src/features/design/typography-screen.tsx
 msgctxt "Headings or Titles (H1, H2, H3, H4, H5, H6)"
@@ -6559,7 +6688,7 @@ msgstr "Rubrik"
 
 #: src/features/design/preset-names.ts
 msgid "Health"
-msgstr ""
+msgstr "Hälsa"
 
 #: src/features/workspace/practice/hear-it.tsx
 msgid "Hear it"
@@ -6567,7 +6696,7 @@ msgstr "Lyssna"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Heard back"
-msgstr ""
+msgstr "Fått svar"
 
 #: src/features/account/locale-names.ts
 msgid "Hebrew"
@@ -6576,7 +6705,7 @@ msgstr "Hebreiska"
 #: src/features/account/help-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Help & legal"
-msgstr ""
+msgstr "Hjälp och juridisk information"
 
 #: src/features/assistant/coach.tsx
 msgid "Help me turn an accomplishment into a Situation, Task, Action, Result and Reflection story."
@@ -6589,13 +6718,14 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Dolt"
 
 #. placeholder {0}: listing.title
 #: src/features/jobs/use-listing-actions.ts
 msgid "Hidden {0}. It won't show in your results again."
-msgstr ""
+msgstr "Dolde {0}. Det visas inte i dina resultat igen."
 
 #: src/features/home/new-roles.tsx
 msgid "Hidden from New roles"
@@ -6633,6 +6763,11 @@ msgstr ""
 msgid "Hide contact details"
 msgstr "Dölj kontaktuppgifter"
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Dölj detaljer för {0}"
+
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
 msgid "Hide from page"
@@ -6660,7 +6795,7 @@ msgstr "Göm fotot"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Hide this job"
-msgstr ""
+msgstr "Dölj det här jobbet"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Hide this work"
@@ -6763,7 +6898,7 @@ msgstr "Hur väl passar jag den här rollen?"
 
 #: src/features/share/custom-domain.tsx
 msgid "HTTPS certificate"
-msgstr ""
+msgstr "HTTPS-certifikat"
 
 #: src/features/account/locale-names.ts
 msgid "Hungarian"
@@ -6771,7 +6906,7 @@ msgstr "Ungerska"
 
 #: src/features/jobs/format.ts
 msgid "Hybrid"
-msgstr ""
+msgstr "Hybrid"
 
 #: src/features/design/typography-screen.tsx
 msgid "Hyphenation"
@@ -6796,7 +6931,7 @@ msgstr "Ikon"
 
 #: src/features/design/icon-picker.tsx
 msgid "Icon category"
-msgstr ""
+msgstr "Ikonkategori"
 
 #: src/features/entries/entry-fields.tsx
 msgid "Icon color"
@@ -6804,7 +6939,7 @@ msgstr "Ikonfärg"
 
 #: src/features/design/icons-group.tsx
 msgid "Icon style"
-msgstr ""
+msgstr "Ikonstil"
 
 #: src/features/write/section-menu.tsx
 msgid "Icon…"
@@ -6812,7 +6947,7 @@ msgstr "Ikon…"
 
 #: src/features/design/design-pane.tsx
 msgid "Icons"
-msgstr ""
+msgstr "Ikoner"
 
 #: src/features/auth/forgot-password-screen.tsx
 msgid "If {sentTo} has a Rezumi account, a link to choose a new password is on its way. It works for one hour."
@@ -6832,7 +6967,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "If your DNS is on Cloudflare, set the CNAME record to DNS only (grey cloud)."
-msgstr ""
+msgstr "Om du använder Cloudflare för DNS ställer du in CNAME-posten på enbart DNS (grått moln)."
 
 #: src/features/check/issue-card.tsx
 msgid "Ignore"
@@ -6866,17 +7001,21 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Importera från din webbplats"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Importera det"
 
 #: src/features/documents/library-states.tsx
 msgid "Import the resume you have, or start a new one from your Profile."
-msgstr ""
+msgstr "Importera ditt CV eller börja på ett nytt från din profil."
 
 #: src/features/billing/credits.ts
 msgid "Import with AI"
-msgstr ""
+msgstr "Importera med AI"
 
 #: src/features/documents/new-import.tsx
 #: src/features/history/format.ts
@@ -6895,6 +7034,11 @@ msgstr "Importerar"
 msgid "Importing it into your new resume…"
 msgstr "Importerar det till ditt nya CV..."
 
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Vid import av din egen webbplats läser vi upp till elva sidor. Texten skickas till AI och bilderna för de projekt du väljer kopieras till portfolions lagringsutrymme."
+
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
 msgstr "Förbättra behöver en AI-leverantör. Anslut en för att fortsätta."
@@ -6911,7 +7055,7 @@ msgstr "Förbättrar..."
 #: src/features/billing/credits.ts
 #: src/features/share/custom-domain.tsx
 msgid "In progress"
-msgstr ""
+msgstr "Pågår"
 
 #: src/features/design/template-card.tsx
 msgid "In use"
@@ -6919,7 +7063,7 @@ msgstr ""
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "In your Profile"
-msgstr ""
+msgstr "I din profil"
 
 #: src/features/portfolio/inbox.tsx
 #: src/features/portfolio/overview.tsx
@@ -6928,11 +7072,11 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Include jobs that don't list pay"
-msgstr ""
+msgstr "Ta med jobb utan angiven lön"
 
 #: src/features/account/plan-screen.tsx
 msgid "Included"
-msgstr ""
+msgstr "Ingår"
 
 #: src/features/write/picture-screen.tsx
 msgid "Increase {label}"
@@ -7007,7 +7151,7 @@ msgstr "Intressen"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Internship"
-msgstr ""
+msgstr "Praktik"
 
 #: src/features/applications/calendar/month-grid.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -7032,15 +7176,15 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview moved to {when}"
-msgstr ""
+msgstr "Intervjun flyttades till {when}"
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview now ends at {endTime}"
-msgstr ""
+msgstr "Intervjun slutar nu {endTime}"
 
 #: src/features/billing/credits.ts
 msgid "Interview practice"
-msgstr ""
+msgstr "Intervjuträning"
 
 #: src/features/account/ai-privacy-screen.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -7082,11 +7226,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro"
-msgstr ""
+msgstr "Introduktion"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro background"
-msgstr ""
+msgstr "Introduktionens bakgrund"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro buttons"
@@ -7094,7 +7238,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro effect"
-msgstr ""
+msgstr "Introduktionseffekt"
 
 #: src/features/offers/open-questions.tsx
 msgid "Is equity part of the offer?"
@@ -7111,7 +7255,7 @@ msgstr "Finns det en utbildningsbudget?"
 #. Icon picker category: Islamic symbols such as mosques
 #: src/features/design/preset-names.ts
 msgid "Islam"
-msgstr ""
+msgstr "Islam"
 
 #. placeholder {0}: issue.number
 #: src/features/check/parser-view.tsx
@@ -7162,7 +7306,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "It starts with your Profile. You can switch templates any time."
-msgstr ""
+msgstr "Du börjar med din profil. Du kan byta mall när du vill."
 
 #: src/features/documents/purge-dialog.tsx
 msgid "It will be deleted for good and can't be restored."
@@ -7224,28 +7368,28 @@ msgstr "JavaScript"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/home/needs-you.tsx
 msgid "Job alert"
-msgstr ""
+msgstr "Jobbevakning"
 
 #: src/features/career/schedule-fields.tsx
 msgctxt "Short schedule kind in a segmented choice"
 msgid "Job alert"
-msgstr ""
+msgstr "Jobbevakning"
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Job alert deleted"
-msgstr ""
+msgstr "Jobbevakning borttagen"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert on"
-msgstr ""
+msgstr "Jobbevakning aktiverad"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert paused"
-msgstr ""
+msgstr "Jobbevakning pausad"
 
 #: src/features/career/schedule-fields.tsx
 msgid "Job alerts aren't available on this server yet."
-msgstr ""
+msgstr "Jobbevakningar är inte tillgängliga på servern ännu."
 
 #: src/features/applications/detail/posting.tsx
 #: src/features/applications/save-review.tsx
@@ -7254,7 +7398,7 @@ msgstr "Arbetsbeskrivning"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Job details"
-msgstr ""
+msgstr "Jobbdetaljer"
 
 #: src/features/check/check-pane.tsx
 msgid "Job match"
@@ -7279,7 +7423,7 @@ msgstr "Det gick inte att söka jobb. Försök igen eller klistra in en länk f�
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Job search isn't available here yet"
-msgstr ""
+msgstr "Jobbsökning är inte tillgänglig här ännu"
 
 #: src/features/applications/error.ts
 msgid "Job search isn't configured on this server. Paste a posting link instead."
@@ -7301,11 +7445,11 @@ msgstr "Jobb"
 #: src/features/jobs/jobs-screen.tsx
 msgctxt "Job listings to search"
 msgid "Jobs"
-msgstr ""
+msgstr "Jobb"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Jobs couldn't be loaded. Try again in a moment."
-msgstr ""
+msgstr "Det gick inte att läsa in jobben. Försök igen om en stund."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -7315,7 +7459,7 @@ msgstr "JSON"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Junior"
-msgstr ""
+msgstr "Junior"
 
 #: src/features/account/locale-names.ts
 msgid "Kannada"
@@ -7356,7 +7500,6 @@ msgstr ""
 #: src/features/career/schedule-sheet.tsx
 #: src/features/profile/stories.tsx
 #: src/shell/unsaved-changes.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Keep editing"
 msgstr "Fortsätt redigera"
 
@@ -7405,6 +7548,7 @@ msgstr ""
 msgid "Keep mine"
 msgstr "Behåll min"
 
+#: src/draft/conflict-sheet.tsx
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/profile/conflict-sheet.tsx
 msgid "Keep my changes"
@@ -7524,7 +7668,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Label, e.g. Languages"
-msgstr ""
+msgstr "Etikett, t.ex. Språk"
 
 #: src/features/write/picture-screen.tsx
 msgid "Landscape"
@@ -7558,12 +7702,12 @@ msgstr "Större text"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 2 weeks"
-msgstr ""
+msgstr "Senaste 2 veckorna"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 30 days"
-msgstr ""
+msgstr "Senaste 30 dagarna"
 
 #: src/features/share/custom-domain.tsx
 msgid "Last checked {lastChecked} ago"
@@ -7572,7 +7716,7 @@ msgstr "Senast kontrollerad för {lastChecked} sedan"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last day"
-msgstr ""
+msgstr "Senaste dagen"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -7582,7 +7726,7 @@ msgstr "Senast redigerad"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last week"
-msgstr ""
+msgstr "Senaste veckan"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Later"
@@ -7599,7 +7743,7 @@ msgstr "Lettiska"
 #. Icon picker category: legal and justice icons
 #: src/features/design/preset-names.ts
 msgid "Law"
-msgstr ""
+msgstr "Juridik"
 
 #: src/features/ats-checker/messages.ts
 msgid "Lay the text out horizontally. Rotated runs are often dropped or misplaced."
@@ -7616,7 +7760,7 @@ msgstr "Layout"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Lead"
-msgstr ""
+msgstr "Teamledare"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Leads with why you fit"
@@ -7840,11 +7984,11 @@ msgstr "LinkedIn"
 
 #: src/features/onboarding/messages.ts
 msgid "LinkedIn import isn't available right now. Add your LinkedIn export or a resume file instead."
-msgstr ""
+msgstr "Import från LinkedIn är inte tillgänglig just nu. Lägg till en LinkedIn-export eller en CV-fil i stället."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "LinkedIn profile link"
-msgstr ""
+msgstr "Länk till LinkedIn-profil"
 
 #: src/features/applications/detail/facts.tsx
 msgid "LinkedIn, a referral…"
@@ -7865,7 +8009,7 @@ msgstr "Lista verktygen och teknikerna du använder. Rekryterare söker på fär
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Listings come from job data providers and may change. The original posting is the one to apply through."
-msgstr ""
+msgstr "Annonserna kommer från dataleverantörer och kan ändras. Ansök via originalannonsen."
 
 #: src/features/account/locale-names.ts
 msgid "Lithuanian"
@@ -7885,11 +8029,11 @@ msgstr "Tillgänglig på {url}"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Living gradient"
-msgstr ""
+msgstr "Rörlig färgövergång"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Load more"
-msgstr ""
+msgstr "Läs in fler"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Load more messages"
@@ -7929,7 +8073,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Loading jobs"
-msgstr ""
+msgstr "Läser in jobb"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Loading model suggestions… You can also enter any model ID."
@@ -7954,7 +8098,7 @@ msgstr "Laddar leverantörer…"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Loading recent job searches"
-msgstr ""
+msgstr "Läser in senaste jobbsökningar"
 
 #: src/preview/page.tsx
 msgid "Loading resume…"
@@ -8007,7 +8151,7 @@ msgstr "Plats"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Location card"
-msgstr ""
+msgstr "Platskort"
 
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
@@ -8029,7 +8173,7 @@ msgstr "Låst. Lås upp för att redigera."
 #. Icon picker category: brand and network logos
 #: src/features/design/preset-names.ts
 msgid "Logos"
-msgstr ""
+msgstr "Logotyper"
 
 #: src/features/design/icons-group.tsx
 msgid "Logos beside the tools a skill names, such as React, Python or Figma. The words always print."
@@ -8125,11 +8269,11 @@ msgstr "Många punkter börjar med samma fras."
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Many postings don't list pay, especially outside the US, and few say whether they sponsor a visa."
-msgstr ""
+msgstr "Många annonser anger ingen lön, särskilt utanför USA, och få anger om arbetsgivaren sponsrar visum."
 
 #: src/features/design/preset-names.ts
 msgid "Maps and places"
-msgstr ""
+msgstr "Kartor och platser"
 
 #: src/features/entries/dates-field.tsx
 msgid "Mar 2022"
@@ -8223,7 +8367,7 @@ msgstr "Matcha denna platsannons"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Matches {matched} of {total} skills"
-msgstr ""
+msgstr "Matchar {matched} av {total} kompetenser"
 
 #: src/features/letters/write.tsx
 msgid "Matches the resume ({summary})."
@@ -8244,7 +8388,7 @@ msgstr "MCP server"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Median to first reply"
-msgstr ""
+msgstr "Mediantid till första svar"
 
 #: src/features/check/writing-tab.tsx
 msgid "Medium"
@@ -8253,6 +8397,14 @@ msgstr "Medium"
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
 msgid "Meets: {0}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
 msgstr ""
 
 #: src/features/portfolio/inbox.tsx
@@ -8282,12 +8434,12 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Metrics"
-msgstr ""
+msgstr "Mätvärden"
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Mid level"
-msgstr ""
+msgstr "Mellannivå"
 
 #: src/features/profile/preferences.tsx
 msgid "Minimum base salary"
@@ -8295,7 +8447,7 @@ msgstr "Lägsta grundlön"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Minimum yearly pay"
-msgstr ""
+msgstr "Lägsta årslön"
 
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
@@ -8329,7 +8481,7 @@ msgstr "Modell: {label}"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Month"
-msgstr ""
+msgstr "Månad"
 
 #: src/features/applications/save-review.tsx
 msgid "More details"
@@ -8342,7 +8494,7 @@ msgstr "Fler nedladdningsformat"
 #. placeholder {0}: listing.title
 #: src/features/jobs/listing-card.tsx
 msgid "More for {0}"
-msgstr ""
+msgstr "Mer för {0}"
 
 #: src/features/entries/entry-fields.tsx
 msgid "More options"
@@ -8354,7 +8506,7 @@ msgstr "Mer personligt"
 
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
-msgstr ""
+msgstr "Fler mallar"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -8387,7 +8539,7 @@ msgstr "De flesta poster saknar datum."
 
 #: src/features/onboarding/messages.ts
 msgid "Most of this profile is private, so little came in."
-msgstr ""
+msgstr "Det mesta av profilen är privat, så bara lite kunde importeras."
 
 #: src/features/letters/write.tsx
 msgid "Most recruiters read 180–320 words. The shaded band shows the range."
@@ -8443,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8454,9 +8607,17 @@ msgstr "Flytta ner"
 msgid "Move it to the main column"
 msgstr "Flytta den till huvudkolumnen"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Flytta det egentliga innehållet till sidans huvudtext; vissa program kastar bort marginalerna."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8499,6 +8660,7 @@ msgstr "Flytta till..."
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8529,7 +8691,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Music and video"
-msgstr ""
+msgstr "Musik och video"
 
 #: src/features/account/profile.tsx
 #: src/features/ai/provider-editor.tsx
@@ -8609,6 +8771,10 @@ msgstr ""
 msgid "Native & fonts"
 msgstr "Inbyggda komponenter och typsnitt"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
 msgstr "Behöver uppmärksamhet"
@@ -8666,7 +8832,7 @@ msgstr "Ny konversation"
 
 #: src/features/documents/library-states.tsx
 msgid "New cover letter"
-msgstr ""
+msgstr "Nytt följebrev"
 
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-document-screen.tsx
@@ -8677,7 +8843,7 @@ msgstr "Nytt dokument"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "New job alert"
-msgstr ""
+msgstr "Ny jobbevakning"
 
 #: src/features/documents/new-choices.tsx
 msgid "New letter"
@@ -8696,7 +8862,7 @@ msgstr "Nytt lösenord"
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-choices.tsx
 msgid "New resume"
-msgstr ""
+msgstr "Nytt CV"
 
 #: src/features/profile/details.tsx
 msgid "New resumes, letters and your portfolio start from these details."
@@ -8712,11 +8878,11 @@ msgstr "Nytt schema"
 
 #: src/features/jobs/search-problem.tsx
 msgid "New searches are limited right now. Results you already opened stay available."
-msgstr ""
+msgstr "Nya sökningar är tillfälligt begränsade. Resultat du har öppnat är fortfarande tillgängliga."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "New searches are limited right now. These are results saved earlier; try again tomorrow."
-msgstr ""
+msgstr "Nya sökningar är tillfälligt begränsade. Det här är sparade resultat. Försök igen i morgon."
 
 #: src/features/write/entry-actions.tsx
 msgid "New section"
@@ -8724,7 +8890,7 @@ msgstr "Nytt avsnitt"
 
 #: src/features/profile/stories.tsx
 msgid "New story"
-msgstr ""
+msgstr "Ny berättelse"
 
 #: src/features/assistant/conversation.tsx
 msgid "New suggested edits"
@@ -8745,11 +8911,11 @@ msgstr ""
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Next"
-msgstr ""
+msgstr "Nästa"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next day"
-msgstr ""
+msgstr "Nästa dag"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next days"
@@ -8838,7 +9004,7 @@ msgstr "Ingen ändring behövs. Den är redan i fasen {stage}."
 
 #: src/features/applications/detail/contacts.tsx
 msgid "No contacts yet"
-msgstr ""
+msgstr "Inga kontakter ännu"
 
 #: src/features/ats-checker/messages.ts
 msgid "No conventional section headings were found."
@@ -8859,7 +9025,7 @@ msgstr "Inga länder hittades."
 
 #: src/features/account/plan-screen.tsx
 msgid "No credit activity yet."
-msgstr ""
+msgstr "Ingen kreditaktivitet ännu."
 
 #: src/features/share/custom-domain.tsx
 msgid "No custom domain connected."
@@ -8887,7 +9053,7 @@ msgstr "Inget utbildningsavsnitt hittades."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "No effect"
-msgstr ""
+msgstr "Ingen effekt"
 
 #: src/features/check/messages.ts
 msgid "No email address"
@@ -8899,7 +9065,7 @@ msgstr "Ingen e-postadress hittades."
 
 #: src/features/billing/plan-card.tsx
 msgid "No end date"
-msgstr ""
+msgstr "Inget slutdatum"
 
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "No evidence yet"
@@ -8915,7 +9081,7 @@ msgstr "Inga fakta att länka än. Lägg till dem under Fakta."
 
 #: src/features/profile/facts.tsx
 msgid "No facts yet"
-msgstr ""
+msgstr "Inga faktauppgifter ännu"
 
 #: src/features/design/typography-screen.tsx
 msgid "No font matches “{query}”."
@@ -8924,7 +9090,7 @@ msgstr ""
 #: src/features/design/icon-picker.tsx
 #: src/features/entries/icon-picker.tsx
 msgid "No icon"
-msgstr ""
+msgstr "Ingen ikon"
 
 #. placeholder {0}: query.trim()
 #: src/features/design/icon-picker.tsx
@@ -8942,7 +9108,7 @@ msgstr "Inget jobb än"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "No jobs match yet."
-msgstr ""
+msgstr "Inga jobb matchar ännu."
 
 #: src/features/account/api-keys.tsx
 msgid "No keys yet."
@@ -8958,7 +9124,7 @@ msgstr "Inget språk matchar."
 
 #: src/features/documents/library-states.tsx
 msgid "No letters yet"
-msgstr ""
+msgstr "Inga brev ännu"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8986,15 +9152,15 @@ msgstr ""
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again today at {clock}."
-msgstr ""
+msgstr "Inga nya tjänster. Jobbevakningen söker igen i dag kl. {clock}."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again tomorrow at {clock}."
-msgstr ""
+msgstr "Inga nya tjänster. Jobbevakningen söker igen i morgon kl. {clock}."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert is paused."
-msgstr ""
+msgstr "Inga nya tjänster. Jobbevakningen är pausad."
 
 #: src/features/offers/offers-screen.tsx
 msgid "No offers to compare yet"
@@ -9010,7 +9176,7 @@ msgstr "Inget telefonnummer hittades."
 
 #: src/features/onboarding/source-review.tsx
 msgid "No photo"
-msgstr ""
+msgstr "Inget foto"
 
 #: src/features/write/basics-screen.tsx
 msgid "No photo. Most ATS ignore photos; some regions expect one."
@@ -9022,7 +9188,7 @@ msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "No public repositories of your own, so no projects came in."
-msgstr ""
+msgstr "Du har inga egna offentliga kodförråd, så inga projekt importerades."
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "No replies yet"
@@ -9042,7 +9208,7 @@ msgstr ""
 
 #: src/features/documents/library-states.tsx
 msgid "No resumes yet"
-msgstr ""
+msgstr "Inga CV:n ännu"
 
 #: src/auth/messages.ts
 msgid "No Rezumi server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
@@ -9050,15 +9216,15 @@ msgstr "Ingen Rezumi-server svarade på den här adressen. Kontrollera stavninge
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another cover letter"
-msgstr ""
+msgstr "Inget utrymme för ett följebrev till"
 
 #: src/features/career/schedule-body.tsx
 msgid "No room for another job alert"
-msgstr ""
+msgstr "Inget utrymme för en jobbevakning till"
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another resume"
-msgstr ""
+msgstr "Inget utrymme för ett CV till"
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "No scheduled AI approvals."
@@ -9120,7 +9286,7 @@ msgstr ""
 
 #: src/features/offers/cells.ts
 msgid "No time given"
-msgstr ""
+msgstr "Ingen tid beviljad"
 
 #. placeholder {0}: query.trim()
 #: src/features/applications/interview/zone-list.tsx
@@ -9151,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "Inget avsnitt för arbetslivserfarenhet hittades."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "Inga projekt hittades på webbplatsen."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "Inga projekt hittades på webbplatsen. Lägg till dem ett i taget eller prova en annan adress."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9161,7 +9335,7 @@ msgstr "Ingen"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent"
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 #: src/features/workspace/practice/answer-panel.tsx
 msgid "None of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). Add one, or type your answer."
@@ -9195,11 +9369,11 @@ msgstr "Inte ansluten än. Lägg till dess DNS-poster där du hanterar domänen 
 
 #: src/features/billing/ai-source.ts
 msgid "Not enough Rezumi AI credits"
-msgstr ""
+msgstr "För få krediter för Rezumi AI"
 
 #: src/features/onboarding/messages.ts
 msgid "Not enough Rezumi AI credits to read it."
-msgstr ""
+msgstr "Det behövs fler krediter för Rezumi AI för att läsa det."
 
 #: src/features/profile/career.tsx
 msgid "Not finished: add the main detail."
@@ -9225,7 +9399,7 @@ msgstr ""
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Not in your Profile yet"
-msgstr ""
+msgstr "Finns inte i din profil ännu"
 
 #: src/features/check/job-match.tsx
 msgid "Not in your resume · add only if true"
@@ -9233,7 +9407,7 @@ msgstr "Inte i ditt CV · lägg bara till om det är sant"
 
 #: src/features/account/plan-screen.tsx
 msgid "Not included"
-msgstr ""
+msgstr "Ingår inte"
 
 #: src/features/assistant/messages.tsx
 #: src/features/onboarding/onboarding-screen.tsx
@@ -9293,7 +9467,7 @@ msgstr "Anteckningar"
 
 #: src/features/design/preset-names.ts
 msgid "Notes and tasks"
-msgstr ""
+msgstr "Anteckningar och uppgifter"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
@@ -9309,7 +9483,7 @@ msgstr "Inget markerar en roll som pågående."
 
 #: src/features/documents/library-states.tsx
 msgid "Nothing matches “{query}”"
-msgstr ""
+msgstr "Inga träffar på ”{query}”"
 
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/career/schedule-fields.tsx
@@ -9323,7 +9497,7 @@ msgstr "Ingenting matchar dessa filter"
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Nothing new to add"
-msgstr ""
+msgstr "Inget nytt att lägga till"
 
 #: src/features/applications/calendar/agenda-list.tsx
 msgid "Nothing on this day."
@@ -9343,7 +9517,7 @@ msgstr "Inget schemalagt än."
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing to add from here."
-msgstr ""
+msgstr "Inget att lägga till härifrån."
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "Nothing to apply"
@@ -9367,7 +9541,7 @@ msgstr "Inget att recensera."
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing was found at that address. Check it and try again."
-msgstr ""
+msgstr "Inget hittades på adressen. Kontrollera den och försök igen."
 
 #: src/features/profile/preferences.tsx
 msgid "Notice period (weeks)"
@@ -9390,7 +9564,7 @@ msgstr "Nu"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number"
-msgstr ""
+msgstr "Tal"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number format"
@@ -9441,7 +9615,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Offers visa sponsorship"
-msgstr ""
+msgstr "Sponsrar visum"
 
 #: src/features/onboarding/questions.tsx
 #: src/features/profile/preferences.tsx
@@ -9469,10 +9643,6 @@ msgstr ""
 msgid "Offline. Changes are waiting to save."
 msgstr ""
 
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Offline. Redigeringar sparas på den här enheten och synkroniseras när du återansluter."
-
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
 msgid "OK"
@@ -9489,7 +9659,7 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "On-site"
-msgstr ""
+msgstr "På plats"
 
 #: src/features/share/link.tsx
 msgid "On. Anyone with the link can see your web page."
@@ -9512,7 +9682,7 @@ msgstr "En kolumn"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "One line"
-msgstr ""
+msgstr "En rad"
 
 #. Helper note explaining the keep-together limitation
 #: src/features/design/section-move-sheet.tsx
@@ -9597,7 +9767,7 @@ msgstr "Öppna ansökan"
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/offers/offers-screen.tsx
 msgid "Open applications"
-msgstr ""
+msgstr "Öppna ansökningar"
 
 #: src/features/home/needs-you.tsx
 msgid "Open briefing"
@@ -9637,7 +9807,7 @@ msgstr ""
 
 #: src/features/portfolio/create.tsx
 msgid "Open portfolio"
-msgstr ""
+msgstr "Öppna portfolio"
 
 #: src/shell/app-drawer.tsx
 msgid "Open Profile"
@@ -9677,7 +9847,7 @@ msgstr "Öppna filen i Word och spara den som .docx först."
 #: src/features/applications/detail/posting.tsx
 #: src/features/workspace/context-column.tsx
 msgid "Open the posting"
-msgstr ""
+msgstr "Öppna annonsen"
 
 #: src/features/home/new-roles.tsx
 msgid "Open the schedule"
@@ -9685,7 +9855,7 @@ msgstr "Öppna schemat"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Open to work"
-msgstr ""
+msgstr "Öppen för jobb"
 
 #: src/features/share/link.tsx
 msgid "Open web page"
@@ -9837,7 +10007,7 @@ msgstr ""
 
 #: src/features/onboarding/source-review.tsx
 msgid "Other details"
-msgstr ""
+msgstr "Övriga uppgifter"
 
 #. placeholder {0}: others.length
 #: src/features/assistant/threads.tsx
@@ -9850,7 +10020,7 @@ msgstr "Inaktuell: texten har ändrats sedan dess."
 
 #: src/features/design/preset-names.ts
 msgid "Outer space"
-msgstr ""
+msgstr "Yttre rymden"
 
 #: src/features/account/help-screen.tsx
 msgid "Over-the-air update"
@@ -9858,7 +10028,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Ownership proven"
-msgstr ""
+msgstr "Ägarskapet verifierat"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -9964,7 +10134,7 @@ msgstr "stycke {n}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Part-time"
-msgstr ""
+msgstr "Deltid"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Partly"
@@ -10017,7 +10187,7 @@ msgstr "Klistra in en platsannons..."
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Paste a link"
-msgstr ""
+msgstr "Klistra in en länk"
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste a message from {company}"
@@ -10025,7 +10195,7 @@ msgstr "Klistra in ett meddelande från {company}"
 
 #: src/features/offers/offer-header.tsx
 msgid "Paste an offer into an application's Messages section."
-msgstr ""
+msgstr "Klistra in ett erbjudande under Meddelanden i en ansökan."
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste the email or message, without the signature."
@@ -10045,7 +10215,7 @@ msgstr "Klistra in din nyckel"
 
 #: src/features/onboarding/messages.ts
 msgid "Paste your profile link, like linkedin.com/in/your-name."
-msgstr ""
+msgstr "Klistra in en länk till din profil, till exempel linkedin.com/in/your-name."
 
 #: src/features/check/posting.tsx
 msgid "Pasted posting"
@@ -10066,12 +10236,12 @@ msgstr "Pausade scheman behåller sina inställningar."
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year"
-msgstr ""
+msgstr "Lön från {pay} per år"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year, or not listed"
-msgstr ""
+msgstr "Lön från {pay} per år eller ej angiven"
 
 #: src/features/profile/preferences.tsx
 msgid "Pay period"
@@ -10079,7 +10249,7 @@ msgstr "Löneperiod"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -10100,7 +10270,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "PDF, Word, a LinkedIn export or a Rezumi file"
-msgstr ""
+msgstr "PDF, Word, LinkedIn-export eller Rezumi-fil"
 
 #: src/features/documents/new-choices.tsx
 msgid "PDF, Word, Rezumi, JSON Resume or LinkedIn export. We fill in every section and flag anything we're unsure of. Up to 10 MB."
@@ -10110,7 +10280,7 @@ msgstr ""
 #: src/features/design/preset-names.ts
 #: src/features/workspace/context-column.tsx
 msgid "People"
-msgstr ""
+msgstr "Personer"
 
 #: src/features/profile/preferences.tsx
 msgid "Per hour"
@@ -10122,7 +10292,7 @@ msgstr "Per månad"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Per work"
-msgstr ""
+msgstr "Per projekt"
 
 #: src/features/profile/preferences.tsx
 msgid "Per year"
@@ -10138,7 +10308,7 @@ msgstr "Persiska"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Personal website"
-msgstr ""
+msgstr "Personlig webbplats"
 
 #: src/features/entries/basics-form.tsx
 #: src/features/entries/fields.ts
@@ -10154,7 +10324,7 @@ msgstr "Telefon (valfritt)"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Phones"
-msgstr ""
+msgstr "Telefoner"
 
 #: src/features/entries/photo-field.tsx
 #: src/features/onboarding/source-review.tsx
@@ -10178,7 +10348,7 @@ msgstr "Foto på sidan."
 
 #: src/features/design/preset-names.ts
 msgid "Photos and cameras"
-msgstr ""
+msgstr "Foton och kameror"
 
 #: src/features/entries/dates-field.tsx
 msgid "Pick {label}"
@@ -10194,7 +10364,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Pick a look for your first resume"
-msgstr ""
+msgstr "Välj utseende för ditt första CV"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
@@ -10226,7 +10396,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Pictures"
-msgstr ""
+msgstr "Bilder"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "Bilderna kopieras till din portfolio och tar upp lagringsutrymme där."
 
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
@@ -10238,7 +10412,7 @@ msgstr "Pipelineflöde"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Plain"
-msgstr ""
+msgstr "Enkel"
 
 #: src/features/workspace/apply/share-answers.tsx
 msgid "Plain text (.txt)"
@@ -10252,7 +10426,7 @@ msgstr "Vanlig text med rubriker. Klistra in i ansökningsformulär och anteckni
 #: src/features/account/plan-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Plan"
-msgstr ""
+msgstr "Abonnemang"
 
 #: src/features/workspace/prepare/plan.tsx
 msgid "Plan again"
@@ -10272,7 +10446,7 @@ msgstr "Planerar din vecka"
 
 #: src/features/account/plan-screen.tsx
 msgid "Plans don't apply to your account yet, so everything is open."
-msgstr ""
+msgstr "Abonnemangen gäller inte ditt konto ännu, så allt är tillgängligt."
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "Play recording"
@@ -10299,7 +10473,7 @@ msgstr "Putsar"
 #: src/features/search/search-screen.tsx
 #: src/shell/app-tabs.tsx
 msgid "Portfolio"
-msgstr ""
+msgstr "Portfolio"
 
 #: src/features/portfolio/editor/assistant.tsx
 #: src/features/portfolio/editor/screen.tsx
@@ -10325,7 +10499,7 @@ msgstr ""
 
 #: src/features/portfolio/preview.tsx
 msgid "Portfolio preview"
-msgstr ""
+msgstr "Förhandsvisning av portfolio"
 
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
@@ -10352,7 +10526,7 @@ msgstr "Position"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Posted"
-msgstr ""
+msgstr "Publicerad"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10361,19 +10535,19 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 2 weeks"
-msgstr ""
+msgstr "Publicerad de senaste 2 veckorna"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 30 days"
-msgstr ""
+msgstr "Publicerad de senaste 30 dagarna"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last day"
-msgstr ""
+msgstr "Publicerad det senaste dygnet"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last week"
-msgstr ""
+msgstr "Publicerad den senaste veckan"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10398,13 +10572,13 @@ msgstr "Jobbannons"
 #: src/features/applications/board/board-card.tsx
 #: src/features/applications/list/list-row.tsx
 msgid "Posting closed"
-msgstr ""
+msgstr "Annonsen stängd"
 
 #. The employer took down the job posting of this application, on that date
 #. placeholder {0}: date(application.postingClosedAt)
 #: src/features/applications/detail/detail-header.tsx
 msgid "Posting closed {0}"
-msgstr ""
+msgstr "Annonsen stängdes {0}"
 
 #: src/features/check/posting.tsx
 msgid "Posting from the linked application"
@@ -10417,7 +10591,7 @@ msgstr ""
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms"
-msgstr ""
+msgstr "Villkor i annonsen"
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms in your resume"
@@ -10507,16 +10681,12 @@ msgstr "Nuvarande"
 
 #: src/features/design/preset-names.ts
 msgid "Presentations"
-msgstr ""
-
-#: src/ui-legacy/overlays.tsx
-msgid "Press and hold"
-msgstr "Tryck och håll in"
+msgstr "Presentationer"
 
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Preview"
-msgstr ""
+msgstr "Förhandsvisning"
 
 #: src/features/portfolio/preview.tsx
 msgid "Preview size"
@@ -10541,7 +10711,7 @@ msgstr ""
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous day"
-msgstr ""
+msgstr "Föregående dag"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous days"
@@ -10612,11 +10782,11 @@ msgstr "Privat. Bara du kan se det."
 
 #: src/features/billing/credits.ts
 msgid "Pro AI credits"
-msgstr ""
+msgstr "Pro AI-krediter"
 
 #: src/features/entries/basics-form.tsx
 msgid "Product designer"
-msgstr ""
+msgstr "Produktdesigner"
 
 #: src/features/design/preset-names.ts
 msgid "Professional"
@@ -10669,7 +10839,7 @@ msgstr "Profiler"
 
 #: src/features/design/preset-names.ts
 msgid "Programming"
-msgstr ""
+msgstr "Programmering"
 
 #: src/features/design/colors-screen.tsx
 msgid "Progress bar"
@@ -10743,7 +10913,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Published"
-msgstr ""
+msgstr "Publicerad"
 
 #: src/features/entries/fields.ts
 msgid "Publisher"
@@ -10752,6 +10922,10 @@ msgstr "Utgivare"
 #: src/features/portfolio/overview.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Publishing settings"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
 msgstr ""
 
 #: src/features/ats-checker/messages.ts
@@ -10793,7 +10967,7 @@ msgstr "Frågan borttagen"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Questions"
-msgstr ""
+msgstr "Frågor"
 
 #: src/features/offers/open-questions.tsx
 msgid "Questions copied"
@@ -10806,7 +10980,7 @@ msgstr "Frågor att ställa"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Quote"
-msgstr ""
+msgstr "Citat"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Rating"
@@ -10882,8 +11056,12 @@ msgid "Read the resume"
 msgstr "Läste CV:t"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Läs med AI: din startsida och upp till tio sidor om dina projekt."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
-msgstr ""
+msgstr "Läs med AI. Bara det som finns på sidan importeras."
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10904,7 +11082,7 @@ msgstr "Läser filen och hittar avsnitt..."
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading the file…"
-msgstr ""
+msgstr "Läser filen…"
 
 #: src/features/workspace/working.ts
 msgid "Reading the message"
@@ -10938,9 +11116,19 @@ msgstr "För att läsa den här filen med AI krävs en testad AI-leverantör. Ko
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Läser projekt {0} av {1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Läser ditt svar"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Läser dina uppgifter…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10948,12 +11136,16 @@ msgstr "Läser dina anteckningar"
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
-msgstr ""
+msgstr "Läser in din profil…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Läser din webbplats…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Reading…"
-msgstr ""
+msgstr "Läser…"
 
 #: src/features/ats-checker/checker.tsx
 #: src/features/check/score-card.tsx
@@ -10976,15 +11168,15 @@ msgstr "Från minnet"
 
 #: src/features/home/recent-documents.tsx
 msgid "Recent documents"
-msgstr ""
+msgstr "Senaste dokument"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent job searches"
-msgstr ""
+msgstr "Senaste jobbsökningar"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent searches"
-msgstr ""
+msgstr "Senaste sökningar"
 
 #: src/features/letters/write.tsx
 msgid "Recipient"
@@ -11067,7 +11259,7 @@ msgstr "Uppdatera genomgången samma morgon"
 
 #: src/features/account/help-screen.tsx
 msgid "Refund policy"
-msgstr ""
+msgstr "Återbetalningsvillkor"
 
 #: src/features/workspace/prepare/soon.tsx
 msgid "Rehearse aloud"
@@ -11141,12 +11333,12 @@ msgstr "Distans"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote anywhere"
-msgstr ""
+msgstr "Distans var som helst"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote in this country"
-msgstr ""
+msgstr "Distans inom landet"
 
 #: src/features/design/uploaded-fonts.tsx
 #: src/features/portfolio/editor/fields.tsx
@@ -11166,7 +11358,7 @@ msgstr "Ta bort {0}"
 #. placeholder {0}: search.criteria.query
 #: src/features/jobs/recent-searches.tsx
 msgid "Remove {0} from recent searches"
-msgstr ""
+msgstr "Ta bort {0} från senaste sökningar"
 
 #: src/features/assistant/messages.tsx
 #: src/features/profile/search-regions-field.tsx
@@ -11208,7 +11400,7 @@ msgstr "Ta bort fil"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Remove label"
-msgstr ""
+msgstr "Ta bort etikett"
 
 #: src/features/portfolio/publish.tsx
 #: src/features/share/web-page.tsx
@@ -11299,7 +11491,7 @@ msgstr "Öppna igen"
 
 #: src/features/write/entry-row.tsx
 msgid "Reorder {name}"
-msgstr ""
+msgstr "Flytta {name}"
 
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/section-row.tsx
@@ -11340,7 +11532,7 @@ msgstr "Ersätter \"{current}\" i ansökan."
 
 #: src/features/portfolio/preview.tsx
 msgid "Replay intro"
-msgstr ""
+msgstr "Spela upp introduktionen igen"
 
 #: src/features/workspace/working.ts
 msgid "Reply"
@@ -11348,7 +11540,7 @@ msgstr "Svar"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Reply by email"
-msgstr ""
+msgstr "Svara via e-post"
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "Reply copied"
@@ -11491,11 +11683,11 @@ msgstr "CV-sida {0}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Resume PDF"
-msgstr ""
+msgstr "CV som PDF"
 
 #: src/features/billing/credits.ts
 msgid "Resume review"
-msgstr ""
+msgstr "CV-granskning"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Resume sent"
@@ -11503,7 +11695,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Resume tailoring"
-msgstr ""
+msgstr "CV-anpassning"
 
 #: src/features/portfolio/publish.tsx
 msgid "Resume unavailable"
@@ -11584,7 +11776,7 @@ msgstr "Försök att spara igen"
 
 #: src/features/billing/credits.ts
 msgid "Returned: no usable result"
-msgstr ""
+msgstr "Återfört: inget användbart resultat"
 
 #: src/features/assistant/page-marks.tsx
 #: src/features/home/needs-you.tsx
@@ -11610,7 +11802,7 @@ msgstr "Granska mitt svar"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Review my answer sends the question, what you said, this posting and your Profile to {providerName}."
-msgstr ""
+msgstr "Granska mitt svar skickar frågan, ditt svar, jobbannonsen och din profil till {providerName}."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Review required form answers and remove unsupported claims."
@@ -11634,7 +11826,7 @@ msgstr "Granska det valda CV:t och följebrevet i deras redigerare."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Review what we found"
-msgstr ""
+msgstr "Granska vad vi hittade"
 
 #: src/features/check/writing-tab.tsx
 msgid "Review writing"
@@ -11666,7 +11858,7 @@ msgstr "Omskrivning godkänd"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Rewrite with AI"
-msgstr ""
+msgstr "Skriv om med AI"
 
 #. placeholder {0}: CREDIT_COSTS["coach-turn"]
 #. placeholder {1}: providers.balance
@@ -11676,11 +11868,11 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Rezumi AI credits"
-msgstr ""
+msgstr "Krediter för Rezumi AI"
 
 #: src/features/onboarding/messages.ts
 msgid "Rezumi AI isn't available right now. Use your own AI connection, or add a resume file instead."
-msgstr ""
+msgstr "Rezumi AI är inte tillgängligt just nu. Använd din egen AI-anslutning eller lägg till en CV-fil."
 
 #. placeholder {0}: creditCount(CREDIT_COSTS[action])
 #. placeholder {1}: creditCount(balance)
@@ -11705,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -11742,7 +11934,7 @@ msgstr "Roll för person {0}"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Role or keywords"
-msgstr ""
+msgstr "Roll eller nyckelord"
 
 #: src/features/entries/fields.ts
 msgid "Roles"
@@ -11750,7 +11942,7 @@ msgstr "Roller"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Roles you're looking for"
-msgstr ""
+msgstr "Roller du söker"
 
 #: src/features/account/locale-names.ts
 msgid "Romanian"
@@ -11770,16 +11962,16 @@ msgstr "Rotation stöds inte av PDF-rendering."
 
 #: src/features/design/icons-group.tsx
 msgid "Rounded"
-msgstr ""
+msgstr "Rundade hörn"
 
 #: src/features/design/entries-group.tsx
 msgid "Row order"
-msgstr ""
+msgstr "Radordning"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a line under the header"
 msgid "Rule"
-msgstr ""
+msgstr "Linje"
 
 #: src/features/check/writing-tab.tsx
 msgid "Run again"
@@ -11890,7 +12082,7 @@ msgstr "Spara ändringar"
 #: src/features/applications/detail/contacts.tsx
 #: src/features/portfolio/editor/content.tsx
 msgid "Save contact"
-msgstr ""
+msgstr "Spara kontakt"
 
 #: src/features/portfolio/publish.tsx
 msgid "Save contact button"
@@ -11910,7 +12102,7 @@ msgstr "Spara intervju"
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save it to your Profile to use it in new resumes, letters and your portfolio."
-msgstr ""
+msgstr "Spara i din profil för att använda det i nya CV:n, brev och din portfolio."
 
 #: src/features/applications/save-sheet.tsx
 msgid "Save job"
@@ -11973,7 +12165,7 @@ msgstr "Spara villkoren i erbjudandet för att jämföra"
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Save this story to your Profile?"
-msgstr ""
+msgstr "Vill du spara berättelsen i din profil?"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Save title"
@@ -11981,7 +12173,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Save to my Profile"
-msgstr ""
+msgstr "Spara i min profil"
 
 #: src/features/portfolio/create.tsx
 msgid "Save to portfolio"
@@ -11992,7 +12184,7 @@ msgstr ""
 #: src/features/write/entry-sheet.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save to Profile"
-msgstr ""
+msgstr "Spara i profil"
 
 #: src/features/check/posting.tsx
 msgid "Save to the application"
@@ -12067,19 +12259,23 @@ msgstr "Sparat i fliken Sparad · Övning"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Saved to your Profile as a fact"
-msgstr ""
+msgstr "Sparat i din profil som faktauppgift"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "Saved to your Profile, private to this application."
-msgstr ""
+msgstr "Sparat i din profil, bara synligt i den här ansökan."
 
 #: src/features/write/profile-link.tsx
 msgid "Saved to your Profile."
-msgstr ""
+msgstr "Sparat i din profil."
 
 #: src/features/profile/save-note.tsx
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Sparar dina projekt…"
 
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -12145,7 +12341,7 @@ msgstr "Skola"
 
 #: src/features/design/preset-names.ts
 msgid "Science and technology"
-msgstr ""
+msgstr "Vetenskap och teknik"
 
 #: src/features/applications/stages.ts
 msgid "Screening"
@@ -12167,11 +12363,11 @@ msgstr "Söka"
 #: src/features/jobs/search-bar.tsx
 msgctxt "Button that runs a job search"
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Search again"
-msgstr ""
+msgstr "Sök igen"
 
 #: src/features/applications/list/list-toolbar.tsx
 #: src/features/career/schedule-body.tsx
@@ -12195,7 +12391,7 @@ msgstr "Sökning omfattar titlar, taggar och länkade jobbansökningar."
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Search current openings from company careers sites and job boards, then track the ones you like."
-msgstr ""
+msgstr "Sök bland aktuella annonser på företagens karriärsidor och jobbsajter och följ dem som intresserar dig."
 
 #: src/features/documents/library-toolbar.tsx
 msgid "Search documents"
@@ -12260,7 +12456,7 @@ msgstr "Söktermer skickas till din webbsöktjänst."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Search the web"
-msgstr ""
+msgstr "Sök på webben"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Search themes"
@@ -12296,15 +12492,19 @@ msgstr "Avsnittsrubriker"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Section title"
-msgstr ""
+msgstr "Avsnittsrubrik"
 
 #: src/features/design/icons-group.tsx
 msgid "Section titles"
-msgstr ""
+msgstr "Avsnittsrubriker"
 
 #: src/features/ats-checker/messages.ts
 msgid "Sections"
 msgstr "Avsnitt"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
 
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
@@ -12316,7 +12516,7 @@ msgstr "Avsnitten använder rubriker som system känner igen, och arbetslivserfa
 
 #: src/features/design/preset-names.ts
 msgid "Security"
-msgstr ""
+msgstr "Säkerhet"
 
 #: src/features/account/account-screen.tsx
 msgid "Security settings open in the browser. You may need to sign in there."
@@ -12344,17 +12544,13 @@ msgstr "Välj en post på sidan {0}"
 msgid "Select entry {0}"
 msgstr "Välj post {0}"
 
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr ""
-
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
 msgstr "Vald post"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "Selection"
-msgstr ""
+msgstr "Urval"
 
 #: src/features/applications/list/list-row.tsx
 msgid "Selects or clears this application"
@@ -12405,7 +12601,7 @@ msgstr ""
 
 #: src/features/career/schedule-body.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile (details, career, and the facts and stories that are switched on), to this connection. Your provider may charge for it."
-msgstr ""
+msgstr "Skickar ansökans annons, anteckningar och dokument samt din profil (uppgifter, karriär och aktiverade faktauppgifter och berättelser) till den här anslutningen. Leverantören kan ta betalt."
 
 #: src/features/workspace/ai-notice.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile if switched on, to {label}."
@@ -12414,7 +12610,7 @@ msgstr ""
 #. placeholder {0}: connection.defaultProvider?.label ?? ""
 #: src/features/jobs/listing-fit.tsx
 msgid "Sends this job's posting and your Profile (details, and the facts and stories that are switched on) to {0}."
-msgstr ""
+msgstr "Skickar jobbannonsen och din profil (uppgifter samt aktiverade faktauppgifter och berättelser) till {0}."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Sends this letter and the posting to {provider}, only when you tap send."
@@ -12453,12 +12649,12 @@ msgstr "Skickar ditt CV:s text endast till {0} · {1}, med din nyckel."
 #. placeholder {0}: provider.label
 #: src/features/check/writing-tab.tsx
 msgid "Sends your resume's text only to {0}."
-msgstr ""
+msgstr "Skickar bara texten i ditt CV till {0}."
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Senior"
-msgstr ""
+msgstr "Senior"
 
 #: src/features/history/format.ts
 #: src/features/letters/share.tsx
@@ -12502,7 +12698,7 @@ msgstr "Serveradress"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Services"
-msgstr ""
+msgstr "Tjänster"
 
 #: src/features/applications/detail/next-step-card.tsx
 msgid "Set a follow-up…"
@@ -12519,7 +12715,7 @@ msgstr "Ange dokumentspråket vid export."
 
 #: src/features/home/new-roles.tsx
 msgid "Set up a job alert"
-msgstr ""
+msgstr "Skapa en jobbevakning"
 
 #: src/features/ai/provider-editor.tsx
 #: src/features/entries/improve.tsx
@@ -12562,6 +12758,10 @@ msgstr "Skuggfärg"
 #: src/features/write/picture-screen.tsx
 msgid "Shadow width"
 msgstr "Skuggbredd"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
 
 #: app/builder/[id]/share.tsx
 msgid "Share"
@@ -12627,7 +12827,7 @@ msgstr "Delning"
 
 #: src/features/design/icons-group.tsx
 msgid "Sharp"
-msgstr ""
+msgstr "Skarpa hörn"
 
 #: src/features/workspace/working.ts
 msgid "Sharpening the opening"
@@ -12635,7 +12835,7 @@ msgstr "Vässar inledningen"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Shimmer"
-msgstr ""
+msgstr "Skimmer"
 
 #: src/features/letters/write.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -12647,7 +12847,7 @@ msgstr "Kort och artig, för rekryteraren"
 
 #: src/features/share/web-page.tsx
 msgid "Short link"
-msgstr ""
+msgstr "Kortlänk"
 
 #: src/features/share/web-page.tsx
 msgid "Short link · opens your portfolio"
@@ -12659,7 +12859,7 @@ msgstr "Kortlänk och domän"
 
 #: src/features/billing/credits.ts
 msgid "Short text help"
-msgstr ""
+msgstr "Hjälp med kort text"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Shorten questions to 2,000 characters and answers to 6,000 characters before marking this applied."
@@ -12720,6 +12920,11 @@ msgstr "Visa stängda ansökningar för att se dina tidigare jobbsökningar."
 #: src/features/portfolio/editor/content.tsx
 msgid "Show contact form"
 msgstr ""
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Visa detaljer för {0}"
 
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
@@ -12817,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12835,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -12996,7 +13205,7 @@ msgstr "Färdigheter"
 
 #: src/features/design/icons-group.tsx
 msgid "Skills, interests and profiles"
-msgstr ""
+msgstr "Kompetenser, intressen och profiler"
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/onboarding/intro-screen.tsx
@@ -13007,7 +13216,7 @@ msgstr "Hoppa över"
 
 #: src/features/assistant/messages.tsx
 msgid "Skipped"
-msgstr ""
+msgstr "Överhoppat"
 
 #: src/features/account/locale-names.ts
 msgid "Slovak"
@@ -13035,7 +13244,7 @@ msgstr "Mindre text"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Soft gradient"
-msgstr ""
+msgstr "Mjuk färgövergång"
 
 #: src/features/check/messages.ts
 msgid "Some application systems ask for one before you can apply."
@@ -13062,6 +13271,10 @@ msgstr "Vissa glyfer saknar betydelse utanför denna fil."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Vissa rader lagras utanför läsordningen."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Vissa sidor om dina projekt gick inte att läsa. De övriga importerades."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13094,7 +13307,7 @@ msgstr "Viss text är roterad."
 
 #: src/features/profile/facts-add.tsx
 msgid "Something true you can support, such as “I mentored two associate PMs in 2025”."
-msgstr ""
+msgstr "Något sant du kan styrka, till exempel ”Jag var mentor åt två juniora produktchefer 2025”."
 
 #: src/features/auth/errors.ts
 msgid "Something went wrong on the server. Try again in a moment."
@@ -13178,7 +13391,7 @@ msgstr "Fyrkant"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Stacked"
-msgstr ""
+msgstr "Under varandra"
 
 #: src/features/applications/save-review.tsx
 msgid "Stage"
@@ -13194,7 +13407,7 @@ msgstr "Etapper"
 
 #: src/features/design/icons-group.tsx
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 #: src/features/entries/dates-field.tsx
 msgid "Start"
@@ -13227,7 +13440,7 @@ msgstr "Börja varje punkt med ett konkret verb: byggde, ledde, minskade, migrer
 
 #: src/features/write/add-section.tsx
 msgid "Start empty"
-msgstr ""
+msgstr "Börja med ett tomt projekt"
 
 #: src/features/documents/new-copy.tsx
 msgid "Start from"
@@ -13244,7 +13457,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Start from scratch"
-msgstr ""
+msgstr "Börja från början"
 
 #: src/features/write/section-menu.tsx
 msgid "Start on a new page"
@@ -13261,7 +13474,7 @@ msgstr "Börja CV:t med ditt namn på en egen rad."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your Profile."
-msgstr ""
+msgstr "Börja skriva eller skapa ett utkast från annonsen hos {company} och din profil."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your resume."
@@ -13273,7 +13486,7 @@ msgstr "Börja skriva, eller skapa utkast från vad vi vet: {company} jobbannons
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your Profile."
-msgstr ""
+msgstr "Börja skriva eller skapa ett utkast från din profil."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your resume."
@@ -13281,7 +13494,7 @@ msgstr "Börja skriva, eller skapa ett utkast från vad vi vet: ditt CV."
 
 #: src/features/letters/write.tsx
 msgid "Start typing. To draft one, fill in your Profile, or link a resume or an application."
-msgstr ""
+msgstr "Börja skriva. Fyll i profilen eller länka ett CV eller en ansökan för att skapa ett utkast."
 
 #: src/features/portfolio/create.tsx
 msgid "Start with"
@@ -13309,7 +13522,7 @@ msgstr "Startade"
 
 #: src/features/documents/new-choices.tsx
 msgid "Starts from your Profile. Change anything for this resume."
-msgstr ""
+msgstr "Utgår från din profil. Du kan ändra allt för just det här CV:t."
 
 #. placeholder {0}: draft.lead === "24h" ? 24 : 2
 #: src/features/career/schedule-body.tsx
@@ -13345,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13416,11 +13633,11 @@ msgstr "Starkare verb"
 
 #: src/features/design/template-group.tsx
 msgid "Style in use"
-msgstr ""
+msgstr "Aktiv stil"
 
 #: src/features/billing/plan-alert.ts
 msgid "Styles you already saved keep working. Design covers templates, fonts, colors and spacing."
-msgstr ""
+msgstr "Sparade stilar fortsätter att fungera. Under Design finns mallar, teckensnitt, färger och avstånd."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Submit through the employer's application page yourself."
@@ -13437,7 +13654,7 @@ msgstr "Framgång efter 90 dagar · nästa steg"
 #. Icon picker category: the icons resumes use most
 #: src/features/design/preset-names.ts
 msgid "Suggested"
-msgstr ""
+msgstr "Föreslagna"
 
 #. placeholder {0}: proposal.text
 #: src/features/workspace/apply/answer-diff.tsx
@@ -13481,11 +13698,11 @@ msgstr ""
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with company"
-msgstr ""
+msgstr "Byt plats på raderna: visa företaget först"
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with position"
-msgstr ""
+msgstr "Byt plats på raderna: visa rollen först"
 
 #: src/features/ats-checker/messages.ts
 msgid "Swap the start and end dates."
@@ -13538,7 +13755,7 @@ msgstr "System letar efter en upplevelsesektion. Projekt eller volontärarbete k
 
 #: src/features/portfolio/statistics.tsx
 msgid "Tablets"
-msgstr ""
+msgstr "Surfplattor"
 
 #: src/features/applications/list/list-menus.tsx
 msgid "Tag: {tag}"
@@ -13571,7 +13788,7 @@ msgstr "Taggar..."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Tailor resume"
-msgstr ""
+msgstr "Anpassa CV"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Tailor to the {company} posting"
@@ -13596,16 +13813,16 @@ msgstr "Ta foto"
 
 #: src/features/billing/credits.ts
 msgid "Taken away on {at}"
-msgstr ""
+msgstr "Borttaget {at}"
 
 #. placeholder {0}: formatDate(entry.revokedAt)
 #: src/features/billing/credits.ts
 msgid "Taken back on {0}"
-msgstr ""
+msgstr "Återtaget den {0}"
 
 #: src/features/portfolio/overview.tsx
 msgid "Taken down"
-msgstr ""
+msgstr "Nedtagen"
 
 #: src/features/documents/new-choices.tsx
 msgid "Takes its sender details and design from your latest resume."
@@ -13637,16 +13854,16 @@ msgstr "Blågrön"
 
 #: src/features/design/preset-names.ts
 msgid "Teams and structure"
-msgstr ""
+msgstr "Team och struktur"
 
 #. Template gallery filter: technology jobs
 #: src/features/design/preset-names.ts
 msgid "Tech"
-msgstr ""
+msgstr "Teknik"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Tech scramble"
-msgstr ""
+msgstr "Slumpade tecken"
 
 #: src/features/applications/stages.ts
 msgid "Technical"
@@ -13722,7 +13939,7 @@ msgstr "Testa"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Testimonials"
-msgstr ""
+msgstr "Omdömen"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Testing the connection…"
@@ -13786,7 +14003,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Text, e.g. Indonesian"
-msgstr ""
+msgstr "Text, t.ex. indonesiska"
 
 #: src/features/account/locale-names.ts
 msgid "Thai"
@@ -13803,7 +14020,7 @@ msgstr ""
 #: src/features/jobs/recent-searches.tsx
 #: src/features/jobs/use-listing-actions.ts
 msgid "That didn't save. Try again."
-msgstr ""
+msgstr "Det gick inte att spara. Försök igen."
 
 #: src/features/auth/errors.ts
 msgid "That email and password don't match. Try again, or reset your password."
@@ -13823,7 +14040,7 @@ msgstr "Den länken gick inte att läsa. Klistra in jobbannonstexten istället."
 
 #: src/features/onboarding/messages.ts
 msgid "That profile wasn't found, or it isn't public. Check the link."
-msgstr ""
+msgstr "Profilen hittades inte eller är inte offentlig. Kontrollera länken."
 
 #: src/features/ai/error.ts
 msgid "That provider setup isn't valid. Check the key, model and base URL."
@@ -13875,7 +14092,7 @@ msgstr "Kontrollerna är mekaniska. Detta frågar en språkmodell hur en läsare
 
 #: src/features/applications/error.ts
 msgid "The chosen resume or letter is no longer available. Choose another one, or None."
-msgstr ""
+msgstr "Det valda CV:t eller brevet är inte längre tillgängligt. Välj ett annat eller välj Inget."
 
 #: src/features/profile/facts-detail.tsx
 msgid "The coach and your documents can use this fact."
@@ -13911,15 +14128,19 @@ msgstr "Det aktuella tillståndet sparas först som \"Innan återställning\"."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The description couldn't be loaded."
-msgstr ""
+msgstr "Det gick inte att läsa in beskrivningen."
 
 #: src/features/applications/save-sheet.tsx
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
-msgstr ""
+msgstr "Domänen ändrades under kontrollen. Kontrollera den igen."
 
 #: src/features/ats-checker/checker.tsx
 msgid "The editor opens on Check, which checks the imported resume again."
@@ -13955,7 +14176,7 @@ msgstr "Hälsningen följer namnet."
 
 #: src/features/share/custom-domain.tsx
 msgid "The HTTPS certificate couldn't be issued. Make sure the DNS records are still there, then check again."
-msgstr ""
+msgstr "Det gick inte att utfärda HTTPS-certifikatet. Kontrollera att DNS-posterna finns kvar och försök igen."
 
 #: src/features/design/icons-group.tsx
 msgid "The icons you pick, and network logos such as LinkedIn and GitHub."
@@ -14007,11 +14228,15 @@ msgstr "Originalet finns kvar i historiken."
 
 #: src/features/onboarding/messages.ts
 msgid "The page is long, so only its first part was read."
-msgstr ""
+msgstr "Sidan är lång, så bara den första delen lästes in."
 
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "Sidorna är bilder, utan text bakom dem."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "Texten från sidorna skickas till AI. Bilder från de projekt du lägger till kopieras till portfolions lagringsutrymme."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14033,7 +14258,7 @@ msgstr "Leverantören svarade inte. Kontrollera nyckeln, modellen och basen URL.
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The provider has no description for this job. The original posting has the details."
-msgstr ""
+msgstr "Leverantören har ingen beskrivning för jobbet. Detaljerna finns i originalannonsen."
 
 #: src/features/applications/list/choices.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."
@@ -14133,10 +14358,14 @@ msgstr "De versioner du skickade sparas i Sparad. Redigeringar här ändrar inte
 msgid "Theme"
 msgstr "Tema"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
+
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
 msgid "Then {0}"
-msgstr ""
+msgstr "Sedan {0}"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "There are no remaining projects to import."
@@ -14156,11 +14385,11 @@ msgstr "Det finns inget sammanfattande stycke."
 
 #: src/features/onboarding/messages.ts
 msgid "There's no GitHub account with that username."
-msgstr ""
+msgstr "Det finns inget GitHub-konto med det användarnamnet."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "These are results saved earlier. Fresh ones couldn't be loaded just now."
-msgstr ""
+msgstr "Det här är tidigare sparade resultat. Nya resultat kunde inte läsas in just nu."
 
 #: src/features/workspace/apply/apply-part.tsx
 msgid "These are the answers saved when you applied."
@@ -14259,19 +14488,19 @@ msgstr "Detta dokument är inte längre tillgängligt. Uppdatera och försök ig
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain can't be connected. Try a subdomain such as www."
-msgstr ""
+msgstr "Det går inte att ansluta domänen. Prova en underdomän som www."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain has been blocked and can't be connected. Contact support if you think that's wrong."
-msgstr ""
+msgstr "Domänen har blockerats och kan inte anslutas. Kontakta supporten om du tror att det är fel."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain needs your attention. See what's below."
-msgstr ""
+msgstr "Domänen behöver ses över. Se informationen nedan."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain no longer points to Rezumi. Put its CNAME record back, then check again."
-msgstr ""
+msgstr "Domänen pekar inte längre på Rezumi. Återställ CNAME-posten och kontrollera sedan igen."
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -14347,7 +14576,7 @@ msgstr "Denna fil är större än vad många ansökningsformulär accepterar."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This file isn't a font Rezumi can read. Upload a TTF or OTF file."
-msgstr ""
+msgstr "Rezumi kan inte läsa teckensnittet. Ladda upp en TTF- eller OTF-fil."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -14363,11 +14592,11 @@ msgstr "Den här filens storlek kunde inte läsas. Välj en annan PDF."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This font's licence doesn't allow embedding it in documents, so it can't be used in a PDF."
-msgstr ""
+msgstr "Teckensnittets licens tillåter inte inbäddning i dokument, så det kan inte användas i en PDF."
 
 #: src/features/onboarding/read-file.ts
 msgid "This is a cover letter. Add a resume or a LinkedIn export instead."
-msgstr ""
+msgstr "Det här är ett följebrev. Lägg till ett CV eller en LinkedIn-export."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is a PDF Portfolio: the visible page is only a cover."
@@ -14379,19 +14608,31 @@ msgstr "Detta är ett XFA-formulär, så de flesta program läser bara det tomma
 
 #: src/features/onboarding/source-fields.tsx
 msgid "This is my own profile"
-msgstr ""
+msgstr "Det här är min egen profil"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "Det här är min egen webbplats"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "Det här är min webbplats. Lägg också till projekten i min portfolio."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "Detta är inte en vanlig sidstorlek för CV:n."
 
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
+
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
-msgstr ""
+msgstr "Det här är inte tillgängligt för ditt konto."
 
 #: src/features/jobs/use-listing-actions.ts
 msgid "This job couldn't be tracked. Try again."
-msgstr ""
+msgstr "Det gick inte att börja följa jobbet. Försök igen."
 
 #: src/features/onboarding/read-file.ts
 msgid "This JSON isn't a resume Rezumi can read."
@@ -14428,7 +14669,7 @@ msgstr "Detta brev behåller mottagaren som skrivet."
 
 #: src/features/letters/write.tsx
 msgid "This letter only"
-msgstr ""
+msgstr "Bara det här brevet"
 
 #: src/features/auth/reset-password-screen.tsx
 msgid "This link has expired"
@@ -14440,11 +14681,11 @@ msgstr "Den här länken öppnar {server}. Logga in där för att fortsätta. Di
 
 #: src/features/jobs/search-problem.tsx
 msgid "This list can't be continued. Search again to see more jobs."
-msgstr ""
+msgstr "Det gick inte att läsa in resten av listan. Sök igen för att se fler jobb."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "This listing isn't available anymore. The original posting may still have the details."
-msgstr ""
+msgstr "Annonsen är inte tillgänglig längre. Detaljerna kan fortfarande finnas i den ursprungliga annonsen."
 
 #: src/features/ats-checker/checker.tsx
 msgid "This measures how faithfully software can extract this file's text. It does not predict whether an application will be rejected, and no tool can."
@@ -14591,6 +14832,10 @@ msgstr "Denna server använder http. Appen behöver https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "Inloggningsförsöket har upphört att gälla eller har redan använts. Logga in igen."
@@ -14634,6 +14879,10 @@ msgstr "Detta användarnamn är redan upptaget."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "Det här sparades inte. Din text sparas på den här enheten."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "Den här importen är inte längre sparad. Importera webbplatsen igen för att lägga till projekten."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14684,6 +14933,10 @@ msgstr "Tidszon"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "Tidsätter planen"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -14760,11 +15013,11 @@ msgstr "För många förfrågningar. Försök igen senare."
 
 #: src/features/jobs/search-problem.tsx
 msgid "Too many searches in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "För många sökningar på kort tid. Vänta en minut och försök igen."
 
 #: src/features/onboarding/messages.ts
 msgid "Too many tries in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "För många försök på kort tid. Vänta en minut och försök igen."
 
 #: src/features/auth/errors.ts
 msgid "Too many wrong codes. Wait a few minutes, then sign in again."
@@ -14785,16 +15038,16 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/design/icons-group.tsx
 msgid "Tool logos in skills"
-msgstr ""
+msgstr "Verktygslogotyper vid kompetenser"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Totals aren't added up on purpose."
-msgstr ""
+msgstr "Totalsummorna summeras avsiktligt inte."
 
 #. Save a job listing to the person's applications
 #: src/features/jobs/listing-detail.tsx
 msgid "Track"
-msgstr ""
+msgstr "Följ"
 
 #: src/features/documents/new-choices.tsx
 msgid "Track an application from a link or the posting's text."
@@ -14810,20 +15063,20 @@ msgstr "Följ i Ansökningar"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Track this job to add evidence and questions in its workspace. The check goes with it."
-msgstr ""
+msgstr "Följ jobbet för att lägga till underlag och frågor i dess arbetsyta. Analysen följer med."
 
 #. A job listing saved to the person's applications
 #. A job listing saved to the person's applications
 #: src/features/jobs/listing-card.tsx
 #: src/features/jobs/listing-detail.tsx
 msgid "Tracked"
-msgstr ""
+msgstr "Följs"
 
 #. placeholder {0}: listing.title
 #. placeholder {1}: listing.company.name
 #: src/features/jobs/use-listing-actions.ts
 msgid "Tracking {0} at {1}"
-msgstr ""
+msgstr "Följer {0} hos {1}"
 
 #: src/features/design/preset-names.ts
 msgid "Traditional"
@@ -14871,7 +15124,7 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/billing/credits.ts
 msgid "Trial credits"
-msgstr ""
+msgstr "Provkrediter"
 
 #: src/features/workspace/working.ts
 msgid "Trimming words"
@@ -14887,7 +15140,7 @@ msgstr "Prova {suggestion}"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Try a longer posting window, fewer filters or other words. For local job boards, save jobs with the browser extension."
-msgstr ""
+msgstr "Prova att söka längre tillbaka, ta bort några filter eller använd andra ord. På lokala jobbsajter kan du spara jobb med webbläsartillägget."
 
 #: app/_layout.tsx
 #: app/(auth)/server.tsx
@@ -14936,7 +15189,7 @@ msgstr ""
 
 #: src/features/profile/facts.tsx
 msgid "Try another word or type."
-msgstr ""
+msgstr "Prova ett annat ord eller en annan typ."
 
 #: src/features/applications/list/list-states.tsx
 msgid "Try other words, or clear the filters."
@@ -14995,7 +15248,7 @@ msgstr "Två kolumner"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Two quick questions"
-msgstr ""
+msgstr "Två snabba frågor"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Two stories"
@@ -15026,7 +15279,7 @@ msgstr "skrivet"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Typewriter"
-msgstr ""
+msgstr "Skrivmaskin"
 
 #: src/features/design/advanced-group.tsx
 #: src/features/design/typography-screen.tsx
@@ -15070,7 +15323,6 @@ msgstr "Stryk under länkar"
 #: src/features/write/profile-marker-sheet.tsx
 #: src/shell/builder-chrome/draft-chrome.tsx
 #: src/shell/builder-chrome/top-bar.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Undo"
 msgstr "Ångra"
 
@@ -15120,11 +15372,11 @@ msgstr "Namnlös nyckel"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish"
-msgstr ""
+msgstr "Avpublicera"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish your portfolio?"
-msgstr ""
+msgstr "Vill du avpublicera din portfolio?"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Unread"
@@ -15137,7 +15389,7 @@ msgstr "Osynkroniserad på den här enheten"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Untick anything you'd rather leave out. You can change it all later in your Profile."
-msgstr ""
+msgstr "Avmarkera det du vill utelämna. Du kan ändra allt senare i din profil."
 
 #: src/features/profile/career.tsx
 #: src/features/write/add-row.tsx
@@ -15165,7 +15417,7 @@ msgstr "Namnlös meritförteckning"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Untitled work"
-msgstr ""
+msgstr "Projekt utan titel"
 
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Up to 2 minutes · 2 MB maximum."
@@ -15203,15 +15455,15 @@ msgstr "Ladda upp en PDF och se texten som ett sökandes spårningssystem extrah
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
-msgstr ""
+msgstr "Ladda upp en enda TTF- eller OTF-fil. Webbteckensnitt (WOFF, WOFF2) och teckensnittssamlingar (TTC) stöds inte."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload font"
-msgstr ""
+msgstr "Ladda upp teckensnitt"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload TTF or OTF files you have the right to use, one file per weight or style. Anyone who opens a shared link to this document can download them."
-msgstr ""
+msgstr "Ladda upp TTF- eller OTF-filer du har rätt att använda, en per vikt eller stil. Alla som öppnar en delad länk till dokumentet kan ladda ner filerna."
 
 #: src/features/account/profile.tsx
 msgid "Uploading photo…"
@@ -15223,7 +15475,7 @@ msgstr ""
 
 #: src/features/entries/photo-field.tsx
 msgid "Uploading…"
-msgstr ""
+msgstr "Laddar upp…"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -15253,7 +15505,7 @@ msgstr "Använd {minimum} pt-marginaler"
 
 #: src/features/design/template-group.tsx
 msgid "Use {name} style"
-msgstr ""
+msgstr "Använd stilen {name}"
 
 #: src/features/check/messages.ts
 msgid "Use {url}"
@@ -15399,7 +15651,7 @@ msgstr "Använd enkla rubriker som \"Experience\", \"Education\" och \"Skills\".
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Use Profile's"
-msgstr ""
+msgstr "Använd profilens uppgifter"
 
 #: src/api/ai-consent.ts
 msgid "Use Rezumi AI?"
@@ -15447,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Använd standardrubriken"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Använd deras"
@@ -15477,7 +15733,7 @@ msgstr "använt {used}"
 
 #: src/features/billing/credits.ts
 msgid "Used on {at}"
-msgstr ""
+msgstr "Användes {at}"
 
 #: src/features/profile/preferences.tsx
 msgid "Used to check roles and offers. Each is a number, so the coach can compare without guessing."
@@ -15491,7 +15747,7 @@ msgstr "Användarnamn"
 #. A recent job search that counts toward today's searches when opened
 #: src/features/jobs/recent-searches.tsx
 msgid "Uses 1 search"
-msgstr ""
+msgstr "Använder 1 sökning"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Uses facts from your resume"
@@ -15511,7 +15767,7 @@ msgstr "Använder ditt CV:s mall och Design och passar alla skärmar. Ändra dem
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Using your Profile's version."
-msgstr ""
+msgstr "Använder versionen från din profil."
 
 #: src/features/account/locale-names.ts
 msgid "Uzbek"
@@ -15536,7 +15792,7 @@ msgstr "Variera inledningarna så att avsnittet inte känns som standardtext."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Vector outline"
-msgstr ""
+msgstr "Vektorkontur"
 
 #: src/features/offers/cells.ts
 msgid "Verbal offer"
@@ -15606,15 +15862,15 @@ msgstr "Mycket lite text kunde återvinnas för så många sidor."
 
 #: src/features/jobs/format.ts
 msgid "via {name}"
-msgstr ""
+msgstr "via {name}"
 
 #: src/features/jobs/format.ts
 msgid "via the company's careers site"
-msgstr ""
+msgstr "via företagets karriärsida"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "Video link, office address or phone number"
@@ -15630,7 +15886,7 @@ msgstr "Se jobbansökan"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "View original"
-msgstr ""
+msgstr "Visa originalet"
 
 #: src/features/applications/detail/detail-header.tsx
 msgid "View posting"
@@ -15649,7 +15905,7 @@ msgstr "Visar {0} · skrivskyddad"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Views"
-msgstr ""
+msgstr "Visningar"
 
 #: src/features/share/link.tsx
 msgid "views · 30 days"
@@ -15662,7 +15918,7 @@ msgstr "Våld eller övergrepp"
 #: src/features/jobs/format.ts
 #: src/features/jobs/listing-card.tsx
 msgid "Visa sponsorship"
-msgstr ""
+msgstr "Visumsponsring"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Visit sources"
@@ -15720,7 +15976,7 @@ msgstr "Volontärarbete"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Volunteering"
-msgstr ""
+msgstr "Volontärarbete"
 
 #: src/features/share/custom-domain.tsx
 msgid "Waiting"
@@ -15729,7 +15985,7 @@ msgstr ""
 #. placeholder {0}: waitingFor.join(", ")
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Waiting for {0}…"
-msgstr ""
+msgstr "Väntar på {0}…"
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Waiting for connection"
@@ -15743,26 +15999,34 @@ msgstr "Väntar på dig"
 msgid "Waiting to hear back"
 msgstr "Väntar på att höra tillbaka"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
-msgstr ""
+msgstr "Vi kan inte konfigurera fler domäner just nu. Problemet ligger hos oss och din domän ansluts automatiskt när det är löst."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "När du fortsätter läser vi bara in det du har lagt till här: GitHub-konton via GitHub och webbplatser med AI. Du granskar allt innan det sparas i din profil."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "När du fortsätter läser vi bara in det du har lagt till här: LinkedIn-profiler via treg eller Apify, GitHub-konton via GitHub och webbplatser med AI. Du granskar allt innan det sparas i din profil."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "När du fortsätter läser vi bara in det du har lagt till här. Du granskar allt innan det sparas i din profil."
 
 #. placeholder {0}: dates.raw
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "Vi läste ”{0}”. Välj en månad så att den sorteras och skrivs ut konsekvent."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "Vi läser din startsida och upp till tio sidor om dina projekt och visar vad vi hittade. Du väljer vad som läggs till."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -15883,7 +16147,7 @@ msgstr "Vad som är viktigt för dig"
 
 #: src/features/onboarding/questions.tsx
 msgid "What roles are you aiming for?"
-msgstr ""
+msgstr "Vilka tjänster siktar du på?"
 
 #: src/features/entries/improve.tsx
 msgid "What should change?"
@@ -15899,7 +16163,7 @@ msgstr "Vad ska vi jobba med?"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "What they ask for"
-msgstr ""
+msgstr "Vad de ber om"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "What they asked you to prepare"
@@ -15951,7 +16215,7 @@ msgstr "Vad du letar efter"
 
 #: src/features/account/plan-screen.tsx
 msgid "What's included"
-msgstr ""
+msgstr "Det här ingår"
 
 #: src/features/check/writing-tab.tsx
 msgid "What's working"
@@ -15963,7 +16227,7 @@ msgstr ""
 
 #: src/features/billing/plan-card.tsx
 msgid "When a plan ends, nothing is locked or deleted: every document stays open to edit, share and download as a PDF."
-msgstr ""
+msgstr "När ett abonnemang upphör kan du fortfarande redigera, dela och ladda ner alla dokument som PDF. Inget låses eller tas bort."
 
 #: src/features/offers/open-questions.tsx
 msgid "When do they need your answer?"
@@ -15979,7 +16243,7 @@ msgstr "Varifrån kommer ansökningarna"
 
 #: src/features/onboarding/questions.tsx
 msgid "Where do you want to work?"
-msgstr ""
+msgstr "Var vill du arbeta?"
 
 #: src/features/design/icons-group.tsx
 msgid "Where icons show"
@@ -16015,7 +16279,7 @@ msgstr "Vilka andra förmåner ingår, som pension eller ersättningar?"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "While we read your details"
-msgstr ""
+msgstr "Medan vi läser in dina uppgifter"
 
 #: src/features/applications/interview/people-field.tsx
 msgid "Who you'll meet"
@@ -16074,7 +16338,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Word and ODT downloads"
-msgstr ""
+msgstr "Nedladdning i Word och ODT"
 
 #: src/features/documents/new-choices.tsx
 msgid "Word files need an AI provider. PDFs are read from their text layer."
@@ -16091,7 +16355,7 @@ msgstr "Ord flyter samman när texten extraheras."
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/editor/screen.tsx
 msgid "Work"
-msgstr ""
+msgstr "Projekt"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work actions"
@@ -16107,7 +16371,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Work arrangement"
-msgstr ""
+msgstr "Arbetsform"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work cover"
@@ -16129,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Projekten läggs till i portfolion. Eftersom den är opublicerad kan ingen se dem ännu."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Projekten läggs till i din publicerade portfolio och visas direkt."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Projekt från din webbplats"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Projekten hamnar i en ny, opublicerad portfolio. Du bestämmer när den ska publiceras."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Fungerar utan AI eller ny research"
@@ -16144,7 +16424,7 @@ msgstr "Värt att fråga"
 #. placeholder {0}: fit.ask.person
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking {0}:"
-msgstr ""
+msgstr "Värt att fråga {0}:"
 
 #: src/features/workspace/fit/worth-asking.tsx
 msgid "Worth asking {person}"
@@ -16152,7 +16432,7 @@ msgstr "Värt att fråga {person}"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking:"
-msgstr ""
+msgstr "Värt att fråga:"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -16173,7 +16453,7 @@ msgstr "Skriv ner vad de frågade medan det är färskt. Coachen jämför dina s
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Write draft"
-msgstr ""
+msgstr "Skriv utkast"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
@@ -16209,7 +16489,7 @@ msgstr "Skriv vad du gjorde."
 
 #: src/features/workspace/apply/answer-card.tsx
 msgid "Write your answer, or draft one from your Profile."
-msgstr ""
+msgstr "Skriv svaret eller ta fram ett utkast från din profil."
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/check-pane.tsx
@@ -16220,6 +16500,10 @@ msgstr "Text"
 #: src/features/account/providers-screen.tsx
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Skrivhjälp, anpassade förslag och assistenten. Standardleverantören används överallt där du inte väljer en. Dina nycklar förblir krypterade."
+
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Skriver om dina projekt…"
 
 #: src/features/offers/cells.ts
 msgid "Written offer"
@@ -16275,11 +16559,15 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "You can still save jobs from a link, from pasted text, or with the browser extension."
-msgstr ""
+msgstr "Du kan fortfarande spara jobb från en länk, från inklistrad text eller via webbläsartillägget."
 
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "Du avbröt inloggningen innan den var klar."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "Du granskar varje projekt innan det sparas."
 
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
@@ -16307,10 +16595,6 @@ msgstr ""
 msgid "You have no resumes yet."
 msgstr ""
 
-#: src/ui-legacy/overlays.tsx
-msgid "You have unsaved changes."
-msgstr "Du har osparade ändringar."
-
 #: src/features/offers/open-questions.tsx
 msgid "You said: “{said}” Ask before deciding."
 msgstr "Du sa: \"{said}\" Fråga innan du bestämmer dig."
@@ -16319,9 +16603,11 @@ msgstr "Du sa: \"{said}\" Fråga innan du bestämmer dig."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "Du sa: \"{said}\" Fråga båda företagen innan du bestämmer dig."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
-msgstr ""
+msgstr "Du verkar vara offline. Kontrollera anslutningen och försök igen."
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "You send it from your own email."
@@ -16350,6 +16636,7 @@ msgstr "Du tittar på en sparad version. Den kan inte redigeras."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16392,6 +16679,10 @@ msgstr "Du är offline. Historiken kräver en anslutning. Ladda ner PDF fungerar
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "Du är offline. Problem och Jobbmatchning fungerar fortfarande; återanslut för Text och PDF kontroller."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "Du är offline. Delning kräver en anslutning."
@@ -16414,21 +16705,25 @@ msgstr "Du är offline. Försök igen när du återansluter."
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "Du har nått dagens gräns för webbplatsimporter. Försök igen i morgon."
+
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
-msgstr ""
+msgstr "Du har nått dagens sökgräns. Resultaten du redan öppnat finns kvar. Försök igen i morgon."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used this as often as you can today. Try again tomorrow."
-msgstr ""
+msgstr "Du har nått dagens användningsgräns. Försök igen i morgon."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export."
-msgstr ""
+msgstr "Du har använt dagens LinkedIn-importer. Försök igen i morgon eller lägg till en LinkedIn-export."
 
 #: src/features/onboarding/messages.ts
 msgid "Your account"
-msgstr ""
+msgstr "Ditt konto"
 
 #: src/features/portfolio/publish.tsx
 msgid "Your address follows your username or connected domain."
@@ -16497,15 +16792,15 @@ msgstr "Dina datum är skrivna på flera olika sätt."
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/onboarding/source-review.tsx
 msgid "Your details"
-msgstr ""
+msgstr "Dina uppgifter"
 
 #: src/features/letters/write.tsx
 msgid "Your details from"
-msgstr ""
+msgstr "Dina uppgifter hämtas från"
 
 #: src/features/letters/write.tsx
 msgid "Your details were copied into the letter. Edit them here."
-msgstr ""
+msgstr "Dina uppgifter kopierades till brevet. Du kan redigera dem här."
 
 #: src/features/documents/new-import.tsx
 msgid "Your document was saved. Review it in the editor."
@@ -16517,15 +16812,15 @@ msgstr "Din domän"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain now goes to your Rezumi address"
-msgstr ""
+msgstr "Din domän leder nu till din Rezumi-adress"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops opening your page right away. To connect it again, its DNS is checked and HTTPS is set up again, which can take a while."
-msgstr ""
+msgstr "Domänen slutar genast att öppna din sida. När du ansluter den igen kontrolleras DNS och HTTPS ställs in på nytt. Det kan ta en stund."
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops working on {until}"
-msgstr ""
+msgstr "Din domän slutar fungera {until}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your email address is broken across pieces of text."
@@ -16540,9 +16835,18 @@ msgstr "Din e-post, telefon, plats och andra uppgifter i sidhuvudet, samt refere
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Din första webbplatsimport är gratis."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Din första webbplatsimport är gratis. Du granskar varje projekt innan det sparas."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
-msgstr ""
+msgstr "Din matchning"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Your focus"
@@ -16550,7 +16854,7 @@ msgstr "Ditt fokus"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Your fonts"
-msgstr ""
+msgstr "Dina teckensnitt"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your headings look the same as your body text."
@@ -16572,6 +16876,10 @@ msgstr "Ditt språk är sparat. Starta om Rezumi för att tillämpa den nya layo
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Dina senaste ändringar är ännu inte sparade, så projekten lades inte till i portfolion. Försök igen när ändringarna har sparats."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16596,11 +16904,11 @@ msgstr "Ditt namn"
 #. placeholder {0}: resumeName ?? t`the resume`
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow “{0}”."
-msgstr ""
+msgstr "Ditt namn och dina kontaktuppgifter följer ”{0}”."
 
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow your Profile."
-msgstr ""
+msgstr "Ditt namn och dina kontaktuppgifter följer din profil."
 
 #: src/features/check/messages.ts
 msgid "Your name is missing"
@@ -16625,7 +16933,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Your own fonts"
-msgstr ""
+msgstr "Dina egna teckensnitt"
 
 #: src/features/billing/plan-alert.ts
 msgid "Your own fonts aren't available"
@@ -16642,7 +16950,7 @@ msgstr ""
 #: src/features/billing/plan-alert.ts
 #: src/features/share/custom-domain.tsx
 msgid "Your page keeps its address on Rezumi."
-msgstr ""
+msgstr "Sidan behåller sin adress hos Rezumi."
 
 #: src/features/portfolio/publish.tsx
 msgid "Your page, uploads and messages will be permanently deleted."
@@ -16654,7 +16962,11 @@ msgstr "Ditt telefonnummer är skrivet i ett ovanligt format."
 
 #: src/features/billing/plan-card.tsx
 msgid "Your plan"
-msgstr ""
+msgstr "Ditt abonnemang"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Projekten finns redan i din portfolio."
 
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
@@ -16680,19 +16992,23 @@ msgstr ""
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "Portfolions lagringsutrymme är fullt, så vissa projekt sparades utan bilder."
+
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
 msgstr "dina önskemål"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "your Profile"
-msgstr ""
+msgstr "din profil"
 
 #: src/features/letters/write.tsx
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Your Profile"
-msgstr ""
+msgstr "Din profil"
 
 #: src/features/profile/bring-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read."
@@ -16700,7 +17016,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read. Fill it in any time."
-msgstr ""
+msgstr "Din profil innehåller redan det vi hittade, eller så gick det inte att läsa källorna. Du kan fylla i uppgifterna när du vill."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile can't take this part as it is. Check it and try again."
@@ -16712,7 +17028,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Your Profile changed since this check. Checking again uses AI again."
-msgstr ""
+msgstr "Din profil har ändrats sedan kontrollen. Om du gör om kontrollen används AI igen."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile changed somewhere else. Try again."
@@ -16724,11 +17040,11 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile doesn't mention these skills yet. Add the ones you have to your Profile, and matches show here."
-msgstr ""
+msgstr "Din profil nämner inte de här kompetenserna ännu. Lägg till dem du har i profilen så att matchningarna visas här."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile mentions {matched} of the {total} main skills this job names. A word match, without AI: check your fit for a closer look."
-msgstr ""
+msgstr "Din profil nämner {matched} av de {total} viktigaste kompetenserna i annonsen. Det är en ordmatchning utan AI. Analysera din matchning för en närmare bedömning."
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Your Profile or the posting changed since this check. Checking again uses AI again."
@@ -16736,7 +17052,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile was changed somewhere else. Check what's new, then save again."
-msgstr ""
+msgstr "Din profil har ändrats någon annanstans. Granska de nya ändringarna och spara igen."
 
 #: src/features/profile/conflict-sheet.tsx
 msgid "Your Profile was saved on another device or on the web while you were editing here. Your changes are still on this device. Choose which version to keep."
@@ -16830,9 +17146,13 @@ msgstr "Din kortlänk och din egen domän öppnar det här CV:t."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "Din kortlänk och din egen domän visar att det här CV:t inte delas förrän du publicerar det igen."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Din webbplats innehåller fler projekt än en import kan ta med. Lägg till resten i portfolion."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
-msgstr ""
+msgstr "Dina källor"
 
 #: src/features/assistant/coach.tsx
 msgid "your stories"
@@ -16856,9 +17176,10 @@ msgid "Your two-minute introduction"
 msgstr "Din presentation på två minuter"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
-msgstr ""
+msgstr "Din webbplats"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx

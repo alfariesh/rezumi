@@ -13,6 +13,7 @@ import { getServer, useSession } from "@/auth/session";
 import { useApplications } from "@/features/applications/queries";
 import { scheduleTitle } from "@/features/career/schedule-sheet";
 import { rollForward } from "@/features/career/scheduling";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { Button, EmptyState, Icon, Separator, Switch, Text, showToast } from "@/ui";
 
 type Input = RouterInput["career"]["saveSchedule"];
@@ -123,10 +124,12 @@ export function Schedules({ time, deleted, onOpenSchedule }: SchedulesProps) {
 				</Button>
 			}
 		>
-			{schedules.isError ? (
+			{schedules.isError && !rows ? (
 				<LoadError onRetry={() => void schedules.refetch()} />
 			) : !rows ? (
-				<RowsSkeleton />
+				<UnlessOffline kind="inline">
+					<RowsSkeleton />
+				</UnlessOffline>
 			) : rows.length === 0 ? (
 				<EmptyState
 					kind="inline"

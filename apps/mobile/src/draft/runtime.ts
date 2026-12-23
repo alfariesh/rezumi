@@ -24,6 +24,8 @@ function createNativeDraft<D extends { id: string; isLocked: boolean }, T>(adapt
 	let stream: AbortController | undefined;
 	let reconnect: ReturnType<typeof setTimeout> | undefined;
 	let visit = 0;
+	/** The document the editor asked for: opened again when the connection returns if reading it failed. */
+	let wanted: string | null = null;
 
 	function stopStream() {
 		visit++;
@@ -49,18 +51,26 @@ function createNativeDraft<D extends { id: string; isLocked: boolean }, T>(adapt
 		if (!signal.aborted && current === visit) reconnect = setTimeout(() => void subscribe(id, current), 2500);
 	}
 
+	const refresh = async () => {
+		const { document, status } = store.getState();
+		if (wanted && !document && status === "error") await store.getState().open(wanted);
+		else await draft.refresh();
+	};
+
 	store.setState({
 		open: async (id) => {
 			stopStream();
+			wanted = id;
 			const current = visit;
+			stop ??= watchDraft({ ...draft, flush, refresh });
 			await open(id);
 			if (current !== visit) return;
-			stop ??= watchDraft({ ...draft, flush });
 			void draft.replay().catch(() => {});
 			if (adapter.kind === "resume") void subscribe(id, current);
 		},
 		close: async () => {
 			stopStream();
+			wanted = null;
 			await close();
 		},
 	});
@@ -72,6 +82,7 @@ function createNativeDraft<D extends { id: string; isLocked: boolean }, T>(adapt
 				draft.clearDraftsFor(owner);
 			} finally {
 				if (!store.getState().document) {
+					wanted = null;
 					stopStream();
 					stop?.();
 					stop = undefined;
@@ -80,6 +91,7 @@ function createNativeDraft<D extends { id: string; isLocked: boolean }, T>(adapt
 		},
 		suspend: () => {
 			stopStream();
+			wanted = null;
 			stop?.();
 			stop = undefined;
 			draft.suspend();

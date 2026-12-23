@@ -119,7 +119,7 @@ describe("Write outline", () => {
 		await fireEvent.press(screen.getByLabelText("Close"));
 
 		await fireEvent.press(screen.getByLabelText("Hide Experience from the page"));
-		expect(screen.getByLabelText("Experience, 2 entries").props.accessibilityActions).toEqual([]);
+		expect(screen.getByLabelText("Experience, 2 entries, Hidden").props.accessibilityActions).toEqual([]);
 	});
 
 	it("leaves a section where it is when Move to… picks its own place", async () => {
@@ -147,7 +147,7 @@ describe("Write outline", () => {
 			nativeEvent: { actionName: "down" },
 		});
 		expect(data().sections.experience.items.map((item) => item.id)).toEqual(["job-b", "job-a"]);
-		await fireEvent.press(screen.getByLabelText("Designer, entry 1 of 2"));
+		await fireEvent.press(screen.getByLabelText("Designer, entry 1 of 2, Kopi Studio"));
 		expect(mockRouter.push).toHaveBeenCalledWith("/builder/r1/entry/experience/job-b");
 	});
 

@@ -15,6 +15,7 @@ import { attachmentPart, refreshThreads, useAssistantChat } from "./chat";
 import { publishProposals } from "./proposals";
 import { createRequestLane, recoverRun } from "./recovery";
 import { client, orpc } from "@/api/client";
+import { isOnline } from "@/api/online";
 import { showToast } from "@/ui";
 
 export type ConversationProps = SessionProps & { initialMessages: UIMessage[]; activeRun: boolean; readOnly: boolean };
@@ -151,6 +152,11 @@ export function useConversation(props: ConversationProps) {
 	// since regenerating would drop the answer.
 	const retry = () => {
 		if (readOnly || continuationBlocked) return;
+		// Reading the conversation again waits for the connection: keep the failed message and its Retry until then.
+		if (!isOnline()) {
+			showToast({ title: t`You seem to be offline. Check your connection and try again.`, variant: "danger" });
+			return;
+		}
 		clearError();
 		void lane.run(async (isCurrent) => {
 			const latest = await reloadThread();

@@ -64,9 +64,29 @@ msgstr "“{value}” isn't a plain address like name@example.com."
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "“{value}” starts after today. Check the year, or mark it as current."
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# page} other {# pages}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {# saved offer} other {# saved offers}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {For # day} other {For # days}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -286,23 +331,23 @@ msgstr ""
 #. placeholder {1}: TRIAL_CREDITS.validDays
 #: src/features/account/plan-screen.tsx
 msgid "{0} come with your first use of Rezumi AI, valid for {1} days."
-msgstr ""
+msgstr "{0} come with your first use of Rezumi AI, valid for {1} days."
 
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "{0} didn't answer in time. Try again in a moment."
-msgstr ""
+msgstr "{0} didn't answer in time. Try again in a moment."
 
 #. placeholder {0}: company.size
 #: src/features/jobs/listing-detail.tsx
 msgid "{0} employees"
-msgstr ""
+msgstr "{0} employees"
 
 #. placeholder {0}: creditCount(credits.nextExpiry.credits)
 #. placeholder {1}: formatDate(credits.nextExpiry.at)
 #: src/features/account/plan-screen.tsx
 msgid "{0} expire on {1}"
-msgstr ""
+msgstr "{0} expire on {1}"
 
 #. placeholder {0}: draft.time
 #. placeholder {1}: draft.timezone
@@ -344,7 +389,7 @@ msgstr ""
 #. placeholder {0}: face.weight
 #: src/features/design/uploaded-fonts.tsx
 msgid "{0} italic"
-msgstr ""
+msgstr "{0} italic"
 
 #. placeholder {0}: i18n.number(bytes.data / 1024, { maximumFractionDigits: 1 })
 #: src/features/account/storage-screen.tsx
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} more"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{0} of {1}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -477,7 +528,7 @@ msgstr "{count, plural, one {# column} other {# columns}}"
 #: src/features/billing/ai-source.ts
 #: src/features/billing/credits.ts
 msgid "{count, plural, one {# credit} other {# credits}}"
-msgstr ""
+msgstr "{count, plural, one {# credit} other {# credits}}"
 
 #: src/features/write/add-section.tsx
 #: src/features/write/section-row.tsx
@@ -494,11 +545,11 @@ msgstr ""
 
 #: src/features/jobs/jobs-header.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
-msgstr ""
+msgstr "{count, plural, one {# job} other {# jobs}}"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
-msgstr ""
+msgstr "{count, plural, one {# selected} other {# selected}}"
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "{count, plural, one {Apply # change} other {Apply # changes}}"
@@ -679,7 +730,7 @@ msgstr ""
 #. placeholder {0}: keys.length
 #: src/features/onboarding/source-review.tsx
 msgid "{kept} of {0}"
-msgstr ""
+msgstr "{kept} of {0}"
 
 #: src/features/applications/detail/interviews.tsx
 #: src/features/applications/next-step.ts
@@ -712,7 +763,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "{left, plural, one {# left, expires on {expires}} other {# left, expires on {expires}}}"
-msgstr ""
+msgstr "{left, plural, one {# left, expires on {expires}} other {# left, expires on {expires}}}"
 
 #. placeholder {0}: quota.max
 #. placeholder {1}: quota.max
@@ -766,7 +817,7 @@ msgstr "{minutes} min"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{missing} missing"
-msgstr ""
+msgstr "{missing} missing"
 
 #: src/features/check/messages.ts
 msgid "{name} added to page 1"
@@ -799,7 +850,7 @@ msgstr "{name} never prints"
 
 #: src/features/applications/detail/contacts.tsx
 msgid "{name} removed"
-msgstr ""
+msgstr "{name} removed"
 
 #: src/features/check/messages.ts
 msgid "{name} sits in the sidebar"
@@ -807,11 +858,11 @@ msgstr "{name} sits in the sidebar"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style"
-msgstr ""
+msgstr "{name} style"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style applied"
-msgstr ""
+msgstr "{name} style applied"
 
 #: src/features/check/messages.ts
 msgid "{name} uses one column"
@@ -837,7 +888,7 @@ msgstr "{open, plural, one {# thing to review.} other {# things to review.}}"
 
 #: src/features/write/profile-link.tsx
 msgid "{others, plural, one {Saved to your Profile. # other resume was updated too.} other {Saved to your Profile. # other resumes were updated too.}}"
-msgstr ""
+msgstr "{others, plural, one {Saved to your Profile. # other CV was updated too.} other {Saved to your Profile. # other CVs were updated too.}}"
 
 #: src/features/letters/write.tsx
 msgid "{pairingName} type"
@@ -845,7 +896,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{partial} partly"
-msgstr ""
+msgstr "{partial} partly"
 
 #: src/features/check/issues-tab.tsx
 msgid "{passed} of {total}"
@@ -859,20 +910,24 @@ msgstr "{passedRules} of {totalRules} checks pass."
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr "{radius} px"
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
-msgstr ""
+msgstr "{range} a month"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a year"
-msgstr ""
+msgstr "{range} a year"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} an hour"
-msgstr ""
+msgstr "{range} an hour"
 
 #: src/features/design/gallery-filters.tsx
 msgid "{shown} of {listed} shown"
@@ -896,7 +951,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{supported} supported"
-msgstr ""
+msgstr "{supported} supported"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "{supported} supported · {partial} partly · {missing} missing"
@@ -1045,7 +1100,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
-msgstr ""
+msgstr "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
 
 #: src/features/check/messages.ts
 msgid "A city and country let roles be matched to where you are."
@@ -1073,7 +1128,7 @@ msgstr "A date won't be read"
 
 #: src/features/share/custom-domain.tsx
 msgid "A domain without www needs a DNS provider that allows it"
-msgstr ""
+msgstr "A domain without www needs a DNS provider that allows it"
 
 #: src/features/profile/stories-reader.tsx
 #: src/features/profile/stories.tsx
@@ -1098,7 +1153,7 @@ msgstr "A gap is not a problem. Add a one-line explanation if you want to; many 
 
 #: src/features/career/schedule-fields.tsx
 msgid "A job title works best, such as “Product designer”."
-msgstr ""
+msgstr "A job title works best, such as “Product designer”."
 
 #: src/features/check/messages.ts
 msgid "A link isn't a full address"
@@ -1118,7 +1173,7 @@ msgstr "A model's opinion, not a verdict. It can be wrong."
 
 #: src/features/documents/library-states.tsx
 msgid "A new letter takes its sender details and design from your latest resume."
-msgstr ""
+msgstr "A new letter takes its sender details and design from your latest CV."
 
 #: src/features/ats-checker/messages.ts
 msgid "A numeric date reads differently in different countries."
@@ -1184,7 +1239,7 @@ msgstr "About"
 #. placeholder {0}: company.name
 #: src/features/jobs/listing-detail.tsx
 msgid "About {0}"
-msgstr ""
+msgstr "About {0}"
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "About 90 seconds when spoken"
@@ -1192,7 +1247,7 @@ msgstr "About 90 seconds when spoken"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "About me"
-msgstr ""
+msgstr "About me"
 
 #: src/features/account/help-screen.tsx
 msgid "About Rezumi"
@@ -1200,16 +1255,16 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "About the job"
-msgstr ""
+msgstr "About the job"
 
 #. Template gallery filter: research, teaching and scholarships
 #: src/features/design/preset-names.ts
 msgid "Academic"
-msgstr ""
+msgstr "Academic"
 
 #: src/features/design/entries-group.tsx
 msgid "Accent"
-msgstr ""
+msgstr "Accent"
 
 #: src/features/design/color-group.tsx
 msgid "Accent color"
@@ -1255,22 +1310,26 @@ msgstr ""
 msgid "Action"
 msgstr "Action"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Active"
 msgstr "Active"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active cover letters"
-msgstr ""
+msgstr "Active cover letters"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active resumes"
-msgstr ""
+msgstr "Active CVs"
 
 #. placeholder {0}: formatDate(end)
 #: src/features/billing/plan-card.tsx
 msgid "Active until {0}"
-msgstr ""
+msgstr "Active until {0}"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Activity"
@@ -1304,7 +1363,7 @@ msgstr "Add a fact"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a label"
-msgstr ""
+msgstr "Add a label"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a link"
@@ -1352,7 +1411,7 @@ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Add a role to look for."
-msgstr ""
+msgstr "Add a role to look for."
 
 #: src/features/profile/preferences.tsx
 msgid "Add a role, then Return"
@@ -1399,7 +1458,7 @@ msgstr "Add AI provider"
 #. placeholder {0}: missing.length
 #: src/features/write/add-row.tsx
 msgid "Add all ({0})"
-msgstr ""
+msgstr "Add all ({0})"
 
 #: src/features/entries/text-fields.tsx
 msgid "Add an @ and the domain, like name@example.com"
@@ -1432,7 +1491,7 @@ msgstr "Add an interview to plan for it"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Add any of these and we'll fill in your Profile. You check everything before it's saved."
-msgstr ""
+msgstr "Add any of these and we'll fill in your Profile. You check everything before it's saved."
 
 #: src/features/profile/bring-screen.tsx
 msgid "Add any of these and we'll find what your Profile is missing. You check everything before it's added."
@@ -1444,7 +1503,7 @@ msgstr "Add award"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add block"
-msgstr ""
+msgstr "Add block"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add blocks to show what you did and what changed."
@@ -1494,7 +1553,7 @@ msgstr "Add experience"
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
 msgid "Add fact"
-msgstr ""
+msgstr "Add fact"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
@@ -1502,7 +1561,7 @@ msgstr "Add figures where you have them: volumes, percentages, timeframes, team 
 
 #: src/features/write/add-row.tsx
 msgid "Add from Profile"
-msgstr ""
+msgstr "Add from Profile"
 
 #: src/features/entries/fields.ts
 msgid "Add interest"
@@ -1543,7 +1602,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures"
-msgstr ""
+msgstr "Add pictures"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures to this work"
@@ -1593,7 +1652,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Add testimonial"
-msgstr ""
+msgstr "Add testimonial"
 
 #: src/features/entries/fields.ts
 msgid "Add text"
@@ -1613,7 +1672,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Add the roles you want"
-msgstr ""
+msgstr "Add the roles you want"
 
 #: src/features/share/custom-domain.tsx
 msgid "Add these records where you manage the domain, then check. Changes can take a few hours to reach everyone."
@@ -1653,7 +1712,11 @@ msgstr "Add what happened before you can save."
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Add work"
-msgstr ""
+msgstr "Add work"
+
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "Add your LinkedIn profile in the LinkedIn field instead."
 
 #: src/features/check/messages.ts
 msgid "Add your name"
@@ -1661,7 +1724,7 @@ msgstr "Add your name"
 
 #: src/features/onboarding/messages.ts
 msgid "Add your own AI connection in Settings, or choose Rezumi AI."
-msgstr ""
+msgstr "Add your own AI connection in Settings, or choose Rezumi AI."
 
 #: src/features/assistant/provider.tsx
 msgid "Add your own connection to start a conversation."
@@ -1669,7 +1732,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Added by Rezumi"
-msgstr ""
+msgstr "Added by Rezumi"
 
 #: src/features/profile/facts-labels.ts
 #: src/features/workspace/fit/requirement-card.tsx
@@ -1730,7 +1793,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Adds your own public projects."
-msgstr ""
+msgstr "Adds your own public projects."
 
 #: src/features/design/design-pane.tsx
 msgid "Advanced"
@@ -1775,7 +1838,7 @@ msgstr "Against your requirements"
 #. Icon picker category: artificial intelligence
 #: src/features/design/preset-names.ts
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 #: src/features/account/ai-screen.tsx
 #: src/features/account/preferences-screen.tsx
@@ -1854,7 +1917,7 @@ msgstr ""
 
 #: src/features/check/writing-tab.tsx
 msgid "AI review"
-msgstr ""
+msgstr "AI review"
 
 #: src/features/assistant/provider.tsx
 msgid "AI settings"
@@ -1887,15 +1950,15 @@ msgstr "All applications"
 
 #: src/features/design/icon-picker.tsx
 msgid "All categories"
-msgstr ""
+msgstr "All categories"
 
 #: src/features/home/recent-documents.tsx
 msgid "All documents"
-msgstr ""
+msgstr "All documents"
 
 #: src/features/design/gallery-filters.tsx
 msgid "All fields"
-msgstr ""
+msgstr "All fields"
 
 #: src/features/account/plan-screen.tsx
 msgid "All portfolio intro effects"
@@ -1911,7 +1974,7 @@ msgstr "All tags"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "All work"
-msgstr ""
+msgstr "All work"
 
 #: src/features/applications/list/list-states.tsx
 msgid "All your applications are closed"
@@ -1945,6 +2008,10 @@ msgstr "Already covered:"
 msgid "Already have an account? Sign in"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "Already in your portfolio"
+
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
 msgstr "Also check the exported PDF"
@@ -1964,7 +2031,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Also filtered by: {list}"
-msgstr ""
+msgstr "Also filtered by: {list}"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -2021,7 +2088,7 @@ msgstr "Answer by"
 
 #: src/features/billing/credits.ts
 msgid "Answer draft"
-msgstr ""
+msgstr "Answer draft"
 
 #: src/features/assistant/messages.tsx
 msgid "Answer in your own words"
@@ -2044,7 +2111,7 @@ msgstr "Any"
 #: src/features/jobs/filters-sheet.tsx
 msgctxt "Job search filter: any work arrangement"
 msgid "Any"
-msgstr ""
+msgstr "Any"
 
 #: src/features/design/type-group.tsx
 msgid "Any font, with its weights and sizes"
@@ -2052,7 +2119,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Any level"
-msgstr ""
+msgstr "Any level"
 
 #: src/features/portfolio/publish.tsx
 msgid "Anyone with the link can open your published portfolio."
@@ -2075,7 +2142,7 @@ msgstr "Anywhere"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Anywhere in the country"
-msgstr ""
+msgstr "Anywhere in the country"
 
 #: src/features/account/api-keys.tsx
 #: src/features/billing/plan-alert.ts
@@ -2084,7 +2151,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "API and MCP for other apps"
-msgstr ""
+msgstr "API and MCP for other apps"
 
 #: src/features/ai/provider-editor.tsx
 msgid "API key"
@@ -2101,7 +2168,7 @@ msgstr "API keys"
 #: src/features/account/preferences-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "App settings"
-msgstr ""
+msgstr "App settings"
 
 #: src/features/account/help-screen.tsx
 msgid "App version"
@@ -2443,13 +2510,13 @@ msgstr "Awards"
 msgid "Azerbaijani"
 msgstr "Azerbaijani"
 
-#: app/(auth)/server.tsx
 #: src/features/auth/frame.tsx
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2509,6 +2576,10 @@ msgstr "Backed by"
 msgid "Background color"
 msgstr "Background colour"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr "Background tint"
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "Backup code"
@@ -2520,12 +2591,12 @@ msgstr "Balanced"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a tinted background behind the header"
 msgid "Band"
-msgstr ""
+msgstr "Band"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
-msgstr ""
+msgstr "Bar"
 
 #: src/features/offers/cells.ts
 msgid "Base salary"
@@ -2562,6 +2633,10 @@ msgstr "Before you submit"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2618,7 +2693,7 @@ msgstr "Bonus"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Bonus and equity depend on conditions, and equity value is uncertain for both. Read the original offer documents before comparing totals."
-msgstr ""
+msgstr "Bonus and equity depend on conditions, and equity value is uncertain for both. Read the original offer documents before comparing totals."
 
 #: src/features/write/picture-screen.tsx
 msgid "Border color"
@@ -2630,11 +2705,19 @@ msgstr "Border width"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Both are optional. They help the coach find roles that fit you."
-msgstr ""
+msgstr "Both are optional. They help the coach find roles that fit you."
 
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "Both offers cover everything compared here."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr "Bottom dock"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr "Bottom sheet"
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2684,7 +2767,7 @@ msgstr ""
 #: src/features/profile/bring-screen.tsx
 #: src/features/profile/career.tsx
 msgid "Bring what you have"
-msgstr ""
+msgstr "Bring what you have"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Bring your LinkedIn or an old resume, pick a template, and download a clean PDF."
@@ -2700,7 +2783,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Buildings"
-msgstr ""
+msgstr "Buildings"
 
 #: src/features/account/locale-names.ts
 msgid "Bulgarian"
@@ -2726,12 +2809,12 @@ msgstr "Burgundy"
 
 #: src/features/design/preset-names.ts
 msgid "Business"
-msgstr ""
+msgstr "Business"
 
 #: src/features/portfolio/card.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Business card"
-msgstr ""
+msgstr "Business card"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Button label"
@@ -2763,14 +2846,10 @@ msgstr "Calendar"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Calendar view"
-msgstr ""
+msgstr "Calendar view"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -2804,7 +2883,6 @@ msgstr ""
 #: src/features/profile/stories.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 #: src/linking/open.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -2822,7 +2900,7 @@ msgstr ""
 
 #: src/features/profile/profile-screen.tsx
 msgid "Career"
-msgstr ""
+msgstr "Career"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Carousel"
@@ -2900,7 +2978,7 @@ msgstr "Changes couldn't be saved. Retry before continuing."
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Changes made here stay in this resume."
-msgstr ""
+msgstr "Changes made here stay in this CV."
 
 #: src/features/design/page-group.tsx
 msgid "Changes section titles and date words only, not your content."
@@ -2916,7 +2994,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Charts and dashboards"
-msgstr ""
+msgstr "Charts and dashboards"
 
 #: app/builder/[id]/_layout.tsx
 msgctxt "Editor mode"
@@ -2947,7 +3025,7 @@ msgstr "Check DNS"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Check each requirement against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "Check each requirement against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Check every claim, date and result against your experience."
@@ -3001,7 +3079,7 @@ msgstr "Check views"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Check what we found"
-msgstr ""
+msgstr "Check what we found"
 
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/applications/list/list-states.tsx
@@ -3046,7 +3124,7 @@ msgstr "Checking {name}"
 
 #: src/features/workspace/working.ts
 msgid "Checking against your Profile"
-msgstr ""
+msgstr "Checking against your Profile"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Checking layout and content"
@@ -3087,12 +3165,12 @@ msgstr "Chinese (Traditional)"
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet-pages.tsx
 msgid "Chips"
-msgstr ""
+msgstr "Chips"
 
 #: src/features/offers/offer-header.tsx
 #: src/features/onboarding/source-fields.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Choose"
 
 #: src/features/applications/interview/when-fields.tsx
 msgid "Choose a date"
@@ -3182,10 +3260,6 @@ msgstr ""
 msgid "Choose a time"
 msgstr "Choose a time"
 
-#: src/draft/conflict-sheet.tsx
-msgid "Choose a version to continue. Back will not close this sheet."
-msgstr "Choose a version to continue. Back will not close this sheet."
-
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
@@ -3212,7 +3286,7 @@ msgstr ""
 
 #: src/features/billing/plan-alert.ts
 msgid "Choose any of the fonts in Design instead."
-msgstr ""
+msgstr "Choose any of the fonts in Design instead."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Choose background picture"
@@ -3245,7 +3319,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Choose pictures"
-msgstr ""
+msgstr "Choose pictures"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Choose preview picture"
@@ -3277,15 +3351,15 @@ msgstr "Circle"
 
 #: src/features/onboarding/questions.tsx
 msgid "Cities or countries. Leave it empty for anywhere."
-msgstr ""
+msgstr "Cities or countries. Leave it empty for anywhere."
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "City"
-msgstr ""
+msgstr "City"
 
 #: src/features/career/schedule-fields.tsx
 msgid "City (optional)"
-msgstr ""
+msgstr "City (optional)"
 
 #: src/features/applications/interview/zone-list.tsx
 msgid "City or region"
@@ -3329,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "Clear filters"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "Clear search"
 
@@ -3362,7 +3451,7 @@ msgstr "Clears its entries; the section stays. You can undo."
 
 #: src/features/portfolio/statistics.tsx
 msgid "Clicks"
-msgstr ""
+msgstr "Clicks"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Client name"
@@ -3370,7 +3459,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Clients"
-msgstr ""
+msgstr "Clients"
 
 #: src/features/account/preferences-screen.tsx
 #: src/features/account/profile.tsx
@@ -3503,7 +3592,7 @@ msgstr "Coach"
 
 #: src/features/profile/preferences.tsx
 msgid "Coach memory"
-msgstr ""
+msgstr "Coach memory"
 
 #: src/features/auth/two-factor-screen.tsx
 msgid "Codes look like a1b2c-d3e4f."
@@ -3521,7 +3610,7 @@ msgstr "Color"
 #: src/features/design/advanced-group.tsx
 #: src/features/design/colors-screen.tsx
 msgid "Colors and levels"
-msgstr ""
+msgstr "Colours and levels"
 
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet.tsx
@@ -3544,7 +3633,7 @@ msgstr "Compact"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Compact"
-msgstr ""
+msgstr "Compact"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Compact number"
@@ -3585,7 +3674,7 @@ msgstr "Compress or remove large images to keep uploads quick."
 
 #: src/features/portfolio/statistics.tsx
 msgid "Computers"
-msgstr ""
+msgstr "Computers"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Confirm applied"
@@ -3609,7 +3698,11 @@ msgstr "Confirm the time with {contact} before adding a new interview."
 
 #: src/features/onboarding/messages.ts
 msgid "Confirm this is your own profile."
-msgstr ""
+msgstr "Confirm this is your own profile."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "Confirm this is your own site."
 
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
@@ -3653,7 +3746,7 @@ msgstr "Connected · {milliseconds} ms"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your portfolio."
-msgstr ""
+msgstr "Connected. Your domain opens your portfolio."
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -3665,7 +3758,7 @@ msgstr "Connecting the dots"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connection progress"
-msgstr ""
+msgstr "Connection progress"
 
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/publish.tsx
@@ -3674,7 +3767,7 @@ msgstr "Contact"
 
 #: src/features/account/help-screen.tsx
 msgid "Contact & complaints"
-msgstr ""
+msgstr "Contact & complaints"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/messages.ts
@@ -3683,7 +3776,7 @@ msgstr "Contact details"
 
 #: src/features/design/icons-group.tsx
 msgid "Contact line"
-msgstr ""
+msgstr "Contact line"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contact note"
@@ -3745,7 +3838,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contract"
-msgstr ""
+msgstr "Contract"
 
 #. placeholder {0}: ratio.toFixed(1)
 #: src/features/design/color-group.tsx
@@ -3776,6 +3869,10 @@ msgstr "Conversations couldn't load."
 #: src/features/workspace/working.ts
 msgid "Cooking"
 msgstr "Cooking"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr "Cool"
 
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
@@ -3839,9 +3936,19 @@ msgstr "Copy the text out of the exported file and read it through; fix anything
 msgid "Copy transcript"
 msgstr "Copy transcript"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "Copying pictures {0} of {1}…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
+msgstr "Corner roundness"
 
 #: src/features/profile/facts-detail.tsx
 msgid "Correct"
@@ -3862,7 +3969,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Correction by Rezumi"
-msgstr ""
+msgstr "Correction by Rezumi"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Couldn't add the block. Try again."
@@ -3917,7 +4024,6 @@ msgid "Couldn't complete the request. Check your connection and try again."
 msgstr "Couldn't complete the request. Check your connection and try again."
 
 #: src/features/documents/queries.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Couldn't complete this action. Try again."
 msgstr "Couldn't complete this action. Try again."
 
@@ -3939,7 +4045,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't copy the photo. You can add one later in your Profile."
-msgstr ""
+msgstr "Couldn't copy the photo. You can add one later in your Profile."
 
 #: src/features/offers/open-questions.tsx
 msgid "Couldn't copy the questions. Try again."
@@ -3955,7 +4061,7 @@ msgstr "Couldn't create the letter. Try again."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't create the resume. Try again."
-msgstr ""
+msgstr "Couldn't create the CV. Try again."
 
 #: src/features/workspace/saved/saved-part.tsx
 msgid "Couldn't delete it. It's back in Saved."
@@ -3971,7 +4077,7 @@ msgstr "Couldn't delete the interview. Try again."
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Couldn't delete this job alert. Try again."
-msgstr ""
+msgstr "Couldn't delete this job alert. Try again."
 
 #: src/features/home/home-screen.tsx
 msgid "Couldn't delete this schedule. Try again."
@@ -4190,7 +4296,7 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Couldn't move the interview. Try again."
-msgstr ""
+msgstr "Couldn't move the interview. Try again."
 
 #: src/features/account/notification-settings.tsx
 msgid "Couldn't open system settings."
@@ -4253,7 +4359,7 @@ msgstr "Couldn't read “{0}”. Enter the dates so they sort and print consiste
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "Couldn't read {0}. Try again."
-msgstr ""
+msgstr "Couldn't read {0}. Try again."
 
 #: src/features/ats-checker/check.ts
 #: src/features/ats-checker/checker.tsx
@@ -4351,7 +4457,7 @@ msgstr "Couldn't save that change. The item is restored; try again."
 #: src/features/workspace/debrief/review-card.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "Couldn't save that to your Profile. Try again."
-msgstr ""
+msgstr "Couldn't save that to your Profile. Try again."
 
 #: src/features/check/save-posting-sheet.tsx
 msgid "Couldn't save the application. Try again."
@@ -4375,7 +4481,7 @@ msgstr "Couldn't save the job description. Try again."
 
 #: src/features/applications/error.ts
 msgid "Couldn't save the job. Your details are still here. Try again."
-msgstr ""
+msgstr "Couldn't save the job. Your details are still here. Try again."
 
 #: src/features/applications/detail/notes.tsx
 msgid "Couldn't save the notes. Your text is still here."
@@ -4395,7 +4501,7 @@ msgstr "Couldn't save the timezone. Try again."
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save this resume first, so nothing was sent. Try again."
-msgstr ""
+msgstr "Couldn't save this CV first, so nothing was sent. Try again."
 
 #: src/features/home/new-roles.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -4403,11 +4509,11 @@ msgstr "Couldn't save this role to Applications. Try again."
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save to your Profile. Try again."
-msgstr ""
+msgstr "Couldn't save to your Profile. Try again."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your answers. You can add them later in Profile → Preferences."
-msgstr ""
+msgstr "Couldn't save your answers. You can add them later in Profile → Preferences."
 
 #: src/features/letters/write.tsx
 msgid "Couldn't save your changes, so drafting didn't start. Nothing on the page changed."
@@ -4427,17 +4533,29 @@ msgstr "Couldn't save your changes. Your edits are still on this device. Try aga
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "Couldn't save your preferences. Your draft is still here."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "Couldn't save your Profile, so the works weren't added. Try again."
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
-msgstr ""
+msgstr "Couldn't save your Profile, so this would open again. Try again."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile. Try again."
-msgstr ""
+msgstr "Couldn't save your Profile. Try again."
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "Couldn't save your works. Check your connection, then try again from your portfolio."
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "Couldn't save your works. Try again from your portfolio."
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4560,7 +4678,7 @@ msgstr "Couldn't upload the file. Try again."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Couldn't upload the font. Try again."
-msgstr ""
+msgstr "Couldn't upload the font. Try again."
 
 #: src/features/account/profile.tsx
 #: src/features/entries/photo-field.tsx
@@ -4598,7 +4716,7 @@ msgstr "Countries"
 #: src/features/career/schedule-fields.tsx
 #: src/features/jobs/filters-sheet.tsx
 msgid "Country"
-msgstr ""
+msgstr "Country"
 
 #: src/features/applications/insights/insights-cards.tsx
 msgid "Counts every application that reached each stage, including ones now closed."
@@ -4607,6 +4725,10 @@ msgstr "Counts every application that reached each stage, including ones now clo
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "Cover"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -4625,7 +4747,7 @@ msgstr "Cover letter — {0}"
 
 #: src/features/billing/credits.ts
 msgid "Cover letter draft"
-msgstr ""
+msgstr "Cover letter draft"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "Cover letter file"
@@ -4653,7 +4775,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Create my resume"
-msgstr ""
+msgstr "Create my CV"
 
 #: src/features/documents/new-copy.tsx
 msgid "Create or import a resume first, then return to copy it for this job."
@@ -4662,7 +4784,7 @@ msgstr "Create or import a resume first, then return to copy it for this job."
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Create portfolio"
-msgstr ""
+msgstr "Create portfolio"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Create work from link"
@@ -4670,7 +4792,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Create your portfolio"
-msgstr ""
+msgstr "Create your portfolio"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -4697,7 +4819,7 @@ msgstr ""
 #. Template gallery filter: creative jobs such as design and writing
 #: src/features/design/preset-names.ts
 msgid "Creative"
-msgstr ""
+msgstr "Creative"
 
 #: src/features/account/plan-screen.tsx
 msgid "Credit history"
@@ -4714,7 +4836,7 @@ msgstr "Currency"
 
 #: src/features/entries/rich-text-toolbar.tsx
 msgid "Current"
-msgstr ""
+msgstr "Current"
 
 #: src/features/design/type-group.tsx
 #: src/features/letters/design.tsx
@@ -4732,7 +4854,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Custom domains aren't available here."
-msgstr ""
+msgstr "Custom domains aren't available here."
 
 #: src/features/write/add-section.tsx
 msgid "Custom section"
@@ -4765,7 +4887,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily numbers"
-msgstr ""
+msgstr "Daily numbers"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily views"
@@ -4818,12 +4940,12 @@ msgstr "Date"
 
 #: src/features/design/preset-names.ts
 msgid "Date and time"
-msgstr ""
+msgstr "Date and time"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Date column"
-msgstr ""
+msgstr "Date column"
 
 #: src/features/design/advanced-group.tsx
 msgid "Date format"
@@ -4849,7 +4971,7 @@ msgstr "Dates won't be read"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Day"
-msgstr ""
+msgstr "Day"
 
 #: src/features/share/letter.ts
 msgid "Dear {name},"
@@ -4896,6 +5018,7 @@ msgid "Decrease vertical spacing"
 msgstr ""
 
 #: src/features/ai/provider-list.tsx
+#: src/features/write/picture-screen.tsx
 msgid "Default"
 msgstr "Default"
 
@@ -4981,7 +5104,7 @@ msgstr "Delete it. Hidden keywords are treated as a deliberate attempt to game t
 
 #: src/features/portfolio/inbox.tsx
 msgid "Delete message"
-msgstr ""
+msgstr "Delete message"
 
 #: src/features/design/layout-screen.tsx
 msgid "Delete page"
@@ -4989,7 +5112,7 @@ msgstr "Delete page"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete portfolio"
-msgstr ""
+msgstr "Delete portfolio"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Delete provider"
@@ -5035,7 +5158,7 @@ msgstr "Delete version"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete your portfolio?"
-msgstr ""
+msgstr "Delete your portfolio?"
 
 #: src/features/applications/detail/detail-header.tsx
 #: src/features/applications/list/bulk-bar.tsx
@@ -5105,7 +5228,7 @@ msgstr "Design reset to defaults"
 
 #: src/features/portfolio/preview.tsx
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop"
 
 #. placeholder {0}: index + 1
 #: src/features/entries/custom-fields.tsx
@@ -5118,7 +5241,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Detailed portfolio statistics"
-msgstr ""
+msgstr "Detailed portfolio statistics"
 
 #: src/features/applications/detail/facts.tsx
 #: src/features/documents/document-menu.tsx
@@ -5133,7 +5256,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Devices"
-msgstr ""
+msgstr "Devices"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Didn't land"
@@ -5154,7 +5277,7 @@ msgstr "Different pay period, not compared"
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Differs from your Profile"
-msgstr ""
+msgstr "Differs from your Profile"
 
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -5165,12 +5288,7 @@ msgstr ""
 msgid "Discard"
 msgstr "Discard"
 
-#: src/ui-legacy/overlays.tsx
-msgid "Discard changes"
-msgstr "Discard changes"
-
 #: src/features/career/schedule-sheet.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Discard changes?"
 msgstr "Discard changes?"
 
@@ -5199,21 +5317,20 @@ msgstr "Disconnect"
 #. placeholder {0}: current.hostname
 #: src/features/share/custom-domain.tsx
 msgid "Disconnect {0}?"
-msgstr ""
+msgstr "Disconnect {0}?"
 
 #: src/features/letters/write.tsx
 #: src/features/write/write-header.tsx
-#: src/ui-legacy/layout.tsx
 msgid "Dismiss"
 msgstr "Dismiss"
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS is right. HTTPS is being set up, which usually takes a few minutes."
-msgstr ""
+msgstr "DNS is right. HTTPS is being set up, which usually takes a few minutes."
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS points to Rezumi"
-msgstr ""
+msgstr "DNS points to Rezumi"
 
 #: src/features/account/help-screen.tsx
 msgid "Docs"
@@ -5225,7 +5342,7 @@ msgstr "Document menu"
 
 #: src/shell/builder-chrome/top-bar.tsx
 msgid "Document name"
-msgstr ""
+msgstr "Document name"
 
 #: src/features/documents/document-menu.tsx
 msgid "Document options"
@@ -5245,7 +5362,7 @@ msgstr "Documents for this job"
 
 #: src/features/account/plan-screen.tsx
 msgid "Documents in Trash don't count."
-msgstr ""
+msgstr "Documents in the Bin don't count."
 
 #: src/features/documents/segment-header.tsx
 msgid "Documents sections"
@@ -5346,7 +5463,7 @@ msgstr "Draft · uses only the posting"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your Profile"
-msgstr ""
+msgstr "Draft · uses only your Profile"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your resume"
@@ -5378,7 +5495,7 @@ msgstr "Draft from the posting"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your Profile"
-msgstr ""
+msgstr "Draft from your Profile"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your resume"
@@ -5449,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "Drop the pronouns and start from the verb. That is the convention in most markets."
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr "Dropdown"
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -5473,7 +5594,7 @@ msgstr "Duplicated “{0}”"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Duration"
-msgstr ""
+msgstr "Duration"
 
 #: src/features/account/locale-names.ts
 msgid "Dutch"
@@ -5489,7 +5610,7 @@ msgstr ""
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "Each requirement in the advert is checked against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
 
 #: src/features/entries/photo-field.tsx
 msgid "Each resume decides whether to show it."
@@ -5497,7 +5618,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Each run looks for jobs that appeared since the last one. New ones wait in Home for your review; applications and documents are never created for you."
-msgstr ""
+msgstr "Each run looks for jobs that appeared since the last one. New ones wait in Home for your review; applications and documents are never created for you."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Each send starts fresh with this message and selected files. Previous conversation history stays here."
@@ -5546,7 +5667,7 @@ msgstr "Edit interview"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Edit job alert"
-msgstr ""
+msgstr "Edit job alert"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Edit link"
@@ -5559,7 +5680,7 @@ msgstr "Edit note"
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Edit portfolio"
-msgstr ""
+msgstr "Edit portfolio"
 
 #: src/features/workspace/apply/answer-menu.tsx
 msgid "Edit question"
@@ -5571,7 +5692,7 @@ msgstr "Edit schedule"
 
 #: src/features/profile/stories.tsx
 msgid "Edit story"
-msgstr ""
+msgstr "Edit story"
 
 #: src/features/check/messages.ts
 msgid "Edit the email"
@@ -5655,7 +5776,7 @@ msgstr "Email the recruiter"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Embed"
-msgstr ""
+msgstr "Embed"
 
 #: src/features/ats-checker/messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
@@ -5692,7 +5813,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Enter a domain such as resume.example.com."
-msgstr ""
+msgstr "Enter a domain such as resume.example.com."
 
 #: src/features/profile/preferences.tsx
 msgid "Enter a full amount, such as 95000. Your previous amount is unchanged."
@@ -5700,7 +5821,7 @@ msgstr "Enter a full amount, such as 95000. Your previous amount is unchanged."
 
 #: src/features/onboarding/messages.ts
 msgid "Enter a GitHub username, like octocat."
-msgstr ""
+msgstr "Enter a GitHub username, like octocat."
 
 #: src/features/account/profile.tsx
 msgid "Enter a name, up to 64 characters."
@@ -5762,11 +5883,11 @@ msgstr "Enter your password."
 
 #: src/features/onboarding/messages.ts
 msgid "Enter your site's address, like yourname.com."
-msgstr ""
+msgstr "Enter your site's address, like yourname.com."
 
 #: src/features/design/design-pane.tsx
 msgid "Entries"
-msgstr ""
+msgstr "Entries"
 
 #: src/features/entries/entry-editor.tsx
 msgid "Entry"
@@ -5779,7 +5900,7 @@ msgstr "Entry deleted"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Entry level"
-msgstr ""
+msgstr "Entry level"
 
 #: src/features/write/entry-sheet.tsx
 msgid "Entry options"
@@ -5819,7 +5940,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Every template"
-msgstr ""
+msgstr "Every template"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
@@ -5832,7 +5953,7 @@ msgstr "Everything the coach wrote for {company}, newest first."
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Executive"
-msgstr ""
+msgstr "Executive"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx
@@ -5852,15 +5973,15 @@ msgstr "Experience"
 
 #: src/features/design/entries-group.tsx
 msgid "Experience, Education and more"
-msgstr ""
+msgstr "Experience, Education and more"
 
 #: src/features/billing/credits.ts
 msgid "Expired on {expires}"
-msgstr ""
+msgstr "Expired on {expires}"
 
 #: src/features/billing/credits.ts
 msgid "Expires on {expires}"
-msgstr ""
+msgstr "Expires on {expires}"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Export a smaller PDF and check it again, or start a blank resume and fix these there."
@@ -5889,7 +6010,7 @@ msgstr "Extracted from the PDF on the page · reading order"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Eyebrow"
-msgstr ""
+msgstr "Eyebrow"
 
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
@@ -5935,7 +6056,7 @@ msgstr ""
 
 #: src/features/design/gallery-filters.tsx
 msgid "Field of work"
-msgstr ""
+msgstr "Field of work"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "File attached"
@@ -6015,26 +6136,26 @@ msgstr "Filter by tag"
 #: src/features/jobs/filters-sheet.tsx
 #: src/features/jobs/search-bar.tsx
 msgid "Filters"
-msgstr ""
+msgstr "Filters"
 
 #. The job search filters button with the place searched
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place}"
-msgstr ""
+msgstr "Filters · {place}"
 
 #. The job search filters button: the place searched and how many other filters are set
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place} ({filters})"
-msgstr ""
+msgstr "Filters · {place} ({filters})"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Filters ({filters})"
-msgstr ""
+msgstr "Filters ({filters})"
 
 #. Template gallery filter: finance, banking, law and consulting jobs
 #: src/features/design/preset-names.ts
 msgid "Finance"
-msgstr ""
+msgstr "Finance"
 
 #: src/features/portfolio/create.tsx
 msgid "Find a resume"
@@ -6046,15 +6167,19 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Find jobs that fit"
-msgstr ""
+msgstr "Find jobs that fit"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "Find my works"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
-msgstr ""
+msgstr "Find numbers"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -6078,7 +6203,7 @@ msgstr "Finnish"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "First resume"
-msgstr ""
+msgstr "First CV"
 
 #: src/features/career/schedule-fields.tsx
 msgid "First run"
@@ -6101,7 +6226,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Fitness"
-msgstr ""
+msgstr "Fitness"
 
 #: src/preview/page-parts.tsx
 msgid "Fits the page to the width"
@@ -6126,6 +6251,10 @@ msgstr "Fix these in the editor"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "Flatten the form so the text is part of the page."
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr "Floating"
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6171,7 +6300,7 @@ msgstr ""
 
 #: src/features/design/type-group.tsx
 msgid "Font"
-msgstr ""
+msgstr "Font"
 
 #: src/features/design/typography-screen.tsx
 msgid "Font family"
@@ -6179,7 +6308,7 @@ msgstr "Font family"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Font limit reached"
-msgstr ""
+msgstr "Font limit reached"
 
 #: src/features/letters/design.tsx
 msgid "Font pairing"
@@ -6199,7 +6328,7 @@ msgstr "Font weights"
 
 #: src/features/design/preset-names.ts
 msgid "Food and drink"
-msgstr ""
+msgstr "Food and drink"
 
 #: src/features/letters/write.tsx
 msgid "For"
@@ -6227,7 +6356,7 @@ msgstr "For example: “{name}: I did … at … in 2024, and it led to …”"
 
 #: src/features/onboarding/questions.tsx
 msgid "For example: Product designer, Data analyst."
-msgstr ""
+msgstr "For example: Product designer, Data analyst."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -6288,11 +6417,11 @@ msgstr "Found yesterday"
 
 #: src/features/onboarding/messages.ts
 msgid "Found: {list}"
-msgstr ""
+msgstr "Found: {list}"
 
 #: src/features/billing/plan.ts
 msgid "Free"
-msgstr ""
+msgstr "Free"
 
 #: src/features/auth/create-account-screen.tsx
 msgid "Free to start. You can add a photo, username and more later."
@@ -6301,7 +6430,7 @@ msgstr ""
 #. A recent job search that opens again today without counting
 #: src/features/jobs/recent-searches.tsx
 msgid "Free today"
-msgstr ""
+msgstr "Free today"
 
 #: src/features/design/page-group.tsx
 #: src/features/letters/design.tsx
@@ -6310,7 +6439,7 @@ msgstr "Free-form"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Freelance"
-msgstr ""
+msgstr "Freelance"
 
 #: src/features/account/locale-names.ts
 msgid "French"
@@ -6319,7 +6448,7 @@ msgstr "French"
 #. Template gallery filter: a first job or internship
 #: src/features/design/preset-names.ts
 msgid "Fresh graduate"
-msgstr ""
+msgstr "Recent graduate"
 
 #: src/features/letters/write.tsx
 msgid "From"
@@ -6329,7 +6458,7 @@ msgstr "From"
 #. placeholder {1}: formatDate(next.endsAt)
 #: src/features/billing/plan-card.tsx
 msgid "From {0} until {1}"
-msgstr ""
+msgstr "From {0} until {1}"
 
 #: src/features/profile/facts-labels.ts
 msgid "From a debrief"
@@ -6349,7 +6478,7 @@ msgstr "from the assistant or API"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your account"
-msgstr ""
+msgstr "From your account"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your cover letter"
@@ -6361,7 +6490,7 @@ msgstr "From your experience entries"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your GitHub sign-in."
-msgstr ""
+msgstr "From your GitHub sign-in."
 
 #: src/features/profile/facts-labels.ts
 msgid "From your message"
@@ -6369,11 +6498,11 @@ msgstr "From your message"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "From your preferences:"
-msgstr ""
+msgstr "From your preferences:"
 
 #: src/features/write/add-section.tsx
 msgid "From your Profile"
-msgstr ""
+msgstr "From your Profile"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your resume"
@@ -6401,11 +6530,11 @@ msgstr "Full width"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Full-time"
-msgstr ""
+msgstr "Full-time"
 
 #: src/features/design/preset-names.ts
 msgid "Games and sports"
-msgstr ""
+msgstr "Games and sports"
 
 #: src/features/portfolio/create.tsx
 msgid "Generate draft"
@@ -6413,7 +6542,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Gentle fade-in"
-msgstr ""
+msgstr "Gentle fade-in"
 
 #: src/features/account/locale-names.ts
 msgid "German"
@@ -6433,11 +6562,11 @@ msgstr "Get feedback sends the question, your answer, this posting and your stor
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Get job alerts"
-msgstr ""
+msgstr "Get job alerts"
 
 #: src/features/home/new-roles.tsx
 msgid "Get new jobs for your search here every morning"
-msgstr ""
+msgstr "Get new jobs for your search here every morning"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Get started"
@@ -6450,7 +6579,7 @@ msgstr "Getting long. Try “Shorter”, or cut the least specific paragraph."
 #. Icon picker category: the Git version control tool
 #: src/features/design/preset-names.ts
 msgid "Git"
-msgstr ""
+msgstr "Git"
 
 #: src/features/auth/welcome-screen.tsx
 msgid "GitHub"
@@ -6458,7 +6587,7 @@ msgstr "GitHub"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "GitHub username"
-msgstr ""
+msgstr "GitHub username"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
@@ -6479,7 +6608,7 @@ msgstr "Go to…"
 #. Template gallery filter: civil service and state-owned companies (Indonesian: Pemerintahan & BUMN)
 #: src/features/design/preset-names.ts
 msgid "Government & state-owned"
-msgstr ""
+msgstr "Government & state-owned"
 
 #: src/features/entries/fields.ts
 msgid "Grade"
@@ -6526,7 +6655,7 @@ msgstr "Have a resume already?"
 
 #: src/features/design/entries-group.tsx
 msgid "Header layout"
-msgstr ""
+msgstr "Header layout"
 
 #: src/features/design/typography-screen.tsx
 msgctxt "Headings or Titles (H1, H2, H3, H4, H5, H6)"
@@ -6559,7 +6688,7 @@ msgstr "Headline"
 
 #: src/features/design/preset-names.ts
 msgid "Health"
-msgstr ""
+msgstr "Health"
 
 #: src/features/workspace/practice/hear-it.tsx
 msgid "Hear it"
@@ -6567,7 +6696,7 @@ msgstr "Hear it"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Heard back"
-msgstr ""
+msgstr "Heard back"
 
 #: src/features/account/locale-names.ts
 msgid "Hebrew"
@@ -6576,7 +6705,7 @@ msgstr "Hebrew"
 #: src/features/account/help-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Help & legal"
-msgstr ""
+msgstr "Help & legal"
 
 #: src/features/assistant/coach.tsx
 msgid "Help me turn an accomplishment into a Situation, Task, Action, Result and Reflection story."
@@ -6589,13 +6718,14 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "Hidden"
 
 #. placeholder {0}: listing.title
 #: src/features/jobs/use-listing-actions.ts
 msgid "Hidden {0}. It won't show in your results again."
-msgstr ""
+msgstr "Hidden {0}. It won't show in your results again."
 
 #: src/features/home/new-roles.tsx
 msgid "Hidden from New roles"
@@ -6633,6 +6763,11 @@ msgstr ""
 msgid "Hide contact details"
 msgstr "Hide contact details"
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "Hide details of {0}"
+
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
 msgid "Hide from page"
@@ -6660,7 +6795,7 @@ msgstr "Hide the photo"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Hide this job"
-msgstr ""
+msgstr "Hide this job"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Hide this work"
@@ -6763,7 +6898,7 @@ msgstr "How well do I fit this role?"
 
 #: src/features/share/custom-domain.tsx
 msgid "HTTPS certificate"
-msgstr ""
+msgstr "HTTPS certificate"
 
 #: src/features/account/locale-names.ts
 msgid "Hungarian"
@@ -6771,7 +6906,7 @@ msgstr "Hungarian"
 
 #: src/features/jobs/format.ts
 msgid "Hybrid"
-msgstr ""
+msgstr "Hybrid"
 
 #: src/features/design/typography-screen.tsx
 msgid "Hyphenation"
@@ -6796,7 +6931,7 @@ msgstr "Icon"
 
 #: src/features/design/icon-picker.tsx
 msgid "Icon category"
-msgstr ""
+msgstr "Icon category"
 
 #: src/features/entries/entry-fields.tsx
 msgid "Icon color"
@@ -6804,7 +6939,7 @@ msgstr "Icon colour"
 
 #: src/features/design/icons-group.tsx
 msgid "Icon style"
-msgstr ""
+msgstr "Icon style"
 
 #: src/features/write/section-menu.tsx
 msgid "Icon…"
@@ -6812,7 +6947,7 @@ msgstr "Icon…"
 
 #: src/features/design/design-pane.tsx
 msgid "Icons"
-msgstr ""
+msgstr "Icons"
 
 #: src/features/auth/forgot-password-screen.tsx
 msgid "If {sentTo} has a Rezumi account, a link to choose a new password is on its way. It works for one hour."
@@ -6832,7 +6967,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "If your DNS is on Cloudflare, set the CNAME record to DNS only (grey cloud)."
-msgstr ""
+msgstr "If your DNS is on Cloudflare, set the CNAME record to DNS only (grey cloud)."
 
 #: src/features/check/issue-card.tsx
 msgid "Ignore"
@@ -6866,17 +7001,21 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "Import from your website"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "Import it"
 
 #: src/features/documents/library-states.tsx
 msgid "Import the resume you have, or start a new one from your Profile."
-msgstr ""
+msgstr "Import the CV you have, or start a new one from your Profile."
 
 #: src/features/billing/credits.ts
 msgid "Import with AI"
-msgstr ""
+msgstr "Import with AI"
 
 #: src/features/documents/new-import.tsx
 #: src/features/history/format.ts
@@ -6895,6 +7034,11 @@ msgstr "Importing"
 msgid "Importing it into your new resume…"
 msgstr "Importing it into your new resume…"
 
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
 msgstr "Improve needs an AI provider. Connect one to continue."
@@ -6911,7 +7055,7 @@ msgstr "Improving…"
 #: src/features/billing/credits.ts
 #: src/features/share/custom-domain.tsx
 msgid "In progress"
-msgstr ""
+msgstr "In progress"
 
 #: src/features/design/template-card.tsx
 msgid "In use"
@@ -6919,7 +7063,7 @@ msgstr ""
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "In your Profile"
-msgstr ""
+msgstr "In your Profile"
 
 #: src/features/portfolio/inbox.tsx
 #: src/features/portfolio/overview.tsx
@@ -6928,11 +7072,11 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Include jobs that don't list pay"
-msgstr ""
+msgstr "Include jobs that don't list pay"
 
 #: src/features/account/plan-screen.tsx
 msgid "Included"
-msgstr ""
+msgstr "Included"
 
 #: src/features/write/picture-screen.tsx
 msgid "Increase {label}"
@@ -7007,7 +7151,7 @@ msgstr "Interests"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Internship"
-msgstr ""
+msgstr "Internship"
 
 #: src/features/applications/calendar/month-grid.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -7032,15 +7176,15 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview moved to {when}"
-msgstr ""
+msgstr "Interview moved to {when}"
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview now ends at {endTime}"
-msgstr ""
+msgstr "Interview now ends at {endTime}"
 
 #: src/features/billing/credits.ts
 msgid "Interview practice"
-msgstr ""
+msgstr "Interview practice"
 
 #: src/features/account/ai-privacy-screen.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -7082,11 +7226,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro"
-msgstr ""
+msgstr "Intro"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro background"
-msgstr ""
+msgstr "Intro background"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro buttons"
@@ -7094,7 +7238,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro effect"
-msgstr ""
+msgstr "Intro effect"
 
 #: src/features/offers/open-questions.tsx
 msgid "Is equity part of the offer?"
@@ -7111,7 +7255,7 @@ msgstr "Is there a learning budget?"
 #. Icon picker category: Islamic symbols such as mosques
 #: src/features/design/preset-names.ts
 msgid "Islam"
-msgstr ""
+msgstr "Islam"
 
 #. placeholder {0}: issue.number
 #: src/features/check/parser-view.tsx
@@ -7162,7 +7306,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "It starts with your Profile. You can switch templates any time."
-msgstr ""
+msgstr "It starts with your Profile. You can switch templates any time."
 
 #: src/features/documents/purge-dialog.tsx
 msgid "It will be deleted for good and can't be restored."
@@ -7224,28 +7368,28 @@ msgstr "JavaScript"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/home/needs-you.tsx
 msgid "Job alert"
-msgstr ""
+msgstr "Job alert"
 
 #: src/features/career/schedule-fields.tsx
 msgctxt "Short schedule kind in a segmented choice"
 msgid "Job alert"
-msgstr ""
+msgstr "Job alert"
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Job alert deleted"
-msgstr ""
+msgstr "Job alert deleted"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert on"
-msgstr ""
+msgstr "Job alert on"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert paused"
-msgstr ""
+msgstr "Job alert paused"
 
 #: src/features/career/schedule-fields.tsx
 msgid "Job alerts aren't available on this server yet."
-msgstr ""
+msgstr "Job alerts aren't available on this server yet."
 
 #: src/features/applications/detail/posting.tsx
 #: src/features/applications/save-review.tsx
@@ -7254,7 +7398,7 @@ msgstr "Job description"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Job details"
-msgstr ""
+msgstr "Job details"
 
 #: src/features/check/check-pane.tsx
 msgid "Job match"
@@ -7279,7 +7423,7 @@ msgstr "Job search couldn't be reached. Try again or paste a posting link."
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Job search isn't available here yet"
-msgstr ""
+msgstr "Job search isn't available here yet"
 
 #: src/features/applications/error.ts
 msgid "Job search isn't configured on this server. Paste a posting link instead."
@@ -7301,11 +7445,11 @@ msgstr "Jobs"
 #: src/features/jobs/jobs-screen.tsx
 msgctxt "Job listings to search"
 msgid "Jobs"
-msgstr ""
+msgstr "Jobs"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Jobs couldn't be loaded. Try again in a moment."
-msgstr ""
+msgstr "Jobs couldn't be loaded. Try again in a moment."
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -7315,7 +7459,7 @@ msgstr "JSON"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Junior"
-msgstr ""
+msgstr "Junior"
 
 #: src/features/account/locale-names.ts
 msgid "Kannada"
@@ -7356,7 +7500,6 @@ msgstr ""
 #: src/features/career/schedule-sheet.tsx
 #: src/features/profile/stories.tsx
 #: src/shell/unsaved-changes.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Keep editing"
 msgstr "Keep editing"
 
@@ -7405,6 +7548,7 @@ msgstr ""
 msgid "Keep mine"
 msgstr "Keep mine"
 
+#: src/draft/conflict-sheet.tsx
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/profile/conflict-sheet.tsx
 msgid "Keep my changes"
@@ -7524,7 +7668,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Label, e.g. Languages"
-msgstr ""
+msgstr "Label, e.g. Languages"
 
 #: src/features/write/picture-screen.tsx
 msgid "Landscape"
@@ -7558,12 +7702,12 @@ msgstr "Larger text"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 2 weeks"
-msgstr ""
+msgstr "Last 2 weeks"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 30 days"
-msgstr ""
+msgstr "Last 30 days"
 
 #: src/features/share/custom-domain.tsx
 msgid "Last checked {lastChecked} ago"
@@ -7572,7 +7716,7 @@ msgstr "Last checked {lastChecked} ago"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last day"
-msgstr ""
+msgstr "Last day"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -7582,7 +7726,7 @@ msgstr "Last edited"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last week"
-msgstr ""
+msgstr "Last week"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Later"
@@ -7599,7 +7743,7 @@ msgstr "Latvian"
 #. Icon picker category: legal and justice icons
 #: src/features/design/preset-names.ts
 msgid "Law"
-msgstr ""
+msgstr "Law"
 
 #: src/features/ats-checker/messages.ts
 msgid "Lay the text out horizontally. Rotated runs are often dropped or misplaced."
@@ -7616,7 +7760,7 @@ msgstr "Layout"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Lead"
-msgstr ""
+msgstr "Lead"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Leads with why you fit"
@@ -7840,11 +7984,11 @@ msgstr "LinkedIn"
 
 #: src/features/onboarding/messages.ts
 msgid "LinkedIn import isn't available right now. Add your LinkedIn export or a resume file instead."
-msgstr ""
+msgstr "LinkedIn import isn't available right now. Add your LinkedIn export or a CV file instead."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "LinkedIn profile link"
-msgstr ""
+msgstr "LinkedIn profile link"
 
 #: src/features/applications/detail/facts.tsx
 msgid "LinkedIn, a referral…"
@@ -7865,7 +8009,7 @@ msgstr "List the tools and technologies you use. Recruiters search skills more t
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Listings come from job data providers and may change. The original posting is the one to apply through."
-msgstr ""
+msgstr "Listings come from job data providers and may change. Apply through the original advert."
 
 #: src/features/account/locale-names.ts
 msgid "Lithuanian"
@@ -7885,11 +8029,11 @@ msgstr "Live at {url}"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Living gradient"
-msgstr ""
+msgstr "Living gradient"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Load more"
-msgstr ""
+msgstr "Load more"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Load more messages"
@@ -7929,7 +8073,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Loading jobs"
-msgstr ""
+msgstr "Loading jobs"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Loading model suggestions… You can also enter any model ID."
@@ -7954,7 +8098,7 @@ msgstr "Loading providers…"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Loading recent job searches"
-msgstr ""
+msgstr "Loading recent job searches"
 
 #: src/preview/page.tsx
 msgid "Loading resume…"
@@ -8007,7 +8151,7 @@ msgstr "Location"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Location card"
-msgstr ""
+msgstr "Location card"
 
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
@@ -8029,7 +8173,7 @@ msgstr "Locked. Unlock to edit."
 #. Icon picker category: brand and network logos
 #: src/features/design/preset-names.ts
 msgid "Logos"
-msgstr ""
+msgstr "Logos"
 
 #: src/features/design/icons-group.tsx
 msgid "Logos beside the tools a skill names, such as React, Python or Figma. The words always print."
@@ -8125,11 +8269,11 @@ msgstr "Many bullets start with the same phrase."
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Many postings don't list pay, especially outside the US, and few say whether they sponsor a visa."
-msgstr ""
+msgstr "Many adverts don't list pay, especially outside the US, and few say whether they sponsor a visa."
 
 #: src/features/design/preset-names.ts
 msgid "Maps and places"
-msgstr ""
+msgstr "Maps and places"
 
 #: src/features/entries/dates-field.tsx
 msgid "Mar 2022"
@@ -8223,7 +8367,7 @@ msgstr "Match this posting"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Matches {matched} of {total} skills"
-msgstr ""
+msgstr "Matches {matched} of {total} skills"
 
 #: src/features/letters/write.tsx
 msgid "Matches the resume ({summary})."
@@ -8244,7 +8388,7 @@ msgstr "MCP server"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Median to first reply"
-msgstr ""
+msgstr "Median to first reply"
 
 #: src/features/check/writing-tab.tsx
 msgid "Medium"
@@ -8254,6 +8398,14 @@ msgstr "Medium"
 #: src/features/offers/comparison.tsx
 msgid "Meets: {0}"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr "Menu design"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
+msgstr "Menu on phones"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Message"
@@ -8282,12 +8434,12 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Metrics"
-msgstr ""
+msgstr "Metrics"
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Mid level"
-msgstr ""
+msgstr "Mid level"
 
 #: src/features/profile/preferences.tsx
 msgid "Minimum base salary"
@@ -8295,7 +8447,7 @@ msgstr "Minimum base salary"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Minimum yearly pay"
-msgstr ""
+msgstr "Minimum yearly pay"
 
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
@@ -8329,7 +8481,7 @@ msgstr "Model: {label}"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Month"
-msgstr ""
+msgstr "Month"
 
 #: src/features/applications/save-review.tsx
 msgid "More details"
@@ -8342,7 +8494,7 @@ msgstr "More download formats"
 #. placeholder {0}: listing.title
 #: src/features/jobs/listing-card.tsx
 msgid "More for {0}"
-msgstr ""
+msgstr "More for {0}"
 
 #: src/features/entries/entry-fields.tsx
 msgid "More options"
@@ -8354,7 +8506,7 @@ msgstr "More personal"
 
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
-msgstr ""
+msgstr "More templates"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -8387,7 +8539,7 @@ msgstr "Most entries have no dates."
 
 #: src/features/onboarding/messages.ts
 msgid "Most of this profile is private, so little came in."
-msgstr ""
+msgstr "Most of this profile is private, so little came in."
 
 #: src/features/letters/write.tsx
 msgid "Most recruiters read 180–320 words. The shaded band shows the range."
@@ -8443,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8454,9 +8607,17 @@ msgstr "Move down"
 msgid "Move it to the main column"
 msgstr "Move it to the main column"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "Move real content into the body of the page; some software discards the margins."
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8499,6 +8660,7 @@ msgstr "Move to…"
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8529,7 +8691,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Music and video"
-msgstr ""
+msgstr "Music and video"
 
 #: src/features/account/profile.tsx
 #: src/features/ai/provider-editor.tsx
@@ -8609,6 +8771,10 @@ msgstr ""
 msgid "Native & fonts"
 msgstr "Native & fonts"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr "Navigation"
+
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
 msgstr "Needs attention"
@@ -8666,7 +8832,7 @@ msgstr "New conversation"
 
 #: src/features/documents/library-states.tsx
 msgid "New cover letter"
-msgstr ""
+msgstr "New cover letter"
 
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-document-screen.tsx
@@ -8677,7 +8843,7 @@ msgstr "New document"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "New job alert"
-msgstr ""
+msgstr "New job alert"
 
 #: src/features/documents/new-choices.tsx
 msgid "New letter"
@@ -8696,7 +8862,7 @@ msgstr "New password"
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-choices.tsx
 msgid "New resume"
-msgstr ""
+msgstr "New CV"
 
 #: src/features/profile/details.tsx
 msgid "New resumes, letters and your portfolio start from these details."
@@ -8712,11 +8878,11 @@ msgstr "New schedule"
 
 #: src/features/jobs/search-problem.tsx
 msgid "New searches are limited right now. Results you already opened stay available."
-msgstr ""
+msgstr "New searches are limited right now. Results you already opened stay available."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "New searches are limited right now. These are results saved earlier; try again tomorrow."
-msgstr ""
+msgstr "New searches are limited right now. These are results saved earlier; try again tomorrow."
 
 #: src/features/write/entry-actions.tsx
 msgid "New section"
@@ -8724,7 +8890,7 @@ msgstr "New section"
 
 #: src/features/profile/stories.tsx
 msgid "New story"
-msgstr ""
+msgstr "New story"
 
 #: src/features/assistant/conversation.tsx
 msgid "New suggested edits"
@@ -8745,11 +8911,11 @@ msgstr ""
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Next"
-msgstr ""
+msgstr "Next"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next day"
-msgstr ""
+msgstr "Next day"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next days"
@@ -8838,7 +9004,7 @@ msgstr "No change needed. It's already at {stage}."
 
 #: src/features/applications/detail/contacts.tsx
 msgid "No contacts yet"
-msgstr ""
+msgstr "No contacts yet"
 
 #: src/features/ats-checker/messages.ts
 msgid "No conventional section headings were found."
@@ -8859,7 +9025,7 @@ msgstr "No country matches."
 
 #: src/features/account/plan-screen.tsx
 msgid "No credit activity yet."
-msgstr ""
+msgstr "No credit activity yet."
 
 #: src/features/share/custom-domain.tsx
 msgid "No custom domain connected."
@@ -8887,7 +9053,7 @@ msgstr "No education section was found."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "No effect"
-msgstr ""
+msgstr "No effect"
 
 #: src/features/check/messages.ts
 msgid "No email address"
@@ -8899,7 +9065,7 @@ msgstr "No email address was found."
 
 #: src/features/billing/plan-card.tsx
 msgid "No end date"
-msgstr ""
+msgstr "No end date"
 
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "No evidence yet"
@@ -8915,7 +9081,7 @@ msgstr "No facts to link yet. Add them in Facts."
 
 #: src/features/profile/facts.tsx
 msgid "No facts yet"
-msgstr ""
+msgstr "No facts yet"
 
 #: src/features/design/typography-screen.tsx
 msgid "No font matches “{query}”."
@@ -8924,7 +9090,7 @@ msgstr ""
 #: src/features/design/icon-picker.tsx
 #: src/features/entries/icon-picker.tsx
 msgid "No icon"
-msgstr ""
+msgstr "No icon"
 
 #. placeholder {0}: query.trim()
 #: src/features/design/icon-picker.tsx
@@ -8942,7 +9108,7 @@ msgstr "No job yet"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "No jobs match yet."
-msgstr ""
+msgstr "No jobs match yet."
 
 #: src/features/account/api-keys.tsx
 msgid "No keys yet."
@@ -8958,7 +9124,7 @@ msgstr "No language matches."
 
 #: src/features/documents/library-states.tsx
 msgid "No letters yet"
-msgstr ""
+msgstr "No letters yet"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8986,15 +9152,15 @@ msgstr ""
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again today at {clock}."
-msgstr ""
+msgstr "No new roles. Your job alert checks again today at {clock}."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again tomorrow at {clock}."
-msgstr ""
+msgstr "No new roles. Your job alert checks again tomorrow at {clock}."
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert is paused."
-msgstr ""
+msgstr "No new roles. Your job alert is paused."
 
 #: src/features/offers/offers-screen.tsx
 msgid "No offers to compare yet"
@@ -9010,7 +9176,7 @@ msgstr "No phone number was found."
 
 #: src/features/onboarding/source-review.tsx
 msgid "No photo"
-msgstr ""
+msgstr "No photo"
 
 #: src/features/write/basics-screen.tsx
 msgid "No photo. Most ATS ignore photos; some regions expect one."
@@ -9022,7 +9188,7 @@ msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "No public repositories of your own, so no projects came in."
-msgstr ""
+msgstr "No public repositories of your own, so no projects came in."
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "No replies yet"
@@ -9042,7 +9208,7 @@ msgstr ""
 
 #: src/features/documents/library-states.tsx
 msgid "No resumes yet"
-msgstr ""
+msgstr "No CVs yet"
 
 #: src/auth/messages.ts
 msgid "No Rezumi server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
@@ -9050,15 +9216,15 @@ msgstr "No Rezumi server answered at this address. Check the spelling, or ask yo
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another cover letter"
-msgstr ""
+msgstr "No room for another cover letter"
 
 #: src/features/career/schedule-body.tsx
 msgid "No room for another job alert"
-msgstr ""
+msgstr "No room for another job alert"
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another resume"
-msgstr ""
+msgstr "No room for another CV"
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "No scheduled AI approvals."
@@ -9120,7 +9286,7 @@ msgstr ""
 
 #: src/features/offers/cells.ts
 msgid "No time given"
-msgstr ""
+msgstr "No time given"
 
 #. placeholder {0}: query.trim()
 #: src/features/applications/interview/zone-list.tsx
@@ -9151,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "No work-experience section was found."
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "No works were found on this site."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "No works were found on this site. Add them one by one, or try another address."
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9161,7 +9335,7 @@ msgstr "None"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent"
 msgid "None"
-msgstr ""
+msgstr "None"
 
 #: src/features/workspace/practice/answer-panel.tsx
 msgid "None of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). Add one, or type your answer."
@@ -9195,11 +9369,11 @@ msgstr "Not connected yet. Add its DNS records where you manage the domain, then
 
 #: src/features/billing/ai-source.ts
 msgid "Not enough Rezumi AI credits"
-msgstr ""
+msgstr "Not enough Rezumi AI credits"
 
 #: src/features/onboarding/messages.ts
 msgid "Not enough Rezumi AI credits to read it."
-msgstr ""
+msgstr "Not enough Rezumi AI credits to read it."
 
 #: src/features/profile/career.tsx
 msgid "Not finished: add the main detail."
@@ -9225,7 +9399,7 @@ msgstr ""
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Not in your Profile yet"
-msgstr ""
+msgstr "Not in your Profile yet"
 
 #: src/features/check/job-match.tsx
 msgid "Not in your resume · add only if true"
@@ -9233,7 +9407,7 @@ msgstr "Not in your resume · add only if true"
 
 #: src/features/account/plan-screen.tsx
 msgid "Not included"
-msgstr ""
+msgstr "Not included"
 
 #: src/features/assistant/messages.tsx
 #: src/features/onboarding/onboarding-screen.tsx
@@ -9293,7 +9467,7 @@ msgstr "Notes"
 
 #: src/features/design/preset-names.ts
 msgid "Notes and tasks"
-msgstr ""
+msgstr "Notes and tasks"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
@@ -9309,7 +9483,7 @@ msgstr "Nothing marks a role as ongoing."
 
 #: src/features/documents/library-states.tsx
 msgid "Nothing matches “{query}”"
-msgstr ""
+msgstr "Nothing matches “{query}”"
 
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/career/schedule-fields.tsx
@@ -9323,7 +9497,7 @@ msgstr "Nothing matches these filters"
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Nothing new to add"
-msgstr ""
+msgstr "Nothing new to add"
 
 #: src/features/applications/calendar/agenda-list.tsx
 msgid "Nothing on this day."
@@ -9343,7 +9517,7 @@ msgstr "Nothing scheduled yet."
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing to add from here."
-msgstr ""
+msgstr "Nothing to add from here."
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "Nothing to apply"
@@ -9367,7 +9541,7 @@ msgstr "Nothing to review."
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing was found at that address. Check it and try again."
-msgstr ""
+msgstr "Nothing was found at that address. Check it and try again."
 
 #: src/features/profile/preferences.tsx
 msgid "Notice period (weeks)"
@@ -9390,7 +9564,7 @@ msgstr "Now"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number"
-msgstr ""
+msgstr "Number"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number format"
@@ -9441,7 +9615,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Offers visa sponsorship"
-msgstr ""
+msgstr "Offers visa sponsorship"
 
 #: src/features/onboarding/questions.tsx
 #: src/features/profile/preferences.tsx
@@ -9469,10 +9643,6 @@ msgstr ""
 msgid "Offline. Changes are waiting to save."
 msgstr ""
 
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "Offline. Edits are saved on this device and sync when you reconnect."
-
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
 msgid "OK"
@@ -9489,7 +9659,7 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "On-site"
-msgstr ""
+msgstr "On-site"
 
 #: src/features/share/link.tsx
 msgid "On. Anyone with the link can see your web page."
@@ -9512,7 +9682,7 @@ msgstr "One column"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "One line"
-msgstr ""
+msgstr "One line"
 
 #. Helper note explaining the keep-together limitation
 #: src/features/design/section-move-sheet.tsx
@@ -9597,7 +9767,7 @@ msgstr "Open application"
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/offers/offers-screen.tsx
 msgid "Open applications"
-msgstr ""
+msgstr "Open applications"
 
 #: src/features/home/needs-you.tsx
 msgid "Open briefing"
@@ -9637,7 +9807,7 @@ msgstr ""
 
 #: src/features/portfolio/create.tsx
 msgid "Open portfolio"
-msgstr ""
+msgstr "Open portfolio"
 
 #: src/shell/app-drawer.tsx
 msgid "Open Profile"
@@ -9677,7 +9847,7 @@ msgstr "Open the file in Word and save it as .docx first."
 #: src/features/applications/detail/posting.tsx
 #: src/features/workspace/context-column.tsx
 msgid "Open the posting"
-msgstr ""
+msgstr "Open the advert"
 
 #: src/features/home/new-roles.tsx
 msgid "Open the schedule"
@@ -9685,7 +9855,7 @@ msgstr "Open the schedule"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Open to work"
-msgstr ""
+msgstr "Open to work"
 
 #: src/features/share/link.tsx
 msgid "Open web page"
@@ -9837,7 +10007,7 @@ msgstr ""
 
 #: src/features/onboarding/source-review.tsx
 msgid "Other details"
-msgstr ""
+msgstr "Other details"
 
 #. placeholder {0}: others.length
 #: src/features/assistant/threads.tsx
@@ -9850,7 +10020,7 @@ msgstr "Out of date: the text has changed since."
 
 #: src/features/design/preset-names.ts
 msgid "Outer space"
-msgstr ""
+msgstr "Outer space"
 
 #: src/features/account/help-screen.tsx
 msgid "Over-the-air update"
@@ -9858,7 +10028,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Ownership proven"
-msgstr ""
+msgstr "Ownership proven"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -9964,7 +10134,7 @@ msgstr "paragraph {n}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Part-time"
-msgstr ""
+msgstr "Part-time"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Partly"
@@ -10017,7 +10187,7 @@ msgstr "Paste a job posting…"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Paste a link"
-msgstr ""
+msgstr "Paste a link"
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste a message from {company}"
@@ -10025,7 +10195,7 @@ msgstr "Paste a message from {company}"
 
 #: src/features/offers/offer-header.tsx
 msgid "Paste an offer into an application's Messages section."
-msgstr ""
+msgstr "Paste an offer into an application's Messages section."
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste the email or message, without the signature."
@@ -10045,7 +10215,7 @@ msgstr "Paste your key"
 
 #: src/features/onboarding/messages.ts
 msgid "Paste your profile link, like linkedin.com/in/your-name."
-msgstr ""
+msgstr "Paste your profile link, like linkedin.com/in/your-name."
 
 #: src/features/check/posting.tsx
 msgid "Pasted posting"
@@ -10066,12 +10236,12 @@ msgstr "Paused schedules keep their settings."
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year"
-msgstr ""
+msgstr "Pay from {pay} a year"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year, or not listed"
-msgstr ""
+msgstr "Pay from {pay} a year, or not listed"
 
 #: src/features/profile/preferences.tsx
 msgid "Pay period"
@@ -10079,7 +10249,7 @@ msgstr "Pay period"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -10100,7 +10270,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "PDF, Word, a LinkedIn export or a Rezumi file"
-msgstr ""
+msgstr "PDF, Word, a LinkedIn export or a Rezumi file"
 
 #: src/features/documents/new-choices.tsx
 msgid "PDF, Word, Rezumi, JSON Resume or LinkedIn export. We fill in every section and flag anything we're unsure of. Up to 10 MB."
@@ -10110,7 +10280,7 @@ msgstr ""
 #: src/features/design/preset-names.ts
 #: src/features/workspace/context-column.tsx
 msgid "People"
-msgstr ""
+msgstr "People"
 
 #: src/features/profile/preferences.tsx
 msgid "Per hour"
@@ -10122,7 +10292,7 @@ msgstr "Per month"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Per work"
-msgstr ""
+msgstr "Per work"
 
 #: src/features/profile/preferences.tsx
 msgid "Per year"
@@ -10138,7 +10308,7 @@ msgstr "Persian"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Personal website"
-msgstr ""
+msgstr "Personal website"
 
 #: src/features/entries/basics-form.tsx
 #: src/features/entries/fields.ts
@@ -10154,7 +10324,7 @@ msgstr "Phone (optional)"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Phones"
-msgstr ""
+msgstr "Phones"
 
 #: src/features/entries/photo-field.tsx
 #: src/features/onboarding/source-review.tsx
@@ -10178,7 +10348,7 @@ msgstr "Photo on the page."
 
 #: src/features/design/preset-names.ts
 msgid "Photos and cameras"
-msgstr ""
+msgstr "Photos and cameras"
 
 #: src/features/entries/dates-field.tsx
 msgid "Pick {label}"
@@ -10194,7 +10364,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Pick a look for your first resume"
-msgstr ""
+msgstr "Pick a look for your first CV"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
@@ -10226,7 +10396,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Pictures"
-msgstr ""
+msgstr "Pictures"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "Pictures are copied to your portfolio's storage and count towards its space."
 
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
@@ -10238,7 +10412,7 @@ msgstr "Pipeline flow"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Plain"
-msgstr ""
+msgstr "Plain"
 
 #: src/features/workspace/apply/share-answers.tsx
 msgid "Plain text (.txt)"
@@ -10252,7 +10426,7 @@ msgstr "Plain text with headings. Paste into application forms and notes."
 #: src/features/account/plan-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Plan"
-msgstr ""
+msgstr "Plan"
 
 #: src/features/workspace/prepare/plan.tsx
 msgid "Plan again"
@@ -10272,7 +10446,7 @@ msgstr "Planning your week"
 
 #: src/features/account/plan-screen.tsx
 msgid "Plans don't apply to your account yet, so everything is open."
-msgstr ""
+msgstr "Plans don't apply to your account yet, so everything is open."
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "Play recording"
@@ -10299,7 +10473,7 @@ msgstr "Polishing"
 #: src/features/search/search-screen.tsx
 #: src/shell/app-tabs.tsx
 msgid "Portfolio"
-msgstr ""
+msgstr "Portfolio"
 
 #: src/features/portfolio/editor/assistant.tsx
 #: src/features/portfolio/editor/screen.tsx
@@ -10325,7 +10499,7 @@ msgstr ""
 
 #: src/features/portfolio/preview.tsx
 msgid "Portfolio preview"
-msgstr ""
+msgstr "Portfolio preview"
 
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
@@ -10352,7 +10526,7 @@ msgstr "Position"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Posted"
-msgstr ""
+msgstr "Posted"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10361,19 +10535,19 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 2 weeks"
-msgstr ""
+msgstr "Posted in the last 2 weeks"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 30 days"
-msgstr ""
+msgstr "Posted in the last 30 days"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last day"
-msgstr ""
+msgstr "Posted in the last day"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last week"
-msgstr ""
+msgstr "Posted in the last week"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10398,13 +10572,13 @@ msgstr "Posting"
 #: src/features/applications/board/board-card.tsx
 #: src/features/applications/list/list-row.tsx
 msgid "Posting closed"
-msgstr ""
+msgstr "Advert closed"
 
 #. The employer took down the job posting of this application, on that date
 #. placeholder {0}: date(application.postingClosedAt)
 #: src/features/applications/detail/detail-header.tsx
 msgid "Posting closed {0}"
-msgstr ""
+msgstr "Advert closed {0}"
 
 #: src/features/check/posting.tsx
 msgid "Posting from the linked application"
@@ -10417,7 +10591,7 @@ msgstr ""
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms"
-msgstr ""
+msgstr "Advert terms"
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms in your resume"
@@ -10507,16 +10681,12 @@ msgstr "Present"
 
 #: src/features/design/preset-names.ts
 msgid "Presentations"
-msgstr ""
-
-#: src/ui-legacy/overlays.tsx
-msgid "Press and hold"
-msgstr "Press and hold"
+msgstr "Presentations"
 
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Preview"
-msgstr ""
+msgstr "Preview"
 
 #: src/features/portfolio/preview.tsx
 msgid "Preview size"
@@ -10541,7 +10711,7 @@ msgstr ""
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous day"
-msgstr ""
+msgstr "Previous day"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous days"
@@ -10612,11 +10782,11 @@ msgstr "Private. Only you can see it."
 
 #: src/features/billing/credits.ts
 msgid "Pro AI credits"
-msgstr ""
+msgstr "Pro AI credits"
 
 #: src/features/entries/basics-form.tsx
 msgid "Product designer"
-msgstr ""
+msgstr "Product designer"
 
 #: src/features/design/preset-names.ts
 msgid "Professional"
@@ -10669,7 +10839,7 @@ msgstr "Profiles"
 
 #: src/features/design/preset-names.ts
 msgid "Programming"
-msgstr ""
+msgstr "Programming"
 
 #: src/features/design/colors-screen.tsx
 msgid "Progress bar"
@@ -10743,7 +10913,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Published"
-msgstr ""
+msgstr "Published"
 
 #: src/features/entries/fields.ts
 msgid "Publisher"
@@ -10753,6 +10923,10 @@ msgstr "Publisher"
 #: src/features/portfolio/publish.tsx
 msgid "Publishing settings"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
+msgstr "Pure grey"
 
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
@@ -10793,7 +10967,7 @@ msgstr "Question removed"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Questions"
-msgstr ""
+msgstr "Questions"
 
 #: src/features/offers/open-questions.tsx
 msgid "Questions copied"
@@ -10806,7 +10980,7 @@ msgstr "Questions to ask"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Quote"
-msgstr ""
+msgstr "Quote"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Rating"
@@ -10882,8 +11056,12 @@ msgid "Read the resume"
 msgstr "Read the resume"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "Read with AI: your home page and up to ten pages about your work."
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
-msgstr ""
+msgstr "Read with AI. Only what's on the page comes in."
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10904,7 +11082,7 @@ msgstr "Reading the file and finding sections…"
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading the file…"
-msgstr ""
+msgstr "Reading the file…"
 
 #: src/features/workspace/working.ts
 msgid "Reading the message"
@@ -10938,9 +11116,19 @@ msgstr "Reading this file with AI needs a tested AI provider. Set one up, then r
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "Reading work {0} of {1}…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "Reading your answer"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "Reading your details…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10948,12 +11136,16 @@ msgstr "Reading your notes"
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
-msgstr ""
+msgstr "Reading your profile…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "Reading your site…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Reading…"
-msgstr ""
+msgstr "Reading…"
 
 #: src/features/ats-checker/checker.tsx
 #: src/features/check/score-card.tsx
@@ -10976,15 +11168,15 @@ msgstr "Recalled"
 
 #: src/features/home/recent-documents.tsx
 msgid "Recent documents"
-msgstr ""
+msgstr "Recent documents"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent job searches"
-msgstr ""
+msgstr "Recent job searches"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent searches"
-msgstr ""
+msgstr "Recent searches"
 
 #: src/features/letters/write.tsx
 msgid "Recipient"
@@ -11067,7 +11259,7 @@ msgstr "Refresh the briefing on the morning of"
 
 #: src/features/account/help-screen.tsx
 msgid "Refund policy"
-msgstr ""
+msgstr "Refund policy"
 
 #: src/features/workspace/prepare/soon.tsx
 msgid "Rehearse aloud"
@@ -11141,12 +11333,12 @@ msgstr "Remote"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote anywhere"
-msgstr ""
+msgstr "Remote anywhere"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote in this country"
-msgstr ""
+msgstr "Remote in this country"
 
 #: src/features/design/uploaded-fonts.tsx
 #: src/features/portfolio/editor/fields.tsx
@@ -11166,7 +11358,7 @@ msgstr "Remove {0}"
 #. placeholder {0}: search.criteria.query
 #: src/features/jobs/recent-searches.tsx
 msgid "Remove {0} from recent searches"
-msgstr ""
+msgstr "Remove {0} from recent searches"
 
 #: src/features/assistant/messages.tsx
 #: src/features/profile/search-regions-field.tsx
@@ -11208,7 +11400,7 @@ msgstr "Remove file"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Remove label"
-msgstr ""
+msgstr "Remove label"
 
 #: src/features/portfolio/publish.tsx
 #: src/features/share/web-page.tsx
@@ -11299,7 +11491,7 @@ msgstr "Reopen"
 
 #: src/features/write/entry-row.tsx
 msgid "Reorder {name}"
-msgstr ""
+msgstr "Reorder {name}"
 
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/section-row.tsx
@@ -11340,7 +11532,7 @@ msgstr "Replaces “{current}” on the application."
 
 #: src/features/portfolio/preview.tsx
 msgid "Replay intro"
-msgstr ""
+msgstr "Replay intro"
 
 #: src/features/workspace/working.ts
 msgid "Reply"
@@ -11348,7 +11540,7 @@ msgstr "Reply"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Reply by email"
-msgstr ""
+msgstr "Reply by email"
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "Reply copied"
@@ -11491,11 +11683,11 @@ msgstr "Resume page {0}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Resume PDF"
-msgstr ""
+msgstr "CV PDF"
 
 #: src/features/billing/credits.ts
 msgid "Resume review"
-msgstr ""
+msgstr "CV review"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Resume sent"
@@ -11503,7 +11695,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Resume tailoring"
-msgstr ""
+msgstr "CV tailoring"
 
 #: src/features/portfolio/publish.tsx
 msgid "Resume unavailable"
@@ -11584,7 +11776,7 @@ msgstr "Retry saving"
 
 #: src/features/billing/credits.ts
 msgid "Returned: no usable result"
-msgstr ""
+msgstr "Returned: no usable result"
 
 #: src/features/assistant/page-marks.tsx
 #: src/features/home/needs-you.tsx
@@ -11610,7 +11802,7 @@ msgstr "Review my answer"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Review my answer sends the question, what you said, this posting and your Profile to {providerName}."
-msgstr ""
+msgstr "Review my answer sends the question, what you said, this advert and your Profile to {providerName}."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Review required form answers and remove unsupported claims."
@@ -11634,7 +11826,7 @@ msgstr "Review the selected resume and cover letter in their editors."
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Review what we found"
-msgstr ""
+msgstr "Review what we found"
 
 #: src/features/check/writing-tab.tsx
 msgid "Review writing"
@@ -11666,7 +11858,7 @@ msgstr "Rewrite accepted"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Rewrite with AI"
-msgstr ""
+msgstr "Rewrite with AI"
 
 #. placeholder {0}: CREDIT_COSTS["coach-turn"]
 #. placeholder {1}: providers.balance
@@ -11676,11 +11868,11 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Rezumi AI credits"
-msgstr ""
+msgstr "Rezumi AI credits"
 
 #: src/features/onboarding/messages.ts
 msgid "Rezumi AI isn't available right now. Use your own AI connection, or add a resume file instead."
-msgstr ""
+msgstr "Rezumi AI isn't available right now. Use your own AI connection, or add a CV file instead."
 
 #. placeholder {0}: creditCount(CREDIT_COSTS[action])
 #. placeholder {1}: creditCount(balance)
@@ -11705,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -11742,7 +11934,7 @@ msgstr "Role of person {0}"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Role or keywords"
-msgstr ""
+msgstr "Role or keywords"
 
 #: src/features/entries/fields.ts
 msgid "Roles"
@@ -11750,7 +11942,7 @@ msgstr "Roles"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Roles you're looking for"
-msgstr ""
+msgstr "Roles you're looking for"
 
 #: src/features/account/locale-names.ts
 msgid "Romanian"
@@ -11770,16 +11962,16 @@ msgstr "Rotation isn't supported by PDF rendering."
 
 #: src/features/design/icons-group.tsx
 msgid "Rounded"
-msgstr ""
+msgstr "Rounded"
 
 #: src/features/design/entries-group.tsx
 msgid "Row order"
-msgstr ""
+msgstr "Row order"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a line under the header"
 msgid "Rule"
-msgstr ""
+msgstr "Rule"
 
 #: src/features/check/writing-tab.tsx
 msgid "Run again"
@@ -11890,7 +12082,7 @@ msgstr "Save changes"
 #: src/features/applications/detail/contacts.tsx
 #: src/features/portfolio/editor/content.tsx
 msgid "Save contact"
-msgstr ""
+msgstr "Save contact"
 
 #: src/features/portfolio/publish.tsx
 msgid "Save contact button"
@@ -11910,7 +12102,7 @@ msgstr "Save interview"
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save it to your Profile to use it in new resumes, letters and your portfolio."
-msgstr ""
+msgstr "Save it to your Profile to use it in new CVs, letters and your portfolio."
 
 #: src/features/applications/save-sheet.tsx
 msgid "Save job"
@@ -11973,7 +12165,7 @@ msgstr "Save these offer terms to compare"
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Save this story to your Profile?"
-msgstr ""
+msgstr "Save this story to your Profile?"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Save title"
@@ -11981,7 +12173,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Save to my Profile"
-msgstr ""
+msgstr "Save to my Profile"
 
 #: src/features/portfolio/create.tsx
 msgid "Save to portfolio"
@@ -11992,7 +12184,7 @@ msgstr ""
 #: src/features/write/entry-sheet.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save to Profile"
-msgstr ""
+msgstr "Save to Profile"
 
 #: src/features/check/posting.tsx
 msgid "Save to the application"
@@ -12067,19 +12259,23 @@ msgstr "Saved to Saved · Practice"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Saved to your Profile as a fact"
-msgstr ""
+msgstr "Saved to your Profile as a fact"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "Saved to your Profile, private to this application."
-msgstr ""
+msgstr "Saved to your Profile, private to this application."
 
 #: src/features/write/profile-link.tsx
 msgid "Saved to your Profile."
-msgstr ""
+msgstr "Saved to your Profile."
 
 #: src/features/profile/save-note.tsx
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "Saving your works…"
 
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -12145,7 +12341,7 @@ msgstr "School"
 
 #: src/features/design/preset-names.ts
 msgid "Science and technology"
-msgstr ""
+msgstr "Science and technology"
 
 #: src/features/applications/stages.ts
 msgid "Screening"
@@ -12167,11 +12363,11 @@ msgstr "Search"
 #: src/features/jobs/search-bar.tsx
 msgctxt "Button that runs a job search"
 msgid "Search"
-msgstr ""
+msgstr "Search"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Search again"
-msgstr ""
+msgstr "Search again"
 
 #: src/features/applications/list/list-toolbar.tsx
 #: src/features/career/schedule-body.tsx
@@ -12195,7 +12391,7 @@ msgstr "Search covers titles, tags and linked applications."
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Search current openings from company careers sites and job boards, then track the ones you like."
-msgstr ""
+msgstr "Search current openings from company careers sites and job boards, then track the ones you like."
 
 #: src/features/documents/library-toolbar.tsx
 msgid "Search documents"
@@ -12260,7 +12456,7 @@ msgstr "Search terms go to your web search service."
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Search the web"
-msgstr ""
+msgstr "Search the web"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Search themes"
@@ -12296,15 +12492,19 @@ msgstr "Section headings"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Section title"
-msgstr ""
+msgstr "Section title"
 
 #: src/features/design/icons-group.tsx
 msgid "Section titles"
-msgstr ""
+msgstr "Section titles"
 
 #: src/features/ats-checker/messages.ts
 msgid "Sections"
 msgstr "Sections"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr "Sections appear as you scroll"
 
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
@@ -12316,7 +12516,7 @@ msgstr "Sections use headings systems recognise, and work experience shows."
 
 #: src/features/design/preset-names.ts
 msgid "Security"
-msgstr ""
+msgstr "Security"
 
 #: src/features/account/account-screen.tsx
 msgid "Security settings open in the browser. You may need to sign in there."
@@ -12344,17 +12544,13 @@ msgstr "Select an entry on page {0}"
 msgid "Select entry {0}"
 msgstr "Select entry {0}"
 
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr ""
-
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
 msgstr "Selected entry"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "Selection"
-msgstr ""
+msgstr "Selection"
 
 #: src/features/applications/list/list-row.tsx
 msgid "Selects or clears this application"
@@ -12405,7 +12601,7 @@ msgstr ""
 
 #: src/features/career/schedule-body.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile (details, career, and the facts and stories that are switched on), to this connection. Your provider may charge for it."
-msgstr ""
+msgstr "Sends this application's advert, notes and documents, plus your Profile (details, career, and the facts and stories that are switched on), to this connection. Your provider may charge for it."
 
 #: src/features/workspace/ai-notice.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile if switched on, to {label}."
@@ -12414,7 +12610,7 @@ msgstr ""
 #. placeholder {0}: connection.defaultProvider?.label ?? ""
 #: src/features/jobs/listing-fit.tsx
 msgid "Sends this job's posting and your Profile (details, and the facts and stories that are switched on) to {0}."
-msgstr ""
+msgstr "Sends this job's advert and your Profile (details, and the facts and stories that are switched on) to {0}."
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Sends this letter and the posting to {provider}, only when you tap send."
@@ -12453,12 +12649,12 @@ msgstr "Sends your resume's text only to {0} · {1}, with your key."
 #. placeholder {0}: provider.label
 #: src/features/check/writing-tab.tsx
 msgid "Sends your resume's text only to {0}."
-msgstr ""
+msgstr "Sends your CV's text only to {0}."
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Senior"
-msgstr ""
+msgstr "Senior"
 
 #: src/features/history/format.ts
 #: src/features/letters/share.tsx
@@ -12502,7 +12698,7 @@ msgstr "Server address"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Services"
-msgstr ""
+msgstr "Services"
 
 #: src/features/applications/detail/next-step-card.tsx
 msgid "Set a follow-up…"
@@ -12519,7 +12715,7 @@ msgstr "Set the document language when exporting."
 
 #: src/features/home/new-roles.tsx
 msgid "Set up a job alert"
-msgstr ""
+msgstr "Set up a job alert"
 
 #: src/features/ai/provider-editor.tsx
 #: src/features/entries/improve.tsx
@@ -12562,6 +12758,10 @@ msgstr "Shadow colour"
 #: src/features/write/picture-screen.tsx
 msgid "Shadow width"
 msgstr "Shadow width"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr "Shape"
 
 #: app/builder/[id]/share.tsx
 msgid "Share"
@@ -12627,7 +12827,7 @@ msgstr "Sharing"
 
 #: src/features/design/icons-group.tsx
 msgid "Sharp"
-msgstr ""
+msgstr "Sharp"
 
 #: src/features/workspace/working.ts
 msgid "Sharpening the opening"
@@ -12635,7 +12835,7 @@ msgstr "Sharpening the opening"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Shimmer"
-msgstr ""
+msgstr "Shimmer"
 
 #: src/features/letters/write.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -12647,7 +12847,7 @@ msgstr "Short and polite, for the recruiter"
 
 #: src/features/share/web-page.tsx
 msgid "Short link"
-msgstr ""
+msgstr "Short link"
 
 #: src/features/share/web-page.tsx
 msgid "Short link · opens your portfolio"
@@ -12659,7 +12859,7 @@ msgstr "Short link and domain"
 
 #: src/features/billing/credits.ts
 msgid "Short text help"
-msgstr ""
+msgstr "Short text help"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Shorten questions to 2,000 characters and answers to 6,000 characters before marking this applied."
@@ -12720,6 +12920,11 @@ msgstr "Show closed applications to see your past job searches."
 #: src/features/portfolio/editor/content.tsx
 msgid "Show contact form"
 msgstr ""
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "Show details of {0}"
 
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
@@ -12817,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12836,6 +13041,10 @@ msgstr ""
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
+msgstr "Side drawer"
 
 #. Layout editor column label for the secondary sidebar area
 #: src/features/design/layout-screen.tsx
@@ -12996,7 +13205,7 @@ msgstr "Skills"
 
 #: src/features/design/icons-group.tsx
 msgid "Skills, interests and profiles"
-msgstr ""
+msgstr "Skills, interests and profiles"
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/onboarding/intro-screen.tsx
@@ -13007,7 +13216,7 @@ msgstr "Skip"
 
 #: src/features/assistant/messages.tsx
 msgid "Skipped"
-msgstr ""
+msgstr "Skipped"
 
 #: src/features/account/locale-names.ts
 msgid "Slovak"
@@ -13035,7 +13244,7 @@ msgstr "Smaller text"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Soft gradient"
-msgstr ""
+msgstr "Soft gradient"
 
 #: src/features/check/messages.ts
 msgid "Some application systems ask for one before you can apply."
@@ -13062,6 +13271,10 @@ msgstr "Some glyphs have no meaning outside this file."
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Some lines are stored out of reading order."
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "Some pages about your work couldn't be read. The others came in."
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13094,7 +13307,7 @@ msgstr "Some text is rotated."
 
 #: src/features/profile/facts-add.tsx
 msgid "Something true you can support, such as “I mentored two associate PMs in 2025”."
-msgstr ""
+msgstr "Something true you can support, such as “I mentored two associate PMs in 2025”."
 
 #: src/features/auth/errors.ts
 msgid "Something went wrong on the server. Try again in a moment."
@@ -13178,7 +13391,7 @@ msgstr "Square"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Stacked"
-msgstr ""
+msgstr "Stacked"
 
 #: src/features/applications/save-review.tsx
 msgid "Stage"
@@ -13194,7 +13407,7 @@ msgstr "Stages"
 
 #: src/features/design/icons-group.tsx
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 #: src/features/entries/dates-field.tsx
 msgid "Start"
@@ -13227,7 +13440,7 @@ msgstr "Start each one with a concrete verb: built, led, reduced, migrated."
 
 #: src/features/write/add-section.tsx
 msgid "Start empty"
-msgstr ""
+msgstr "Start empty"
 
 #: src/features/documents/new-copy.tsx
 msgid "Start from"
@@ -13244,7 +13457,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Start from scratch"
-msgstr ""
+msgstr "Start from scratch"
 
 #: src/features/write/section-menu.tsx
 msgid "Start on a new page"
@@ -13261,7 +13474,7 @@ msgstr "Start the resume with your name on its own line."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your Profile."
-msgstr ""
+msgstr "Start typing, or draft from what we know: the {company} advert and your Profile."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your resume."
@@ -13273,7 +13486,7 @@ msgstr "Start typing, or draft from what we know: the {company} posting."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your Profile."
-msgstr ""
+msgstr "Start typing, or draft from what we know: your Profile."
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your resume."
@@ -13281,7 +13494,7 @@ msgstr "Start typing, or draft from what we know: your resume."
 
 #: src/features/letters/write.tsx
 msgid "Start typing. To draft one, fill in your Profile, or link a resume or an application."
-msgstr ""
+msgstr "Start typing. To draft one, fill in your Profile, or link a CV or an application."
 
 #: src/features/portfolio/create.tsx
 msgid "Start with"
@@ -13309,7 +13522,7 @@ msgstr "Started"
 
 #: src/features/documents/new-choices.tsx
 msgid "Starts from your Profile. Change anything for this resume."
-msgstr ""
+msgstr "Starts from your Profile. Change anything for this CV."
 
 #. placeholder {0}: draft.lead === "24h" ? 24 : 2
 #: src/features/career/schedule-body.tsx
@@ -13346,6 +13559,10 @@ msgstr ""
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
 msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
+msgstr "Sticky bar"
 
 #: src/features/assistant/composer.tsx
 #: src/features/letters/write.tsx
@@ -13416,11 +13633,11 @@ msgstr "Stronger verb"
 
 #: src/features/design/template-group.tsx
 msgid "Style in use"
-msgstr ""
+msgstr "Style in use"
 
 #: src/features/billing/plan-alert.ts
 msgid "Styles you already saved keep working. Design covers templates, fonts, colors and spacing."
-msgstr ""
+msgstr "Styles you already saved keep working. Design covers templates, fonts, colours and spacing."
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Submit through the employer's application page yourself."
@@ -13437,7 +13654,7 @@ msgstr "Success at 90 days · next step"
 #. Icon picker category: the icons resumes use most
 #: src/features/design/preset-names.ts
 msgid "Suggested"
-msgstr ""
+msgstr "Suggested"
 
 #. placeholder {0}: proposal.text
 #: src/features/workspace/apply/answer-diff.tsx
@@ -13481,11 +13698,11 @@ msgstr ""
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with company"
-msgstr ""
+msgstr "Swap rows: lead with company"
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with position"
-msgstr ""
+msgstr "Swap rows: lead with position"
 
 #: src/features/ats-checker/messages.ts
 msgid "Swap the start and end dates."
@@ -13538,7 +13755,7 @@ msgstr "Systems look for an experience section. Projects or volunteering can sho
 
 #: src/features/portfolio/statistics.tsx
 msgid "Tablets"
-msgstr ""
+msgstr "Tablets"
 
 #: src/features/applications/list/list-menus.tsx
 msgid "Tag: {tag}"
@@ -13571,7 +13788,7 @@ msgstr "Tags…"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Tailor resume"
-msgstr ""
+msgstr "Tailor CV"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Tailor to the {company} posting"
@@ -13596,16 +13813,16 @@ msgstr "Take photo"
 
 #: src/features/billing/credits.ts
 msgid "Taken away on {at}"
-msgstr ""
+msgstr "Taken away on {at}"
 
 #. placeholder {0}: formatDate(entry.revokedAt)
 #: src/features/billing/credits.ts
 msgid "Taken back on {0}"
-msgstr ""
+msgstr "Taken back on {0}"
 
 #: src/features/portfolio/overview.tsx
 msgid "Taken down"
-msgstr ""
+msgstr "Taken down"
 
 #: src/features/documents/new-choices.tsx
 msgid "Takes its sender details and design from your latest resume."
@@ -13637,16 +13854,16 @@ msgstr "Teal"
 
 #: src/features/design/preset-names.ts
 msgid "Teams and structure"
-msgstr ""
+msgstr "Teams and structure"
 
 #. Template gallery filter: technology jobs
 #: src/features/design/preset-names.ts
 msgid "Tech"
-msgstr ""
+msgstr "Tech"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Tech scramble"
-msgstr ""
+msgstr "Tech scramble"
 
 #: src/features/applications/stages.ts
 msgid "Technical"
@@ -13722,7 +13939,7 @@ msgstr "Test"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Testimonials"
-msgstr ""
+msgstr "Testimonials"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Testing the connection…"
@@ -13786,7 +14003,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Text, e.g. Indonesian"
-msgstr ""
+msgstr "Text, e.g. Indonesian"
 
 #: src/features/account/locale-names.ts
 msgid "Thai"
@@ -13803,7 +14020,7 @@ msgstr ""
 #: src/features/jobs/recent-searches.tsx
 #: src/features/jobs/use-listing-actions.ts
 msgid "That didn't save. Try again."
-msgstr ""
+msgstr "That didn't save. Try again."
 
 #: src/features/auth/errors.ts
 msgid "That email and password don't match. Try again, or reset your password."
@@ -13823,7 +14040,7 @@ msgstr "That link couldn't be read. Paste the posting text instead."
 
 #: src/features/onboarding/messages.ts
 msgid "That profile wasn't found, or it isn't public. Check the link."
-msgstr ""
+msgstr "That profile wasn't found, or it isn't public. Check the link."
 
 #: src/features/ai/error.ts
 msgid "That provider setup isn't valid. Check the key, model and base URL."
@@ -13875,7 +14092,7 @@ msgstr "The checks are mechanical. This asks a language model how a reader might
 
 #: src/features/applications/error.ts
 msgid "The chosen resume or letter is no longer available. Choose another one, or None."
-msgstr ""
+msgstr "The chosen CV or letter is no longer available. Choose another one, or None."
 
 #: src/features/profile/facts-detail.tsx
 msgid "The coach and your documents can use this fact."
@@ -13911,15 +14128,19 @@ msgstr "The current state will be saved as “Before restore” first."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The description couldn't be loaded."
-msgstr ""
+msgstr "The description couldn't be loaded."
 
 #: src/features/applications/save-sheet.tsx
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr "The dock keeps every link on screen, on phones too, so there is no menu to open."
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
-msgstr ""
+msgstr "The domain changed while it was being checked. Check it again."
 
 #: src/features/ats-checker/checker.tsx
 msgid "The editor opens on Check, which checks the imported resume again."
@@ -13955,7 +14176,7 @@ msgstr "The greeting follows the name."
 
 #: src/features/share/custom-domain.tsx
 msgid "The HTTPS certificate couldn't be issued. Make sure the DNS records are still there, then check again."
-msgstr ""
+msgstr "The HTTPS certificate couldn't be issued. Make sure the DNS records are still there, then check again."
 
 #: src/features/design/icons-group.tsx
 msgid "The icons you pick, and network logos such as LinkedIn and GitHub."
@@ -14007,11 +14228,15 @@ msgstr "The original stays in the history."
 
 #: src/features/onboarding/messages.ts
 msgid "The page is long, so only its first part was read."
-msgstr ""
+msgstr "The page is long, so only its first part was read."
 
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "The pages are pictures, with no text behind them."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14033,7 +14258,7 @@ msgstr "The provider didn't answer. Check the key, the model and the base URL."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The provider has no description for this job. The original posting has the details."
-msgstr ""
+msgstr "The provider has no description for this job. The original advert has the details."
 
 #: src/features/applications/list/choices.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."
@@ -14133,10 +14358,14 @@ msgstr "The versions you sent are kept in Saved. Edits here don't change what {c
 msgid "Theme"
 msgstr "Theme"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr "Theme's own"
+
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
 msgid "Then {0}"
-msgstr ""
+msgstr "Then {0}"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "There are no remaining projects to import."
@@ -14156,11 +14385,11 @@ msgstr "There is no summary paragraph."
 
 #: src/features/onboarding/messages.ts
 msgid "There's no GitHub account with that username."
-msgstr ""
+msgstr "There's no GitHub account with that username."
 
 #: src/features/jobs/jobs-header.tsx
 msgid "These are results saved earlier. Fresh ones couldn't be loaded just now."
-msgstr ""
+msgstr "These are results saved earlier. Fresh ones couldn't be loaded just now."
 
 #: src/features/workspace/apply/apply-part.tsx
 msgid "These are the answers saved when you applied."
@@ -14259,19 +14488,19 @@ msgstr "This document is no longer available. Refresh and try again."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain can't be connected. Try a subdomain such as www."
-msgstr ""
+msgstr "This domain can't be connected. Try a subdomain such as www."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain has been blocked and can't be connected. Contact support if you think that's wrong."
-msgstr ""
+msgstr "This domain has been blocked and can't be connected. Contact support if you think that's wrong."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain needs your attention. See what's below."
-msgstr ""
+msgstr "This domain needs your attention. See what's below."
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain no longer points to Rezumi. Put its CNAME record back, then check again."
-msgstr ""
+msgstr "This domain no longer points to Rezumi. Put its CNAME record back, then check again."
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -14347,7 +14576,7 @@ msgstr "This file is larger than many application forms accept."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This file isn't a font Rezumi can read. Upload a TTF or OTF file."
-msgstr ""
+msgstr "This file isn't a font Rezumi can read. Upload a TTF or OTF file."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -14363,11 +14592,11 @@ msgstr "This file's size couldn't be read. Choose another PDF."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This font's licence doesn't allow embedding it in documents, so it can't be used in a PDF."
-msgstr ""
+msgstr "This font's licence doesn't allow embedding it in documents, so it can't be used in a PDF."
 
 #: src/features/onboarding/read-file.ts
 msgid "This is a cover letter. Add a resume or a LinkedIn export instead."
-msgstr ""
+msgstr "This is a cover letter. Add a CV or a LinkedIn export instead."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is a PDF Portfolio: the visible page is only a cover."
@@ -14379,19 +14608,31 @@ msgstr "This is an XFA form, so most software reads only the empty shell."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "This is my own profile"
-msgstr ""
+msgstr "This is my own profile"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "This is my own site"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "This is my own site. Bring my works into my portfolio too."
 
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "This is not a common resume page size."
 
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
+
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
-msgstr ""
+msgstr "This isn't available for your account."
 
 #: src/features/jobs/use-listing-actions.ts
 msgid "This job couldn't be tracked. Try again."
-msgstr ""
+msgstr "This job couldn't be tracked. Try again."
 
 #: src/features/onboarding/read-file.ts
 msgid "This JSON isn't a resume Rezumi can read."
@@ -14428,7 +14669,7 @@ msgstr "This letter keeps its recipient as written."
 
 #: src/features/letters/write.tsx
 msgid "This letter only"
-msgstr ""
+msgstr "This letter only"
 
 #: src/features/auth/reset-password-screen.tsx
 msgid "This link has expired"
@@ -14440,11 +14681,11 @@ msgstr "This link opens {server}. Sign in there to continue. Your current server
 
 #: src/features/jobs/search-problem.tsx
 msgid "This list can't be continued. Search again to see more jobs."
-msgstr ""
+msgstr "This list can't be continued. Search again to see more jobs."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "This listing isn't available anymore. The original posting may still have the details."
-msgstr ""
+msgstr "This listing isn't available any more. The original advert may still have the details."
 
 #: src/features/ats-checker/checker.tsx
 msgid "This measures how faithfully software can extract this file's text. It does not predict whether an application will be rejected, and no tool can."
@@ -14591,6 +14832,10 @@ msgstr "This server uses http. The app needs https."
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "This sign-in attempt expired or was already used. Sign in again."
@@ -14634,6 +14879,10 @@ msgstr "This username is already taken."
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "This wasn't saved. Your text is kept on this device."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "This website import is no longer stored. Import your website again to add its works."
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14685,6 +14934,10 @@ msgstr "Timezone"
 msgid "Timing the plan"
 msgstr "Timing the plan"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr "Tinted with my colour"
+
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/profile/stories-editor.tsx
@@ -14731,11 +14984,11 @@ msgstr "Tomorrow"
 
 #: src/features/design/color-group.tsx
 msgid "Too dark for headings on this background color. It may be hard to read."
-msgstr ""
+msgstr "Too dark for headings on this background colour. It may be hard to read."
 
 #: src/features/design/color-group.tsx
 msgid "Too light for headings on this background color. It may be hard to read and print faintly."
-msgstr ""
+msgstr "Too light for headings on this background colour. It may be hard to read and print faintly."
 
 #: src/features/design/color-group.tsx
 msgid "Too light for headings on white. It may be hard to read and print faintly."
@@ -14760,11 +15013,11 @@ msgstr "Too many requests. Try again later."
 
 #: src/features/jobs/search-problem.tsx
 msgid "Too many searches in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "Too many searches in a short time. Wait a minute, then try again."
 
 #: src/features/onboarding/messages.ts
 msgid "Too many tries in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "Too many tries in a short time. Wait a minute, then try again."
 
 #: src/features/auth/errors.ts
 msgid "Too many wrong codes. Wait a few minutes, then sign in again."
@@ -14785,16 +15038,16 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/design/icons-group.tsx
 msgid "Tool logos in skills"
-msgstr ""
+msgstr "Tool logos in skills"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Totals aren't added up on purpose."
-msgstr ""
+msgstr "Totals aren't added up on purpose."
 
 #. Save a job listing to the person's applications
 #: src/features/jobs/listing-detail.tsx
 msgid "Track"
-msgstr ""
+msgstr "Track"
 
 #: src/features/documents/new-choices.tsx
 msgid "Track an application from a link or the posting's text."
@@ -14810,20 +15063,20 @@ msgstr "Track in Applications"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Track this job to add evidence and questions in its workspace. The check goes with it."
-msgstr ""
+msgstr "Track this job to add evidence and questions in its workspace. The check goes with it."
 
 #. A job listing saved to the person's applications
 #. A job listing saved to the person's applications
 #: src/features/jobs/listing-card.tsx
 #: src/features/jobs/listing-detail.tsx
 msgid "Tracked"
-msgstr ""
+msgstr "Tracked"
 
 #. placeholder {0}: listing.title
 #. placeholder {1}: listing.company.name
 #: src/features/jobs/use-listing-actions.ts
 msgid "Tracking {0} at {1}"
-msgstr ""
+msgstr "Tracking {0} at {1}"
 
 #: src/features/design/preset-names.ts
 msgid "Traditional"
@@ -14871,7 +15124,7 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/billing/credits.ts
 msgid "Trial credits"
-msgstr ""
+msgstr "Trial credits"
 
 #: src/features/workspace/working.ts
 msgid "Trimming words"
@@ -14887,7 +15140,7 @@ msgstr "Try {suggestion}"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Try a longer posting window, fewer filters or other words. For local job boards, save jobs with the browser extension."
-msgstr ""
+msgstr "Try a longer publication window, fewer filters or other words. For local job boards, save jobs with the browser extension."
 
 #: app/_layout.tsx
 #: app/(auth)/server.tsx
@@ -14936,7 +15189,7 @@ msgstr ""
 
 #: src/features/profile/facts.tsx
 msgid "Try another word or type."
-msgstr ""
+msgstr "Try another word or type."
 
 #: src/features/applications/list/list-states.tsx
 msgid "Try other words, or clear the filters."
@@ -14995,7 +15248,7 @@ msgstr "Two columns"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Two quick questions"
-msgstr ""
+msgstr "Two quick questions"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Two stories"
@@ -15026,7 +15279,7 @@ msgstr "typed"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Typewriter"
-msgstr ""
+msgstr "Typewriter"
 
 #: src/features/design/advanced-group.tsx
 #: src/features/design/typography-screen.tsx
@@ -15070,7 +15323,6 @@ msgstr "Underline links"
 #: src/features/write/profile-marker-sheet.tsx
 #: src/shell/builder-chrome/draft-chrome.tsx
 #: src/shell/builder-chrome/top-bar.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Undo"
 msgstr "Undo"
 
@@ -15120,11 +15372,11 @@ msgstr "Unnamed key"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish"
-msgstr ""
+msgstr "Unpublish"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish your portfolio?"
-msgstr ""
+msgstr "Unpublish your portfolio?"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Unread"
@@ -15137,7 +15389,7 @@ msgstr "Unsynced on this device"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Untick anything you'd rather leave out. You can change it all later in your Profile."
-msgstr ""
+msgstr "Untick anything you'd rather leave out. You can change it all later in your Profile."
 
 #: src/features/profile/career.tsx
 #: src/features/write/add-row.tsx
@@ -15165,7 +15417,7 @@ msgstr "Untitled resume"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Untitled work"
-msgstr ""
+msgstr "Untitled work"
 
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Up to 2 minutes · 2 MB maximum."
@@ -15203,15 +15455,15 @@ msgstr "Upload a PDF and see the text an applicant tracking system extracts: wha
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
-msgstr ""
+msgstr "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload font"
-msgstr ""
+msgstr "Upload font"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload TTF or OTF files you have the right to use, one file per weight or style. Anyone who opens a shared link to this document can download them."
-msgstr ""
+msgstr "Upload TTF or OTF files you have the right to use, one file per weight or style. Anyone who opens a shared link to this document can download them."
 
 #: src/features/account/profile.tsx
 msgid "Uploading photo…"
@@ -15223,7 +15475,7 @@ msgstr ""
 
 #: src/features/entries/photo-field.tsx
 msgid "Uploading…"
-msgstr ""
+msgstr "Uploading…"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -15253,7 +15505,7 @@ msgstr "Use {minimum} pt margins"
 
 #: src/features/design/template-group.tsx
 msgid "Use {name} style"
-msgstr ""
+msgstr "Use {name} style"
 
 #: src/features/check/messages.ts
 msgid "Use {url}"
@@ -15290,7 +15542,7 @@ msgstr "Use a hex value like #3E6B4F or rgba(62, 107, 79, 1)."
 
 #: src/features/design/color-group.tsx
 msgid "Use a lighter shade"
-msgstr ""
+msgstr "Use a lighter shade"
 
 #: src/features/portfolio/editor/media.ts
 msgid "Use a link to a web page."
@@ -15399,7 +15651,7 @@ msgstr "Use plain headings such as \"Experience\", \"Education\" and \"Skills\".
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Use Profile's"
-msgstr ""
+msgstr "Use Profile's"
 
 #: src/api/ai-consent.ts
 msgid "Use Rezumi AI?"
@@ -15447,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "Use the standard heading"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr "Use the theme's corners"
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "Use theirs"
@@ -15477,7 +15733,7 @@ msgstr "used {used}"
 
 #: src/features/billing/credits.ts
 msgid "Used on {at}"
-msgstr ""
+msgstr "Used on {at}"
 
 #: src/features/profile/preferences.tsx
 msgid "Used to check roles and offers. Each is a number, so the coach can compare without guessing."
@@ -15491,7 +15747,7 @@ msgstr "Username"
 #. A recent job search that counts toward today's searches when opened
 #: src/features/jobs/recent-searches.tsx
 msgid "Uses 1 search"
-msgstr ""
+msgstr "Uses 1 search"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Uses facts from your resume"
@@ -15511,7 +15767,7 @@ msgstr "Uses your resume's template and Design, and fits any screen. Change them
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Using your Profile's version."
-msgstr ""
+msgstr "Using your Profile's version."
 
 #: src/features/account/locale-names.ts
 msgid "Uzbek"
@@ -15536,7 +15792,7 @@ msgstr "Vary the openings so the section does not read as boilerplate."
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Vector outline"
-msgstr ""
+msgstr "Vector outline"
 
 #: src/features/offers/cells.ts
 msgid "Verbal offer"
@@ -15606,15 +15862,15 @@ msgstr "Very little text was recovered for this many pages."
 
 #: src/features/jobs/format.ts
 msgid "via {name}"
-msgstr ""
+msgstr "via {name}"
 
 #: src/features/jobs/format.ts
 msgid "via the company's careers site"
-msgstr ""
+msgstr "via the company's careers site"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "Video link, office address or phone number"
@@ -15630,7 +15886,7 @@ msgstr "View application"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "View original"
-msgstr ""
+msgstr "View original"
 
 #: src/features/applications/detail/detail-header.tsx
 msgid "View posting"
@@ -15649,7 +15905,7 @@ msgstr "Viewing {0} · read-only"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Views"
-msgstr ""
+msgstr "Views"
 
 #: src/features/share/link.tsx
 msgid "views · 30 days"
@@ -15662,7 +15918,7 @@ msgstr "Violence or abuse"
 #: src/features/jobs/format.ts
 #: src/features/jobs/listing-card.tsx
 msgid "Visa sponsorship"
-msgstr ""
+msgstr "Visa sponsorship"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Visit sources"
@@ -15720,7 +15976,7 @@ msgstr "Volunteer"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Volunteering"
-msgstr ""
+msgstr "Volunteering"
 
 #: src/features/share/custom-domain.tsx
 msgid "Waiting"
@@ -15729,7 +15985,7 @@ msgstr ""
 #. placeholder {0}: waitingFor.join(", ")
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Waiting for {0}…"
-msgstr ""
+msgstr "Waiting for {0}…"
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Waiting for connection"
@@ -15743,26 +15999,34 @@ msgstr "Waiting for you"
 msgid "Waiting to hear back"
 msgstr "Waiting to hear back"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr "Warm"
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
-msgstr ""
+msgstr "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "We only read what you add here, once you continue. Nothing goes into your Profile until you check it."
 
 #. placeholder {0}: dates.raw
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "We read “{0}”. Pick a month so it sorts and prints consistently."
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -15883,7 +16147,7 @@ msgstr "What matters to you"
 
 #: src/features/onboarding/questions.tsx
 msgid "What roles are you aiming for?"
-msgstr ""
+msgstr "What roles are you aiming for?"
 
 #: src/features/entries/improve.tsx
 msgid "What should change?"
@@ -15899,7 +16163,7 @@ msgstr "What should we work on?"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "What they ask for"
-msgstr ""
+msgstr "What they ask for"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "What they asked you to prepare"
@@ -15951,7 +16215,7 @@ msgstr "What you're looking for"
 
 #: src/features/account/plan-screen.tsx
 msgid "What's included"
-msgstr ""
+msgstr "What's included"
 
 #: src/features/check/writing-tab.tsx
 msgid "What's working"
@@ -15963,7 +16227,7 @@ msgstr ""
 
 #: src/features/billing/plan-card.tsx
 msgid "When a plan ends, nothing is locked or deleted: every document stays open to edit, share and download as a PDF."
-msgstr ""
+msgstr "When a plan ends, nothing is locked or deleted: every document stays open to edit, share and download as a PDF."
 
 #: src/features/offers/open-questions.tsx
 msgid "When do they need your answer?"
@@ -15979,7 +16243,7 @@ msgstr "Where applications come from"
 
 #: src/features/onboarding/questions.tsx
 msgid "Where do you want to work?"
-msgstr ""
+msgstr "Where do you want to work?"
 
 #: src/features/design/icons-group.tsx
 msgid "Where icons show"
@@ -16015,7 +16279,7 @@ msgstr "Which other benefits come with it, like pension or allowances?"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "While we read your details"
-msgstr ""
+msgstr "While we read your details"
 
 #: src/features/applications/interview/people-field.tsx
 msgid "Who you'll meet"
@@ -16074,7 +16338,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Word and ODT downloads"
-msgstr ""
+msgstr "Word and ODT downloads"
 
 #: src/features/documents/new-choices.tsx
 msgid "Word files need an AI provider. PDFs are read from their text layer."
@@ -16091,7 +16355,7 @@ msgstr "Words run together when the text is extracted."
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/editor/screen.tsx
 msgid "Work"
-msgstr ""
+msgstr "Work"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work actions"
@@ -16107,7 +16371,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Work arrangement"
-msgstr ""
+msgstr "Work arrangement"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work cover"
@@ -16129,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "Works are added to your published portfolio and show on it right away."
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "Works from your site"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "Works go into a new portfolio that isn't published. You decide when to publish it."
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "Works without AI or new research"
@@ -16144,7 +16424,7 @@ msgstr "Worth asking"
 #. placeholder {0}: fit.ask.person
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking {0}:"
-msgstr ""
+msgstr "Worth asking {0}:"
 
 #: src/features/workspace/fit/worth-asking.tsx
 msgid "Worth asking {person}"
@@ -16152,7 +16432,7 @@ msgstr "Worth asking {person}"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking:"
-msgstr ""
+msgstr "Worth asking:"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -16173,7 +16453,7 @@ msgstr "Write down what they asked while it's fresh. The coach compares your ans
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Write draft"
-msgstr ""
+msgstr "Write draft"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
@@ -16209,7 +16489,7 @@ msgstr "Write what you did."
 
 #: src/features/workspace/apply/answer-card.tsx
 msgid "Write your answer, or draft one from your Profile."
-msgstr ""
+msgstr "Write your answer, or draft one from your Profile."
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/check-pane.tsx
@@ -16220,6 +16500,10 @@ msgstr "Writing"
 #: src/features/account/providers-screen.tsx
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
+
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "Writing up your works…"
 
 #: src/features/offers/cells.ts
 msgid "Written offer"
@@ -16275,11 +16559,15 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "You can still save jobs from a link, from pasted text, or with the browser extension."
-msgstr ""
+msgstr "You can still save jobs from a link, from pasted text, or with the browser extension."
 
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "You cancelled the sign-in before it finished."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "You check every work before it's saved."
 
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
@@ -16307,10 +16595,6 @@ msgstr ""
 msgid "You have no resumes yet."
 msgstr ""
 
-#: src/ui-legacy/overlays.tsx
-msgid "You have unsaved changes."
-msgstr "You have unsaved changes."
-
 #: src/features/offers/open-questions.tsx
 msgid "You said: “{said}” Ask before deciding."
 msgstr "You said: “{said}” Ask before deciding."
@@ -16319,9 +16603,11 @@ msgstr "You said: “{said}” Ask before deciding."
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "You said: “{said}” Ask both companies before deciding."
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
-msgstr ""
+msgstr "You seem to be offline. Check your connection and try again."
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "You send it from your own email."
@@ -16350,6 +16636,7 @@ msgstr "You're looking at a saved version. It can't be edited."
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16392,6 +16679,10 @@ msgstr "You're offline. History needs a connection. Download PDF works on this d
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "You're offline. Sharing needs a connection."
@@ -16414,21 +16705,25 @@ msgstr "You're offline. Try again when you reconnect."
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "You've imported as many websites as you can today. Try again tomorrow."
+
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
-msgstr ""
+msgstr "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used this as often as you can today. Try again tomorrow."
-msgstr ""
+msgstr "You've used this as often as you can today. Try again tomorrow."
 
 #: src/features/onboarding/messages.ts
 msgid "You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export."
-msgstr ""
+msgstr "You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export."
 
 #: src/features/onboarding/messages.ts
 msgid "Your account"
-msgstr ""
+msgstr "Your account"
 
 #: src/features/portfolio/publish.tsx
 msgid "Your address follows your username or connected domain."
@@ -16497,15 +16792,15 @@ msgstr "Your dates are written several different ways."
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/onboarding/source-review.tsx
 msgid "Your details"
-msgstr ""
+msgstr "Your details"
 
 #: src/features/letters/write.tsx
 msgid "Your details from"
-msgstr ""
+msgstr "Your details from"
 
 #: src/features/letters/write.tsx
 msgid "Your details were copied into the letter. Edit them here."
-msgstr ""
+msgstr "Your details were copied into the letter. Edit them here."
 
 #: src/features/documents/new-import.tsx
 msgid "Your document was saved. Review it in the editor."
@@ -16517,15 +16812,15 @@ msgstr "Your domain"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain now goes to your Rezumi address"
-msgstr ""
+msgstr "Your domain now goes to your Rezumi address"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops opening your page right away. To connect it again, its DNS is checked and HTTPS is set up again, which can take a while."
-msgstr ""
+msgstr "Your domain stops opening your page right away. To connect it again, its DNS is checked and HTTPS is set up again, which can take a while."
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops working on {until}"
-msgstr ""
+msgstr "Your domain stops working on {until}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your email address is broken across pieces of text."
@@ -16540,9 +16835,18 @@ msgstr "Your email, phone, location and other header details, and references' ph
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "Your first website import is free."
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "Your first website import is free. You check every work before it's saved."
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
-msgstr ""
+msgstr "Your fit"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Your focus"
@@ -16550,7 +16854,7 @@ msgstr "Your focus"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Your fonts"
-msgstr ""
+msgstr "Your fonts"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your headings look the same as your body text."
@@ -16572,6 +16876,10 @@ msgstr "Your language is saved. Restart Rezumi to apply the new left-to-right or
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16596,11 +16904,11 @@ msgstr "Your name"
 #. placeholder {0}: resumeName ?? t`the resume`
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow “{0}”."
-msgstr ""
+msgstr "Your name and contact details follow “{0}”."
 
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow your Profile."
-msgstr ""
+msgstr "Your name and contact details follow your Profile."
 
 #: src/features/check/messages.ts
 msgid "Your name is missing"
@@ -16625,7 +16933,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Your own fonts"
-msgstr ""
+msgstr "Your own fonts"
 
 #: src/features/billing/plan-alert.ts
 msgid "Your own fonts aren't available"
@@ -16642,7 +16950,7 @@ msgstr ""
 #: src/features/billing/plan-alert.ts
 #: src/features/share/custom-domain.tsx
 msgid "Your page keeps its address on Rezumi."
-msgstr ""
+msgstr "Your page keeps its address on Rezumi."
 
 #: src/features/portfolio/publish.tsx
 msgid "Your page, uploads and messages will be permanently deleted."
@@ -16654,7 +16962,11 @@ msgstr "Your phone number is written in an unusual shape."
 
 #: src/features/billing/plan-card.tsx
 msgid "Your plan"
-msgstr ""
+msgstr "Your plan"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "Your portfolio already has these works."
 
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
@@ -16680,19 +16992,23 @@ msgstr ""
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "Your portfolio's storage is full, so some works were saved without their pictures."
+
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
 msgstr "your preferences"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "your Profile"
-msgstr ""
+msgstr "your Profile"
 
 #: src/features/letters/write.tsx
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Your Profile"
-msgstr ""
+msgstr "Your Profile"
 
 #: src/features/profile/bring-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read."
@@ -16700,7 +17016,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read. Fill it in any time."
-msgstr ""
+msgstr "Your Profile already has what we found, or the sources couldn't be read. Fill it in any time."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile can't take this part as it is. Check it and try again."
@@ -16712,7 +17028,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Your Profile changed since this check. Checking again uses AI again."
-msgstr ""
+msgstr "Your Profile changed since this check. Checking again uses AI again."
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile changed somewhere else. Try again."
@@ -16724,11 +17040,11 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile doesn't mention these skills yet. Add the ones you have to your Profile, and matches show here."
-msgstr ""
+msgstr "Your Profile doesn't mention these skills yet. Add the ones you have to your Profile, and matches show here."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile mentions {matched} of the {total} main skills this job names. A word match, without AI: check your fit for a closer look."
-msgstr ""
+msgstr "Your Profile mentions {matched} of the {total} main skills this job names. A word match, without AI: check your fit for a closer look."
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Your Profile or the posting changed since this check. Checking again uses AI again."
@@ -16736,7 +17052,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile was changed somewhere else. Check what's new, then save again."
-msgstr ""
+msgstr "Your Profile was changed somewhere else. Check what's new, then save again."
 
 #: src/features/profile/conflict-sheet.tsx
 msgid "Your Profile was saved on another device or on the web while you were editing here. Your changes are still on this device. Choose which version to keep."
@@ -16830,9 +17146,13 @@ msgstr "Your short link and custom domain open this resume."
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "Your short link and custom domain say this resume isn't shared until you publish it again."
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "Your site has more works than one import brings. Add the rest in your portfolio."
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
-msgstr ""
+msgstr "Your sources"
 
 #: src/features/assistant/coach.tsx
 msgid "your stories"
@@ -16856,9 +17176,10 @@ msgid "Your two-minute introduction"
 msgstr "Your two-minute introduction"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
-msgstr ""
+msgstr "Your website"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx

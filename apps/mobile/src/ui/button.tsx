@@ -3,13 +3,29 @@ import type { IconName } from "./icon";
 // supporting actions, tertiary for quiet ones, danger-soft for destructive ones that are not the main action, danger
 // for the confirmation). IconButton is the only addition: an icon-only control with a required label and a 44 pt
 // target, like the web's IconButton.
-import type { ButtonRootProps } from "heroui-native";
-import { Button } from "heroui-native";
+import type { ButtonRootProps, LinkButtonProps } from "heroui-native";
+import { Button as HeroButton, LinkButton as HeroLinkButton } from "heroui-native";
 import { cx } from "./cx";
 import { Icon } from "./icon";
 import { size as sizes } from "./tokens";
 
-export { Button, LinkButton, CloseButton } from "heroui-native";
+export { CloseButton } from "heroui-native";
+
+// HeroUI gives buttons a fixed height, which cuts a label that wraps or grows with the system text size.
+const growing = { sm: "h-auto min-h-10 py-2", md: "h-auto min-h-12 py-2", lg: "h-auto min-h-14 py-2" } as const;
+
+function ButtonRoot({ className, ...props }: ButtonRootProps) {
+	return <HeroButton {...props} className={cx(!props.isIconOnly && growing[props.size ?? "md"], className)} />;
+}
+
+/** HeroUI's Button, as tall as its label needs. */
+export const Button = Object.assign(ButtonRoot, { Label: HeroButton.Label, Background: HeroButton.Background });
+
+/** HeroUI's LinkButton is as tall as its text; the slop brings the target to 44 pt. */
+function LinkButtonRoot(props: LinkButtonProps) {
+	return <HeroLinkButton hitSlop={12} {...props} />;
+}
+export const LinkButton = Object.assign(LinkButtonRoot, { Label: HeroLinkButton.Label });
 
 export type IconButtonProps = {
 	icon: IconName;

@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { View } from "react-native";
 import { Icon, Text } from "@/ui";
 
-/** Under the status bar above every tab while offline: edits stay on the device and sync later. */
+/** Under the status bar above every tab while offline: what is kept on the device and synced later (src/draft, profile/store.ts). */
 export function OfflineStrip() {
 	const { t } = useLingui();
 	return (
@@ -13,7 +13,7 @@ export function OfflineStrip() {
 		>
 			<Icon name="cloud-slash" size={16} tone="accent-soft-foreground" />
 			<Text size="xs" className="flex-1 text-accent-soft-foreground">
-				{t`Offline. Edits are saved on this device and sync when you reconnect.`}
+				{t`You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect.`}
 			</Text>
 		</View>
 	);

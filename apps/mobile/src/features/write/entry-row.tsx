@@ -40,7 +40,15 @@ export function EntryRow({ row, locked, onDrag, onOpen, onMove, onOptions }: Ent
 			<SortableHandle label={t`Reorder ${name}`} isDisabled={locked} onDrag={onDrag} />
 			<Pressable
 				accessibilityRole="button"
-				accessibilityLabel={t`${name}, entry ${row.index + 1} of ${row.count}`}
+				accessibilityLabel={[
+					t`${name}, entry ${row.index + 1} of ${row.count}`,
+					meta,
+					isDraftEntry(section.type, entry) ? t`Draft` : null,
+					entry.hidden ? t`Hidden` : null,
+					toCheck ? t`To check` : null,
+				]
+					.filter(Boolean)
+					.join(", ")}
 				// On the focusable title, where a screen reader's actions menu finds them; none at the ends.
 				accessibilityActions={
 					locked

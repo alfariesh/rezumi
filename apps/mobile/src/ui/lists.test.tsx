@@ -1,9 +1,32 @@
-import { fireEvent, screen } from "@testing-library/react-native";
+import { fireEvent, screen, within } from "@testing-library/react-native";
+import { IconButton } from "./button";
 import { Switch } from "./fields";
 import { ListRow, ListSection } from "./lists";
 import { renderUi } from "./test-utils";
 
 describe("ListRow", () => {
+	it("keeps a control beside a pressable row reachable, and reads what stands at its end", async () => {
+		const onPress = jest.fn();
+		const onRemove = jest.fn();
+		await renderUi(
+			<ListSection>
+				<ListRow
+					title="Budi"
+					trailingLabel="Unread"
+					onPress={onPress}
+					accessory={<IconButton icon="x" label="Remove Budi" onPress={onRemove} />}
+				/>
+			</ListSection>,
+		);
+		const row = screen.getByRole("button", { name: "Budi, Unread" });
+		const remove = screen.getByRole("button", { name: "Remove Budi" });
+		// Inside the row (one element for VoiceOver) the button could never be focused.
+		expect(within(row).queryByRole("button", { name: "Remove Budi" })).toBeNull();
+		await fireEvent.press(remove);
+		expect(onRemove).toHaveBeenCalledTimes(1);
+		expect(onPress).not.toHaveBeenCalled();
+	});
+
 	it("reads a pressable row as one button with its value and fires on press", async () => {
 		const onPress = jest.fn();
 		await renderUi(

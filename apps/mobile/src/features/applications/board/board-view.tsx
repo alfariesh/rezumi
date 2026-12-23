@@ -6,7 +6,7 @@ import type { ApplicationSummary } from "@/features/applications/types";
 import type { ComponentRef } from "react";
 import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 import { useLingui } from "@lingui/react/macro";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { BoardCard } from "./board-card";
@@ -74,6 +74,8 @@ function PhoneBoard({ board }: LayoutProps) {
 		setPageState(clamped);
 		scroll.current?.scrollTo({ x: clamped * width, animated });
 	};
+	// Resizing the window or unfolding changes the pages' width: stay on the stage the pager names.
+	useEffect(() => scroll.current?.scrollTo({ x: pageRef.current * width, animated: false }), [width]);
 	const { boardRef, onBoardLayout, lifted, handlers, liftedStyle } = useBoardDrag({
 		onEdge: (direction) => setPage(pageRef.current + direction),
 		onDrop: (application) => {

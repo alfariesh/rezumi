@@ -64,9 +64,29 @@ msgstr "\"{value}\" name@example.com এর মতো একটি সরল ঠ
 msgid "“{value}” starts after today. Check the year, or mark it as current."
 msgstr "\"{value}\" আজকের পরে শুরু হবে৷ বছর পরীক্ষা করুন, বা বর্তমান হিসাবে চিহ্নিত করুন।"
 
+#. placeholder {0}: siteWorks.count
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, =0 {Add works} one {Add # work} other {Add # works}}"
+msgstr "{0, plural, =0 {কাজগুলো যোগ করুন} one {#টি কাজ যোগ করুন} other {#টি কাজ যোগ করুন}}"
+
+#. placeholder {0}: done.added
+#: src/features/profile/bring-screen.tsx
+msgid "{0, plural, =0 {Added to your Profile. Your portfolio already had these works.} one {Added to your Profile, and # work to your portfolio.} other {Added to your Profile, and # works to your portfolio.}}"
+msgstr "প্রোফাইলে যোগ হয়েছে। {0, plural, =0 {কাজগুলো পোর্টফোলিওতে আগেই ছিল।} one {পোর্টফোলিওতে #টি কাজ যোগ হয়েছে।} other {পোর্টফোলিওতে #টি কাজ যোগ হয়েছে।}}"
+
 #. placeholder {0}: calendar.interviewCount
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "{0, plural, =0 {No interviews} one {# interview} other {# interviews}}"
+msgstr ""
+
+#. placeholder {0}: pictures.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {No pictures} one {# picture} other {# pictures}}"
+msgstr ""
+
+#. placeholder {0}: room.room
+#: src/features/site-import/site-works-review.tsx
+msgid "{0, plural, =0 {Your portfolio has no room for more works.} one {Your portfolio has room for # more work.} other {Your portfolio has room for # more works.}}"
 msgstr ""
 
 #. placeholder {0}: term.jdCount
@@ -181,6 +201,11 @@ msgstr ""
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# পৃষ্ঠা} other {# পৃষ্ঠা}}"
 
+#. placeholder {0}: done.picturesSkipped
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {# picture couldn't be copied. The works were saved without it.} other {# pictures couldn't be copied. The works were saved without them.}}"
+msgstr "{0, plural, one {#টি ছবি কপি করা যায়নি।} other {#টি ছবি কপি করা যায়নি।}} ছবিগুলো ছাড়াই কাজ সংরক্ষিত হয়েছে।"
+
 #. placeholder {0}: proposals.length
 #: src/features/assistant/change-set.tsx
 msgid "{0, plural, one {# proposed edit} other {# proposed edits}}"
@@ -195,6 +220,21 @@ msgstr ""
 #: src/features/assistant/coach.tsx
 msgid "{0, plural, one {# saved offer} other {# saved offers}}"
 msgstr "{0, plural, one {#টি সংরক্ষিত অফার} other {#টি সংরক্ষিত অফার}}"
+
+#. placeholder {0}: worksSaved.added
+#: src/features/onboarding/onboarding-screen.tsx
+msgid "{0, plural, one {# work from your site is in your portfolio.} other {# works from your site are in your portfolio.}}"
+msgstr "{0, plural, one {আপনার সাইটের #টি কাজ পোর্টফোলিওতে আছে।} other {আপনার সাইটের #টি কাজ পোর্টফোলিওতে আছে।}}"
+
+#. placeholder {0}: done.added
+#: src/features/portfolio/editor/from-site.tsx
+msgid "{0, plural, one {Added # work from your site.} other {Added # works from your site.}}"
+msgstr "{0, plural, one {আপনার সাইট থেকে #টি কাজ যোগ হয়েছে।} other {আপনার সাইট থেকে #টি কাজ যোগ হয়েছে।}}"
+
+#. placeholder {0}: result.works.length
+#: src/features/onboarding/source-progress.tsx
+msgid "{0, plural, one {And # work for your portfolio} other {And # works for your portfolio}}"
+msgstr "{0, plural, one {পোর্টফোলিওর জন্য আরও #টি কাজ} other {পোর্টফোলিওর জন্য আরও #টি কাজ}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -215,6 +255,11 @@ msgstr ""
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {For # day} other {For # days}}"
 msgstr "{0, plural, one {# দিনের জন্য} other {# দিনের জন্য}}"
+
+#. placeholder {0}: progress.pages
+#: src/features/onboarding/messages.ts
+msgid "{0, plural, one {Found # page about your work} other {Found # pages about your work}}"
+msgstr "{0, plural, one {আপনার কাজ নিয়ে #টি পেজ পাওয়া গেছে} other {আপনার কাজ নিয়ে #টি পেজ পাওয়া গেছে}}"
 
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
@@ -286,23 +331,23 @@ msgstr ""
 #. placeholder {1}: TRIAL_CREDITS.validDays
 #: src/features/account/plan-screen.tsx
 msgid "{0} come with your first use of Rezumi AI, valid for {1} days."
-msgstr ""
+msgstr "প্রথমবার Rezumi AI ব্যবহার করলে {0} পাবেন, যা {1} দিন পর্যন্ত চলবে।"
 
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "{0} didn't answer in time. Try again in a moment."
-msgstr ""
+msgstr "{0} সময়মতো উত্তর দেয়নি। একটু পরে আবার চেষ্টা করুন।"
 
 #. placeholder {0}: company.size
 #: src/features/jobs/listing-detail.tsx
 msgid "{0} employees"
-msgstr ""
+msgstr "{0} জন কর্মী"
 
 #. placeholder {0}: creditCount(credits.nextExpiry.credits)
 #. placeholder {1}: formatDate(credits.nextExpiry.at)
 #: src/features/account/plan-screen.tsx
 msgid "{0} expire on {1}"
-msgstr ""
+msgstr "{0}-এর মেয়াদ {1} তারিখে শেষ"
 
 #. placeholder {0}: draft.time
 #. placeholder {1}: draft.timezone
@@ -344,7 +389,7 @@ msgstr ""
 #. placeholder {0}: face.weight
 #: src/features/design/uploaded-fonts.tsx
 msgid "{0} italic"
-msgstr ""
+msgstr "{0} ইটালিক"
 
 #. placeholder {0}: i18n.number(bytes.data / 1024, { maximumFractionDigits: 1 })
 #: src/features/account/storage-screen.tsx
@@ -355,6 +400,12 @@ msgstr ""
 #: src/features/offers/cells.ts
 msgid "{0} more"
 msgstr "{0} বেশি"
+
+#. placeholder {0}: chosen.size
+#. placeholder {1}: works.length
+#: src/features/site-import/site-works-review.tsx
+msgid "{0} of {1}"
+msgstr "{1}-এর মধ্যে {0}"
 
 #. placeholder {0}: result.found.length
 #. placeholder {1}: result.total
@@ -477,7 +528,7 @@ msgstr "{count, plural, one {# কলাম} other {#টি কলাম}}"
 #: src/features/billing/ai-source.ts
 #: src/features/billing/credits.ts
 msgid "{count, plural, one {# credit} other {# credits}}"
-msgstr ""
+msgstr "{count, plural, one {#টি ক্রেডিট} other {#টি ক্রেডিট}}"
 
 #: src/features/write/add-section.tsx
 #: src/features/write/section-row.tsx
@@ -494,11 +545,11 @@ msgstr ""
 
 #: src/features/jobs/jobs-header.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
-msgstr ""
+msgstr "{count, plural, one {#টি চাকরি} other {#টি চাকরি}}"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
-msgstr ""
+msgstr "{count, plural, one {#টি বাছাই করা হয়েছে} other {#টি বাছাই করা হয়েছে}}"
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "{count, plural, one {Apply # change} other {Apply # changes}}"
@@ -679,7 +730,7 @@ msgstr ""
 #. placeholder {0}: keys.length
 #: src/features/onboarding/source-review.tsx
 msgid "{kept} of {0}"
-msgstr ""
+msgstr "{0}টির মধ্যে {kept}টি বাছাই"
 
 #: src/features/applications/detail/interviews.tsx
 #: src/features/applications/next-step.ts
@@ -712,7 +763,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "{left, plural, one {# left, expires on {expires}} other {# left, expires on {expires}}}"
-msgstr ""
+msgstr "{left, plural, one {#টি বাকি} other {#টি বাকি}}, মেয়াদ {expires} পর্যন্ত"
 
 #. placeholder {0}: quota.max
 #. placeholder {1}: quota.max
@@ -766,7 +817,7 @@ msgstr "{minutes} মিনিট"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{missing} missing"
-msgstr ""
+msgstr "অনুপস্থিত: {missing}টি"
 
 #: src/features/check/messages.ts
 msgid "{name} added to page 1"
@@ -799,7 +850,7 @@ msgstr "{name} কখনই প্রিন্ট করে না"
 
 #: src/features/applications/detail/contacts.tsx
 msgid "{name} removed"
-msgstr ""
+msgstr "সরানো হয়েছে: {name}"
 
 #: src/features/check/messages.ts
 msgid "{name} sits in the sidebar"
@@ -807,11 +858,11 @@ msgstr "{name} সাইডবারে বসে"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style"
-msgstr ""
+msgstr "{name} স্টাইল"
 
 #: src/features/design/template-group.tsx
 msgid "{name} style applied"
-msgstr ""
+msgstr "{name} স্টাইল প্রয়োগ হয়েছে"
 
 #: src/features/check/messages.ts
 msgid "{name} uses one column"
@@ -837,7 +888,7 @@ msgstr "{open, plural, one {# জিনিস পর্যালোচনা ক
 
 #: src/features/write/profile-link.tsx
 msgid "{others, plural, one {Saved to your Profile. # other resume was updated too.} other {Saved to your Profile. # other resumes were updated too.}}"
-msgstr ""
+msgstr "প্রোফাইলে সংরক্ষিত। {others, plural, one {আরও #টি জীবনবৃত্তান্ত হালনাগাদ হয়েছে।} other {আরও #টি জীবনবৃত্তান্ত হালনাগাদ হয়েছে।}}"
 
 #: src/features/letters/write.tsx
 msgid "{pairingName} type"
@@ -845,7 +896,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{partial} partly"
-msgstr ""
+msgstr "আংশিক: {partial}"
 
 #: src/features/check/issues-tab.tsx
 msgid "{passed} of {total}"
@@ -859,20 +910,24 @@ msgstr "{passedRules}-এর {totalRules} চেক পাস।"
 msgid "{pending, plural, one {# proposed edit on this page · nothing changes until you accept} other {# proposed edits on this page · nothing changes until you accept}}"
 msgstr "{pending, plural, one {এই পৃষ্ঠায় #টি প্রস্তাবিত সম্পাদনা · আপনি গ্রহণ না করা পর্যন্ত কিছু বদলাবে না} other {এই পৃষ্ঠায় #টি প্রস্তাবিত সম্পাদনা · আপনি গ্রহণ না করা পর্যন্ত কিছু বদলাবে না}}"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "{radius} px"
+msgstr ""
+
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a month"
-msgstr ""
+msgstr "মাসে {range}"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} a year"
-msgstr ""
+msgstr "বছরে {range}"
 
 #: src/features/jobs/format.ts
 msgctxt "Listed pay"
 msgid "{range} an hour"
-msgstr ""
+msgstr "ঘণ্টায় {range}"
 
 #: src/features/design/gallery-filters.tsx
 msgid "{shown} of {listed} shown"
@@ -896,7 +951,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "{supported} supported"
-msgstr ""
+msgstr "সমর্থিত: {supported}"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "{supported} supported · {partial} partly · {missing} missing"
@@ -1045,7 +1100,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
-msgstr ""
+msgstr "এই ডোমেইনের CAA রেকর্ড HTTPS সার্টিফিকেট আটকে দিচ্ছে। রেকর্ডটি সরান বা সার্টিফিকেট কর্তৃপক্ষকে অনুমতি দিয়ে আবার যাচাই করুন।"
 
 #: src/features/check/messages.ts
 msgid "A city and country let roles be matched to where you are."
@@ -1073,7 +1128,7 @@ msgstr "একটি তারিখ পড়া হবে না"
 
 #: src/features/share/custom-domain.tsx
 msgid "A domain without www needs a DNS provider that allows it"
-msgstr ""
+msgstr "www ছাড়া ডোমেইনের জন্য অনুমতি দেয় এমন DNS সেবাদাতা দরকার"
 
 #: src/features/profile/stories-reader.tsx
 #: src/features/profile/stories.tsx
@@ -1098,7 +1153,7 @@ msgstr "ফাঁক থাকাটা কোনো সমস্যা নয�
 
 #: src/features/career/schedule-fields.tsx
 msgid "A job title works best, such as “Product designer”."
-msgstr ""
+msgstr "পদের নাম দিয়ে খুঁজলে ভালো ফল পাবেন, যেমন “প্রোডাক্ট ডিজাইনার”।"
 
 #: src/features/check/messages.ts
 msgid "A link isn't a full address"
@@ -1118,7 +1173,7 @@ msgstr "একজন মডেলের মতামত, রায় নয়�
 
 #: src/features/documents/library-states.tsx
 msgid "A new letter takes its sender details and design from your latest resume."
-msgstr ""
+msgstr "নতুন চিঠি সর্বশেষ জীবনবৃত্তান্ত থেকে প্রেরকের তথ্য ও ডিজাইন নেয়।"
 
 #: src/features/ats-checker/messages.ts
 msgid "A numeric date reads differently in different countries."
@@ -1184,7 +1239,7 @@ msgstr "এই অ্যাপ সম্পর্কে"
 #. placeholder {0}: company.name
 #: src/features/jobs/listing-detail.tsx
 msgid "About {0}"
-msgstr ""
+msgstr "{0} সম্পর্কে"
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "About 90 seconds when spoken"
@@ -1192,7 +1247,7 @@ msgstr "বলতে প্রায় 90 সেকেন্ড লাগে"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "About me"
-msgstr ""
+msgstr "আমার সম্পর্কে"
 
 #: src/features/account/help-screen.tsx
 msgid "About Rezumi"
@@ -1200,16 +1255,16 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "About the job"
-msgstr ""
+msgstr "চাকরি সম্পর্কে"
 
 #. Template gallery filter: research, teaching and scholarships
 #: src/features/design/preset-names.ts
 msgid "Academic"
-msgstr ""
+msgstr "একাডেমিক"
 
 #: src/features/design/entries-group.tsx
 msgid "Accent"
-msgstr ""
+msgstr "অ্যাকসেন্ট রং"
 
 #: src/features/design/color-group.tsx
 msgid "Accent color"
@@ -1255,22 +1310,26 @@ msgstr ""
 msgid "Action"
 msgstr "পদক্ষেপ"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Actions move it."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "Active"
 msgstr "সক্রিয়"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active cover letters"
-msgstr ""
+msgstr "সক্রিয় কভার লেটার"
 
 #: src/features/account/plan-screen.tsx
 msgid "Active resumes"
-msgstr ""
+msgstr "সক্রিয় জীবনবৃত্তান্তসমূহ"
 
 #. placeholder {0}: formatDate(end)
 #: src/features/billing/plan-card.tsx
 msgid "Active until {0}"
-msgstr ""
+msgstr "{0} পর্যন্ত সক্রিয়"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Activity"
@@ -1304,7 +1363,7 @@ msgstr "তথ্য যোগ করুন"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a label"
-msgstr ""
+msgstr "লেবেল যোগ করুন"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Add a link"
@@ -1352,7 +1411,7 @@ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Add a role to look for."
-msgstr ""
+msgstr "খোঁজার জন্য পদ যোগ করুন।"
 
 #: src/features/profile/preferences.tsx
 msgid "Add a role, then Return"
@@ -1399,7 +1458,7 @@ msgstr "এআই প্রদানকারী যোগ করুন"
 #. placeholder {0}: missing.length
 #: src/features/write/add-row.tsx
 msgid "Add all ({0})"
-msgstr ""
+msgstr "সব যোগ করুন ({0})"
 
 #: src/features/entries/text-fields.tsx
 msgid "Add an @ and the domain, like name@example.com"
@@ -1432,7 +1491,7 @@ msgstr "প্রস্তুতির পরিকল্পনা করতে 
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Add any of these and we'll fill in your Profile. You check everything before it's saved."
-msgstr ""
+msgstr "এগুলোর যেকোনোটি যোগ করুন, আমরা আপনার প্রোফাইল পূরণ করব। সংরক্ষণের আগে সবকিছু আপনি যাচাই করবেন।"
 
 #: src/features/profile/bring-screen.tsx
 msgid "Add any of these and we'll find what your Profile is missing. You check everything before it's added."
@@ -1444,7 +1503,7 @@ msgstr "পুরস্কার যোগ করুন"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add block"
-msgstr ""
+msgstr "ব্লক যোগ করুন"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add blocks to show what you did and what changed."
@@ -1494,7 +1553,7 @@ msgstr "অভিজ্ঞতা যোগ করুন"
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
 msgid "Add fact"
-msgstr ""
+msgstr "তথ্য যোগ করুন"
 
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
@@ -1502,7 +1561,7 @@ msgstr "যেখানে সম্ভব সংখ্যা যোগ কর�
 
 #: src/features/write/add-row.tsx
 msgid "Add from Profile"
-msgstr ""
+msgstr "প্রোফাইল থেকে যোগ করুন"
 
 #: src/features/entries/fields.ts
 msgid "Add interest"
@@ -1543,7 +1602,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures"
-msgstr ""
+msgstr "ছবি যোগ করুন"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Add pictures to this work"
@@ -1593,7 +1652,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Add testimonial"
-msgstr ""
+msgstr "প্রশংসাপত্র যোগ করুন"
 
 #: src/features/entries/fields.ts
 msgid "Add text"
@@ -1613,7 +1672,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Add the roles you want"
-msgstr ""
+msgstr "পছন্দের পদগুলো যোগ করুন"
 
 #: src/features/share/custom-domain.tsx
 msgid "Add these records where you manage the domain, then check. Changes can take a few hours to reach everyone."
@@ -1653,7 +1712,11 @@ msgstr "সংরক্ষণ করার আগে কী ঘটেছিল �
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Add work"
-msgstr ""
+msgstr "কাজ যোগ করুন"
+
+#: src/features/onboarding/messages.ts
+msgid "Add your LinkedIn profile in the LinkedIn field instead."
+msgstr "LinkedIn-এর জন্য নির্ধারিত ঘরে আপনার LinkedIn প্রোফাইল দিন।"
 
 #: src/features/check/messages.ts
 msgid "Add your name"
@@ -1661,7 +1724,7 @@ msgstr "আপনার নাম যোগ করুন"
 
 #: src/features/onboarding/messages.ts
 msgid "Add your own AI connection in Settings, or choose Rezumi AI."
-msgstr ""
+msgstr "সেটিংসে নিজের এআই সংযোগ যোগ করুন অথবা Rezumi AI বেছে নিন।"
 
 #: src/features/assistant/provider.tsx
 msgid "Add your own connection to start a conversation."
@@ -1669,7 +1732,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Added by Rezumi"
-msgstr ""
+msgstr "Rezumi যোগ করেছে"
 
 #: src/features/profile/facts-labels.ts
 #: src/features/workspace/fit/requirement-card.tsx
@@ -1730,7 +1793,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Adds your own public projects."
-msgstr ""
+msgstr "আপনার নিজের পাবলিক প্রকল্পগুলো যোগ করে।"
 
 #: src/features/design/design-pane.tsx
 msgid "Advanced"
@@ -1775,7 +1838,7 @@ msgstr "আপনার প্রয়োজনীয়তার তুলন�
 #. Icon picker category: artificial intelligence
 #: src/features/design/preset-names.ts
 msgid "AI"
-msgstr ""
+msgstr "এআই"
 
 #: src/features/account/ai-screen.tsx
 #: src/features/account/preferences-screen.tsx
@@ -1854,7 +1917,7 @@ msgstr ""
 
 #: src/features/check/writing-tab.tsx
 msgid "AI review"
-msgstr ""
+msgstr "এআই পর্যালোচনা"
 
 #: src/features/assistant/provider.tsx
 msgid "AI settings"
@@ -1887,15 +1950,15 @@ msgstr "সব আবেদন"
 
 #: src/features/design/icon-picker.tsx
 msgid "All categories"
-msgstr ""
+msgstr "সব বিভাগ"
 
 #: src/features/home/recent-documents.tsx
 msgid "All documents"
-msgstr ""
+msgstr "সব নথি"
 
 #: src/features/design/gallery-filters.tsx
 msgid "All fields"
-msgstr ""
+msgstr "সব পেশা"
 
 #: src/features/account/plan-screen.tsx
 msgid "All portfolio intro effects"
@@ -1911,7 +1974,7 @@ msgstr "সব ট্যাগ"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "All work"
-msgstr ""
+msgstr "সব কাজ"
 
 #: src/features/applications/list/list-states.tsx
 msgid "All your applications are closed"
@@ -1945,6 +2008,10 @@ msgstr "ইতিমধ্যেই অন্তর্ভুক্ত:"
 msgid "Already have an account? Sign in"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Already in your portfolio"
+msgstr "পোর্টফোলিওতে আগেই আছে"
+
 #: src/features/check/issues-tab.tsx
 msgid "Also check the exported PDF"
 msgstr "এছাড়াও এক্সপোর্ট করা PDF চেক করুন"
@@ -1964,7 +2031,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Also filtered by: {list}"
-msgstr ""
+msgstr "অতিরিক্ত ফিল্টার: {list}"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -2021,7 +2088,7 @@ msgstr "উত্তরের মাধ্যম"
 
 #: src/features/billing/credits.ts
 msgid "Answer draft"
-msgstr ""
+msgstr "উত্তরের খসড়া"
 
 #: src/features/assistant/messages.tsx
 msgid "Answer in your own words"
@@ -2044,7 +2111,7 @@ msgstr "যেকোনো"
 #: src/features/jobs/filters-sheet.tsx
 msgctxt "Job search filter: any work arrangement"
 msgid "Any"
-msgstr ""
+msgstr "যেকোনো"
 
 #: src/features/design/type-group.tsx
 msgid "Any font, with its weights and sizes"
@@ -2052,7 +2119,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Any level"
-msgstr ""
+msgstr "যেকোনো স্তর"
 
 #: src/features/portfolio/publish.tsx
 msgid "Anyone with the link can open your published portfolio."
@@ -2075,7 +2142,7 @@ msgstr "যে কোন জায়গায়"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Anywhere in the country"
-msgstr ""
+msgstr "দেশের যেকোনো জায়গায়"
 
 #: src/features/account/api-keys.tsx
 #: src/features/billing/plan-alert.ts
@@ -2084,7 +2151,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "API and MCP for other apps"
-msgstr ""
+msgstr "অন্য অ্যাপের জন্য API ও MCP"
 
 #: src/features/ai/provider-editor.tsx
 msgid "API key"
@@ -2101,7 +2168,7 @@ msgstr "API কী"
 #: src/features/account/preferences-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "App settings"
-msgstr ""
+msgstr "অ্যাপ সেটিংস"
 
 #: src/features/account/help-screen.tsx
 msgid "App version"
@@ -2443,13 +2510,13 @@ msgstr "পুরস্কার"
 msgid "Azerbaijani"
 msgstr "আজারবাইজানি"
 
-#: app/(auth)/server.tsx
 #: src/features/auth/frame.tsx
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
 #: src/features/documents/new-copy.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/onboarding/onboarding-screen.tsx
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/layout.tsx
 #: src/features/profile/bring-screen.tsx
 #: src/features/workspace/bar.tsx
@@ -2509,6 +2576,10 @@ msgstr "যার সমর্থনে"
 msgid "Background color"
 msgstr "ব্যাকগ্রাউন্ডের রং"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Background tint"
+msgstr ""
+
 #: src/features/auth/two-factor-screen.tsx
 msgid "Backup code"
 msgstr "ব্যাকআপ কোড"
@@ -2520,12 +2591,12 @@ msgstr "সুষম"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a tinted background behind the header"
 msgid "Band"
-msgstr ""
+msgstr "ফালি"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
-msgstr ""
+msgstr "বার"
 
 #: src/features/offers/cells.ts
 msgid "Base salary"
@@ -2562,6 +2633,10 @@ msgstr "জমা দেওয়ার আগে"
 #: src/features/design/icons-group.tsx
 msgid "Before your email, phone, location, website and custom fields."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Behance and Dribbble can't be read yet. Use your own site's address, or add works later in your portfolio."
+msgstr "Behance ও Dribbble এখনো পড়া যায় না। নিজের সাইটের ঠিকানা দিন বা পরে পোর্টফোলিওতে কাজ যোগ করুন।"
 
 #: src/features/applications/stages.ts
 msgid "Behavioral"
@@ -2618,7 +2693,7 @@ msgstr "বোনাস"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Bonus and equity depend on conditions, and equity value is uncertain for both. Read the original offer documents before comparing totals."
-msgstr ""
+msgstr "বোনাস ও শেয়ার শর্তসাপেক্ষ। দুই ক্ষেত্রেই শেয়ারের মূল্য অনিশ্চিত। মোট তুলনার আগে আসল অফার নথি পড়ুন।"
 
 #: src/features/write/picture-screen.tsx
 msgid "Border color"
@@ -2630,11 +2705,19 @@ msgstr "বর্ডারের প্রস্থ"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Both are optional. They help the coach find roles that fit you."
-msgstr ""
+msgstr "দুটিই ঐচ্ছিক। এগুলো আপনার উপযুক্ত পদ খুঁজে পেতে কোচকে সাহায্য করে।"
 
 #: src/features/offers/open-questions.tsx
 msgid "Both offers cover everything compared here."
 msgstr "এখানে তুলনা করা সবকিছুই দুটি অফারে আছে।"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom dock"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Bottom sheet"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Break the resume into the usual sections so it can be segmented."
@@ -2684,7 +2767,7 @@ msgstr ""
 #: src/features/profile/bring-screen.tsx
 #: src/features/profile/career.tsx
 msgid "Bring what you have"
-msgstr ""
+msgstr "যা আছে তা দিয়েই শুরু করুন"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Bring your LinkedIn or an old resume, pick a template, and download a clean PDF."
@@ -2700,7 +2783,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Buildings"
-msgstr ""
+msgstr "ভবন"
 
 #: src/features/account/locale-names.ts
 msgid "Bulgarian"
@@ -2726,12 +2809,12 @@ msgstr "বারগান্ডি"
 
 #: src/features/design/preset-names.ts
 msgid "Business"
-msgstr ""
+msgstr "ব্যবসা"
 
 #: src/features/portfolio/card.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Business card"
-msgstr ""
+msgstr "ভিজিটিং কার্ড"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Button label"
@@ -2763,14 +2846,10 @@ msgstr "ক্যালেন্ডার"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Calendar view"
-msgstr ""
+msgstr "ক্যালেন্ডার ভিউ"
 
 #: src/features/applications/detail/activity.tsx
 msgid "Called the recruiter…"
-msgstr ""
-
-#: src/features/portfolio/editor/media.ts
-msgid "Camera access is off. You can still choose a picture from your library."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -2804,7 +2883,6 @@ msgstr ""
 #: src/features/profile/stories.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 #: src/linking/open.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Cancel"
 msgstr "বাতিল করুন"
 
@@ -2822,7 +2900,7 @@ msgstr ""
 
 #: src/features/profile/profile-screen.tsx
 msgid "Career"
-msgstr ""
+msgstr "ক্যারিয়ার"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Carousel"
@@ -2900,7 +2978,7 @@ msgstr "পরিবর্তনগুলি সংরক্ষণ করা য
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Changes made here stay in this resume."
-msgstr ""
+msgstr "এখানে করা পরিবর্তন এই জীবনবৃত্তান্তেই থাকবে।"
 
 #: src/features/design/page-group.tsx
 msgid "Changes section titles and date words only, not your content."
@@ -2916,7 +2994,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Charts and dashboards"
-msgstr ""
+msgstr "চার্ট ও ড্যাশবোর্ড"
 
 #: app/builder/[id]/_layout.tsx
 msgctxt "Editor mode"
@@ -2947,7 +3025,7 @@ msgstr "DNS যাচাই করুন"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Check each requirement against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "প্রোফাইলের তথ্য ও গল্পের সঙ্গে প্রতিটি শর্ত মিলিয়ে দেখুন। ফাঁক থাকলে বোঝায় প্রোফাইলে এখনো প্রমাণ নেই।"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Check every claim, date and result against your experience."
@@ -3001,7 +3079,7 @@ msgstr "ভিউ পরীক্ষা করুন"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Check what we found"
-msgstr ""
+msgstr "আমরা যা পেয়েছি তা যাচাই করুন"
 
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/applications/list/list-states.tsx
@@ -3046,7 +3124,7 @@ msgstr "পরীক্ষা করা হচ্ছে {name}"
 
 #: src/features/workspace/working.ts
 msgid "Checking against your Profile"
-msgstr ""
+msgstr "প্রোফাইলের সঙ্গে মিলিয়ে দেখা হচ্ছে"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Checking layout and content"
@@ -3087,12 +3165,12 @@ msgstr "চীনা (প্রচলিত)"
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet-pages.tsx
 msgid "Chips"
-msgstr ""
+msgstr "ছোট ট্যাগ"
 
 #: src/features/offers/offer-header.tsx
 #: src/features/onboarding/source-fields.tsx
 msgid "Choose"
-msgstr ""
+msgstr "বেছে নিন"
 
 #: src/features/applications/interview/when-fields.tsx
 msgid "Choose a date"
@@ -3182,10 +3260,6 @@ msgstr ""
 msgid "Choose a time"
 msgstr "একটি সময় চয়ন করুন"
 
-#: src/draft/conflict-sheet.tsx
-msgid "Choose a version to continue. Back will not close this sheet."
-msgstr "চালিয়ে যেতে একটি সংস্করণ চয়ন করুন৷ ফিরে এই প্যানেল বন্ধ হবে না."
-
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "2 MB পর্যন্ত একটি WebM, MP4, MP3, WAV বা Ogg ফাইল বেছে নিন।"
@@ -3212,7 +3286,7 @@ msgstr ""
 
 #: src/features/billing/plan-alert.ts
 msgid "Choose any of the fonts in Design instead."
-msgstr ""
+msgstr "ডিজাইন বিভাগে অন্য ফন্ট বেছে নিন।"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Choose background picture"
@@ -3245,7 +3319,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Choose pictures"
-msgstr ""
+msgstr "ছবি বেছে নিন"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Choose preview picture"
@@ -3277,15 +3351,15 @@ msgstr "বৃত্ত"
 
 #: src/features/onboarding/questions.tsx
 msgid "Cities or countries. Leave it empty for anywhere."
-msgstr ""
+msgstr "শহর বা দেশ। সব জায়গায় খুঁজতে খালি রাখুন।"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "City"
-msgstr ""
+msgstr "শহর"
 
 #: src/features/career/schedule-fields.tsx
 msgid "City (optional)"
-msgstr ""
+msgstr "শহর (ঐচ্ছিক)"
 
 #: src/features/applications/interview/zone-list.tsx
 msgid "City or region"
@@ -3329,10 +3403,25 @@ msgstr ""
 msgid "Clear filters"
 msgstr "ফিল্টার সাফ করুন"
 
+#: src/features/account/preferences-screen.tsx
+#: src/features/ai/provider-editor.tsx
+#: src/features/applications/detail/document-choice.tsx
+#: src/features/applications/interview/zone-list.tsx
 #: src/features/applications/list/list-toolbar.tsx
+#: src/features/career/schedule-fields.tsx
+#: src/features/design/icon-picker.tsx
+#: src/features/design/page-group.tsx
+#: src/features/design/typography-screen.tsx
 #: src/features/documents/library-toolbar.tsx
+#: src/features/entries/icon-picker.tsx
+#: src/features/jobs/filters-sheet.tsx
+#: src/features/jobs/search-bar.tsx
+#: src/features/letters/write.tsx
+#: src/features/portfolio/create.tsx
+#: src/features/portfolio/publish.tsx
 #: src/features/profile/facts.tsx
 #: src/features/profile/search-regions-field.tsx
+#: src/features/search/search-screen.tsx
 msgid "Clear search"
 msgstr "সাফ অনুসন্ধান"
 
@@ -3362,7 +3451,7 @@ msgstr "এর এন্ট্রি সাফ করে; বিভাগ থে
 
 #: src/features/portfolio/statistics.tsx
 msgid "Clicks"
-msgstr ""
+msgstr "ক্লিক"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Client name"
@@ -3370,7 +3459,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Clients"
-msgstr ""
+msgstr "ক্লায়েন্ট"
 
 #: src/features/account/preferences-screen.tsx
 #: src/features/account/profile.tsx
@@ -3503,7 +3592,7 @@ msgstr "কোচ"
 
 #: src/features/profile/preferences.tsx
 msgid "Coach memory"
-msgstr ""
+msgstr "কোচের স্মৃতি"
 
 #: src/features/auth/two-factor-screen.tsx
 msgid "Codes look like a1b2c-d3e4f."
@@ -3521,7 +3610,7 @@ msgstr "রং"
 #: src/features/design/advanced-group.tsx
 #: src/features/design/colors-screen.tsx
 msgid "Colors and levels"
-msgstr ""
+msgstr "রং ও স্তর"
 
 #: src/features/write/section-menu.tsx
 #: src/features/write/section-sheet.tsx
@@ -3544,7 +3633,7 @@ msgstr "সংক্ষিপ্ত"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Compact"
-msgstr ""
+msgstr "সংক্ষিপ্ত"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Compact number"
@@ -3585,7 +3674,7 @@ msgstr "আপলোড দ্রুত রাখতে বড় ছবি ক�
 
 #: src/features/portfolio/statistics.tsx
 msgid "Computers"
-msgstr ""
+msgstr "কম্পিউটার"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Confirm applied"
@@ -3609,7 +3698,11 @@ msgstr "নতুন ইন্টারভিউ যোগ করার আগ�
 
 #: src/features/onboarding/messages.ts
 msgid "Confirm this is your own profile."
-msgstr ""
+msgstr "নিশ্চিত করুন যে এটি আপনার নিজের প্রোফাইল।"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Confirm this is your own site."
+msgstr "নিশ্চিত করুন যে এটি আপনার নিজের সাইট।"
 
 #: src/features/applications/save-posting.tsx
 #: src/features/assistant/provider.tsx
@@ -3653,7 +3746,7 @@ msgstr "সংযুক্ত · {milliseconds} মি.সে"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your portfolio."
-msgstr ""
+msgstr "যুক্ত হয়েছে। ডোমেইন আপনার পোর্টফোলিও খোলে।"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -3665,7 +3758,7 @@ msgstr "সূত্রগুলো মেলানো হচ্ছে"
 
 #: src/features/share/custom-domain.tsx
 msgid "Connection progress"
-msgstr ""
+msgstr "সংযোগের অগ্রগতি"
 
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/publish.tsx
@@ -3674,7 +3767,7 @@ msgstr "যোগাযোগ"
 
 #: src/features/account/help-screen.tsx
 msgid "Contact & complaints"
-msgstr ""
+msgstr "যোগাযোগ ও অভিযোগ"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/messages.ts
@@ -3683,7 +3776,7 @@ msgstr "যোগাযোগের বিবরণ"
 
 #: src/features/design/icons-group.tsx
 msgid "Contact line"
-msgstr ""
+msgstr "যোগাযোগের লাইন"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contact note"
@@ -3745,7 +3838,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Contract"
-msgstr ""
+msgstr "চুক্তিভিত্তিক"
 
 #. placeholder {0}: ratio.toFixed(1)
 #: src/features/design/color-group.tsx
@@ -3776,6 +3869,10 @@ msgstr "কথোপকথনগুলি লোড করা যায়নি
 #: src/features/workspace/working.ts
 msgid "Cooking"
 msgstr "রান্না হচ্ছে"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Cool"
+msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Copied"
@@ -3839,8 +3936,18 @@ msgstr "এক্সপোর্ট করা ফাইল থেকে টে�
 msgid "Copy transcript"
 msgstr "ট্রান্সক্রিপ্ট কপি করুন"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Copying pictures {0} of {1}…"
+msgstr "{1}টির মধ্যে {0} নম্বর ছবি কপি হচ্ছে…"
+
 #: src/features/write/picture-screen.tsx
 msgid "Corner radius"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Corner roundness"
 msgstr ""
 
 #: src/features/profile/facts-detail.tsx
@@ -3862,7 +3969,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Correction by Rezumi"
-msgstr ""
+msgstr "Rezumi-এর সংশোধন"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Couldn't add the block. Try again."
@@ -3917,7 +4024,6 @@ msgid "Couldn't complete the request. Check your connection and try again."
 msgstr "অনুরোধটি সম্পূর্ণ করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
 
 #: src/features/documents/queries.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Couldn't complete this action. Try again."
 msgstr "এই কাজটি সম্পূর্ণ করা যায়নি। আবার চেষ্টা করুন"
 
@@ -3939,7 +4045,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't copy the photo. You can add one later in your Profile."
-msgstr ""
+msgstr "ছবিটি কপি করা যায়নি। পরে প্রোফাইলে যোগ করতে পারবেন।"
 
 #: src/features/offers/open-questions.tsx
 msgid "Couldn't copy the questions. Try again."
@@ -3955,7 +4061,7 @@ msgstr "চিঠিটি তৈরি করা যায়নি। আব�
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't create the resume. Try again."
-msgstr ""
+msgstr "জীবনবৃত্তান্ত তৈরি করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/workspace/saved/saved-part.tsx
 msgid "Couldn't delete it. It's back in Saved."
@@ -3971,7 +4077,7 @@ msgstr "ইন্টারভিউটি মুছে ফেলা যায়
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Couldn't delete this job alert. Try again."
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন মোছা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/home/home-screen.tsx
 msgid "Couldn't delete this schedule. Try again."
@@ -4190,7 +4296,7 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Couldn't move the interview. Try again."
-msgstr ""
+msgstr "ইন্টারভিউ সরানো যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/account/notification-settings.tsx
 msgid "Couldn't open system settings."
@@ -4253,7 +4359,7 @@ msgstr "“{0}” পড়া যায়নি। তারিখগুলো
 #. placeholder {0}: sourceLabel(id)
 #: src/features/onboarding/messages.ts
 msgid "Couldn't read {0}. Try again."
-msgstr ""
+msgstr "{0} পড়া যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/ats-checker/check.ts
 #: src/features/ats-checker/checker.tsx
@@ -4351,7 +4457,7 @@ msgstr "পরিবর্তনটি সংরক্ষণ করা যায
 #: src/features/workspace/debrief/review-card.tsx
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "Couldn't save that to your Profile. Try again."
-msgstr ""
+msgstr "প্রোফাইলে সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/check/save-posting-sheet.tsx
 msgid "Couldn't save the application. Try again."
@@ -4375,7 +4481,7 @@ msgstr "কাজের বিবরণ সংরক্ষণ করা যা�
 
 #: src/features/applications/error.ts
 msgid "Couldn't save the job. Your details are still here. Try again."
-msgstr ""
+msgstr "চাকরিটি সংরক্ষণ করা যায়নি। আপনার তথ্য এখানেই আছে। আবার চেষ্টা করুন।"
 
 #: src/features/applications/detail/notes.tsx
 msgid "Couldn't save the notes. Your text is still here."
@@ -4395,7 +4501,7 @@ msgstr "টাইমজোন সংরক্ষণ করা যায়নি
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save this resume first, so nothing was sent. Try again."
-msgstr ""
+msgstr "আগে জীবনবৃত্তান্ত সংরক্ষণ করা যায়নি, তাই কিছু পাঠানো হয়নি। আবার চেষ্টা করুন।"
 
 #: src/features/home/new-roles.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -4403,11 +4509,11 @@ msgstr "এই পদটি আবেদনে সংরক্ষণ করা �
 
 #: src/features/write/profile-link.tsx
 msgid "Couldn't save to your Profile. Try again."
-msgstr ""
+msgstr "প্রোফাইলে সংরক্ষণ হয়নি। আবার চেষ্টা করুন।"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your answers. You can add them later in Profile → Preferences."
-msgstr ""
+msgstr "উত্তরগুলো সংরক্ষণ করা যায়নি। পরে প্রোফাইল → পছন্দ থেকে যোগ করতে পারবেন।"
 
 #: src/features/letters/write.tsx
 msgid "Couldn't save your changes, so drafting didn't start. Nothing on the page changed."
@@ -4427,17 +4533,29 @@ msgstr "আপনার পরিবর্তনগুলি সংরক্ষ�
 msgid "Couldn't save your preferences. Your draft is still here."
 msgstr "আপনার পছন্দ সংরক্ষণ করা যায়নি. আপনার খসড়া এখনও এখানে আছে."
 
+#: src/features/profile/bring-screen.tsx
+msgid "Couldn't save your Profile, so the works weren't added. Try again."
+msgstr "প্রোফাইল সংরক্ষণ হয়নি, তাই কাজগুলো যোগ হয়নি। আবার চেষ্টা করুন।"
+
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile, so this would open again. Try again."
-msgstr ""
+msgstr "প্রোফাইল সংরক্ষণ করা যায়নি, তাই এটি আবার খুলবে। আবার চেষ্টা করুন।"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Couldn't save your Profile. Try again."
-msgstr ""
+msgstr "প্রোফাইল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "Couldn't save your sharing preference. Try again."
 msgstr ""
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Check your connection, then try again from your portfolio."
+msgstr "কাজগুলো সংরক্ষণ হয়নি। সংযোগ দেখে পোর্টফোলিও থেকে আবার চেষ্টা করুন।"
+
+#: src/features/site-import/use-site-works.ts
+msgid "Couldn't save your works. Try again from your portfolio."
+msgstr "কাজগুলো সংরক্ষণ হয়নি। পোর্টফোলিও থেকে আবার চেষ্টা করুন।"
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Couldn't save. Retrying…"
@@ -4560,7 +4678,7 @@ msgstr "ফাইল আপলোড করা যায়নি. আবার 
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Couldn't upload the font. Try again."
-msgstr ""
+msgstr "ফন্ট আপলোড হয়নি। আবার চেষ্টা করুন।"
 
 #: src/features/account/profile.tsx
 #: src/features/entries/photo-field.tsx
@@ -4598,7 +4716,7 @@ msgstr "দেশগুলো"
 #: src/features/career/schedule-fields.tsx
 #: src/features/jobs/filters-sheet.tsx
 msgid "Country"
-msgstr ""
+msgstr "দেশ"
 
 #: src/features/applications/insights/insights-cards.tsx
 msgid "Counts every application that reached each stage, including ones now closed."
@@ -4607,6 +4725,10 @@ msgstr "এখন বন্ধ থাকা সহ প্রতিটি পর�
 #: src/features/write/picture-screen.tsx
 msgid "Cover"
 msgstr "ভরাট"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Cover focus point"
+msgstr ""
 
 #: app/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -4625,7 +4747,7 @@ msgstr "কভার লেটার — {0}"
 
 #: src/features/billing/credits.ts
 msgid "Cover letter draft"
-msgstr ""
+msgstr "কভার লেটারের খসড়া"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "Cover letter file"
@@ -4653,7 +4775,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Create my resume"
-msgstr ""
+msgstr "আমার জীবনবৃত্তান্ত তৈরি করুন"
 
 #: src/features/documents/new-copy.tsx
 msgid "Create or import a resume first, then return to copy it for this job."
@@ -4662,7 +4784,7 @@ msgstr "প্রথমে একটি জীবনবৃত্তান্ত 
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Create portfolio"
-msgstr ""
+msgstr "পোর্টফোলিও তৈরি করুন"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Create work from link"
@@ -4670,7 +4792,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Create your portfolio"
-msgstr ""
+msgstr "আপনার পোর্টফোলিও তৈরি করুন"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -4697,7 +4819,7 @@ msgstr ""
 #. Template gallery filter: creative jobs such as design and writing
 #: src/features/design/preset-names.ts
 msgid "Creative"
-msgstr ""
+msgstr "সৃজনশীল"
 
 #: src/features/account/plan-screen.tsx
 msgid "Credit history"
@@ -4714,7 +4836,7 @@ msgstr "মুদ্রা"
 
 #: src/features/entries/rich-text-toolbar.tsx
 msgid "Current"
-msgstr ""
+msgstr "বর্তমান"
 
 #: src/features/design/type-group.tsx
 #: src/features/letters/design.tsx
@@ -4732,7 +4854,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Custom domains aren't available here."
-msgstr ""
+msgstr "নিজস্ব ডোমেইন এখানে পাওয়া যায় না।"
 
 #: src/features/write/add-section.tsx
 msgid "Custom section"
@@ -4765,7 +4887,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily numbers"
-msgstr ""
+msgstr "দৈনিক পরিসংখ্যান"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Daily views"
@@ -4818,12 +4940,12 @@ msgstr "তারিখ"
 
 #: src/features/design/preset-names.ts
 msgid "Date and time"
-msgstr ""
+msgstr "তারিখ ও সময়"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Date column"
-msgstr ""
+msgstr "তারিখের কলাম"
 
 #: src/features/design/advanced-group.tsx
 msgid "Date format"
@@ -4849,7 +4971,7 @@ msgstr "তারিখ পড়া হবে না"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Day"
-msgstr ""
+msgstr "দিন"
 
 #: src/features/share/letter.ts
 msgid "Dear {name},"
@@ -4896,6 +5018,7 @@ msgid "Decrease vertical spacing"
 msgstr ""
 
 #: src/features/ai/provider-list.tsx
+#: src/features/write/picture-screen.tsx
 msgid "Default"
 msgstr "ডিফল্ট"
 
@@ -4981,7 +5104,7 @@ msgstr "এটি মুছে ফেলুন। লুকানো কীও�
 
 #: src/features/portfolio/inbox.tsx
 msgid "Delete message"
-msgstr ""
+msgstr "বার্তা মুছুন"
 
 #: src/features/design/layout-screen.tsx
 msgid "Delete page"
@@ -4989,7 +5112,7 @@ msgstr "পৃষ্ঠা মুছে ফেলুন"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete portfolio"
-msgstr ""
+msgstr "পোর্টফোলিও মুছুন"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Delete provider"
@@ -5035,7 +5158,7 @@ msgstr "সংস্করণ মুছে ফেলুন"
 
 #: src/features/portfolio/publish.tsx
 msgid "Delete your portfolio?"
-msgstr ""
+msgstr "আপনার পোর্টফোলিও মুছবেন?"
 
 #: src/features/applications/detail/detail-header.tsx
 #: src/features/applications/list/bulk-bar.tsx
@@ -5105,7 +5228,7 @@ msgstr "ডিফল্টে ডিজাইন রিসেট"
 
 #: src/features/portfolio/preview.tsx
 msgid "Desktop"
-msgstr ""
+msgstr "কম্পিউটার"
 
 #. placeholder {0}: index + 1
 #: src/features/entries/custom-fields.tsx
@@ -5118,7 +5241,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Detailed portfolio statistics"
-msgstr ""
+msgstr "পোর্টফোলিওর বিস্তারিত পরিসংখ্যান"
 
 #: src/features/applications/detail/facts.tsx
 #: src/features/documents/document-menu.tsx
@@ -5133,7 +5256,7 @@ msgstr ""
 
 #: src/features/portfolio/statistics.tsx
 msgid "Devices"
-msgstr ""
+msgstr "ডিভাইসগুলো"
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Didn't land"
@@ -5154,7 +5277,7 @@ msgstr "ভিন্ন বেতনের মেয়াদ, তুলনা �
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Differs from your Profile"
-msgstr ""
+msgstr "আপনার প্রোফাইল থেকে আলাদা"
 
 #: src/features/applications/interview-sheet.tsx
 #: src/features/applications/save-sheet.tsx
@@ -5165,12 +5288,7 @@ msgstr ""
 msgid "Discard"
 msgstr "বাতিল করুন"
 
-#: src/ui-legacy/overlays.tsx
-msgid "Discard changes"
-msgstr "পরিবর্তন বাতিল করুন"
-
 #: src/features/career/schedule-sheet.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Discard changes?"
 msgstr "পরিবর্তনগুলো বাতিল করবেন?"
 
@@ -5199,21 +5317,20 @@ msgstr "ডিসকনেক্ট করুন"
 #. placeholder {0}: current.hostname
 #: src/features/share/custom-domain.tsx
 msgid "Disconnect {0}?"
-msgstr ""
+msgstr "{0}-এর সংযোগ ছিন্ন করবেন?"
 
 #: src/features/letters/write.tsx
 #: src/features/write/write-header.tsx
-#: src/ui-legacy/layout.tsx
 msgid "Dismiss"
 msgstr "খারিজ করুন"
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS is right. HTTPS is being set up, which usually takes a few minutes."
-msgstr ""
+msgstr "DNS ঠিক আছে। HTTPS সেট হচ্ছে। সাধারণত কয়েক মিনিট লাগে।"
 
 #: src/features/share/custom-domain.tsx
 msgid "DNS points to Rezumi"
-msgstr ""
+msgstr "DNS Rezumi-তে নির্দেশ করে"
 
 #: src/features/account/help-screen.tsx
 msgid "Docs"
@@ -5225,7 +5342,7 @@ msgstr "নথি মেনু"
 
 #: src/shell/builder-chrome/top-bar.tsx
 msgid "Document name"
-msgstr ""
+msgstr "নথির নাম"
 
 #: src/features/documents/document-menu.tsx
 msgid "Document options"
@@ -5245,7 +5362,7 @@ msgstr "এই কাজের জন্য নথি"
 
 #: src/features/account/plan-screen.tsx
 msgid "Documents in Trash don't count."
-msgstr ""
+msgstr "ট্র্যাশে থাকা নথি গণনা হয় না।"
 
 #: src/features/documents/segment-header.tsx
 msgid "Documents sections"
@@ -5346,7 +5463,7 @@ msgstr "খসড়া · শুধুমাত্র চাকরির পো
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your Profile"
-msgstr ""
+msgstr "খসড়া · শুধু প্রোফাইল থেকে"
 
 #: src/features/letters/write.tsx
 msgid "Draft · uses only your resume"
@@ -5378,7 +5495,7 @@ msgstr "চাকরির পোস্টিং থেকে খসড়া"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your Profile"
-msgstr ""
+msgstr "প্রোফাইল থেকে খসড়া"
 
 #: src/features/letters/write.tsx
 msgid "Draft from your resume"
@@ -5449,6 +5566,10 @@ msgstr ""
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
 msgstr "সর্বনাম বাদ দিয়ে ক্রিয়াপদ দিয়ে শুরু করুন। বেশিরভাগ বাজারে এটিই প্রচলিত রীতি।"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Dropdown"
+msgstr ""
+
 #: src/features/documents/document-item.tsx
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/document-menu.tsx
@@ -5473,7 +5594,7 @@ msgstr "“{0}” ডুপ্লিকেট করা হয়েছে"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Duration"
-msgstr ""
+msgstr "মেয়াদ"
 
 #: src/features/account/locale-names.ts
 msgid "Dutch"
@@ -5489,7 +5610,7 @@ msgstr ""
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Profile. Gaps show as missing evidence, never missing ability."
-msgstr ""
+msgstr "বিজ্ঞপ্তির প্রতিটি শর্ত প্রোফাইলের তথ্য ও গল্পের সঙ্গে মিলিয়ে দেখা হয়। ফাঁক থাকলে বোঝায় প্রোফাইলে এখনো প্রমাণ নেই।"
 
 #: src/features/entries/photo-field.tsx
 msgid "Each resume decides whether to show it."
@@ -5497,7 +5618,7 @@ msgstr ""
 
 #: src/features/career/schedule-fields.tsx
 msgid "Each run looks for jobs that appeared since the last one. New ones wait in Home for your review; applications and documents are never created for you."
-msgstr ""
+msgstr "প্রতি বার আগের যাচাইয়ের পর প্রকাশিত চাকরি খোঁজা হয়। নতুনগুলো হোমে পর্যালোচনার জন্য থাকে। আবেদন ও নথি নিজে থেকে তৈরি হয় না।"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Each send starts fresh with this message and selected files. Previous conversation history stays here."
@@ -5546,7 +5667,7 @@ msgstr "সাক্ষাৎকার সম্পাদনা করুন"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Edit job alert"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন সম্পাদনা"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Edit link"
@@ -5559,7 +5680,7 @@ msgstr "নোট সম্পাদনা করুন"
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Edit portfolio"
-msgstr ""
+msgstr "পোর্টফোলিও সম্পাদনা"
 
 #: src/features/workspace/apply/answer-menu.tsx
 msgid "Edit question"
@@ -5571,7 +5692,7 @@ msgstr "সময়সূচি সম্পাদনা করুন"
 
 #: src/features/profile/stories.tsx
 msgid "Edit story"
-msgstr ""
+msgstr "গল্প সম্পাদনা"
 
 #: src/features/check/messages.ts
 msgid "Edit the email"
@@ -5655,7 +5776,7 @@ msgstr "নিয়োগকারীকে ইমেল করুন"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Embed"
-msgstr ""
+msgstr "এম্বেড করুন"
 
 #: src/features/ats-checker/messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
@@ -5692,7 +5813,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Enter a domain such as resume.example.com."
-msgstr ""
+msgstr "resume.example.com-এর মতো ডোমেইন লিখুন।"
 
 #: src/features/profile/preferences.tsx
 msgid "Enter a full amount, such as 95000. Your previous amount is unchanged."
@@ -5700,7 +5821,7 @@ msgstr "পুরো অঙ্ক লিখুন, যেমন 95000। আপ�
 
 #: src/features/onboarding/messages.ts
 msgid "Enter a GitHub username, like octocat."
-msgstr ""
+msgstr "GitHub ব্যবহারকারীর নাম লিখুন, যেমন octocat।"
 
 #: src/features/account/profile.tsx
 msgid "Enter a name, up to 64 characters."
@@ -5762,11 +5883,11 @@ msgstr "আপনার পাসওয়ার্ড লিখুন।"
 
 #: src/features/onboarding/messages.ts
 msgid "Enter your site's address, like yourname.com."
-msgstr ""
+msgstr "নিজের সাইটের ঠিকানা লিখুন, যেমন yourname.com।"
 
 #: src/features/design/design-pane.tsx
 msgid "Entries"
-msgstr ""
+msgstr "তথ্য"
 
 #: src/features/entries/entry-editor.tsx
 msgid "Entry"
@@ -5779,7 +5900,7 @@ msgstr "এন্ট্রি মুছে ফেলা হয়েছে"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Entry level"
-msgstr ""
+msgstr "প্রাথমিক স্তর"
 
 #: src/features/write/entry-sheet.tsx
 msgid "Entry options"
@@ -5819,7 +5940,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Every template"
-msgstr ""
+msgstr "সব টেমপ্লেট"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
@@ -5832,7 +5953,7 @@ msgstr "কর্মজীবন উপদেষ্টা {company}-এর জ�
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Executive"
-msgstr ""
+msgstr "নির্বাহী"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx
@@ -5852,15 +5973,15 @@ msgstr "অভিজ্ঞতা"
 
 #: src/features/design/entries-group.tsx
 msgid "Experience, Education and more"
-msgstr ""
+msgstr "অভিজ্ঞতা, শিক্ষা ও অন্যান্য"
 
 #: src/features/billing/credits.ts
 msgid "Expired on {expires}"
-msgstr ""
+msgstr "{expires} তারিখে মেয়াদ শেষ হয়েছে"
 
 #: src/features/billing/credits.ts
 msgid "Expires on {expires}"
-msgstr ""
+msgstr "{expires} তারিখে মেয়াদ শেষ হবে"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Export a smaller PDF and check it again, or start a blank resume and fix these there."
@@ -5889,7 +6010,7 @@ msgstr "পৃষ্ঠায় PDF থেকে নেওয়া হয়�
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Eyebrow"
-msgstr ""
+msgstr "শিরোনামের ওপরের লেবেল"
 
 #: src/features/profile/facts-add.tsx
 #: src/features/profile/facts.tsx
@@ -5935,7 +6056,7 @@ msgstr ""
 
 #: src/features/design/gallery-filters.tsx
 msgid "Field of work"
-msgstr ""
+msgstr "কাজের ক্ষেত্র"
 
 #: src/features/applications/detail/attachments.tsx
 msgid "File attached"
@@ -6015,26 +6136,26 @@ msgstr "ট্যাগ দ্বারা ফিল্টার"
 #: src/features/jobs/filters-sheet.tsx
 #: src/features/jobs/search-bar.tsx
 msgid "Filters"
-msgstr ""
+msgstr "ফিল্টার"
 
 #. The job search filters button with the place searched
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place}"
-msgstr ""
+msgstr "ফিল্টার · {place}"
 
 #. The job search filters button: the place searched and how many other filters are set
 #: src/features/jobs/search-bar.tsx
 msgid "Filters · {place} ({filters})"
-msgstr ""
+msgstr "ফিল্টার · {place} ({filters})"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Filters ({filters})"
-msgstr ""
+msgstr "ফিল্টার ({filters})"
 
 #. Template gallery filter: finance, banking, law and consulting jobs
 #: src/features/design/preset-names.ts
 msgid "Finance"
-msgstr ""
+msgstr "অর্থ"
 
 #: src/features/portfolio/create.tsx
 msgid "Find a resume"
@@ -6046,15 +6167,19 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Find jobs that fit"
-msgstr ""
+msgstr "মানানসই চাকরি খুঁজুন"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find measurable results in your source and add them to your intro."
 msgstr ""
 
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Find my works"
+msgstr "আমার কাজ খুঁজুন"
+
 #: src/features/portfolio/editor/ai.tsx
 msgid "Find numbers"
-msgstr ""
+msgstr "পরিসংখ্যান খুঁজুন"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -6078,7 +6203,7 @@ msgstr "ফিনিশ"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "First resume"
-msgstr ""
+msgstr "প্রথম জীবনবৃত্তান্ত"
 
 #: src/features/career/schedule-fields.tsx
 msgid "First run"
@@ -6101,7 +6226,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Fitness"
-msgstr ""
+msgstr "ফিটনেস"
 
 #: src/preview/page-parts.tsx
 msgid "Fits the page to the width"
@@ -6126,6 +6251,10 @@ msgstr "এডিটরে এগুলো ঠিক করুন"
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "ফর্মটি ফ্ল্যাটেন করুন, যাতে টেক্সট পৃষ্ঠার অংশ হয়ে যায়।"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Floating"
+msgstr ""
 
 #: src/features/entries/fields.ts
 msgid "Fluency"
@@ -6171,7 +6300,7 @@ msgstr ""
 
 #: src/features/design/type-group.tsx
 msgid "Font"
-msgstr ""
+msgstr "ফন্ট"
 
 #: src/features/design/typography-screen.tsx
 msgid "Font family"
@@ -6179,7 +6308,7 @@ msgstr "ফন্ট ফ্যামিলি"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Font limit reached"
-msgstr ""
+msgstr "ফন্টের সীমা পূর্ণ"
 
 #: src/features/letters/design.tsx
 msgid "Font pairing"
@@ -6199,7 +6328,7 @@ msgstr "ফন্টের ওজনসমূহ"
 
 #: src/features/design/preset-names.ts
 msgid "Food and drink"
-msgstr ""
+msgstr "খাবার ও পানীয়"
 
 #: src/features/letters/write.tsx
 msgid "For"
@@ -6227,7 +6356,7 @@ msgstr "উদাহরণ স্বরূপ: “{name}: আমি 2024 সা�
 
 #: src/features/onboarding/questions.tsx
 msgid "For example: Product designer, Data analyst."
-msgstr ""
+msgstr "যেমন: প্রোডাক্ট ডিজাইনার, ডেটা বিশ্লেষক।"
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -6288,11 +6417,11 @@ msgstr "গতকাল পাওয়া গেছে"
 
 #: src/features/onboarding/messages.ts
 msgid "Found: {list}"
-msgstr ""
+msgstr "পাওয়া গেছে: {list}"
 
 #: src/features/billing/plan.ts
 msgid "Free"
-msgstr ""
+msgstr "ফ্রি"
 
 #: src/features/auth/create-account-screen.tsx
 msgid "Free to start. You can add a photo, username and more later."
@@ -6301,7 +6430,7 @@ msgstr ""
 #. A recent job search that opens again today without counting
 #: src/features/jobs/recent-searches.tsx
 msgid "Free today"
-msgstr ""
+msgstr "আজ ফ্রি"
 
 #: src/features/design/page-group.tsx
 #: src/features/letters/design.tsx
@@ -6310,7 +6439,7 @@ msgstr "মুক্ত-ফর্ম"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Freelance"
-msgstr ""
+msgstr "ফ্রিল্যান্স"
 
 #: src/features/account/locale-names.ts
 msgid "French"
@@ -6319,7 +6448,7 @@ msgstr "ফরাসি"
 #. Template gallery filter: a first job or internship
 #: src/features/design/preset-names.ts
 msgid "Fresh graduate"
-msgstr ""
+msgstr "সদ্য স্নাতক"
 
 #: src/features/letters/write.tsx
 msgid "From"
@@ -6329,7 +6458,7 @@ msgstr "থেকে"
 #. placeholder {1}: formatDate(next.endsAt)
 #: src/features/billing/plan-card.tsx
 msgid "From {0} until {1}"
-msgstr ""
+msgstr "{0} থেকে {1} পর্যন্ত"
 
 #: src/features/profile/facts-labels.ts
 msgid "From a debrief"
@@ -6349,7 +6478,7 @@ msgstr "সহকারী বা API থেকে"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your account"
-msgstr ""
+msgstr "আপনার অ্যাকাউন্ট থেকে"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your cover letter"
@@ -6361,7 +6490,7 @@ msgstr "আপনার অভিজ্ঞতা এন্ট্রি থেক
 
 #: src/features/onboarding/source-fields.tsx
 msgid "From your GitHub sign-in."
-msgstr ""
+msgstr "যে GitHub অ্যাকাউন্ট দিয়ে সাইন ইন করেছেন তা থেকে।"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your message"
@@ -6369,11 +6498,11 @@ msgstr "আপনার বার্তা থেকে"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "From your preferences:"
-msgstr ""
+msgstr "আপনার পছন্দ থেকে:"
 
 #: src/features/write/add-section.tsx
 msgid "From your Profile"
-msgstr ""
+msgstr "আপনার প্রোফাইল থেকে"
 
 #: src/features/profile/facts-labels.ts
 msgid "From your resume"
@@ -6401,11 +6530,11 @@ msgstr "পূর্ণ প্রস্থ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Full-time"
-msgstr ""
+msgstr "পূর্ণকালীন"
 
 #: src/features/design/preset-names.ts
 msgid "Games and sports"
-msgstr ""
+msgstr "খেলা ও খেলাধুলা"
 
 #: src/features/portfolio/create.tsx
 msgid "Generate draft"
@@ -6413,7 +6542,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Gentle fade-in"
-msgstr ""
+msgstr "ধীরে দেখা যায়"
 
 #: src/features/account/locale-names.ts
 msgid "German"
@@ -6433,11 +6562,11 @@ msgstr "“মতামত নিন” প্রশ্ন, আপনার উ�
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Get job alerts"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন পান"
 
 #: src/features/home/new-roles.tsx
 msgid "Get new jobs for your search here every morning"
-msgstr ""
+msgstr "আপনার খোঁজের নতুন চাকরি প্রতিদিন সকালে এখানে পান"
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Get started"
@@ -6450,7 +6579,7 @@ msgstr "লম্বা হচ্ছে। \"ছোট\" চেষ্টা ক�
 #. Icon picker category: the Git version control tool
 #: src/features/design/preset-names.ts
 msgid "Git"
-msgstr ""
+msgstr "Git ভার্সন কন্ট্রোল"
 
 #: src/features/auth/welcome-screen.tsx
 msgid "GitHub"
@@ -6458,7 +6587,7 @@ msgstr "গিটহাব"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "GitHub username"
-msgstr ""
+msgstr "GitHub ব্যবহারকারীর নাম"
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
@@ -6479,7 +6608,7 @@ msgstr "… এ যান"
 #. Template gallery filter: civil service and state-owned companies (Indonesian: Pemerintahan & BUMN)
 #: src/features/design/preset-names.ts
 msgid "Government & state-owned"
-msgstr ""
+msgstr "সরকারি ও রাষ্ট্রায়ত্ত"
 
 #: src/features/entries/fields.ts
 msgid "Grade"
@@ -6526,7 +6655,7 @@ msgstr "ইতিমধ্যে একটি জীবনবৃত্তান�
 
 #: src/features/design/entries-group.tsx
 msgid "Header layout"
-msgstr ""
+msgstr "হেডারের বিন্যাস"
 
 #: src/features/design/typography-screen.tsx
 msgctxt "Headings or Titles (H1, H2, H3, H4, H5, H6)"
@@ -6559,7 +6688,7 @@ msgstr "শিরোনাম"
 
 #: src/features/design/preset-names.ts
 msgid "Health"
-msgstr ""
+msgstr "স্বাস্থ্য"
 
 #: src/features/workspace/practice/hear-it.tsx
 msgid "Hear it"
@@ -6567,7 +6696,7 @@ msgstr "শুনুন"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Heard back"
-msgstr ""
+msgstr "উত্তর এসেছে"
 
 #: src/features/account/locale-names.ts
 msgid "Hebrew"
@@ -6576,7 +6705,7 @@ msgstr "হিব্রু"
 #: src/features/account/help-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Help & legal"
-msgstr ""
+msgstr "সহায়তা ও আইনি তথ্য"
 
 #: src/features/assistant/coach.tsx
 msgid "Help me turn an accomplishment into a Situation, Task, Action, Result and Reflection story."
@@ -6589,13 +6718,14 @@ msgstr "Hex"
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
 #: src/features/write/entry-row.tsx
+#: src/features/write/section-row.tsx
 msgid "Hidden"
 msgstr "লুকানো"
 
 #. placeholder {0}: listing.title
 #: src/features/jobs/use-listing-actions.ts
 msgid "Hidden {0}. It won't show in your results again."
-msgstr ""
+msgstr "{0} লুকানো হয়েছে। ফলাফলে আর দেখাবে না।"
 
 #: src/features/home/new-roles.tsx
 msgid "Hidden from New roles"
@@ -6633,6 +6763,11 @@ msgstr ""
 msgid "Hide contact details"
 msgstr "যোগাযোগের বিবরণ লুকান"
 
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Hide details of {0}"
+msgstr "{0}-এর বিস্তারিত লুকান"
+
 #: src/features/write/entry-screen.tsx
 #: src/features/write/entry-sheet.tsx
 msgid "Hide from page"
@@ -6660,7 +6795,7 @@ msgstr "ছবি লুকান"
 
 #: src/features/jobs/listing-card.tsx
 msgid "Hide this job"
-msgstr ""
+msgstr "এই চাকরি লুকান"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Hide this work"
@@ -6763,7 +6898,7 @@ msgstr "আমি এই ভূমিকায় কতটা উপযুক�
 
 #: src/features/share/custom-domain.tsx
 msgid "HTTPS certificate"
-msgstr ""
+msgstr "HTTPS সার্টিফিকেট"
 
 #: src/features/account/locale-names.ts
 msgid "Hungarian"
@@ -6771,7 +6906,7 @@ msgstr "হাঙ্গেরিয়ান"
 
 #: src/features/jobs/format.ts
 msgid "Hybrid"
-msgstr ""
+msgstr "হাইব্রিড"
 
 #: src/features/design/typography-screen.tsx
 msgid "Hyphenation"
@@ -6796,7 +6931,7 @@ msgstr "আইকন"
 
 #: src/features/design/icon-picker.tsx
 msgid "Icon category"
-msgstr ""
+msgstr "আইকনের বিভাগ"
 
 #: src/features/entries/entry-fields.tsx
 msgid "Icon color"
@@ -6804,7 +6939,7 @@ msgstr "আইকনের রং"
 
 #: src/features/design/icons-group.tsx
 msgid "Icon style"
-msgstr ""
+msgstr "আইকনের স্টাইল"
 
 #: src/features/write/section-menu.tsx
 msgid "Icon…"
@@ -6812,7 +6947,7 @@ msgstr "আইকন..."
 
 #: src/features/design/design-pane.tsx
 msgid "Icons"
-msgstr ""
+msgstr "আইকনসমূহ"
 
 #: src/features/auth/forgot-password-screen.tsx
 msgid "If {sentTo} has a Rezumi account, a link to choose a new password is on its way. It works for one hour."
@@ -6832,7 +6967,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "If your DNS is on Cloudflare, set the CNAME record to DNS only (grey cloud)."
-msgstr ""
+msgstr "DNS Cloudflare-এ থাকলে CNAME রেকর্ড শুধু DNS (ধূসর মেঘ) করুন।"
 
 #: src/features/check/issue-card.tsx
 msgid "Ignore"
@@ -6866,17 +7001,21 @@ msgstr ""
 msgid "Import from projects"
 msgstr ""
 
+#: src/features/portfolio/editor/work.tsx
+msgid "Import from your website"
+msgstr "নিজের ওয়েবসাইট থেকে ইমপোর্ট করুন"
+
 #: src/features/write/add-section.tsx
 msgid "Import it"
 msgstr "এটি আমদানি করুন"
 
 #: src/features/documents/library-states.tsx
 msgid "Import the resume you have, or start a new one from your Profile."
-msgstr ""
+msgstr "বর্তমান জীবনবৃত্তান্ত ইমপোর্ট করুন অথবা প্রোফাইল থেকে নতুনটি শুরু করুন।"
 
 #: src/features/billing/credits.ts
 msgid "Import with AI"
-msgstr ""
+msgstr "এআই দিয়ে ইমপোর্ট করুন"
 
 #: src/features/documents/new-import.tsx
 #: src/features/history/format.ts
@@ -6895,6 +7034,11 @@ msgstr "আমদানি করা হচ্ছে"
 msgid "Importing it into your new resume…"
 msgstr "আপনার নতুন জীবনবৃত্তান্তে এটি আমদানি করা হচ্ছে..."
 
+#: src/api/ai-consent.ts
+#: src/features/onboarding/source-fields.tsx
+msgid "Importing your own site reads up to eleven of its pages. Their text goes to the AI; the pictures of the works you keep are copied to your portfolio's storage."
+msgstr "নিজের সাইট ইমপোর্ট করলে সর্বোচ্চ এগারোটি পেজ পড়া হয়। লেখা এআইয়ের কাছে যায়। রাখা কাজগুলোর ছবি পোর্টফোলিওর স্টোরেজে কপি হয়।"
+
 #: src/features/entries/improve.tsx
 msgid "Improve needs an AI provider. Connect one to continue."
 msgstr "উন্নতি% একজন AI প্রদানকারী প্রয়োজন। চালিয়ে যেতে একটি সংযুক্ত করুন।"
@@ -6911,7 +7055,7 @@ msgstr "উন্নতি হচ্ছে..."
 #: src/features/billing/credits.ts
 #: src/features/share/custom-domain.tsx
 msgid "In progress"
-msgstr ""
+msgstr "চলছে"
 
 #: src/features/design/template-card.tsx
 msgid "In use"
@@ -6919,7 +7063,7 @@ msgstr ""
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "In your Profile"
-msgstr ""
+msgstr "আপনার প্রোফাইলে"
 
 #: src/features/portfolio/inbox.tsx
 #: src/features/portfolio/overview.tsx
@@ -6928,11 +7072,11 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Include jobs that don't list pay"
-msgstr ""
+msgstr "বেতন উল্লেখ না করা চাকরিও দেখান"
 
 #: src/features/account/plan-screen.tsx
 msgid "Included"
-msgstr ""
+msgstr "অন্তর্ভুক্ত"
 
 #: src/features/write/picture-screen.tsx
 msgid "Increase {label}"
@@ -7007,7 +7151,7 @@ msgstr "আগ্রহসমূহ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Internship"
-msgstr ""
+msgstr "ইন্টার্নশিপ"
 
 #: src/features/applications/calendar/month-grid.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -7032,15 +7176,15 @@ msgstr ""
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview moved to {when}"
-msgstr ""
+msgstr "ইন্টারভিউ {when}-এ সরানো হয়েছে"
 
 #: src/features/applications/interview/use-reschedule.ts
 msgid "Interview now ends at {endTime}"
-msgstr ""
+msgstr "ইন্টারভিউ এখন {endTime}-এ শেষ হবে"
 
 #: src/features/billing/credits.ts
 msgid "Interview practice"
-msgstr ""
+msgstr "ইন্টারভিউ অনুশীলন"
 
 #: src/features/account/ai-privacy-screen.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -7082,11 +7226,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro"
-msgstr ""
+msgstr "পরিচিতি"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro background"
-msgstr ""
+msgstr "পরিচিতির পটভূমি"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Intro buttons"
@@ -7094,7 +7238,7 @@ msgstr ""
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Intro effect"
-msgstr ""
+msgstr "পরিচিতির ইফেক্ট"
 
 #: src/features/offers/open-questions.tsx
 msgid "Is equity part of the offer?"
@@ -7111,7 +7255,7 @@ msgstr "শেখার জন্য কোনো বাজেট আছে ক�
 #. Icon picker category: Islamic symbols such as mosques
 #: src/features/design/preset-names.ts
 msgid "Islam"
-msgstr ""
+msgstr "ইসলাম"
 
 #. placeholder {0}: issue.number
 #: src/features/check/parser-view.tsx
@@ -7162,7 +7306,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "It starts with your Profile. You can switch templates any time."
-msgstr ""
+msgstr "আপনার প্রোফাইল দিয়ে শুরু। যেকোনো সময় টেমপ্লেট বদলাতে পারবেন।"
 
 #: src/features/documents/purge-dialog.tsx
 msgid "It will be deleted for good and can't be restored."
@@ -7224,28 +7368,28 @@ msgstr "JavaScript"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/home/needs-you.tsx
 msgid "Job alert"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন"
 
 #: src/features/career/schedule-fields.tsx
 msgctxt "Short schedule kind in a segmented choice"
 msgid "Job alert"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন"
 
 #: src/features/jobs/jobs-screen.tsx
 msgid "Job alert deleted"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন মুছে ফেলা হয়েছে"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert on"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন চালু"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "Job alert paused"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন থামানো"
 
 #: src/features/career/schedule-fields.tsx
 msgid "Job alerts aren't available on this server yet."
-msgstr ""
+msgstr "এই সার্ভারে চাকরির নোটিফিকেশন এখনো নেই।"
 
 #: src/features/applications/detail/posting.tsx
 #: src/features/applications/save-review.tsx
@@ -7254,7 +7398,7 @@ msgstr "কাজের বিবরণ"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Job details"
-msgstr ""
+msgstr "চাকরির বিস্তারিত"
 
 #: src/features/check/check-pane.tsx
 msgid "Job match"
@@ -7279,7 +7423,7 @@ msgstr "কাজের সন্ধানে পৌঁছানো যায়
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Job search isn't available here yet"
-msgstr ""
+msgstr "এখানে এখনো চাকরি খোঁজা যায় না"
 
 #: src/features/applications/error.ts
 msgid "Job search isn't configured on this server. Paste a posting link instead."
@@ -7301,11 +7445,11 @@ msgstr "চাকরি"
 #: src/features/jobs/jobs-screen.tsx
 msgctxt "Job listings to search"
 msgid "Jobs"
-msgstr ""
+msgstr "চাকরিসমূহ"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Jobs couldn't be loaded. Try again in a moment."
-msgstr ""
+msgstr "চাকরি লোড হয়নি। একটু পরে আবার চেষ্টা করুন।"
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -7315,7 +7459,7 @@ msgstr "JSON"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Junior"
-msgstr ""
+msgstr "জুনিয়র"
 
 #: src/features/account/locale-names.ts
 msgid "Kannada"
@@ -7356,7 +7500,6 @@ msgstr ""
 #: src/features/career/schedule-sheet.tsx
 #: src/features/profile/stories.tsx
 #: src/shell/unsaved-changes.ts
-#: src/ui-legacy/overlays.tsx
 msgid "Keep editing"
 msgstr "সম্পাদনা চালিয়ে যান"
 
@@ -7405,6 +7548,7 @@ msgstr ""
 msgid "Keep mine"
 msgstr "আমার রাখা"
 
+#: src/draft/conflict-sheet.tsx
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/profile/conflict-sheet.tsx
 msgid "Keep my changes"
@@ -7524,7 +7668,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Label, e.g. Languages"
-msgstr ""
+msgstr "লেবেল, যেমন ভাষা"
 
 #: src/features/write/picture-screen.tsx
 msgid "Landscape"
@@ -7558,12 +7702,12 @@ msgstr "বড় লেখা"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 2 weeks"
-msgstr ""
+msgstr "গত ২ সপ্তাহ"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last 30 days"
-msgstr ""
+msgstr "গত ৩০ দিন"
 
 #: src/features/share/custom-domain.tsx
 msgid "Last checked {lastChecked} ago"
@@ -7572,7 +7716,7 @@ msgstr "শেষ যাচাই {lastChecked} আগে"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last day"
-msgstr ""
+msgstr "গত এক দিন"
 
 #: src/features/documents/document-menu-panels.tsx
 #: src/features/documents/library-toolbar.tsx
@@ -7582,7 +7726,7 @@ msgstr "শেষ সম্পাদিত"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter: posted within"
 msgid "Last week"
-msgstr ""
+msgstr "গত সপ্তাহ"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Later"
@@ -7599,7 +7743,7 @@ msgstr "লাতভীয়"
 #. Icon picker category: legal and justice icons
 #: src/features/design/preset-names.ts
 msgid "Law"
-msgstr ""
+msgstr "আইন"
 
 #: src/features/ats-checker/messages.ts
 msgid "Lay the text out horizontally. Rotated runs are often dropped or misplaced."
@@ -7616,7 +7760,7 @@ msgstr "লেআউট"
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Lead"
-msgstr ""
+msgstr "প্রধান"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Leads with why you fit"
@@ -7840,11 +7984,11 @@ msgstr "লিংকডইন"
 
 #: src/features/onboarding/messages.ts
 msgid "LinkedIn import isn't available right now. Add your LinkedIn export or a resume file instead."
-msgstr ""
+msgstr "LinkedIn ইমপোর্ট এখন পাওয়া যায় না। LinkedIn এক্সপোর্ট বা জীবনবৃত্তান্ত ফাইল যোগ করুন।"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "LinkedIn profile link"
-msgstr ""
+msgstr "LinkedIn প্রোফাইল লিংক"
 
 #: src/features/applications/detail/facts.tsx
 msgid "LinkedIn, a referral…"
@@ -7865,7 +8009,7 @@ msgstr "আপনার ব্যবহৃত টুল ও প্রযুক�
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Listings come from job data providers and may change. The original posting is the one to apply through."
-msgstr ""
+msgstr "বিজ্ঞপ্তি চাকরির ডেটা সেবাদাতাদের কাছ থেকে আসে এবং বদলাতে পারে। আসল বিজ্ঞপ্তিতে আবেদন করুন।"
 
 #: src/features/account/locale-names.ts
 msgid "Lithuanian"
@@ -7885,11 +8029,11 @@ msgstr "{url} এ লাইভ"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Living gradient"
-msgstr ""
+msgstr "চলমান গ্রেডিয়েন্ট"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Load more"
-msgstr ""
+msgstr "আরও লোড করুন"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Load more messages"
@@ -7929,7 +8073,7 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Loading jobs"
-msgstr ""
+msgstr "চাকরি লোড হচ্ছে"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Loading model suggestions… You can also enter any model ID."
@@ -7954,7 +8098,7 @@ msgstr "প্রোভাইডার লোড হচ্ছে…"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Loading recent job searches"
-msgstr ""
+msgstr "সাম্প্রতিক চাকরি খোঁজার তথ্য লোড হচ্ছে"
 
 #: src/preview/page.tsx
 msgid "Loading resume…"
@@ -8007,7 +8151,7 @@ msgstr "অবস্থান"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Location card"
-msgstr ""
+msgstr "অবস্থানের কার্ড"
 
 #: src/features/documents/document-menu.tsx
 #: src/features/documents/library-menu.tsx
@@ -8029,7 +8173,7 @@ msgstr "তালাবদ্ধ। সম্পাদনা করতে আন
 #. Icon picker category: brand and network logos
 #: src/features/design/preset-names.ts
 msgid "Logos"
-msgstr ""
+msgstr "লোগোসমূহ"
 
 #: src/features/design/icons-group.tsx
 msgid "Logos beside the tools a skill names, such as React, Python or Figma. The words always print."
@@ -8125,11 +8269,11 @@ msgstr "অনেক বুলেট একই বাক্যাংশ দি�
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Many postings don't list pay, especially outside the US, and few say whether they sponsor a visa."
-msgstr ""
+msgstr "অনেক বিজ্ঞপ্তিতে বেতন থাকে না, বিশেষত যুক্তরাষ্ট্রের বাইরে। ভিসা স্পনসরশিপের কথাও কম বলা হয়।"
 
 #: src/features/design/preset-names.ts
 msgid "Maps and places"
-msgstr ""
+msgstr "মানচিত্র ও স্থান"
 
 #: src/features/entries/dates-field.tsx
 msgid "Mar 2022"
@@ -8223,7 +8367,7 @@ msgstr "এই চাকরির বিজ্ঞপ্তির সাথে �
 
 #: src/features/jobs/listing-card.tsx
 msgid "Matches {matched} of {total} skills"
-msgstr ""
+msgstr "{total}টি দক্ষতার মধ্যে {matched}টি মেলে"
 
 #: src/features/letters/write.tsx
 msgid "Matches the resume ({summary})."
@@ -8244,7 +8388,7 @@ msgstr "MCP সার্ভার"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "Median to first reply"
-msgstr ""
+msgstr "প্রথম উত্তর পর্যন্ত সময়ের মধ্যক"
 
 #: src/features/check/writing-tab.tsx
 msgid "Medium"
@@ -8253,6 +8397,14 @@ msgstr "মাঝারি"
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
 msgid "Meets: {0}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu design"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Menu on phones"
 msgstr ""
 
 #: src/features/portfolio/inbox.tsx
@@ -8282,12 +8434,12 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Metrics"
-msgstr ""
+msgstr "সূচকসমূহ"
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Mid level"
-msgstr ""
+msgstr "মধ্যম স্তর"
 
 #: src/features/profile/preferences.tsx
 msgid "Minimum base salary"
@@ -8295,7 +8447,7 @@ msgstr "ন্যূনতম মূল বেতন"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Minimum yearly pay"
-msgstr ""
+msgstr "সর্বনিম্ন বার্ষিক বেতন"
 
 #. placeholder {0}: item.text
 #: src/features/offers/comparison.tsx
@@ -8329,7 +8481,7 @@ msgstr "মডেল: {label}"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Month"
-msgstr ""
+msgstr "মাস"
 
 #: src/features/applications/save-review.tsx
 msgid "More details"
@@ -8342,7 +8494,7 @@ msgstr "আরো ডাউনলোড ফরম্যাট"
 #. placeholder {0}: listing.title
 #: src/features/jobs/listing-card.tsx
 msgid "More for {0}"
-msgstr ""
+msgstr "{0}-এর জন্য আরও"
 
 #: src/features/entries/entry-fields.tsx
 msgid "More options"
@@ -8354,7 +8506,7 @@ msgstr "আরও ব্যক্তিগত"
 
 #: src/features/onboarding/template-choice.tsx
 msgid "More templates"
-msgstr ""
+msgstr "আরও টেমপ্লেট"
 
 #: src/features/ats-checker/messages.ts
 msgid "More than one email address appears."
@@ -8387,7 +8539,7 @@ msgstr "বেশিরভাগ এন্ট্রিতে কোনো তা
 
 #: src/features/onboarding/messages.ts
 msgid "Most of this profile is private, so little came in."
-msgstr ""
+msgstr "প্রোফাইলের বেশিরভাগ ব্যক্তিগত, তাই অল্প তথ্য পাওয়া গেছে।"
 
 #: src/features/letters/write.tsx
 msgid "Most recruiters read 180–320 words. The shaded band shows the range."
@@ -8443,6 +8595,7 @@ msgstr ""
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8454,9 +8607,17 @@ msgstr "নিচে সরান"
 msgid "Move it to the main column"
 msgstr "এটিকে প্রধান কলামে নিয়ে যান"
 
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move left"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Move real content into the body of the page; some software discards the margins."
 msgstr "প্রকৃত কনটেন্ট পৃষ্ঠার মূল অংশে নিয়ে আসুন; কিছু সফটওয়্যার মার্জিন বাদ দেয়।"
+
+#: src/features/portfolio/editor/pictures.tsx
+msgid "Move right"
+msgstr ""
 
 #: src/features/entries/entry-fields.tsx
 msgid "Move role down"
@@ -8499,6 +8660,7 @@ msgstr "এ যান..."
 #: src/features/design/section-move-sheet.tsx
 #: src/features/entries/entry-editor.tsx
 #: src/features/portfolio/editor/fields.tsx
+#: src/features/portfolio/editor/pictures.tsx
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/entry-row.tsx
 #: src/features/write/section-menu.tsx
@@ -8529,7 +8691,7 @@ msgstr ""
 
 #: src/features/design/preset-names.ts
 msgid "Music and video"
-msgstr ""
+msgstr "সংগীত ও ভিডিও"
 
 #: src/features/account/profile.tsx
 #: src/features/ai/provider-editor.tsx
@@ -8609,6 +8771,10 @@ msgstr ""
 msgid "Native & fonts"
 msgstr "নেটিভ কোড ও ফন্ট"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/features/ai/provider-list.tsx
 msgid "Needs attention"
 msgstr "মনোযোগ প্রয়োজন"
@@ -8666,7 +8832,7 @@ msgstr "নতুন কথোপকথন"
 
 #: src/features/documents/library-states.tsx
 msgid "New cover letter"
-msgstr ""
+msgstr "নতুন কভার লেটার"
 
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-document-screen.tsx
@@ -8677,7 +8843,7 @@ msgstr "নতুন নথি"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "New job alert"
-msgstr ""
+msgstr "নতুন চাকরির নোটিফিকেশন"
 
 #: src/features/documents/new-choices.tsx
 msgid "New letter"
@@ -8696,7 +8862,7 @@ msgstr "নতুন পাসওয়ার্ড"
 #: src/features/documents/library-states.tsx
 #: src/features/documents/new-choices.tsx
 msgid "New resume"
-msgstr ""
+msgstr "নতুন জীবনবৃত্তান্ত"
 
 #: src/features/profile/details.tsx
 msgid "New resumes, letters and your portfolio start from these details."
@@ -8712,11 +8878,11 @@ msgstr "নতুন সময়সূচি"
 
 #: src/features/jobs/search-problem.tsx
 msgid "New searches are limited right now. Results you already opened stay available."
-msgstr ""
+msgstr "নতুন খোঁজ এখন সীমিত। আগে খোলা ফলাফল পাওয়া যাবে।"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "New searches are limited right now. These are results saved earlier; try again tomorrow."
-msgstr ""
+msgstr "নতুন খোঁজ এখন সীমিত। এগুলো আগে সংরক্ষিত ফল। কাল আবার চেষ্টা করুন।"
 
 #: src/features/write/entry-actions.tsx
 msgid "New section"
@@ -8724,7 +8890,7 @@ msgstr "নতুন বিভাগ"
 
 #: src/features/profile/stories.tsx
 msgid "New story"
-msgstr ""
+msgstr "নতুন গল্প"
 
 #: src/features/assistant/conversation.tsx
 msgid "New suggested edits"
@@ -8745,11 +8911,11 @@ msgstr ""
 
 #: src/features/onboarding/intro-screen.tsx
 msgid "Next"
-msgstr ""
+msgstr "পরবর্তী"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next day"
-msgstr ""
+msgstr "পরের দিন"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Next days"
@@ -8838,7 +9004,7 @@ msgstr "কোনো পরিবর্তনের দরকার নেই।
 
 #: src/features/applications/detail/contacts.tsx
 msgid "No contacts yet"
-msgstr ""
+msgstr "এখনো যোগাযোগের তথ্য নেই"
 
 #: src/features/ats-checker/messages.ts
 msgid "No conventional section headings were found."
@@ -8859,7 +9025,7 @@ msgstr "কোন দেশ খুঁজে পাওয়া যায়ন�
 
 #: src/features/account/plan-screen.tsx
 msgid "No credit activity yet."
-msgstr ""
+msgstr "এখনো ক্রেডিটের কোনো লেনদেন নেই।"
 
 #: src/features/share/custom-domain.tsx
 msgid "No custom domain connected."
@@ -8887,7 +9053,7 @@ msgstr "কোনো শিক্ষা সেকশন পাওয়া য�
 
 #: src/features/portfolio/editor/design.tsx
 msgid "No effect"
-msgstr ""
+msgstr "ইফেক্ট নেই"
 
 #: src/features/check/messages.ts
 msgid "No email address"
@@ -8899,7 +9065,7 @@ msgstr "কোনো ইমেইল ঠিকানা পাওয়া য�
 
 #: src/features/billing/plan-card.tsx
 msgid "No end date"
-msgstr ""
+msgstr "শেষের তারিখ নেই"
 
 #: src/features/workspace/fit/requirement-card.tsx
 msgid "No evidence yet"
@@ -8915,7 +9081,7 @@ msgstr "লিংক করার মতো এখনও কোনো তথ্�
 
 #: src/features/profile/facts.tsx
 msgid "No facts yet"
-msgstr ""
+msgstr "এখনো তথ্য নেই"
 
 #: src/features/design/typography-screen.tsx
 msgid "No font matches “{query}”."
@@ -8924,7 +9090,7 @@ msgstr ""
 #: src/features/design/icon-picker.tsx
 #: src/features/entries/icon-picker.tsx
 msgid "No icon"
-msgstr ""
+msgstr "আইকন নেই"
 
 #. placeholder {0}: query.trim()
 #: src/features/design/icon-picker.tsx
@@ -8942,7 +9108,7 @@ msgstr "এখনো চাকরি নেই"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "No jobs match yet."
-msgstr ""
+msgstr "এখনো কোনো চাকরি মেলেনি।"
 
 #: src/features/account/api-keys.tsx
 msgid "No keys yet."
@@ -8958,7 +9124,7 @@ msgstr "কোনো ভাষা মেলে না।"
 
 #: src/features/documents/library-states.tsx
 msgid "No letters yet"
-msgstr ""
+msgstr "এখনো চিঠি নেই"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8986,15 +9152,15 @@ msgstr ""
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again today at {clock}."
-msgstr ""
+msgstr "নতুন পদ নেই। চাকরির নোটিফিকেশন আজ {clock}-এ আবার যাচাই করবে।"
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert checks again tomorrow at {clock}."
-msgstr ""
+msgstr "নতুন পদ নেই। চাকরির নোটিফিকেশন কাল {clock}-এ আবার যাচাই করবে।"
 
 #: src/features/home/new-roles.tsx
 msgid "No new roles. Your job alert is paused."
-msgstr ""
+msgstr "নতুন পদ নেই। চাকরির নোটিফিকেশন থামানো আছে।"
 
 #: src/features/offers/offers-screen.tsx
 msgid "No offers to compare yet"
@@ -9010,7 +9176,7 @@ msgstr "কোনো ফোন নম্বর পাওয়া যায়�
 
 #: src/features/onboarding/source-review.tsx
 msgid "No photo"
-msgstr ""
+msgstr "ছবি নেই"
 
 #: src/features/write/basics-screen.tsx
 msgid "No photo. Most ATS ignore photos; some regions expect one."
@@ -9022,7 +9188,7 @@ msgstr ""
 
 #: src/features/onboarding/messages.ts
 msgid "No public repositories of your own, so no projects came in."
-msgstr ""
+msgstr "নিজস্ব পাবলিক রিপোজিটরি নেই, তাই প্রকল্প আসেনি।"
 
 #: src/features/applications/insights/reply-figures.tsx
 msgid "No replies yet"
@@ -9042,7 +9208,7 @@ msgstr ""
 
 #: src/features/documents/library-states.tsx
 msgid "No resumes yet"
-msgstr ""
+msgstr "এখনো জীবনবৃত্তান্ত নেই"
 
 #: src/auth/messages.ts
 msgid "No Rezumi server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
@@ -9050,15 +9216,15 @@ msgstr "এই ঠিকানায় কোনো Rezumi সার্ভা�
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another cover letter"
-msgstr ""
+msgstr "নতুন কভার লেটারের জায়গা নেই"
 
 #: src/features/career/schedule-body.tsx
 msgid "No room for another job alert"
-msgstr ""
+msgstr "নতুন চাকরির নোটিফিকেশনের জায়গা নেই"
 
 #: src/features/billing/plan-alert.ts
 msgid "No room for another resume"
-msgstr ""
+msgstr "নতুন জীবনবৃত্তান্তের জায়গা নেই"
 
 #: src/features/account/ai-privacy-screen.tsx
 msgid "No scheduled AI approvals."
@@ -9120,7 +9286,7 @@ msgstr ""
 
 #: src/features/offers/cells.ts
 msgid "No time given"
-msgstr ""
+msgstr "সময় দেওয়া হয়নি"
 
 #. placeholder {0}: query.trim()
 #: src/features/applications/interview/zone-list.tsx
@@ -9151,6 +9317,14 @@ msgstr ""
 msgid "No work-experience section was found."
 msgstr "কোনো কর্ম-অভিজ্ঞতা সেকশন পাওয়া যায়নি।"
 
+#: src/features/onboarding/messages.ts
+msgid "No works were found on this site."
+msgstr "এই সাইটে কোনো কাজ পাওয়া যায়নি।"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "No works were found on this site. Add them one by one, or try another address."
+msgstr "এই সাইটে কাজ পাওয়া যায়নি। একটি করে যোগ করুন বা অন্য ঠিকানা দিন।"
+
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/design/colors-screen.tsx
 #: src/features/entries/entry-fields.tsx
@@ -9161,7 +9335,7 @@ msgstr "কোনোটিই নয়"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent"
 msgid "None"
-msgstr ""
+msgstr "কোনোটিই নয়"
 
 #: src/features/workspace/practice/answer-panel.tsx
 msgid "None of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). Add one, or type your answer."
@@ -9195,11 +9369,11 @@ msgstr "এখনও সংযুক্ত নয়। যেখানে আ�
 
 #: src/features/billing/ai-source.ts
 msgid "Not enough Rezumi AI credits"
-msgstr ""
+msgstr "Rezumi AI ক্রেডিট যথেষ্ট নয়"
 
 #: src/features/onboarding/messages.ts
 msgid "Not enough Rezumi AI credits to read it."
-msgstr ""
+msgstr "এটি পড়ার জন্য Rezumi AI ক্রেডিট যথেষ্ট নয়।"
 
 #: src/features/profile/career.tsx
 msgid "Not finished: add the main detail."
@@ -9225,7 +9399,7 @@ msgstr ""
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Not in your Profile yet"
-msgstr ""
+msgstr "এখনো প্রোফাইলে নেই"
 
 #: src/features/check/job-match.tsx
 msgid "Not in your resume · add only if true"
@@ -9233,7 +9407,7 @@ msgstr "আপনার জীবনবৃত্তান্তে নেই · 
 
 #: src/features/account/plan-screen.tsx
 msgid "Not included"
-msgstr ""
+msgstr "অন্তর্ভুক্ত নয়"
 
 #: src/features/assistant/messages.tsx
 #: src/features/onboarding/onboarding-screen.tsx
@@ -9293,7 +9467,7 @@ msgstr "নোটস"
 
 #: src/features/design/preset-names.ts
 msgid "Notes and tasks"
-msgstr ""
+msgstr "নোট ও করণীয়"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
@@ -9309,7 +9483,7 @@ msgstr "কোনো কিছুই একটি ভূমিকাকে চ�
 
 #: src/features/documents/library-states.tsx
 msgid "Nothing matches “{query}”"
-msgstr ""
+msgstr "“{query}” দিয়ে কিছু মেলেনি"
 
 #: src/features/applications/detail/document-choice.tsx
 #: src/features/career/schedule-fields.tsx
@@ -9323,7 +9497,7 @@ msgstr "কিছুই এই ফিল্টার মেলে না"
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Nothing new to add"
-msgstr ""
+msgstr "যোগ করার মতো নতুন কিছু নেই"
 
 #: src/features/applications/calendar/agenda-list.tsx
 msgid "Nothing on this day."
@@ -9343,7 +9517,7 @@ msgstr "এখনও কিছু নির্ধারিত হয়নি।
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing to add from here."
-msgstr ""
+msgstr "এখান থেকে যোগ করার কিছু নেই।"
 
 #: src/features/workspace/messages/proposal-card.tsx
 msgid "Nothing to apply"
@@ -9367,7 +9541,7 @@ msgstr "পর্যালোচনা করার কিছুই নেই।
 
 #: src/features/onboarding/messages.ts
 msgid "Nothing was found at that address. Check it and try again."
-msgstr ""
+msgstr "এই ঠিকানায় কিছু পাওয়া যায়নি। ঠিকানা যাচাই করে আবার চেষ্টা করুন।"
 
 #: src/features/profile/preferences.tsx
 msgid "Notice period (weeks)"
@@ -9390,7 +9564,7 @@ msgstr "এখন"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number"
-msgstr ""
+msgstr "সংখ্যা"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Number format"
@@ -9441,7 +9615,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Offers visa sponsorship"
-msgstr ""
+msgstr "ভিসা স্পনসরশিপ দেয়"
 
 #: src/features/onboarding/questions.tsx
 #: src/features/profile/preferences.tsx
@@ -9469,10 +9643,6 @@ msgstr ""
 msgid "Offline. Changes are waiting to save."
 msgstr ""
 
-#: src/shell/offline-strip.tsx
-msgid "Offline. Edits are saved on this device and sync when you reconnect."
-msgstr "অফলাইন। সম্পাদনাগুলি এই ডিভাইসে সংরক্ষিত হয় এবং যখন আপনি পুনরায় সংযোগ করেন তখন সিঙ্ক হয়৷"
-
 #: src/features/billing/ai-source.ts
 #: src/features/billing/plan-alert.ts
 msgid "OK"
@@ -9489,7 +9659,7 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "On-site"
-msgstr ""
+msgstr "কর্মস্থলে"
 
 #: src/features/share/link.tsx
 msgid "On. Anyone with the link can see your web page."
@@ -9512,7 +9682,7 @@ msgstr "এক কলাম"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "One line"
-msgstr ""
+msgstr "এক লাইন"
 
 #. Helper note explaining the keep-together limitation
 #: src/features/design/section-move-sheet.tsx
@@ -9597,7 +9767,7 @@ msgstr "আবেদন খুলুন"
 #: src/features/applications/insights/insights-screen.tsx
 #: src/features/offers/offers-screen.tsx
 msgid "Open applications"
-msgstr ""
+msgstr "আবেদন খুলুন"
 
 #: src/features/home/needs-you.tsx
 msgid "Open briefing"
@@ -9637,7 +9807,7 @@ msgstr ""
 
 #: src/features/portfolio/create.tsx
 msgid "Open portfolio"
-msgstr ""
+msgstr "পোর্টফোলিও খুলুন"
 
 #: src/shell/app-drawer.tsx
 msgid "Open Profile"
@@ -9677,7 +9847,7 @@ msgstr "ফাইলটি Word এ খুলুন এবং প্রথমে
 #: src/features/applications/detail/posting.tsx
 #: src/features/workspace/context-column.tsx
 msgid "Open the posting"
-msgstr ""
+msgstr "মূল চাকরির বিজ্ঞপ্তি খুলুন"
 
 #: src/features/home/new-roles.tsx
 msgid "Open the schedule"
@@ -9685,7 +9855,7 @@ msgstr "সময়সূচি খুলুন"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Open to work"
-msgstr ""
+msgstr "কাজের সুযোগের জন্য প্রস্তুত"
 
 #: src/features/share/link.tsx
 msgid "Open web page"
@@ -9837,7 +10007,7 @@ msgstr ""
 
 #: src/features/onboarding/source-review.tsx
 msgid "Other details"
-msgstr ""
+msgstr "অন্যান্য তথ্য"
 
 #. placeholder {0}: others.length
 #: src/features/assistant/threads.tsx
@@ -9850,7 +10020,7 @@ msgstr "পুরানো: এর পর থেকে পাঠ্যটি প
 
 #: src/features/design/preset-names.ts
 msgid "Outer space"
-msgstr ""
+msgstr "মহাকাশ"
 
 #: src/features/account/help-screen.tsx
 msgid "Over-the-air update"
@@ -9858,7 +10028,7 @@ msgstr ""
 
 #: src/features/share/custom-domain.tsx
 msgid "Ownership proven"
-msgstr ""
+msgstr "মালিকানা যাচাই হয়েছে"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -9964,7 +10134,7 @@ msgstr "অনুচ্ছেদ {n}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Part-time"
-msgstr ""
+msgstr "খণ্ডকালীন"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Partly"
@@ -10017,7 +10187,7 @@ msgstr "একটি চাকরির পোস্টিং পেস্ট �
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Paste a link"
-msgstr ""
+msgstr "একটি লিংক পেস্ট করুন"
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste a message from {company}"
@@ -10025,7 +10195,7 @@ msgstr "{company} থেকে একটি বার্তা আটকান"
 
 #: src/features/offers/offer-header.tsx
 msgid "Paste an offer into an application's Messages section."
-msgstr ""
+msgstr "আবেদনের বার্তা বিভাগে অফার পেস্ট করুন।"
 
 #: src/features/workspace/messages/paste-box.tsx
 msgid "Paste the email or message, without the signature."
@@ -10045,7 +10215,7 @@ msgstr "আপনার কী পেস্ট করুন"
 
 #: src/features/onboarding/messages.ts
 msgid "Paste your profile link, like linkedin.com/in/your-name."
-msgstr ""
+msgstr "প্রোফাইলের লিংক পেস্ট করুন, যেমন linkedin.com/in/your-name।"
 
 #: src/features/check/posting.tsx
 msgid "Pasted posting"
@@ -10066,12 +10236,12 @@ msgstr "বিরতিতে থাকা সময়সূচির সেট
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year"
-msgstr ""
+msgstr "বছরে {pay} থেকে বেতন"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Pay from {pay} a year, or not listed"
-msgstr ""
+msgstr "বছরে {pay} থেকে বা উল্লেখ নেই"
 
 #: src/features/profile/preferences.tsx
 msgid "Pay period"
@@ -10079,7 +10249,7 @@ msgstr "বেতনের মেয়াদ"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "PDF"
-msgstr ""
+msgstr "PDF নথি"
 
 #: src/features/letters/share.tsx
 #: src/features/share/download.tsx
@@ -10100,7 +10270,7 @@ msgstr ""
 
 #: src/features/onboarding/source-fields.tsx
 msgid "PDF, Word, a LinkedIn export or a Rezumi file"
-msgstr ""
+msgstr "PDF, Word, LinkedIn এক্সপোর্ট বা Rezumi ফাইল"
 
 #: src/features/documents/new-choices.tsx
 msgid "PDF, Word, Rezumi, JSON Resume or LinkedIn export. We fill in every section and flag anything we're unsure of. Up to 10 MB."
@@ -10110,7 +10280,7 @@ msgstr ""
 #: src/features/design/preset-names.ts
 #: src/features/workspace/context-column.tsx
 msgid "People"
-msgstr ""
+msgstr "মানুষ"
 
 #: src/features/profile/preferences.tsx
 msgid "Per hour"
@@ -10122,7 +10292,7 @@ msgstr "প্রতি মাসে"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Per work"
-msgstr ""
+msgstr "কাজ অনুযায়ী"
 
 #: src/features/profile/preferences.tsx
 msgid "Per year"
@@ -10138,7 +10308,7 @@ msgstr "ফার্সি"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "Personal website"
-msgstr ""
+msgstr "ব্যক্তিগত ওয়েবসাইট"
 
 #: src/features/entries/basics-form.tsx
 #: src/features/entries/fields.ts
@@ -10154,7 +10324,7 @@ msgstr "ফোন (ঐচ্ছিক)"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Phones"
-msgstr ""
+msgstr "ফোন"
 
 #: src/features/entries/photo-field.tsx
 #: src/features/onboarding/source-review.tsx
@@ -10178,7 +10348,7 @@ msgstr "পাতায় ছবি।"
 
 #: src/features/design/preset-names.ts
 msgid "Photos and cameras"
-msgstr ""
+msgstr "ছবি ও ক্যামেরা"
 
 #: src/features/entries/dates-field.tsx
 msgid "Pick {label}"
@@ -10194,7 +10364,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Pick a look for your first resume"
-msgstr ""
+msgstr "প্রথম জীবনবৃত্তান্তের ডিজাইন বেছে নিন"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
@@ -10226,7 +10396,11 @@ msgstr ""
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Pictures"
-msgstr ""
+msgstr "ছবিসমূহ"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Pictures are copied to your portfolio's storage and count toward its space."
+msgstr "ছবিগুলো পোর্টফোলিওর স্টোরেজে কপি হয় এবং জায়গা নেয়।"
 
 #: src/features/portfolio/editor/assistant.tsx
 msgid "Pictures for AI"
@@ -10238,7 +10412,7 @@ msgstr "পাইপলাইন প্রবাহ"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Plain"
-msgstr ""
+msgstr "সাদামাটা"
 
 #: src/features/workspace/apply/share-answers.tsx
 msgid "Plain text (.txt)"
@@ -10252,7 +10426,7 @@ msgstr "শিরোনাম সহ সরল পাঠ্য। চাকর�
 #: src/features/account/plan-screen.tsx
 #: src/shell/account-menu.tsx
 msgid "Plan"
-msgstr ""
+msgstr "প্ল্যান"
 
 #: src/features/workspace/prepare/plan.tsx
 msgid "Plan again"
@@ -10272,7 +10446,7 @@ msgstr "আপনার সপ্তাহের পরিকল্পনা ক
 
 #: src/features/account/plan-screen.tsx
 msgid "Plans don't apply to your account yet, so everything is open."
-msgstr ""
+msgstr "আপনার অ্যাকাউন্টে প্ল্যান এখনো প্রযোজ্য নয়, তাই সব খোলা আছে।"
 
 #: src/features/workspace/practice/answer-editor.tsx
 msgid "Play recording"
@@ -10299,7 +10473,7 @@ msgstr "ঘষামাজা করা হচ্ছে"
 #: src/features/search/search-screen.tsx
 #: src/shell/app-tabs.tsx
 msgid "Portfolio"
-msgstr ""
+msgstr "পোর্টফোলিও"
 
 #: src/features/portfolio/editor/assistant.tsx
 #: src/features/portfolio/editor/screen.tsx
@@ -10325,7 +10499,7 @@ msgstr ""
 
 #: src/features/portfolio/preview.tsx
 msgid "Portfolio preview"
-msgstr ""
+msgstr "পোর্টফোলিওর পূর্বরূপ"
 
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/overview.tsx
@@ -10352,7 +10526,7 @@ msgstr "পদবি"
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Posted"
-msgstr ""
+msgstr "প্রকাশিত"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10361,19 +10535,19 @@ msgstr ""
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 2 weeks"
-msgstr ""
+msgstr "গত ২ সপ্তাহে প্রকাশিত"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last 30 days"
-msgstr ""
+msgstr "গত ৩০ দিনে প্রকাশিত"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last day"
-msgstr ""
+msgstr "গত এক দিনে প্রকাশিত"
 
 #: src/features/jobs/format.ts
 msgid "Posted in the last week"
-msgstr ""
+msgstr "গত সপ্তাহে প্রকাশিত"
 
 #: src/features/jobs/format.ts
 msgctxt "Job listing"
@@ -10398,13 +10572,13 @@ msgstr "চাকরির বিজ্ঞপ্তি"
 #: src/features/applications/board/board-card.tsx
 #: src/features/applications/list/list-row.tsx
 msgid "Posting closed"
-msgstr ""
+msgstr "চাকরির বিজ্ঞপ্তি বন্ধ"
 
 #. The employer took down the job posting of this application, on that date
 #. placeholder {0}: date(application.postingClosedAt)
 #: src/features/applications/detail/detail-header.tsx
 msgid "Posting closed {0}"
-msgstr ""
+msgstr "বিজ্ঞপ্তি {0} তারিখে বন্ধ"
 
 #: src/features/check/posting.tsx
 msgid "Posting from the linked application"
@@ -10417,7 +10591,7 @@ msgstr ""
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms"
-msgstr ""
+msgstr "বিজ্ঞপ্তির শর্ত"
 
 #: src/features/check/job-match.tsx
 msgid "Posting terms in your resume"
@@ -10507,16 +10681,12 @@ msgstr "বর্তমান"
 
 #: src/features/design/preset-names.ts
 msgid "Presentations"
-msgstr ""
-
-#: src/ui-legacy/overlays.tsx
-msgid "Press and hold"
-msgstr "চেপে ধরে রাখুন"
+msgstr "প্রেজেন্টেশন"
 
 #: src/features/portfolio/editor/screen.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Preview"
-msgstr ""
+msgstr "পূর্বরূপ"
 
 #: src/features/portfolio/preview.tsx
 msgid "Preview size"
@@ -10541,7 +10711,7 @@ msgstr ""
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous day"
-msgstr ""
+msgstr "আগের দিন"
 
 #: src/features/applications/calendar/calendar-toolbar.tsx
 msgid "Previous days"
@@ -10612,11 +10782,11 @@ msgstr "ব্যক্তিগত। শুধুমাত্র আপনি 
 
 #: src/features/billing/credits.ts
 msgid "Pro AI credits"
-msgstr ""
+msgstr "Pro AI ক্রেডিট"
 
 #: src/features/entries/basics-form.tsx
 msgid "Product designer"
-msgstr ""
+msgstr "প্রোডাক্ট ডিজাইনার"
 
 #: src/features/design/preset-names.ts
 msgid "Professional"
@@ -10669,7 +10839,7 @@ msgstr "প্রোফাইলসমূহ"
 
 #: src/features/design/preset-names.ts
 msgid "Programming"
-msgstr ""
+msgstr "প্রোগ্রামিং"
 
 #: src/features/design/colors-screen.tsx
 msgid "Progress bar"
@@ -10743,7 +10913,7 @@ msgstr ""
 
 #: src/features/portfolio/overview.tsx
 msgid "Published"
-msgstr ""
+msgstr "প্রকাশিত"
 
 #: src/features/entries/fields.ts
 msgid "Publisher"
@@ -10752,6 +10922,10 @@ msgstr "প্রকাশক"
 #: src/features/portfolio/overview.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Publishing settings"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Pure gray"
 msgstr ""
 
 #: src/features/ats-checker/messages.ts
@@ -10793,7 +10967,7 @@ msgstr "প্রশ্ন সরানো হয়েছে"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Questions"
-msgstr ""
+msgstr "প্রশ্ন"
 
 #: src/features/offers/open-questions.tsx
 msgid "Questions copied"
@@ -10806,7 +10980,7 @@ msgstr "যে প্রশ্নগুলো করবেন"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Quote"
-msgstr ""
+msgstr "উদ্ধৃতি"
 
 #: src/features/portfolio/editor/metric.tsx
 msgid "Rating"
@@ -10882,8 +11056,12 @@ msgid "Read the resume"
 msgstr "জীবনবৃত্তান্ত পড়া হয়েছে"
 
 #: src/features/onboarding/source-fields.tsx
+msgid "Read with AI: your home page and up to ten pages about your work."
+msgstr "এআই দিয়ে পড়ুন: হোমপেজ এবং আপনার কাজ নিয়ে সর্বোচ্চ দশটি পেজ।"
+
+#: src/features/onboarding/source-fields.tsx
 msgid "Read with AI. Only what's on the page comes in."
-msgstr ""
+msgstr "এআই দিয়ে পড়ুন। পেজে যা আছে শুধু সেটিই আসে।"
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10904,7 +11082,7 @@ msgstr "ফাইল পড়া এবং বিভাগ খুঁজে ব�
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading the file…"
-msgstr ""
+msgstr "ফাইল পড়া হচ্ছে…"
 
 #: src/features/workspace/working.ts
 msgid "Reading the message"
@@ -10938,9 +11116,19 @@ msgstr "AI এর সাথে এই ফাইলটি পড়ার জন�
 msgid "Reading Word files needs an AI connection. Add one in Settings → AI providers, or choose a PDF instead."
 msgstr ""
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/onboarding/messages.ts
+msgid "Reading work {0} of {1}…"
+msgstr "{1}টির মধ্যে {0} নম্বর কাজ পড়া হচ্ছে…"
+
 #: src/features/workspace/working.ts
 msgid "Reading your answer"
 msgstr "আপনার উত্তর পড়া হচ্ছে"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your details…"
+msgstr "আপনার তথ্য পড়া হচ্ছে…"
 
 #: src/features/workspace/working.ts
 msgid "Reading your notes"
@@ -10948,12 +11136,16 @@ msgstr "আপনার নোট পড়া হচ্ছে"
 
 #: src/features/onboarding/source-progress.tsx
 msgid "Reading your profile…"
-msgstr ""
+msgstr "আপনার প্রোফাইল পড়া হচ্ছে…"
+
+#: src/features/onboarding/messages.ts
+msgid "Reading your site…"
+msgstr "আপনার সাইট পড়া হচ্ছে…"
 
 #: src/features/onboarding/source-progress.tsx
 #: src/features/profile/bring-screen.tsx
 msgid "Reading…"
-msgstr ""
+msgstr "পড়া হচ্ছে…"
 
 #: src/features/ats-checker/checker.tsx
 #: src/features/check/score-card.tsx
@@ -10976,15 +11168,15 @@ msgstr "স্মৃতি থেকে"
 
 #: src/features/home/recent-documents.tsx
 msgid "Recent documents"
-msgstr ""
+msgstr "সাম্প্রতিক নথি"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent job searches"
-msgstr ""
+msgstr "সাম্প্রতিক চাকরি খোঁজা"
 
 #: src/features/jobs/recent-searches.tsx
 msgid "Recent searches"
-msgstr ""
+msgstr "সাম্প্রতিক খোঁজ"
 
 #: src/features/letters/write.tsx
 msgid "Recipient"
@@ -11067,7 +11259,7 @@ msgstr "সেদিন সকালে ব্রিফিং রিফ্রে
 
 #: src/features/account/help-screen.tsx
 msgid "Refund policy"
-msgstr ""
+msgstr "টাকা ফেরতের নীতি"
 
 #: src/features/workspace/prepare/soon.tsx
 msgid "Rehearse aloud"
@@ -11141,12 +11333,12 @@ msgstr "রিমোট"
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote anywhere"
-msgstr ""
+msgstr "যেকোনো জায়গা থেকে রিমোট"
 
 #: src/features/jobs/format.ts
 msgctxt "Job search filter"
 msgid "Remote in this country"
-msgstr ""
+msgstr "এই দেশ থেকে রিমোট"
 
 #: src/features/design/uploaded-fonts.tsx
 #: src/features/portfolio/editor/fields.tsx
@@ -11166,7 +11358,7 @@ msgstr "{0} সরান"
 #. placeholder {0}: search.criteria.query
 #: src/features/jobs/recent-searches.tsx
 msgid "Remove {0} from recent searches"
-msgstr ""
+msgstr "সাম্প্রতিক খোঁজ থেকে {0} সরান"
 
 #: src/features/assistant/messages.tsx
 #: src/features/profile/search-regions-field.tsx
@@ -11208,7 +11400,7 @@ msgstr "ফাইল সরান"
 
 #: src/features/entries/custom-fields.tsx
 msgid "Remove label"
-msgstr ""
+msgstr "লেবেল সরান"
 
 #: src/features/portfolio/publish.tsx
 #: src/features/share/web-page.tsx
@@ -11299,7 +11491,7 @@ msgstr "আবার খুলুন"
 
 #: src/features/write/entry-row.tsx
 msgid "Reorder {name}"
-msgstr ""
+msgstr "“{name}”-এর ক্রম বদলান"
 
 #: src/features/portfolio/editor/work.tsx
 #: src/features/write/section-row.tsx
@@ -11340,7 +11532,7 @@ msgstr "আবেদনে “{current}”-এর জায়গা নেয�
 
 #: src/features/portfolio/preview.tsx
 msgid "Replay intro"
-msgstr ""
+msgstr "পরিচিতি আবার চালান"
 
 #: src/features/workspace/working.ts
 msgid "Reply"
@@ -11348,7 +11540,7 @@ msgstr "জবাব"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Reply by email"
-msgstr ""
+msgstr "ইমেইলে উত্তর দিন"
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "Reply copied"
@@ -11491,11 +11683,11 @@ msgstr "জীবনবৃত্তান্ত পৃষ্ঠা {0}"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Resume PDF"
-msgstr ""
+msgstr "জীবনবৃত্তান্তের PDF"
 
 #: src/features/billing/credits.ts
 msgid "Resume review"
-msgstr ""
+msgstr "জীবনবৃত্তান্ত পর্যালোচনা"
 
 #: src/features/applications/detail/stage-sheets.tsx
 msgid "Resume sent"
@@ -11503,7 +11695,7 @@ msgstr ""
 
 #: src/features/billing/credits.ts
 msgid "Resume tailoring"
-msgstr ""
+msgstr "পদ অনুযায়ী জীবনবৃত্তান্ত সাজানো"
 
 #: src/features/portfolio/publish.tsx
 msgid "Resume unavailable"
@@ -11584,7 +11776,7 @@ msgstr "আবার সংরক্ষণ করার চেষ্টা ক�
 
 #: src/features/billing/credits.ts
 msgid "Returned: no usable result"
-msgstr ""
+msgstr "ফেরত: ব্যবহারযোগ্য ফলাফল নেই"
 
 #: src/features/assistant/page-marks.tsx
 #: src/features/home/needs-you.tsx
@@ -11610,7 +11802,7 @@ msgstr "আমার উত্তর পর্যালোচনা করুন
 
 #: src/features/workspace/debrief/debrief-form.tsx
 msgid "Review my answer sends the question, what you said, this posting and your Profile to {providerName}."
-msgstr ""
+msgstr "“আমার উত্তর পর্যালোচনা করুন” প্রশ্ন, আপনার উত্তর, বিজ্ঞপ্তি ও প্রোফাইল {providerName}-কে পাঠায়।"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Review required form answers and remove unsupported claims."
@@ -11634,7 +11826,7 @@ msgstr "নির্বাচিত জীবনবৃত্তান্ত ও 
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Review what we found"
-msgstr ""
+msgstr "পাওয়া তথ্য পর্যালোচনা করুন"
 
 #: src/features/check/writing-tab.tsx
 msgid "Review writing"
@@ -11666,7 +11858,7 @@ msgstr "পুনর্লিখন গৃহীত"
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Rewrite with AI"
-msgstr ""
+msgstr "এআই দিয়ে নতুন করে লিখুন"
 
 #. placeholder {0}: CREDIT_COSTS["coach-turn"]
 #. placeholder {1}: providers.balance
@@ -11676,11 +11868,11 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Rezumi AI credits"
-msgstr ""
+msgstr "Rezumi AI ক্রেডিট"
 
 #: src/features/onboarding/messages.ts
 msgid "Rezumi AI isn't available right now. Use your own AI connection, or add a resume file instead."
-msgstr ""
+msgstr "Rezumi AI এখন পাওয়া যাচ্ছে না। নিজের এআই সংযোগ ব্যবহার করুন বা জীবনবৃত্তান্ত ফাইল যোগ করুন।"
 
 #. placeholder {0}: creditCount(CREDIT_COSTS[action])
 #. placeholder {1}: creditCount(balance)
@@ -11705,7 +11897,7 @@ msgid "Rezumi sends reminders you set and new roles from your schedules. Nothing
 msgstr ""
 
 #: src/shell/permissions.tsx
-msgid "Rezumi uses the camera only while you take a photo for your Profile or resume. You can change this any time in Settings."
+msgid "Rezumi uses the camera only while you take a photo. You can change this any time in Settings."
 msgstr ""
 
 #: src/features/design/template-group.tsx
@@ -11742,7 +11934,7 @@ msgstr "ব্যক্তি {0}-এর পদ"
 
 #: src/features/jobs/search-bar.tsx
 msgid "Role or keywords"
-msgstr ""
+msgstr "পদ বা কীওয়ার্ড"
 
 #: src/features/entries/fields.ts
 msgid "Roles"
@@ -11750,7 +11942,7 @@ msgstr "পদ"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Roles you're looking for"
-msgstr ""
+msgstr "যেসব পদ খুঁজছেন"
 
 #: src/features/account/locale-names.ts
 msgid "Romanian"
@@ -11770,16 +11962,16 @@ msgstr "ঘূর্ণন PDF রেন্ডারিং দ্বারা �
 
 #: src/features/design/icons-group.tsx
 msgid "Rounded"
-msgstr ""
+msgstr "গোলাকার"
 
 #: src/features/design/entries-group.tsx
 msgid "Row order"
-msgstr ""
+msgstr "সারির ক্রম"
 
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header accent: a line under the header"
 msgid "Rule"
-msgstr ""
+msgstr "বিভাজক রেখা"
 
 #: src/features/check/writing-tab.tsx
 msgid "Run again"
@@ -11890,7 +12082,7 @@ msgstr "পরিবর্তনগুলি সংরক্ষণ করুন"
 #: src/features/applications/detail/contacts.tsx
 #: src/features/portfolio/editor/content.tsx
 msgid "Save contact"
-msgstr ""
+msgstr "যোগাযোগ সংরক্ষণ করুন"
 
 #: src/features/portfolio/publish.tsx
 msgid "Save contact button"
@@ -11910,7 +12102,7 @@ msgstr "ইন্টারভিউ সংরক্ষণ করুন"
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save it to your Profile to use it in new resumes, letters and your portfolio."
-msgstr ""
+msgstr "নতুন জীবনবৃত্তান্ত, চিঠি ও পোর্টফোলিওতে ব্যবহারের জন্য প্রোফাইলে সংরক্ষণ করুন।"
 
 #: src/features/applications/save-sheet.tsx
 msgid "Save job"
@@ -11973,7 +12165,7 @@ msgstr "তুলনা করতে অফারের এই শর্তগ�
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Save this story to your Profile?"
-msgstr ""
+msgstr "এই গল্প প্রোফাইলে সংরক্ষণ করবেন?"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Save title"
@@ -11981,7 +12173,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Save to my Profile"
-msgstr ""
+msgstr "আমার প্রোফাইলে সংরক্ষণ করুন"
 
 #: src/features/portfolio/create.tsx
 msgid "Save to portfolio"
@@ -11992,7 +12184,7 @@ msgstr ""
 #: src/features/write/entry-sheet.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Save to Profile"
-msgstr ""
+msgstr "প্রোফাইলে সংরক্ষণ করুন"
 
 #: src/features/check/posting.tsx
 msgid "Save to the application"
@@ -12067,19 +12259,23 @@ msgstr "সংরক্ষিত ট্যাবে সংরক্ষিত হ
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Saved to your Profile as a fact"
-msgstr ""
+msgstr "তথ্য হিসেবে প্রোফাইলে সংরক্ষিত"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "Saved to your Profile, private to this application."
-msgstr ""
+msgstr "প্রোফাইলে সংরক্ষিত, শুধু এই আবেদনে দেখা যাবে।"
 
 #: src/features/write/profile-link.tsx
 msgid "Saved to your Profile."
-msgstr ""
+msgstr "প্রোফাইলে সংরক্ষিত।"
 
 #: src/features/profile/save-note.tsx
 msgid "Saves as you type. Resumes that still use a part follow your changes."
 msgstr ""
+
+#: src/features/onboarding/messages.ts
+msgid "Saving your works…"
+msgstr "কাজগুলো সংরক্ষিত হচ্ছে…"
 
 #: src/features/account/profile.tsx
 #: src/features/applications/interview-sheet.tsx
@@ -12145,7 +12341,7 @@ msgstr "স্কুল"
 
 #: src/features/design/preset-names.ts
 msgid "Science and technology"
-msgstr ""
+msgstr "বিজ্ঞান ও প্রযুক্তি"
 
 #: src/features/applications/stages.ts
 msgid "Screening"
@@ -12167,11 +12363,11 @@ msgstr "অনুসন্ধান"
 #: src/features/jobs/search-bar.tsx
 msgctxt "Button that runs a job search"
 msgid "Search"
-msgstr ""
+msgstr "খুঁজুন"
 
 #: src/features/jobs/search-problem.tsx
 msgid "Search again"
-msgstr ""
+msgstr "আবার খুঁজুন"
 
 #: src/features/applications/list/list-toolbar.tsx
 #: src/features/career/schedule-body.tsx
@@ -12195,7 +12391,7 @@ msgstr "অনুসন্ধান শিরোনাম, ট্যাগ এ�
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Search current openings from company careers sites and job boards, then track the ones you like."
-msgstr ""
+msgstr "প্রতিষ্ঠানের ক্যারিয়ার সাইট ও জব বোর্ডে খালি পদ খুঁজুন এবং পছন্দেরগুলো অনুসরণ করুন।"
 
 #: src/features/documents/library-toolbar.tsx
 msgid "Search documents"
@@ -12260,7 +12456,7 @@ msgstr "সার্চের শব্দগুলো আপনার ওয়
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Search the web"
-msgstr ""
+msgstr "ওয়েবে খুঁজুন"
 
 #: src/features/account/preferences-screen.tsx
 msgid "Search themes"
@@ -12296,15 +12492,19 @@ msgstr "বিভাগের শিরোনাম"
 
 #: src/features/write/section-sheet-pages.tsx
 msgid "Section title"
-msgstr ""
+msgstr "বিভাগের শিরোনাম"
 
 #: src/features/design/icons-group.tsx
 msgid "Section titles"
-msgstr ""
+msgstr "বিভাগের শিরোনামসমূহ"
 
 #: src/features/ats-checker/messages.ts
 msgid "Sections"
 msgstr "সেকশনসমূহ"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sections appear as you scroll"
+msgstr ""
 
 #: src/features/write/write-pane.tsx
 msgid "Sections in print order"
@@ -12316,7 +12516,7 @@ msgstr "সেকশনগুলো এমন শিরোনাম ব্যব
 
 #: src/features/design/preset-names.ts
 msgid "Security"
-msgstr ""
+msgstr "নিরাপত্তা"
 
 #: src/features/account/account-screen.tsx
 msgid "Security settings open in the browser. You may need to sign in there."
@@ -12344,17 +12544,13 @@ msgstr "পৃষ্ঠায় একটি এন্ট্রি নির্
 msgid "Select entry {0}"
 msgstr "এন্ট্রি নির্বাচন করুন {0}"
 
-#: src/features/portfolio/editor/design.tsx
-msgid "Selected"
-msgstr ""
-
 #: src/preview/page-parts.tsx
 msgid "Selected entry"
 msgstr "নির্বাচিত এন্ট্রি"
 
 #: src/features/applications/list/bulk-bar.tsx
 msgid "Selection"
-msgstr ""
+msgstr "বাছাই"
 
 #: src/features/applications/list/list-row.tsx
 msgid "Selects or clears this application"
@@ -12405,7 +12601,7 @@ msgstr ""
 
 #: src/features/career/schedule-body.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile (details, career, and the facts and stories that are switched on), to this connection. Your provider may charge for it."
-msgstr ""
+msgstr "আবেদনের বিজ্ঞপ্তি, নোট ও নথি এবং প্রোফাইল (তথ্য, ক্যারিয়ার, চালু থাকা তথ্য ও গল্প) এই সংযোগে পাঠায়। সেবাদাতা চার্জ করতে পারে।"
 
 #: src/features/workspace/ai-notice.tsx
 msgid "Sends this application's posting, notes and documents, plus your Profile if switched on, to {label}."
@@ -12414,7 +12610,7 @@ msgstr ""
 #. placeholder {0}: connection.defaultProvider?.label ?? ""
 #: src/features/jobs/listing-fit.tsx
 msgid "Sends this job's posting and your Profile (details, and the facts and stories that are switched on) to {0}."
-msgstr ""
+msgstr "এই চাকরির বিজ্ঞপ্তি ও প্রোফাইল (তথ্য, চালু থাকা তথ্য ও গল্প) {0}-এ পাঠায়।"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Sends this letter and the posting to {provider}, only when you tap send."
@@ -12453,12 +12649,12 @@ msgstr "আপনার চাবি সহ আপনার জীবনবৃ�
 #. placeholder {0}: provider.label
 #: src/features/check/writing-tab.tsx
 msgid "Sends your resume's text only to {0}."
-msgstr ""
+msgstr "{0}-এ শুধু জীবনবৃত্তান্তের লেখা পাঠায়।"
 
 #: src/features/jobs/format.ts
 msgctxt "Job seniority"
 msgid "Senior"
-msgstr ""
+msgstr "সিনিয়র"
 
 #: src/features/history/format.ts
 #: src/features/letters/share.tsx
@@ -12502,7 +12698,7 @@ msgstr "সার্ভার ঠিকানা"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Services"
-msgstr ""
+msgstr "সেবাসমূহ"
 
 #: src/features/applications/detail/next-step-card.tsx
 msgid "Set a follow-up…"
@@ -12519,7 +12715,7 @@ msgstr "এক্সপোর্ট করার সময় ডকুমেন
 
 #: src/features/home/new-roles.tsx
 msgid "Set up a job alert"
-msgstr ""
+msgstr "চাকরির নোটিফিকেশন সেট করুন"
 
 #: src/features/ai/provider-editor.tsx
 #: src/features/entries/improve.tsx
@@ -12562,6 +12758,10 @@ msgstr "ছায়ার রং"
 #: src/features/write/picture-screen.tsx
 msgid "Shadow width"
 msgstr "ছায়ার প্রস্থ"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Shape"
+msgstr ""
 
 #: app/builder/[id]/share.tsx
 msgid "Share"
@@ -12627,7 +12827,7 @@ msgstr "শেয়ারিং"
 
 #: src/features/design/icons-group.tsx
 msgid "Sharp"
-msgstr ""
+msgstr "ধারালো কোণ"
 
 #: src/features/workspace/working.ts
 msgid "Sharpening the opening"
@@ -12635,7 +12835,7 @@ msgstr "সূচনা বক্তব্য শাণিত করা হচ�
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Shimmer"
-msgstr ""
+msgstr "ঝিলিক"
 
 #: src/features/letters/write.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -12647,7 +12847,7 @@ msgstr "সংক্ষিপ্ত এবং ভদ্র, নিয়োগ�
 
 #: src/features/share/web-page.tsx
 msgid "Short link"
-msgstr ""
+msgstr "ছোট লিংক"
 
 #: src/features/share/web-page.tsx
 msgid "Short link · opens your portfolio"
@@ -12659,7 +12859,7 @@ msgstr "ছোট লিঙ্ক ও ডোমেইন"
 
 #: src/features/billing/credits.ts
 msgid "Short text help"
-msgstr ""
+msgstr "ছোট লেখার সহায়তা"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Shorten questions to 2,000 characters and answers to 6,000 characters before marking this applied."
@@ -12720,6 +12920,11 @@ msgstr "আপনার আগের চাকরি খোঁজা দেখ�
 #: src/features/portfolio/editor/content.tsx
 msgid "Show contact form"
 msgstr ""
+
+#. placeholder {0}: work.title
+#: src/features/site-import/site-works-review.tsx
+msgid "Show details of {0}"
+msgstr "{0}-এর বিস্তারিত দেখান"
 
 #: src/features/share/custom-domain.tsx
 msgid "Show DNS records"
@@ -12817,7 +13022,7 @@ msgid "Showing the last list on this device."
 msgstr ""
 
 #: src/features/applications/list/list-states.tsx
-msgid "Showing the last list on this device. Changes wait until you're back online."
+msgid "Showing the last list on this device. You can make changes once you're back online."
 msgstr ""
 
 #. placeholder {0}: userTime.timeZone
@@ -12835,6 +13040,10 @@ msgstr ""
 
 #: src/features/applications/calendar/month-grid.tsx
 msgid "Shows this day's events below"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Side drawer"
 msgstr ""
 
 #. Layout editor column label for the secondary sidebar area
@@ -12996,7 +13205,7 @@ msgstr "দক্ষতা"
 
 #: src/features/design/icons-group.tsx
 msgid "Skills, interests and profiles"
-msgstr ""
+msgstr "দক্ষতা, আগ্রহ ও প্রোফাইল"
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/onboarding/intro-screen.tsx
@@ -13007,7 +13216,7 @@ msgstr "এড়িয়ে যান"
 
 #: src/features/assistant/messages.tsx
 msgid "Skipped"
-msgstr ""
+msgstr "এড়িয়ে যাওয়া হয়েছে"
 
 #: src/features/account/locale-names.ts
 msgid "Slovak"
@@ -13035,7 +13244,7 @@ msgstr "ছোট লেখা"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Soft gradient"
-msgstr ""
+msgstr "হালকা গ্রেডিয়েন্ট"
 
 #: src/features/check/messages.ts
 msgid "Some application systems ask for one before you can apply."
@@ -13062,6 +13271,10 @@ msgstr "কিছু গ্লিফের এই ফাইলের বাই�
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "কিছু লাইন পড়ার ক্রমের বাইরে সংরক্ষিত আছে।"
+
+#: src/features/onboarding/messages.ts
+msgid "Some pages about your work couldn't be read. The others came in."
+msgstr "কাজ নিয়ে কয়েকটি পেজ পড়া যায়নি। বাকিগুলো ইমপোর্ট হয়েছে।"
 
 #: src/features/search/search-screen.tsx
 msgid "Some results couldn't load."
@@ -13094,7 +13307,7 @@ msgstr "কিছু টেক্সট ঘোরানো আছে।"
 
 #: src/features/profile/facts-add.tsx
 msgid "Something true you can support, such as “I mentored two associate PMs in 2025”."
-msgstr ""
+msgstr "প্রমাণ দিতে পারেন এমন সত্য, যেমন “২০২৫ সালে দুইজন জুনিয়র প্রোডাক্ট ম্যানেজারকে মেন্টর করেছি”।"
 
 #: src/features/auth/errors.ts
 msgid "Something went wrong on the server. Try again in a moment."
@@ -13178,7 +13391,7 @@ msgstr "স্কোয়ার"
 #: src/features/design/entries-group.tsx
 msgctxt "Entry header layout"
 msgid "Stacked"
-msgstr ""
+msgstr "একটির নিচে আরেকটি"
 
 #: src/features/applications/save-review.tsx
 msgid "Stage"
@@ -13194,7 +13407,7 @@ msgstr "পর্যায়"
 
 #: src/features/design/icons-group.tsx
 msgid "Standard"
-msgstr ""
+msgstr "স্ট্যান্ডার্ড"
 
 #: src/features/entries/dates-field.tsx
 msgid "Start"
@@ -13227,7 +13440,7 @@ msgstr "প্রতিটি একটি সুনির্দিষ্ট ক
 
 #: src/features/write/add-section.tsx
 msgid "Start empty"
-msgstr ""
+msgstr "খালি থেকে শুরু করুন"
 
 #: src/features/documents/new-copy.tsx
 msgid "Start from"
@@ -13244,7 +13457,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Start from scratch"
-msgstr ""
+msgstr "শুরু থেকে বানান"
 
 #: src/features/write/section-menu.tsx
 msgid "Start on a new page"
@@ -13261,7 +13474,7 @@ msgstr "জীবনবৃত্তান্তটি আপনার নাম 
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your Profile."
-msgstr ""
+msgstr "লেখা শুরু করুন অথবা {company}-এর বিজ্ঞপ্তি ও আপনার প্রোফাইল থেকে খসড়া বানান।"
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: the {company} posting and your resume."
@@ -13273,7 +13486,7 @@ msgstr "টাইপ করা শুরু করুন বা আমরা য
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your Profile."
-msgstr ""
+msgstr "লেখা শুরু করুন অথবা প্রোফাইল থেকে খসড়া বানান।"
 
 #: src/features/letters/write.tsx
 msgid "Start typing, or draft from what we know: your resume."
@@ -13281,7 +13494,7 @@ msgstr "টাইপ করা শুরু করুন, বা আমরা �
 
 #: src/features/letters/write.tsx
 msgid "Start typing. To draft one, fill in your Profile, or link a resume or an application."
-msgstr ""
+msgstr "লেখা শুরু করুন। খসড়া বানাতে প্রোফাইল পূরণ করুন অথবা জীবনবৃত্তান্ত বা আবেদন যুক্ত করুন।"
 
 #: src/features/portfolio/create.tsx
 msgid "Start with"
@@ -13309,7 +13522,7 @@ msgstr "শুরু হয়েছে"
 
 #: src/features/documents/new-choices.tsx
 msgid "Starts from your Profile. Change anything for this resume."
-msgstr ""
+msgstr "প্রোফাইল থেকে শুরু হয়। এই জীবনবৃত্তান্তের জন্য যেকোনো তথ্য বদলান।"
 
 #. placeholder {0}: draft.lead === "24h" ? 24 : 2
 #: src/features/career/schedule-body.tsx
@@ -13345,6 +13558,10 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Step {index} of {total}"
+msgstr ""
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Sticky bar"
 msgstr ""
 
 #: src/features/assistant/composer.tsx
@@ -13416,11 +13633,11 @@ msgstr "শক্তিশালী ক্রিয়া"
 
 #: src/features/design/template-group.tsx
 msgid "Style in use"
-msgstr ""
+msgstr "ব্যবহৃত স্টাইল"
 
 #: src/features/billing/plan-alert.ts
 msgid "Styles you already saved keep working. Design covers templates, fonts, colors and spacing."
-msgstr ""
+msgstr "আগে সংরক্ষিত স্টাইল চলবে। ডিজাইনে টেমপ্লেট, ফন্ট, রং ও ফাঁকা জায়গা রয়েছে।"
 
 #: src/features/workspace/apply/checklist.tsx
 msgid "Submit through the employer's application page yourself."
@@ -13437,7 +13654,7 @@ msgstr "90 দিনে সাফল্য · পরবর্তী ধাপ"
 #. Icon picker category: the icons resumes use most
 #: src/features/design/preset-names.ts
 msgid "Suggested"
-msgstr ""
+msgstr "প্রস্তাবিত"
 
 #. placeholder {0}: proposal.text
 #: src/features/workspace/apply/answer-diff.tsx
@@ -13481,11 +13698,11 @@ msgstr ""
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with company"
-msgstr ""
+msgstr "সারি বদলান: প্রতিষ্ঠান আগে"
 
 #: src/features/design/entries-group.tsx
 msgid "Swap rows: lead with position"
-msgstr ""
+msgstr "সারি বদলান: পদ আগে"
 
 #: src/features/ats-checker/messages.ts
 msgid "Swap the start and end dates."
@@ -13538,7 +13755,7 @@ msgstr "সিস্টেমগুলি একটি অভিজ্ঞতা 
 
 #: src/features/portfolio/statistics.tsx
 msgid "Tablets"
-msgstr ""
+msgstr "ট্যাবলেট"
 
 #: src/features/applications/list/list-menus.tsx
 msgid "Tag: {tag}"
@@ -13571,7 +13788,7 @@ msgstr "ট্যাগ..."
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Tailor resume"
-msgstr ""
+msgstr "জীবনবৃত্তান্ত সাজান"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Tailor to the {company} posting"
@@ -13596,16 +13813,16 @@ msgstr "ছবি তুলুন"
 
 #: src/features/billing/credits.ts
 msgid "Taken away on {at}"
-msgstr ""
+msgstr "{at} তারিখে ফিরিয়ে নেওয়া হয়েছে"
 
 #. placeholder {0}: formatDate(entry.revokedAt)
 #: src/features/billing/credits.ts
 msgid "Taken back on {0}"
-msgstr ""
+msgstr "{0} তারিখে ফিরিয়ে নেওয়া হয়েছে"
 
 #: src/features/portfolio/overview.tsx
 msgid "Taken down"
-msgstr ""
+msgstr "প্রকাশনা থেকে সরানো হয়েছে"
 
 #: src/features/documents/new-choices.tsx
 msgid "Takes its sender details and design from your latest resume."
@@ -13637,16 +13854,16 @@ msgstr "টিল"
 
 #: src/features/design/preset-names.ts
 msgid "Teams and structure"
-msgstr ""
+msgstr "টিম ও কাঠামো"
 
 #. Template gallery filter: technology jobs
 #: src/features/design/preset-names.ts
 msgid "Tech"
-msgstr ""
+msgstr "প্রযুক্তি"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Tech scramble"
-msgstr ""
+msgstr "অক্ষর এলোমেলো হওয়ার ইফেক্ট"
 
 #: src/features/applications/stages.ts
 msgid "Technical"
@@ -13722,7 +13939,7 @@ msgstr "পরীক্ষা"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Testimonials"
-msgstr ""
+msgstr "প্রশংসাপত্র"
 
 #: src/features/ai/provider-editor.tsx
 msgid "Testing the connection…"
@@ -13786,7 +14003,7 @@ msgstr ""
 
 #: src/features/entries/custom-fields.tsx
 msgid "Text, e.g. Indonesian"
-msgstr ""
+msgstr "লেখা, যেমন ইন্দোনেশীয়"
 
 #: src/features/account/locale-names.ts
 msgid "Thai"
@@ -13803,7 +14020,7 @@ msgstr ""
 #: src/features/jobs/recent-searches.tsx
 #: src/features/jobs/use-listing-actions.ts
 msgid "That didn't save. Try again."
-msgstr ""
+msgstr "সংরক্ষণ হয়নি। আবার চেষ্টা করুন।"
 
 #: src/features/auth/errors.ts
 msgid "That email and password don't match. Try again, or reset your password."
@@ -13823,7 +14040,7 @@ msgstr "সেই লিঙ্কটি পড়া যায়নি। প�
 
 #: src/features/onboarding/messages.ts
 msgid "That profile wasn't found, or it isn't public. Check the link."
-msgstr ""
+msgstr "প্রোফাইল পাওয়া যায়নি বা পাবলিক নয়। লিংক যাচাই করুন।"
 
 #: src/features/ai/error.ts
 msgid "That provider setup isn't valid. Check the key, model and base URL."
@@ -13875,7 +14092,7 @@ msgstr "চেকগুলি যান্ত্রিক। এটি একট
 
 #: src/features/applications/error.ts
 msgid "The chosen resume or letter is no longer available. Choose another one, or None."
-msgstr ""
+msgstr "বেছে নেওয়া জীবনবৃত্তান্ত বা চিঠি আর পাওয়া যায় না। অন্যটি বা “কোনোটিই নয়” বেছে নিন।"
 
 #: src/features/profile/facts-detail.tsx
 msgid "The coach and your documents can use this fact."
@@ -13911,15 +14128,19 @@ msgstr "বর্তমান অবস্থা প্রথমে “পুন
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The description couldn't be loaded."
-msgstr ""
+msgstr "বিবরণ লোড হয়নি।"
 
 #: src/features/applications/save-sheet.tsx
 msgid "The details you entered aren't saved."
 msgstr ""
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "The dock keeps every link on screen, on phones too, so there is no menu to open."
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "The domain changed while it was being checked. Check it again."
-msgstr ""
+msgstr "যাচাই করার সময় ডোমেইন বদলেছে। আবার যাচাই করুন।"
 
 #: src/features/ats-checker/checker.tsx
 msgid "The editor opens on Check, which checks the imported resume again."
@@ -13955,7 +14176,7 @@ msgstr "অভিবাদন নাম অনুসরণ করে।"
 
 #: src/features/share/custom-domain.tsx
 msgid "The HTTPS certificate couldn't be issued. Make sure the DNS records are still there, then check again."
-msgstr ""
+msgstr "HTTPS সার্টিফিকেট ইস্যু করা যায়নি। DNS রেকর্ডগুলো আছে কি না দেখে আবার যাচাই করুন।"
 
 #: src/features/design/icons-group.tsx
 msgid "The icons you pick, and network logos such as LinkedIn and GitHub."
@@ -14007,11 +14228,15 @@ msgstr "মূলটি ইতিহাসে থেকে যায়।"
 
 #: src/features/onboarding/messages.ts
 msgid "The page is long, so only its first part was read."
-msgstr ""
+msgstr "পেজটি বড়, তাই শুধু শুরুর অংশ পড়া হয়েছে।"
 
 #: src/features/ats-checker/messages.ts
 msgid "The pages are pictures, with no text behind them."
 msgstr "পৃষ্ঠাগুলো ছবি, এর পেছনে কোনো টেক্সট নেই।"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "The pages' text goes to the AI. Pictures of the works you add are copied to your portfolio's storage."
+msgstr "পেজের লেখা এআইয়ের কাছে যায়। যোগ করা কাজের ছবি পোর্টফোলিওর স্টোরেজে কপি হয়।"
 
 #: src/features/check/parser-view.tsx
 msgid "The PDF is checked on the server and not stored. Send this preview to see what software reads."
@@ -14033,7 +14258,7 @@ msgstr "প্রদানকারী উত্তর দেয়নি। ক
 
 #: src/features/jobs/listing-detail.tsx
 msgid "The provider has no description for this job. The original posting has the details."
-msgstr ""
+msgstr "সেবাদাতার কাছে চাকরিটির বিবরণ নেই। আসল বিজ্ঞপ্তিতে বিস্তারিত আছে।"
 
 #: src/features/applications/list/choices.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."
@@ -14133,10 +14358,14 @@ msgstr "আপনার পাঠানো সংস্করণগুলি স
 msgid "Theme"
 msgstr "থিম"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Theme's own"
+msgstr ""
+
 #. placeholder {0}: getPlanName(next.planId)
 #: src/features/billing/plan-card.tsx
 msgid "Then {0}"
-msgstr ""
+msgstr "তারপর {0}"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "There are no remaining projects to import."
@@ -14156,11 +14385,11 @@ msgstr "কোনো সারাংশ অনুচ্ছেদ নেই।"
 
 #: src/features/onboarding/messages.ts
 msgid "There's no GitHub account with that username."
-msgstr ""
+msgstr "এই ব্যবহারকারীর নামে GitHub অ্যাকাউন্ট নেই।"
 
 #: src/features/jobs/jobs-header.tsx
 msgid "These are results saved earlier. Fresh ones couldn't be loaded just now."
-msgstr ""
+msgstr "এগুলো আগে সংরক্ষিত ফল। নতুন ফল এখন লোড হয়নি।"
 
 #: src/features/workspace/apply/apply-part.tsx
 msgid "These are the answers saved when you applied."
@@ -14259,19 +14488,19 @@ msgstr "এই নথিটি আর উপলব্ধ নেই৷ রিফ�
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain can't be connected. Try a subdomain such as www."
-msgstr ""
+msgstr "ডোমেইনটি যুক্ত করা যাচ্ছে না। www-এর মতো সাবডোমেইন দিয়ে চেষ্টা করুন।"
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain has been blocked and can't be connected. Contact support if you think that's wrong."
-msgstr ""
+msgstr "ডোমেইন ব্লক করা হয়েছে, তাই যুক্ত করা যায় না। ভুল মনে হলে সহায়তায় যোগাযোগ করুন।"
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain needs your attention. See what's below."
-msgstr ""
+msgstr "এই ডোমেইনে আপনার নজর দরকার। নিচে দেখুন।"
 
 #: src/features/share/custom-domain.tsx
 msgid "This domain no longer points to Rezumi. Put its CNAME record back, then check again."
-msgstr ""
+msgstr "ডোমেইন আর Rezumi-তে নির্দেশ করছে না। CNAME রেকর্ড ফিরিয়ে দিয়ে আবার যাচাই করুন।"
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -14347,7 +14576,7 @@ msgstr "এই ফাইলটি অনেক আবেদন ফর্মে�
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This file isn't a font Rezumi can read. Upload a TTF or OTF file."
-msgstr ""
+msgstr "Rezumi এই ফন্টটি পড়তে পারে না। TTF বা OTF আপলোড করুন।"
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -14363,11 +14592,11 @@ msgstr "এই ফাইলের আকার পড়া যাবে না.
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "This font's licence doesn't allow embedding it in documents, so it can't be used in a PDF."
-msgstr ""
+msgstr "ফন্টের লাইসেন্স নথিতে এম্বেড করার অনুমতি দেয় না। PDF-এ এটি ব্যবহার করা যাবে না।"
 
 #: src/features/onboarding/read-file.ts
 msgid "This is a cover letter. Add a resume or a LinkedIn export instead."
-msgstr ""
+msgstr "এটি কভার লেটার। জীবনবৃত্তান্ত বা LinkedIn এক্সপোর্ট যোগ করুন।"
 
 #: src/features/ats-checker/messages.ts
 msgid "This is a PDF Portfolio: the visible page is only a cover."
@@ -14379,19 +14608,31 @@ msgstr "এটি একটি XFA ফর্ম, তাই বেশিরভা
 
 #: src/features/onboarding/source-fields.tsx
 msgid "This is my own profile"
-msgstr ""
+msgstr "এটি আমার নিজের প্রোফাইল"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "This is my own site"
+msgstr "এটি আমার নিজের সাইট"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "This is my own site. Bring my works into my portfolio too."
+msgstr "এটি আমার নিজের সাইট। কাজগুলোও পোর্টফোলিওতে আনুন।"
 
 #: src/features/ats-checker/messages.ts
 msgid "This is not a common resume page size."
 msgstr "এটি জীবনবৃত্তান্তের জন্য একটি সাধারণ পৃষ্ঠার আকার নয়।"
 
+#: src/api/connection.ts
+msgid "This is taking too long. Check your connection and try again."
+msgstr ""
+
 #: src/features/onboarding/messages.ts
 msgid "This isn't available for your account."
-msgstr ""
+msgstr "এটি আপনার অ্যাকাউন্টে পাওয়া যায় না।"
 
 #: src/features/jobs/use-listing-actions.ts
 msgid "This job couldn't be tracked. Try again."
-msgstr ""
+msgstr "চাকরিটি ট্র্যাকারে যোগ হয়নি। আবার চেষ্টা করুন।"
 
 #: src/features/onboarding/read-file.ts
 msgid "This JSON isn't a resume Rezumi can read."
@@ -14428,7 +14669,7 @@ msgstr "এই চিঠিটি তার প্রাপককে লিখ�
 
 #: src/features/letters/write.tsx
 msgid "This letter only"
-msgstr ""
+msgstr "শুধু এই চিঠি"
 
 #: src/features/auth/reset-password-screen.tsx
 msgid "This link has expired"
@@ -14440,11 +14681,11 @@ msgstr "এই লিঙ্কটি {server} খোলে। চালিয়
 
 #: src/features/jobs/search-problem.tsx
 msgid "This list can't be continued. Search again to see more jobs."
-msgstr ""
+msgstr "তালিকাটি আর এগোনো যায় না। আরও চাকরি দেখতে আবার খুঁজুন।"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "This listing isn't available anymore. The original posting may still have the details."
-msgstr ""
+msgstr "বিজ্ঞপ্তি এখন আর নেই। আসল বিজ্ঞপ্তিতে বিস্তারিত থাকতে পারে।"
 
 #: src/features/ats-checker/checker.tsx
 msgid "This measures how faithfully software can extract this file's text. It does not predict whether an application will be rejected, and no tool can."
@@ -14591,6 +14832,10 @@ msgstr "এই সার্ভারটি ব্যবহার করে http 
 msgid "This service can't be embedded."
 msgstr ""
 
+#: src/shell/unless-offline.tsx
+msgid "This shows here once you're back online."
+msgstr ""
+
 #: src/auth/messages.ts
 msgid "This sign-in attempt expired or was already used. Sign in again."
 msgstr "এই সাইন-ইনের চেষ্টার মেয়াদ শেষ হয়েছে বা এটি আগেই ব্যবহার করা হয়েছে। আবার সাইন ইন করুন।"
@@ -14634,6 +14879,10 @@ msgstr "এই ব্যবহারকারীর নাম ইতিমধ্
 #: src/features/workspace/save-error.tsx
 msgid "This wasn't saved. Your text is kept on this device."
 msgstr "এই সংরক্ষিত ছিল না. আপনার পাঠ্য এই ডিভাইসে রাখা আছে."
+
+#: src/features/site-import/use-site-works.ts
+msgid "This website import isn't kept anymore. Import your website again to add its works."
+msgstr "এই ওয়েবসাইট ইমপোর্ট আর রাখা নেই। কাজগুলো যোগ করতে সাইট আবার ইমপোর্ট করুন।"
 
 #: src/features/workspace/debrief/week-plan.tsx
 msgid "This week: make your evidence easier to follow"
@@ -14684,6 +14933,10 @@ msgstr "টাইমজোন"
 #: src/features/workspace/working.ts
 msgid "Timing the plan"
 msgstr "পরিকল্পনার সময় ভাগ করা হচ্ছে"
+
+#: src/features/portfolio/editor/customise.tsx
+msgid "Tinted with my color"
+msgstr ""
 
 #: src/features/entries/fields.ts
 #: src/features/portfolio/editor/blocks.tsx
@@ -14760,11 +15013,11 @@ msgstr "অনেক অনুরোধ. পরে আবার চেষ্ট�
 
 #: src/features/jobs/search-problem.tsx
 msgid "Too many searches in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "অল্প সময়ে অনেক খোঁজ। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
 
 #: src/features/onboarding/messages.ts
 msgid "Too many tries in a short time. Wait a minute, then try again."
-msgstr ""
+msgstr "অল্প সময়ে অনেকবার চেষ্টা। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
 
 #: src/features/auth/errors.ts
 msgid "Too many wrong codes. Wait a few minutes, then sign in again."
@@ -14785,16 +15038,16 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/design/icons-group.tsx
 msgid "Tool logos in skills"
-msgstr ""
+msgstr "দক্ষতায় টুলের লোগো"
 
 #: src/features/offers/offers-screen.tsx
 msgid "Totals aren't added up on purpose."
-msgstr ""
+msgstr "ইচ্ছা করেই মোটগুলো যোগ করা হয়নি।"
 
 #. Save a job listing to the person's applications
 #: src/features/jobs/listing-detail.tsx
 msgid "Track"
-msgstr ""
+msgstr "অনুসরণ করুন"
 
 #: src/features/documents/new-choices.tsx
 msgid "Track an application from a link or the posting's text."
@@ -14810,20 +15063,20 @@ msgstr "আবেদনে ট্র্যাক করুন"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Track this job to add evidence and questions in its workspace. The check goes with it."
-msgstr ""
+msgstr "কাজের জায়গায় প্রমাণ ও প্রশ্ন যোগ করতে চাকরিটি ট্র্যাক করুন। যাচাইও সঙ্গে যাবে।"
 
 #. A job listing saved to the person's applications
 #. A job listing saved to the person's applications
 #: src/features/jobs/listing-card.tsx
 #: src/features/jobs/listing-detail.tsx
 msgid "Tracked"
-msgstr ""
+msgstr "ট্র্যাক করা হচ্ছে"
 
 #. placeholder {0}: listing.title
 #. placeholder {1}: listing.company.name
 #: src/features/jobs/use-listing-actions.ts
 msgid "Tracking {0} at {1}"
-msgstr ""
+msgstr "{1}-এ {0} ট্র্যাক করা হচ্ছে"
 
 #: src/features/design/preset-names.ts
 msgid "Traditional"
@@ -14871,7 +15124,7 @@ msgstr ""
 #: src/features/account/plan-screen.tsx
 #: src/features/billing/credits.ts
 msgid "Trial credits"
-msgstr ""
+msgstr "ট্রায়াল ক্রেডিট"
 
 #: src/features/workspace/working.ts
 msgid "Trimming words"
@@ -14887,7 +15140,7 @@ msgstr "চেষ্টা করুন {suggestion}"
 
 #: src/features/jobs/jobs-states.tsx
 msgid "Try a longer posting window, fewer filters or other words. For local job boards, save jobs with the browser extension."
-msgstr ""
+msgstr "বিজ্ঞপ্তির সময়সীমা বাড়ান, ফিল্টার কমান বা অন্য শব্দ দিন। স্থানীয় জব বোর্ড থেকে ব্রাউজার এক্সটেনশন দিয়ে চাকরি সংরক্ষণ করুন।"
 
 #: app/_layout.tsx
 #: app/(auth)/server.tsx
@@ -14936,7 +15189,7 @@ msgstr ""
 
 #: src/features/profile/facts.tsx
 msgid "Try another word or type."
-msgstr ""
+msgstr "অন্য শব্দ বা ধরন দিয়ে চেষ্টা করুন।"
 
 #: src/features/applications/list/list-states.tsx
 msgid "Try other words, or clear the filters."
@@ -14995,7 +15248,7 @@ msgstr "দুই কলাম"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Two quick questions"
-msgstr ""
+msgstr "দুটি ছোট প্রশ্ন"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Two stories"
@@ -15026,7 +15279,7 @@ msgstr "টাইপ করা"
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Typewriter"
-msgstr ""
+msgstr "টাইপরাইটার"
 
 #: src/features/design/advanced-group.tsx
 #: src/features/design/typography-screen.tsx
@@ -15070,7 +15323,6 @@ msgstr "আন্ডারলাইন লিঙ্ক"
 #: src/features/write/profile-marker-sheet.tsx
 #: src/shell/builder-chrome/draft-chrome.tsx
 #: src/shell/builder-chrome/top-bar.tsx
-#: src/ui-legacy/overlays.tsx
 msgid "Undo"
 msgstr "পূর্বাবস্থায় ফেরান"
 
@@ -15120,11 +15372,11 @@ msgstr "নামহীন কী"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish"
-msgstr ""
+msgstr "প্রকাশনা প্রত্যাহার করুন"
 
 #: src/features/portfolio/publish.tsx
 msgid "Unpublish your portfolio?"
-msgstr ""
+msgstr "আপনার পোর্টফোলিও প্রকাশনা থেকে সরাবেন?"
 
 #: src/features/portfolio/inbox.tsx
 msgid "Unread"
@@ -15137,7 +15389,7 @@ msgstr "এই ডিভাইসে সিঙ্ক করা হয়নি"
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Untick anything you'd rather leave out. You can change it all later in your Profile."
-msgstr ""
+msgstr "যা রাখতে চান না সেগুলোর টিক তুলে দিন। পরে প্রোফাইলে সব বদলাতে পারবেন।"
 
 #: src/features/profile/career.tsx
 #: src/features/write/add-row.tsx
@@ -15165,7 +15417,7 @@ msgstr "শিরোনামহীন জীবনবৃত্তান্ত"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Untitled work"
-msgstr ""
+msgstr "শিরোনামহীন কাজ"
 
 #: src/features/workspace/practice/recorder-control.tsx
 msgid "Up to 2 minutes · 2 MB maximum."
@@ -15203,15 +15455,15 @@ msgstr "একটি PDF আপলোড করুন এবং একটি আ
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload a single TTF or OTF file. Web fonts (WOFF, WOFF2) and font collections (TTC) can't be used."
-msgstr ""
+msgstr "একটি TTF বা OTF ফাইল আপলোড করুন। ওয়েব ফন্ট (WOFF, WOFF2) ও ফন্ট সংগ্রহ (TTC) ব্যবহার করা যায় না।"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload font"
-msgstr ""
+msgstr "ফন্ট আপলোড করুন"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Upload TTF or OTF files you have the right to use, one file per weight or style. Anyone who opens a shared link to this document can download them."
-msgstr ""
+msgstr "ব্যবহারের অধিকার আছে এমন TTF বা OTF ফাইল আপলোড করুন। প্রতি ওজন বা স্টাইলে একটি ফাইল। এই নথির শেয়ার করা লিংক খুলতে পারেন এমন যে কেউ ফন্ট ডাউনলোড করতে পারবেন।"
 
 #: src/features/account/profile.tsx
 msgid "Uploading photo…"
@@ -15223,7 +15475,7 @@ msgstr ""
 
 #: src/features/entries/photo-field.tsx
 msgid "Uploading…"
-msgstr ""
+msgstr "আপলোড হচ্ছে…"
 
 #: src/features/portfolio/editor/blocks.tsx
 #: src/features/portfolio/editor/work.tsx
@@ -15253,7 +15505,7 @@ msgstr "{minimum} pt মার্জিন ব্যবহার করুন"
 
 #: src/features/design/template-group.tsx
 msgid "Use {name} style"
-msgstr ""
+msgstr "“{name}” স্টাইল ব্যবহার করুন"
 
 #: src/features/check/messages.ts
 msgid "Use {url}"
@@ -15399,7 +15651,7 @@ msgstr "সাধারণ শিরোনাম ব্যবহার করু
 #: src/features/write/profile-link.tsx
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Use Profile's"
-msgstr ""
+msgstr "প্রোফাইলের সংস্করণ ব্যবহার করুন"
 
 #: src/api/ai-consent.ts
 msgid "Use Rezumi AI?"
@@ -15447,6 +15699,10 @@ msgstr ""
 msgid "Use the standard heading"
 msgstr "স্ট্যান্ডার্ড শিরোনাম ব্যবহার করুন"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Use the theme's corners"
+msgstr ""
+
 #: src/draft/conflict-sheet.tsx
 msgid "Use theirs"
 msgstr "তাদের ব্যবহার করুন"
@@ -15477,7 +15733,7 @@ msgstr "ব্যবহৃত: {used}"
 
 #: src/features/billing/credits.ts
 msgid "Used on {at}"
-msgstr ""
+msgstr "{at}-এ ব্যবহার হয়েছে"
 
 #: src/features/profile/preferences.tsx
 msgid "Used to check roles and offers. Each is a number, so the coach can compare without guessing."
@@ -15491,7 +15747,7 @@ msgstr "ইউজারনেম"
 #. A recent job search that counts toward today's searches when opened
 #: src/features/jobs/recent-searches.tsx
 msgid "Uses 1 search"
-msgstr ""
+msgstr "১টি খোঁজ ব্যবহার করে"
 
 #: src/features/assistant/assistant-screen.tsx
 msgid "Uses facts from your resume"
@@ -15511,7 +15767,7 @@ msgstr "আপনার জীবনবৃত্তান্তের টেম�
 
 #: src/features/write/profile-marker-sheet.tsx
 msgid "Using your Profile's version."
-msgstr ""
+msgstr "প্রোফাইলের সংস্করণ ব্যবহার হচ্ছে।"
 
 #: src/features/account/locale-names.ts
 msgid "Uzbek"
@@ -15536,7 +15792,7 @@ msgstr "শুরুটা বিভিন্নভাবে করুন, য�
 
 #: src/features/portfolio/editor/design.tsx
 msgid "Vector outline"
-msgstr ""
+msgstr "ভেক্টর আউটলাইন"
 
 #: src/features/offers/cells.ts
 msgid "Verbal offer"
@@ -15606,15 +15862,15 @@ msgstr "এত পৃষ্ঠার জন্য খুব সামান্�
 
 #: src/features/jobs/format.ts
 msgid "via {name}"
-msgstr ""
+msgstr "{name}-এর মাধ্যমে"
 
 #: src/features/jobs/format.ts
 msgid "via the company's careers site"
-msgstr ""
+msgstr "প্রতিষ্ঠানের ক্যারিয়ার সাইটের মাধ্যমে"
 
 #: src/features/portfolio/editor/blocks.tsx
 msgid "Video"
-msgstr ""
+msgstr "ভিডিও"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "Video link, office address or phone number"
@@ -15630,7 +15886,7 @@ msgstr "চাকরির আবেদন দেখুন"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "View original"
-msgstr ""
+msgstr "আসলটি দেখুন"
 
 #: src/features/applications/detail/detail-header.tsx
 msgid "View posting"
@@ -15649,7 +15905,7 @@ msgstr "দেখা হচ্ছে {0} · শুধুমাত্র পড�
 
 #: src/features/portfolio/statistics.tsx
 msgid "Views"
-msgstr ""
+msgstr "দেখার সংখ্যা"
 
 #: src/features/share/link.tsx
 msgid "views · 30 days"
@@ -15662,7 +15918,7 @@ msgstr "সহিংসতা বা অপব্যবহার"
 #: src/features/jobs/format.ts
 #: src/features/jobs/listing-card.tsx
 msgid "Visa sponsorship"
-msgstr ""
+msgstr "ভিসা স্পনসরশিপ"
 
 #: src/features/portfolio/statistics.tsx
 msgid "Visit sources"
@@ -15720,7 +15976,7 @@ msgstr "স্বেচ্ছাসেবী"
 
 #: src/features/portfolio/editor/content.tsx
 msgid "Volunteering"
-msgstr ""
+msgstr "স্বেচ্ছাসেবা"
 
 #: src/features/share/custom-domain.tsx
 msgid "Waiting"
@@ -15729,7 +15985,7 @@ msgstr ""
 #. placeholder {0}: waitingFor.join(", ")
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Waiting for {0}…"
-msgstr ""
+msgstr "{0}-এর অপেক্ষায়…"
 
 #: src/features/portfolio/editor/screen.tsx
 msgid "Waiting for connection"
@@ -15743,26 +15999,34 @@ msgstr "আপনার অপেক্ষায়"
 msgid "Waiting to hear back"
 msgstr "ফিরে শোনার অপেক্ষায়"
 
+#: src/features/portfolio/editor/customise.tsx
+msgid "Warm"
+msgstr ""
+
 #: src/features/share/custom-domain.tsx
 msgid "We can't set up more domains right now. The problem is on our side, and your domain connects by itself once it's solved."
-msgstr ""
+msgstr "এখন আর ডোমেইন সেট করা যাচ্ছে না। সমস্যা আমাদের দিকে। ঠিক হলে আপনার ডোমেইন নিজে থেকে যুক্ত হবে।"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "এগোলে শুধু এখানে যা যোগ করেছেন তা পড়ি। GitHub অ্যাকাউন্ট GitHub দিয়ে ও ওয়েবসাইট এআই দিয়ে পড়ি। আপনার যাচাইয়ের আগে প্রোফাইলে কিছু যায় না।"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue: LinkedIn profiles through treg or Apify, GitHub accounts through GitHub, websites with AI. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "এগোলে শুধু যোগ করা তথ্য পড়ি। LinkedIn প্রোফাইল treg বা Apify দিয়ে, GitHub অ্যাকাউন্ট GitHub দিয়ে, সাইট এআই দিয়ে। যাচাইয়ের আগে কিছু প্রোফাইলে যায় না।"
 
 #: src/features/onboarding/source-fields.tsx
 msgid "We only read what you add here, once you continue. Nothing goes into your Profile until you check it."
-msgstr ""
+msgstr "এগোলে শুধু এখানে যোগ করা অংশ পড়ি। আপনি যাচাই না করা পর্যন্ত প্রোফাইলে কিছু যায় না।"
 
 #. placeholder {0}: dates.raw
 #: src/features/entries/dates-field.tsx
 msgid "We read “{0}”. Pick a month so it sorts and prints consistently."
 msgstr "আমরা “{0}” পড়েছি। একটি মাস বেছে নিন যাতে এটি একইভাবে সাজানো ও প্রিন্ট হয়।"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
+msgstr "হোমপেজ ও কাজের সর্বোচ্চ দশটি পেজ পড়ে যা পাই দেখাই। আপনি বেছে না নেওয়া পর্যন্ত কিছু যোগ হয় না।"
 
 #: src/features/auth/check-email-screen.tsx
 msgid "We sent a link to {email}. Open it on any device to confirm your address."
@@ -15883,7 +16147,7 @@ msgstr "আপনার কাছে যা গুরুত্বপূর্ণ
 
 #: src/features/onboarding/questions.tsx
 msgid "What roles are you aiming for?"
-msgstr ""
+msgstr "কোন পদগুলো লক্ষ্য করছেন?"
 
 #: src/features/entries/improve.tsx
 msgid "What should change?"
@@ -15899,7 +16163,7 @@ msgstr "আমরা কি কাজ করা উচিত?"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "What they ask for"
-msgstr ""
+msgstr "তারা কী চান"
 
 #: src/features/applications/interview/interview-fields.tsx
 msgid "What they asked you to prepare"
@@ -15951,7 +16215,7 @@ msgstr "আপনি যা খুঁজছেন"
 
 #: src/features/account/plan-screen.tsx
 msgid "What's included"
-msgstr ""
+msgstr "যা অন্তর্ভুক্ত"
 
 #: src/features/check/writing-tab.tsx
 msgid "What's working"
@@ -15963,7 +16227,7 @@ msgstr ""
 
 #: src/features/billing/plan-card.tsx
 msgid "When a plan ends, nothing is locked or deleted: every document stays open to edit, share and download as a PDF."
-msgstr ""
+msgstr "প্ল্যান শেষ হলেও সব নথি সম্পাদনা, শেয়ার ও PDF হিসেবে ডাউনলোডের জন্য খোলা থাকবে।"
 
 #: src/features/offers/open-questions.tsx
 msgid "When do they need your answer?"
@@ -15979,7 +16243,7 @@ msgstr "আবেদনপত্রগুলো কোথা থেকে আস
 
 #: src/features/onboarding/questions.tsx
 msgid "Where do you want to work?"
-msgstr ""
+msgstr "কোথায় কাজ করতে চান?"
 
 #: src/features/design/icons-group.tsx
 msgid "Where icons show"
@@ -16015,7 +16279,7 @@ msgstr "এর সাথে আর কী কী সুবিধা আছে, �
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "While we read your details"
-msgstr ""
+msgstr "আমরা আপনার তথ্য পড়ার সময়"
 
 #: src/features/applications/interview/people-field.tsx
 msgid "Who you'll meet"
@@ -16074,7 +16338,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Word and ODT downloads"
-msgstr ""
+msgstr "Word ও ODT ডাউনলোড"
 
 #: src/features/documents/new-choices.tsx
 msgid "Word files need an AI provider. PDFs are read from their text layer."
@@ -16091,7 +16355,7 @@ msgstr "টেক্সট এক্সট্র্যাক্ট করা হ
 #: src/features/portfolio/editor/content.tsx
 #: src/features/portfolio/editor/screen.tsx
 msgid "Work"
-msgstr ""
+msgstr "কাজ"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work actions"
@@ -16107,7 +16371,7 @@ msgstr ""
 
 #: src/features/jobs/filters-sheet.tsx
 msgid "Work arrangement"
-msgstr ""
+msgstr "কাজের ধরন"
 
 #: src/features/portfolio/editor/work.tsx
 msgid "Work cover"
@@ -16129,6 +16393,22 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your portfolio. It isn't published, so nobody sees them yet."
+msgstr "কাজগুলো পোর্টফোলিওতে যোগ হয়েছে। এটি প্রকাশিত নয়, তাই এখনো কেউ দেখছেন না।"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works are added to your published portfolio and show on it right away."
+msgstr "কাজগুলো প্রকাশিত পোর্টফোলিওতে যোগ হয়েছে এবং সঙ্গে সঙ্গে দেখা যায়।"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works from your site"
+msgstr "সাইট থেকে পাওয়া কাজ"
+
+#: src/features/site-import/site-works-review.tsx
+msgid "Works go into a new portfolio that isn't published. You decide when to publish it."
+msgstr "কাজগুলো নতুন অপ্রকাশিত পোর্টফোলিওতে যায়। কবে প্রকাশ করবেন, আপনি ঠিক করবেন।"
+
 #: src/features/workspace/prepare/soon.tsx
 msgid "Works without AI or new research"
 msgstr "এআই বা নতুন গবেষণা ছাড়াই কাজ করে"
@@ -16144,7 +16424,7 @@ msgstr "জিজ্ঞাসা করা দরকার"
 #. placeholder {0}: fit.ask.person
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking {0}:"
-msgstr ""
+msgstr "{0}-কে জিজ্ঞাসা করার মতো প্রশ্ন:"
 
 #: src/features/workspace/fit/worth-asking.tsx
 msgid "Worth asking {person}"
@@ -16152,7 +16432,7 @@ msgstr "{person}-কে জিজ্ঞাসা করা ভালো"
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Worth asking:"
-msgstr ""
+msgstr "জিজ্ঞাসা করার মতো প্রশ্ন:"
 
 #: app/builder/[id]/_layout.tsx
 #: app/letter/[id]/_layout.tsx
@@ -16173,7 +16453,7 @@ msgstr "তারা কী জিজ্ঞাসা করেছিল, মন�
 
 #: src/features/portfolio/editor/ai.tsx
 msgid "Write draft"
-msgstr ""
+msgstr "খসড়া লিখুন"
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
@@ -16209,7 +16489,7 @@ msgstr "আপনি কী করেছিলেন লিখুন।"
 
 #: src/features/workspace/apply/answer-card.tsx
 msgid "Write your answer, or draft one from your Profile."
-msgstr ""
+msgstr "উত্তর লিখুন বা প্রোফাইল থেকে খসড়া বানান।"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/check/check-pane.tsx
@@ -16220,6 +16500,10 @@ msgstr "লেখা"
 #: src/features/account/providers-screen.tsx
 msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
 msgstr "লেখায় সহায়তা, মানানসই পরামর্শ এবং সহকারী। যেখানে আপনি কোনো প্রদানকারী বেছে নেন না, সেখানে ডিফল্ট প্রদানকারী ব্যবহৃত হয়। আপনার কী এনক্রিপ্টেড থাকে।"
+
+#: src/features/onboarding/messages.ts
+msgid "Writing up your works…"
+msgstr "আপনার কাজগুলোর গল্প লেখা হচ্ছে…"
 
 #: src/features/offers/cells.ts
 msgid "Written offer"
@@ -16275,11 +16559,15 @@ msgstr ""
 
 #: src/features/jobs/jobs-states.tsx
 msgid "You can still save jobs from a link, from pasted text, or with the browser extension."
-msgstr ""
+msgstr "এখনো লিংক, পেস্ট করা লেখা বা ব্রাউজার এক্সটেনশন দিয়ে চাকরি সংরক্ষণ করতে পারেন।"
 
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "সাইন-ইন শেষ হওয়ার আগেই আপনি বাতিল করেছেন।"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "You check every work before it's saved."
+msgstr "প্রতিটি কাজ সংরক্ষণের আগে আপনি যাচাই করেন।"
 
 #: src/features/onboarding/messages.ts
 msgid "You chose not to share it, so it wasn't read. Retry to choose again."
@@ -16307,10 +16595,6 @@ msgstr ""
 msgid "You have no resumes yet."
 msgstr ""
 
-#: src/ui-legacy/overlays.tsx
-msgid "You have unsaved changes."
-msgstr "আপনার অসংরক্ষিত পরিবর্তন আছে."
-
 #: src/features/offers/open-questions.tsx
 msgid "You said: “{said}” Ask before deciding."
 msgstr "আপনি বলেছেন: “{said}” সিদ্ধান্ত নেওয়ার আগে জিজ্ঞাসা করুন।"
@@ -16319,9 +16603,11 @@ msgstr "আপনি বলেছেন: “{said}” সিদ্ধান্�
 msgid "You said: “{said}” Ask both companies before deciding."
 msgstr "আপনি বলেছেন: “{said}” সিদ্ধান্ত নেওয়ার আগে দুই কোম্পানিকেই জিজ্ঞাসা করুন।"
 
+#: src/api/connection.ts
+#: src/features/assistant/use-conversation.ts
 #: src/features/onboarding/messages.ts
 msgid "You seem to be offline. Check your connection and try again."
-msgstr ""
+msgstr "মনে হচ্ছে আপনি অফলাইনে। সংযোগ দেখে আবার চেষ্টা করুন।"
 
 #: src/features/workspace/messages/reply-card.tsx
 msgid "You send it from your own email."
@@ -16350,6 +16636,7 @@ msgstr "আপনি একটি সংরক্ষিত সংস্করণ
 #: src/features/jobs/jobs-states.tsx
 #: src/features/offers/offers-screen.tsx
 #: src/features/portfolio/layout.tsx
+#: src/shell/unless-offline.tsx
 msgid "You're offline"
 msgstr ""
 
@@ -16392,6 +16679,10 @@ msgstr "আপনি অফলাইনে আছেন। ইতিহাসে
 msgid "You're offline. Issues and Job match still work; reconnect for Writing and PDF checks."
 msgstr "আপনি অফলাইনে আছেন। ইস্যু এবং চাকরির মিল এখনও কাজ করে; লেখা এবং PDF চেকের জন্য পুনরায় সংযোগ করুন।"
 
+#: src/shell/offline-strip.tsx
+msgid "You're offline. Resume, letter and Profile edits stay on this device and sync when you reconnect."
+msgstr ""
+
 #: src/features/share/pane.tsx
 msgid "You're offline. Sharing needs a connection."
 msgstr "আপনি অফলাইনে আছেন। শেয়ার করতে সংযোগ প্রয়োজন।"
@@ -16414,21 +16705,25 @@ msgstr "আপনি অফলাইনে আছেন। আপনি আব�
 msgid "You're up to date. New roles, reminders and finished briefings appear here."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "You've imported as many websites as you can today. Try again tomorrow."
+msgstr "আজ ওয়েবসাইট ইমপোর্টের সীমা পূর্ণ। কাল আবার চেষ্টা করুন।"
+
 #: src/features/jobs/search-problem.tsx
 msgid "You've reached today's search limit. Results you already opened stay available. Try again tomorrow."
-msgstr ""
+msgstr "আজ খোঁজার সীমা পূর্ণ। আগে খোলা ফলাফল দেখা যাবে। কাল আবার চেষ্টা করুন।"
 
 #: src/features/onboarding/messages.ts
 msgid "You've used this as often as you can today. Try again tomorrow."
-msgstr ""
+msgstr "আজ এই সুবিধার ব্যবহারের সীমা পূর্ণ। কাল আবার চেষ্টা করুন।"
 
 #: src/features/onboarding/messages.ts
 msgid "You've used today's LinkedIn imports. Try again tomorrow, or add your LinkedIn export."
-msgstr ""
+msgstr "আজকের LinkedIn ইমপোর্টের সীমা শেষ। কাল আবার চেষ্টা করুন বা LinkedIn এক্সপোর্ট যোগ করুন।"
 
 #: src/features/onboarding/messages.ts
 msgid "Your account"
-msgstr ""
+msgstr "আপনার অ্যাকাউন্ট"
 
 #: src/features/portfolio/publish.tsx
 msgid "Your address follows your username or connected domain."
@@ -16497,15 +16792,15 @@ msgstr "আপনার তারিখগুলো বিভিন্ন উপ
 #: src/features/onboarding/onboarding-screen.tsx
 #: src/features/onboarding/source-review.tsx
 msgid "Your details"
-msgstr ""
+msgstr "আপনার তথ্য"
 
 #: src/features/letters/write.tsx
 msgid "Your details from"
-msgstr ""
+msgstr "আপনার তথ্যের উৎস"
 
 #: src/features/letters/write.tsx
 msgid "Your details were copied into the letter. Edit them here."
-msgstr ""
+msgstr "আপনার তথ্য চিঠিতে কপি হয়েছে। এখানে সম্পাদনা করুন।"
 
 #: src/features/documents/new-import.tsx
 msgid "Your document was saved. Review it in the editor."
@@ -16517,15 +16812,15 @@ msgstr "আপনার ডোমেইন"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain now goes to your Rezumi address"
-msgstr ""
+msgstr "ডোমেইন এখন Rezumi ঠিকানায় যায়"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops opening your page right away. To connect it again, its DNS is checked and HTTPS is set up again, which can take a while."
-msgstr ""
+msgstr "ডোমেইন সঙ্গে সঙ্গে পেজ খোলা বন্ধ করে। পুনরায় যুক্ত করতে DNS যাচাই ও HTTPS নতুন করে সেট হবে। সময় লাগতে পারে।"
 
 #: src/features/share/custom-domain.tsx
 msgid "Your domain stops working on {until}"
-msgstr ""
+msgstr "ডোমেইন {until} তারিখে কাজ করা বন্ধ করবে"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your email address is broken across pieces of text."
@@ -16540,9 +16835,18 @@ msgstr "আপনার ইমেইল, ফোন, অবস্থান ও �
 msgid "Your facts · {0}"
 msgstr ""
 
+#: src/api/ai-consent.ts
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your first website import is free."
+msgstr "প্রথম ওয়েবসাইট ইমপোর্ট ফ্রি।"
+
+#: src/features/onboarding/source-fields.tsx
+msgid "Your first website import is free. You check every work before it's saved."
+msgstr "প্রথম ওয়েবসাইট ইমপোর্ট ফ্রি। সংরক্ষণের আগে প্রতিটি কাজ আপনি যাচাই করেন।"
+
 #: src/features/jobs/listing-fit.tsx
 msgid "Your fit"
-msgstr ""
+msgstr "পদের সঙ্গে আপনার মিল"
 
 #: src/features/workspace/prepare/briefing.tsx
 msgid "Your focus"
@@ -16550,7 +16854,7 @@ msgstr "আপনার ফোকাস"
 
 #: src/features/design/uploaded-fonts.tsx
 msgid "Your fonts"
-msgstr ""
+msgstr "আপনার ফন্ট"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your headings look the same as your body text."
@@ -16572,6 +16876,10 @@ msgstr "আপনার ভাষা সংরক্ষিত হয়. নত�
 #: src/shell/builder-chrome/draft-chrome.tsx
 msgid "Your latest changes aren't on the server yet. They stay on this device and are sent when it can reach the server again."
 msgstr ""
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your latest changes aren't saved yet, so the works weren't added. Once they're saved, try again."
+msgstr "সর্বশেষ পরিবর্তন এখনো সংরক্ষণ হয়নি, তাই কাজ যোগ হয়নি। সংরক্ষণ হলে আবার চেষ্টা করুন।"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -16596,11 +16904,11 @@ msgstr "আপনার নাম"
 #. placeholder {0}: resumeName ?? t`the resume`
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow “{0}”."
-msgstr ""
+msgstr "নাম ও যোগাযোগের তথ্য “{0}” থেকে আসে।"
 
 #: src/features/letters/write.tsx
 msgid "Your name and contact details follow your Profile."
-msgstr ""
+msgstr "নাম ও যোগাযোগের তথ্য প্রোফাইল থেকে আসে।"
 
 #: src/features/check/messages.ts
 msgid "Your name is missing"
@@ -16625,7 +16933,7 @@ msgstr ""
 
 #: src/features/account/plan-screen.tsx
 msgid "Your own fonts"
-msgstr ""
+msgstr "নিজস্ব ফন্ট"
 
 #: src/features/billing/plan-alert.ts
 msgid "Your own fonts aren't available"
@@ -16642,7 +16950,7 @@ msgstr ""
 #: src/features/billing/plan-alert.ts
 #: src/features/share/custom-domain.tsx
 msgid "Your page keeps its address on Rezumi."
-msgstr ""
+msgstr "পেজ তার Rezumi ঠিকানা রাখে।"
 
 #: src/features/portfolio/publish.tsx
 msgid "Your page, uploads and messages will be permanently deleted."
@@ -16654,7 +16962,11 @@ msgstr "আপনার ফোন নম্বর অস্বাভাবিক
 
 #: src/features/billing/plan-card.tsx
 msgid "Your plan"
-msgstr ""
+msgstr "আপনার প্ল্যান"
+
+#: src/features/portfolio/editor/from-site.tsx
+msgid "Your portfolio already has these works."
+msgstr "পোর্টফোলিওতে কাজগুলো আগেই আছে।"
 
 #: src/features/portfolio/queries.ts
 msgid "Your portfolio changed on another device. Reload it and try again."
@@ -16680,19 +16992,23 @@ msgstr ""
 msgid "Your portfolio, request and conversation go to this AI connection. Edits are applied to your draft and can be undone."
 msgstr ""
 
+#: src/features/onboarding/messages.ts
+msgid "Your portfolio's storage is full, so some works were saved without their pictures."
+msgstr "পোর্টফোলিওর স্টোরেজ পূর্ণ, তাই কিছু কাজ ছবি ছাড়াই সংরক্ষিত হয়েছে।"
+
 #: src/features/assistant/coach.tsx
 msgid "your preferences"
 msgstr "আপনার পছন্দসমূহ"
 
 #: src/features/workspace/debrief/review-card.tsx
 msgid "your Profile"
-msgstr ""
+msgstr "আপনার প্রোফাইল"
 
 #: src/features/letters/write.tsx
 #: src/features/portfolio/create.tsx
 #: src/features/portfolio/publish.tsx
 msgid "Your Profile"
-msgstr ""
+msgstr "আপনার প্রোফাইল"
 
 #: src/features/profile/bring-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read."
@@ -16700,7 +17016,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile already has what we found, or the sources couldn't be read. Fill it in any time."
-msgstr ""
+msgstr "যা পাওয়া গেছে তা প্রোফাইলে আগেই আছে, অথবা উৎসগুলো পড়া যায়নি। যেকোনো সময় পূরণ করুন।"
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile can't take this part as it is. Check it and try again."
@@ -16712,7 +17028,7 @@ msgstr ""
 
 #: src/features/jobs/listing-fit.tsx
 msgid "Your Profile changed since this check. Checking again uses AI again."
-msgstr ""
+msgstr "যাচাইয়ের পরে প্রোফাইল বদলেছে। আবার যাচাই করলে এআই আবার ব্যবহার হবে।"
 
 #: src/features/write/profile-link.tsx
 msgid "Your Profile changed somewhere else. Try again."
@@ -16724,11 +17040,11 @@ msgstr ""
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile doesn't mention these skills yet. Add the ones you have to your Profile, and matches show here."
-msgstr ""
+msgstr "প্রোফাইলে এখনো এই দক্ষতার উল্লেখ নেই। যেগুলো আছে প্রোফাইলে যোগ করুন। মিল এখানে দেখা যাবে।"
 
 #: src/features/jobs/listing-detail.tsx
 msgid "Your Profile mentions {matched} of the {total} main skills this job names. A word match, without AI: check your fit for a closer look."
-msgstr ""
+msgstr "প্রোফাইলে চাকরিটির {total}টি মূল দক্ষতার মধ্যে {matched}টির উল্লেখ আছে। এআই ছাড়া শব্দের মিল দেখা হয়েছে। বিস্তারিত জানতে উপযোগিতা যাচাই করুন।"
 
 #: src/features/workspace/fit/fit-part.tsx
 msgid "Your Profile or the posting changed since this check. Checking again uses AI again."
@@ -16736,7 +17052,7 @@ msgstr ""
 
 #: src/features/onboarding/onboarding-screen.tsx
 msgid "Your Profile was changed somewhere else. Check what's new, then save again."
-msgstr ""
+msgstr "প্রোফাইল অন্য কোথাও বদলেছে। নতুন পরিবর্তন দেখে আবার সংরক্ষণ করুন।"
 
 #: src/features/profile/conflict-sheet.tsx
 msgid "Your Profile was saved on another device or on the web while you were editing here. Your changes are still on this device. Choose which version to keep."
@@ -16830,9 +17146,13 @@ msgstr "আপনার ছোট লিঙ্ক ও কাস্টম ডো�
 msgid "Your short link and custom domain say this resume isn't shared until you publish it again."
 msgstr "আপনার ছোট লিঙ্ক ও কাস্টম ডোমেইন জানায় যে আপনি আবার প্রকাশ না করা পর্যন্ত এই জীবনবৃত্তান্তটি শেয়ার করা হয়নি।"
 
+#: src/features/onboarding/messages.ts
+msgid "Your site has more works than one import brings. Add the rest in your portfolio."
+msgstr "সাইটে একবারে ইমপোর্ট করা যায় এমন কাজের চেয়ে বেশি আছে। বাকিগুলো পোর্টফোলিওতে যোগ করুন।"
+
 #: src/features/onboarding/source-progress.tsx
 msgid "Your sources"
-msgstr ""
+msgstr "আপনার উৎস"
 
 #: src/features/assistant/coach.tsx
 msgid "your stories"
@@ -16856,9 +17176,10 @@ msgid "Your two-minute introduction"
 msgstr "আপনার দুই মিনিটের পরিচিতি"
 
 #: src/features/onboarding/messages.ts
+#: src/features/portfolio/editor/from-site.tsx
 #: src/features/portfolio/overview.tsx
 msgid "Your website"
-msgstr ""
+msgstr "আপনার ওয়েবসাইট"
 
 #: src/features/letters/page.tsx
 #: src/preview/page-parts.tsx

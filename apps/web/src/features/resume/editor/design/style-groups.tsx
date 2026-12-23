@@ -13,19 +13,21 @@ import {
 	applyFontPairing,
 	applyMargins,
 	applyTextSize,
-	darkenForWhite,
 	FONT_PAIRINGS,
 	hexToRgba,
 	matchDensity,
 	matchFontPairing,
 	matchMargins,
+	measureContrast,
+	MIN_CONTRAST,
+	paperTone,
+	readableShade,
 	rgbaToHex,
 	TEXT_SIZE,
 } from "@rezumi/resume/design-presets";
 import { iconDesignOf } from "@rezumi/schema/resume/data";
 import { Icon } from "@rezumi/ui/components/icon";
 import { CellSwitchRow } from "@rezumi/ui/components/switch";
-import { contrastOnWhite } from "@rezumi/utils/color";
 import { cn } from "@rezumi/utils/style";
 import { CellSelectField } from "@/components/input/select-field";
 import { hasPlanFeature, usePlan } from "@/features/billing/plan";
@@ -180,17 +182,20 @@ export function TypeGroup({ onCustomFonts }: TypeGroupProps) {
 	);
 }
 
-/** Color: eight accents or any custom colour, with its contrast on white and a darker shade when it's too light. */
+/** Color: eight accents or any custom colour, with its contrast on the page and a readable shade when it's too faint. */
 export function ColorGroup() {
 	const { metadata, write, locked = false } = useDesign();
 	// A stored grey or black has no hue: keep the colour last dragged to while it still matches, so the thumbs stay put.
 	const [picked, setPicked] = useState<Color | null>(null);
 	if (!metadata) return null;
 
-	const current = rgbaToHex(metadata.design.colors.primary) ?? "#000000";
+	const { primary, background } = metadata.design.colors;
+	const current = rgbaToHex(primary) ?? "#000000";
 	const color = picked?.toString("hex") === current ? picked : parseColor(current);
-	const ratio = contrastOnWhite(current);
-	const tooLight = ratio < 4.5;
+	// Measured on the page's own background; a colour that can't be read (named, hsl) shows no ratio and no warning.
+	const ratio = measureContrast(primary, background);
+	const unreadable = ratio !== null && ratio < MIN_CONTRAST;
+	const tone = paperTone(background);
 
 	const setAccent = (next: Color, discrete = true) =>
 		write(
@@ -258,24 +263,36 @@ export function ColorGroup() {
 					<ColorField aria-label={t`Custom color (hex)`}>
 						<ColorField.Group variant="secondary" fullWidth>
 							<ColorField.Input className="font-mono" />
-							<ColorField.Suffix
-								className={cn("pe-3 font-mono text-xs tabular-nums", tooLight ? "text-warning" : "text-muted")}
-							>
-								<span className="sr-only">
-									<Trans>Contrast on white:</Trans>
-								</span>
-								{ratio.toFixed(1)}:1
-							</ColorField.Suffix>
+							{ratio !== null && (
+								<ColorField.Suffix
+									className={cn("pe-3 font-mono text-xs tabular-nums", unreadable ? "text-warning" : "text-muted")}
+								>
+									<span className="sr-only">
+										{tone === "white" ? (
+											<Trans>Contrast on white:</Trans>
+										) : (
+											<Trans>Contrast on this background color:</Trans>
+										)}
+									</span>
+									{ratio.toFixed(1)}:1
+								</ColorField.Suffix>
+							)}
 						</ColorField.Group>
 					</ColorField>
 				</CellColorPicker.Popover>
 			</CellColorPicker>
 
-			{tooLight && (
+			{unreadable && (
 				<div className="grid gap-2 rounded-xl bg-warning-soft p-3 text-sm text-warning-soft-foreground" role="status">
 					<span className="flex gap-2">
 						<Icon name="circle-half" size={20} className="shrink-0" />
-						<Trans>Too light for headings on white. It may be hard to read and print faintly.</Trans>
+						{tone === "white" ? (
+							<Trans>Too light for headings on white. It may be hard to read and print faintly.</Trans>
+						) : tone === "light" ? (
+							<Trans>Too light for headings on this background color. It may be hard to read and print faintly.</Trans>
+						) : (
+							<Trans>Too dark for headings on this background color. It may be hard to read.</Trans>
+						)}
 					</span>
 					<Button
 						size="sm"
@@ -283,10 +300,10 @@ export function ColorGroup() {
 						className="w-fit"
 						onPress={() => {
 							setPicked(null);
-							setAccent(parseColor(darkenForWhite(current)));
+							setAccent(parseColor(readableShade(current, background)));
 						}}
 					>
-						<Trans>Use a darker shade</Trans>
+						{tone === "dark" ? <Trans>Use a lighter shade</Trans> : <Trans>Use a darker shade</Trans>}
 					</Button>
 				</div>
 			)}

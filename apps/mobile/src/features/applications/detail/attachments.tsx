@@ -67,7 +67,7 @@ export function Attachments({ application }: AttachmentsProps) {
 							title={file.name}
 							description={t`PDF · opens in the browser`}
 							onPress={() => void openBrowserAsync(absoluteUrl(file.url ?? ""))}
-							trailing={
+							accessory={
 								<IconButton
 									icon="x"
 									size="sm"

@@ -230,6 +230,7 @@ function CreatePortfolioForm({ existing, close }: CreatePortfolioFormProps) {
 				title={t`Choose a resume`}
 				closeLabel={t`Close`}
 				searchLabel={t`Find a resume`}
+				clearLabel={t`Clear search`}
 				options={(resumes.data ?? []).map((resume) => ({ value: resume.id, label: resume.name }))}
 				emptyLabel={() => t`No resumes found.`}
 				value={source.kind === "resume" ? source.id : null}

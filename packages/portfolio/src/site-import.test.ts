@@ -10,6 +10,8 @@ import {
 	isSameWork,
 	metricFromText,
 	projectFromDraft,
+	readImportEvents,
+	siteWorksRoom,
 	storyHtml,
 	toggleDraft,
 	workFromDraft,
@@ -219,5 +221,52 @@ describe("reviewing drafts", () => {
 		expect([...toggleDraft(new Set(), "c", true, options)]).toEqual([]);
 		expect([...toggleDraft(new Set(["a"]), "a", false, options)]).toEqual([]);
 		expect([...toggleDraft(new Set(), "b", true, options)]).toEqual(["b"]);
+	});
+});
+
+describe("readImportEvents", () => {
+	async function* stream(...events: ({ type: "reading" } | { type: "done"; value: number })[]) {
+		yield* events;
+	}
+
+	it("reports the steps and resolves with the last event", async () => {
+		const steps: string[] = [];
+		const done = await readImportEvents(stream({ type: "reading" }, { type: "done", value: 3 }), (step) =>
+			steps.push(step.type),
+		);
+		expect(done).toEqual({ type: "done", value: 3 });
+		expect(steps).toEqual(["reading"]);
+	});
+
+	it("fails like a lost connection when the stream stops short", async () => {
+		await expect(readImportEvents(stream({ type: "reading" }), () => {})).rejects.toBeInstanceOf(TypeError);
+	});
+});
+
+describe("siteWorksRoom", () => {
+	const account = (titles: string[], works: number) => ({
+		limits: { works },
+		portfolio: { isPublic: true, data: { works: { items: titles.map((title) => ({ title })) } } },
+	});
+
+	it("takes the account's own limit and marks the works it has", () => {
+		const room = siteWorksRoom(
+			account(["Kopi checkout", "Other"], 4),
+			{ enabled: true, planId: "free" },
+			[draft()],
+			[],
+		);
+		expect(room).toMatchObject({ room: 2, max: 4, planLimited: true, hasPortfolio: true, published: true });
+		expect([...room.imported]).toEqual(["w1"]);
+	});
+
+	it("never goes below no room", () => {
+		expect(siteWorksRoom(account(["a", "b", "c"], 2), undefined, [], []).room).toBe(0);
+	});
+
+	it("uses the plan until the account's portfolio is read", () => {
+		const room = siteWorksRoom(undefined, { enabled: true, planId: "free" }, [], []);
+		expect(room).toMatchObject({ hasPortfolio: false, published: false, planLimited: true });
+		expect(room.room).toBe(room.max);
 	});
 });

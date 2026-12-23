@@ -11,7 +11,7 @@ import { templateSchema } from "@rezumi/schema/templates";
 
 export type SavedOnboarding = {
 	step: OnboardingStep;
-	inputs: { linkedin: string; linkedinOwn: boolean; github: string; website: string };
+	inputs: { linkedin: string; linkedinOwn: boolean; github: string; website: string; websiteOwn?: boolean };
 	answers: OnboardingAnswers;
 	/** Only finished sources: a failed one is run again from its field. */
 	runs: SourceRuns;
@@ -82,6 +82,7 @@ export function parseSavedOnboarding(raw: string | null): SavedOnboarding | null
 			linkedinOwn: inputs.linkedinOwn === true,
 			github: text(inputs.github),
 			website: text(inputs.website),
+			websiteOwn: inputs.websiteOwn === true,
 		},
 		answers: {
 			targetRoles: strings(answers.targetRoles),

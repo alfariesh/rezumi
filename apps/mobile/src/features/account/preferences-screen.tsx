@@ -143,6 +143,7 @@ export default function PreferencesScreen() {
 				title={t`Language`}
 				closeLabel={t`Close`}
 				searchLabel={t`Search languages`}
+				clearLabel={t`Clear search`}
 				emptyLabel={() => t`No language matches.`}
 				options={languages}
 				value={locale ?? system}
@@ -156,6 +157,7 @@ export default function PreferencesScreen() {
 				title={t`Timezone`}
 				closeLabel={t`Close`}
 				searchLabel={t`Search timezones`}
+				clearLabel={t`Clear search`}
 				emptyLabel={() => t`No timezone matches.`}
 				options={zones}
 				value={profile.data?.timezone ?? null}
@@ -169,6 +171,7 @@ export default function PreferencesScreen() {
 				title={t`Theme`}
 				closeLabel={t`Close`}
 				searchLabel={t`Search themes`}
+				clearLabel={t`Clear search`}
 				emptyLabel={() => t`No theme matches.`}
 				options={themes}
 				value={theme}

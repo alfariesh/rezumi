@@ -12,6 +12,7 @@ import { RPCLink } from "@orpc/client/fetch";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 import { fetch as expoFetch } from "expo/fetch";
 import { authorizeAiRequest } from "./ai-consent";
+import { LONG_REQUEST_TIMEOUT_MS, requestTimeout, withConnection } from "./connection";
 import { getAccountScope, getCredentials, recoverFromUnauthorized, rejectCredentials } from "@/auth/session";
 import { showCreditsAlertForError } from "@/features/billing/ai-source";
 import { showPlanAlertForError } from "@/features/billing/plan-alert";
@@ -65,28 +66,42 @@ const placeholder = "https://server.invalid";
 
 // RPCLink hands over a Request; expo/fetch takes a URL and init. Bodies are buffered (no request streaming), so a
 // request can be retried after a refresh.
-const rpcFetch = async (request: Request, _init: unknown, options: { context: ClientContext }): Promise<Response> => {
+const rpcFetch = async (
+	request: Request,
+	{ context }: { context: ClientContext },
+	streams: boolean,
+): Promise<Response> => {
 	if (!request.url.startsWith(placeholder)) throw new Error("Unexpected request URL.");
 	const path = request.url.slice(placeholder.length);
 	const hasBody = request.method !== "GET" && request.method !== "HEAD";
 	const body = hasBody ? await request.arrayBuffer() : null;
-	return withCredentials(async (credentials) => {
-		const response = await expoFetch(`${credentials.server}${path}`, {
-			method: request.method,
-			headers: bearer(credentials, new Headers(request.headers)),
-			body,
-			signal: request.signal,
-		});
-		return response as unknown as Response;
-	}, options.context.scope);
+	return withCredentials(
+		(credentials) =>
+			withConnection(
+				async (signal) => {
+					const response = (await expoFetch(`${credentials.server}${path}`, {
+						method: request.method,
+						headers: bearer(credentials, new Headers(request.headers)),
+						body,
+						signal,
+					})) as unknown as Response;
+					if (streams || !response.headers.get("content-type")?.includes("json")) return response;
+					// Read here, so an answer that stalls half-way runs into the limit too.
+					const { status, headers } = response;
+					return new Response(await response.text(), { status, headers });
+				},
+				{ signal: request.signal, timeout: streams ? null : requestTimeout(path) },
+			),
+		context.scope,
+	);
 };
 
 const isAbort = (error: unknown) => error instanceof Error && error.name === "AbortError";
 
-const createLink = (label: string) =>
+const createLink = (label: string, streams = false) =>
 	new RPCLink<ClientContext>({
 		url: `${placeholder}/api/rpc`,
-		fetch: rpcFetch,
+		fetch: (request, _init, options) => rpcFetch(request, options, streams),
 		interceptors: [
 			async (options) => {
 				const { path, input, context, signal, next } = options;
@@ -114,7 +129,7 @@ export const client: RouterClient<typeof router, ClientContext> = createORPCClie
 
 /** Long-lived event iterators (assistant, resume updates, letter drafts), kept apart from `client`. */
 export const streamClient: RouterClient<typeof router, ClientContext> = createORPCClient(
-	createLink("oRPC stream client"),
+	createLink("oRPC stream client", true),
 );
 
 /** TanStack Query helpers: `orpc.resume.list.queryOptions()` and friends. */
@@ -140,12 +155,17 @@ export async function rest(path: `/${string}`, init: RequestInit = {}, scope = g
 		);
 	}
 	return withCredentials(async (credentials) => {
-		const response = await expoFetch(`${credentials.server}/api/openapi${path}`, {
-			method: init.method ?? "GET",
-			headers: bearer(credentials, new Headers(init.headers)),
-			body: init.body ?? null,
-			signal: init.signal ?? null,
-		});
+		// Files in and out, which can be large or take the server a while.
+		const response = await withConnection(
+			(signal) =>
+				expoFetch(`${credentials.server}/api/openapi${path}`, {
+					method: init.method ?? "GET",
+					headers: bearer(credentials, new Headers(init.headers)),
+					body: init.body ?? null,
+					signal,
+				}),
+			{ signal: init.signal, timeout: LONG_REQUEST_TIMEOUT_MS },
+		);
 		return response as unknown as Response;
 	}, scope ?? undefined);
 }
@@ -163,11 +183,16 @@ export async function portfolioUpload<K extends "uploadImage" | "uploadPdf">(
 	body.append("data", JSON.stringify({ json, maps: entries.map(([key]) => [key]) }));
 	entries.forEach(([, file], index) => body.append(String(index), file));
 	const response = await withCredentials(async (credentials) => {
-		const result = await expoFetch(`${credentials.server}/api/rpc/portfolio/${procedure}`, {
-			method: "POST",
-			headers: bearer(credentials, new Headers()),
-			body,
-		});
+		const result = await withConnection(
+			(signal) =>
+				expoFetch(`${credentials.server}/api/rpc/portfolio/${procedure}`, {
+					method: "POST",
+					headers: bearer(credentials, new Headers()),
+					body,
+					signal,
+				}),
+			{ timeout: LONG_REQUEST_TIMEOUT_MS },
+		);
 		return result as unknown as Response;
 	}, scope);
 	const payload = (await response.json()) as { json?: unknown };

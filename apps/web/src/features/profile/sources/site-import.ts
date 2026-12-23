@@ -1,15 +1,9 @@
-import type {
-	SiteWorksEvent,
-	WebsiteImportEvent,
-	WebsiteImportResult,
-	WorkDraft,
-} from "@rezumi/schema/profile/website-import";
+import type { SiteImportProgress, SiteWorksDone, SiteWorksProgress } from "@rezumi/portfolio/site-import";
+import type { WebsiteImportResult, WorkDraft } from "@rezumi/schema/profile/website-import";
 import type { ProjectItem } from "@rezumi/schema/resume/data";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { importedDrafts, initialDraftChoice, toggleDraft } from "@rezumi/portfolio/site-import";
-import { PLANS } from "@rezumi/schema/billing";
-import { PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
+import { initialDraftChoice, readImportEvents, siteWorksRoom, toggleDraft } from "@rezumi/portfolio/site-import";
 import { usePlan } from "@/features/billing/plan";
 import { orpc, streamClient } from "@/libs/orpc/client";
 
@@ -19,14 +13,7 @@ import { orpc, streamClient } from "@/libs/orpc/client";
  * Profile's fill dialog and the portfolio editor's "Import from your website".
  */
 
-/** Where an import is while it runs. */
-export type SiteImportProgress = Exclude<WebsiteImportEvent, { type: "done" }>;
-
-/** Where saving works is while it runs. */
-export type SiteWorksProgress = Exclude<SiteWorksEvent, { type: "done" }>;
-
-/** What saving works did. */
-export type SiteWorksDone = Extract<SiteWorksEvent, { type: "done" }>;
+export type { SiteImportProgress, SiteWorksDone, SiteWorksProgress };
 
 type AiFields = { aiSource?: "rezumi" | "own"; idempotencyKey?: string };
 
@@ -74,16 +61,9 @@ export async function importSite(
 
 	onProgress({ type: "reading" });
 	const events = await streamClient.profile.sources.websiteImport({ url, own: true, ...ai }, { signal });
-	for await (const event of events) {
-		if (event.type !== "done") {
-			onProgress(event);
-			continue;
-		}
-		rememberImport(url, event.result.runId);
-		return event.result;
-	}
-	// The stream ended without its result: the connection dropped before the end.
-	throw new TypeError("The website import ended early.");
+	const { result } = await readImportEvents(events, onProgress);
+	rememberImport(url, result.runId);
+	return result;
 }
 
 /** Saves the chosen works of an import to the portfolio, reporting the pictures it copies, and resolves with what it did. */
@@ -94,11 +74,7 @@ export async function saveSiteWorks(
 	signal?: AbortSignal,
 ): Promise<SiteWorksDone> {
 	const events = await streamClient.portfolio.importSiteWorks({ runId, workIds }, signal ? { signal } : {});
-	for await (const event of events) {
-		if (event.type === "done") return event;
-		onProgress(event);
-	}
-	throw new TypeError("Saving the works ended early.");
+	return readImportEvents(events, onProgress);
 }
 
 /**
@@ -111,19 +87,7 @@ export function useSiteWorksRoom(
 ) {
 	const plan = usePlan();
 	const { data } = useQuery(orpc.portfolio.get.queryOptions());
-	const planMax = plan?.enabled ? PLANS[plan.planId].limits.portfolioWorks : PORTFOLIO_LIMITS.works;
-	const max = data?.limits.works ?? planMax;
-	const works = data?.portfolio?.data.works.items ?? [];
-	return {
-		/** Works the plan still allows. */
-		room: Math.max(0, max - works.length),
-		max,
-		/** The room is the plan's, so upgrading makes more. */
-		planLimited: Boolean(plan?.enabled) && max < PORTFOLIO_LIMITS.works,
-		hasPortfolio: Boolean(data?.portfolio),
-		published: Boolean(data?.portfolio?.isPublic),
-		imported: importedDrafts(drafts, works, projects),
-	};
+	return siteWorksRoom(data, plan, drafts, projects);
 }
 
 /**

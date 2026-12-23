@@ -12,7 +12,11 @@ import { ListRow, ListSection, Switch, showToast } from "@/ui";
 export default function NotificationSettings() {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
-	const permissions = useQuery({ queryKey: ["notification-permission"], queryFn: getPermissionsAsync });
+	const permissions = useQuery({
+		queryKey: ["notification-permission"],
+		queryFn: getPermissionsAsync,
+		networkMode: "always",
+	});
 	const { refetch } = permissions;
 	useFocusEffect(
 		useCallback(() => {

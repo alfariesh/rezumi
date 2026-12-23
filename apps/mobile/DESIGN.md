@@ -9,8 +9,8 @@ component gallery is `app/dev/ui.tsx` (development builds: `app.rezumi://dev/ui?
 
 1. **Import UI from `@/ui` only.** No hex colors, font families or spacing numbers in screens; style with `className`
    (Uniwind) and the components below. `style={…}` only for values computed at run time (gesture offsets, insets, a
-   measured width). `src/design-guard.test.ts` fails a rebuilt file that holds a hex color, a `style={{…}}` literal or
-   a `@/ui-legacy` import.
+   measured width). `src/design-guard.test.ts` fails any screen, route or shell file that holds a hex color, a
+   `style={{…}}` literal or an import of the removed `ui-legacy` layer.
 2. **A missing component goes into `src/ui`**, with a test and a gallery entry, never into a feature folder. Use a
    HeroUI Native or Pro component before building one, at its default size and variant.
 3. **`Platform.OS` lives in `src/ui` and `src/shell`** (and permission prompts). Screens never branch on platform.
@@ -130,7 +130,7 @@ imported by subpath (`heroui-native-pro/segment`), never from the package root.
 | Busy without a shape                       | `Spinner` (HeroUI)                                                                                         | Prefer a button's pending state.                                                                                                                                                                                                                                                                                                                          |
 | Known progress                             | `ProgressBar` (Pro, wrapped)                                                                               | One screen-reader element with a required label; accent by default.                                                                                                                                                                                                                                                                                       |
 | Empty, no results, failed load             | `EmptyState`                                                                                               | The web's three kinds: `page` (nothing yet: one sentence and the action that adds the first one), `filtered` (a search or filter matched nothing: say what, offer to clear), `inline` (a dashed row inside a card). A failed load is `page` with `warning-circle` and Retry. Never restate the page title.                                                |
-| Banner (offline, locked, failed save)      | `Alert` (HeroUI)                                                                                           | Statuses `default`, `accent`, `success`, `warning`, `danger`. HeroUI announces every status as an alert (the web: danger only); keep non-urgent banners short.                                                                                                                                                                                            |
+| Banner (offline, locked, failed save)      | `Alert` (HeroUI)                                                                                           | Statuses `default`, `accent`, `success`, `warning`, `danger`. Our wrapper says `warning` and `danger` out loud when they appear; HeroUI itself announces nothing.                                                                                                                                                                                         |
 | The editor's modes                         | `ModeBar`                                                                                                  | At the foot of the resume and letter editors: icon over name, the picked one in accent on a soft pill with its duotone glyph, a warning count at the icon's corner (read with the label: "Check, 3"); pads the bottom safe area; hidden while the keyboard is up.                                                                                         |
 | A name that renames in place               | `EditableTitle`                                                                                            | The editor's document name: tap → field; Return or leaving keeps a new non-empty name, otherwise the old one returns. `isDisabled` (locked) shows the name without the button. `subtitle` holds the save state.                                                                                                                                           |
 | A score or share as a ring                 | `ProgressCircle` (Pro, wrapped)                                                                            | One screen-reader element with a required label; the value inside (Check's readability score).                                                                                                                                                                                                                                                            |
@@ -211,15 +211,9 @@ iOS and Android differences stay inside `src/ui`: sheets are native on each (Tru
 and the Material bottom sheet), Android's back button closes the top sheet first, press feedback follows each
 platform, and the system date/time pickers are each platform's own.
 
-## Legacy bridge (until each screen is rebuilt)
+## Legacy bridge (removed)
 
-Screens not rebuilt yet import `@/ui-legacy` (the former "Desk & Paper" primitives). Phase 02 mapped its tokens to
-this system so the whole app already reads as one product: colors to the table above (`bg` → background, `surface` →
-surface, `raised` → overlay, `sunken` → surface-secondary, `line` → border, `ink`/`ink3` → foreground/muted, `accent`
-→ accent, `*Soft`/`*Text` → the soft pairs, `info*` → the accent pair), fonts to Google Sans (the serif display face
-becomes Google Sans semibold, mono becomes Google Sans Code), radii to 4/8/12, and the legacy `Icon` draws the new
-Hugeicons glyphs. Moved helpers (`motion`, `keyboard`, `safe-area`, `use-pull-refresh`) live in `src/ui`, and legacy
-screens import them from there (`@/ui/keyboard`, `@/ui/motion`; no re-export shims are kept). Both toast systems sit
-12 pt above the editor's pane bar while it shows (it reports its height with `setToastBarHeight`), otherwise above the
-bottom safe area. Each phase deletes the legacy screens it rebuilds and removes them from
-`src/design-guard.legacy.json`; Phase 15 deletes `src/ui-legacy`.
+Phases 02–14 kept the old "Desk & Paper" primitives in `src/ui-legacy`, mapped onto these tokens, while screens were
+rebuilt one phase at a time. Phase 15 rebuilt the last four files and deleted the layer, its offline banner and its
+Toaster; HeroUI's toast region is the only one and still sits 12 pt above the editor's pane bar while it shows
+(`setToastBarHeight`), otherwise above the bottom safe area.

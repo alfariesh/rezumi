@@ -7,6 +7,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
+import { SafeAreaInsetsContext, useSafeAreaInsets } from "react-native-safe-area-context";
 import { currentInterview } from "@rezumi/career/workspace";
 import { WorkspaceBar } from "./bar";
 import { CoachSheet } from "./coach-sheet";
@@ -22,6 +23,7 @@ import { useApplication } from "@/features/applications/queries";
 import { useNow } from "@/features/career/hooks";
 import { routes } from "@/routes";
 import { OfflineStrip } from "@/shell/offline-strip";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { useIsTablet } from "@/shell/use-is-tablet";
 import { EmptyState, Screen, Skeleton, SkeletonGroup } from "@/ui";
 
@@ -44,6 +46,10 @@ export function WorkspaceScreen({ id, tab: requested }: WorkspaceScreenProps) {
 	const [coach, setCoach] = useState(false);
 	const [addingInterview, setAddingInterview] = useState(false);
 	const application = query.data;
+	// A landscape notch: padded once here, around both columns, and gone for what's inside.
+	const insets = useSafeAreaInsets();
+	const sides = { paddingLeft: insets.left, paddingRight: insets.right };
+	const inner = { ...insets, left: 0, right: 0 };
 	const back = () => (router.canGoBack() ? router.back() : router.replace(routes.applications()));
 
 	if (!application)
@@ -52,11 +58,13 @@ export function WorkspaceScreen({ id, tab: requested }: WorkspaceScreenProps) {
 				<WorkspaceBar title={t`Application`} application={undefined} onBack={back} onDetails={back} onCoach={back} />
 				{query.isPending ? (
 					<Screen testID="workspace-loading">
-						<SkeletonGroup isLoading variant="none" className="gap-4">
-							<Skeleton className="h-10 w-full rounded-xl" />
-							<Skeleton className="h-40 w-full rounded-2xl" />
-							<Skeleton className="h-24 w-full rounded-2xl" />
-						</SkeletonGroup>
+						<UnlessOffline>
+							<SkeletonGroup isLoading variant="none" className="gap-4">
+								<Skeleton className="h-10 w-full rounded-xl" />
+								<Skeleton className="h-40 w-full rounded-2xl" />
+								<Skeleton className="h-24 w-full rounded-2xl" />
+							</SkeletonGroup>
+						</UnlessOffline>
 					</Screen>
 				) : (
 					<EmptyState
@@ -85,38 +93,45 @@ export function WorkspaceScreen({ id, tab: requested }: WorkspaceScreenProps) {
 	};
 
 	return (
-		<View className="flex-1 bg-background">
-			<WorkspaceBar
-				title={application.company}
-				application={application}
-				onBack={back}
-				onDetails={() => router.navigate(routes.applicationDetails(id))}
-				onCoach={() => setCoach(true)}
-			/>
-			<PartsRow
-				current={tab}
-				badges={partBadges(saved.data, interview, now)}
-				onChange={(next) => router.replace(workspaceHref(id, next))}
-			/>
-			{online ? null : <OfflineStrip />}
-			<View className="flex-1 flex-row">
-				{tablet ? (
-					<ContextColumn application={application} interview={interview} now={now} onInterview={props.addInterview} />
-				) : null}
-				<View className="flex-1">
-					<PartBody
-						tab={tab}
-						props={props}
-						saved={saved}
-						workspace={workspace}
-						archived={params.version !== undefined}
-						showNextStep={!tablet}
-						backToCurrent={() => router.replace(workspaceHref(id, tab))}
-					/>
+		<SafeAreaInsetsContext value={inner}>
+			<View className="flex-1 bg-background" style={sides}>
+				<WorkspaceBar
+					title={application.company}
+					application={application}
+					onBack={back}
+					onDetails={() => router.navigate(routes.applicationDetails(id))}
+					onCoach={() => setCoach(true)}
+				/>
+				<PartsRow
+					current={tab}
+					badges={partBadges(saved.data, interview, now)}
+					onChange={(next) => router.replace(workspaceHref(id, next))}
+				/>
+				{online ? null : <OfflineStrip />}
+				<View className="flex-1 flex-row">
+					{tablet ? (
+						<ContextColumn application={application} interview={interview} now={now} onInterview={props.addInterview} />
+					) : null}
+					<View className="flex-1">
+						<PartBody
+							tab={tab}
+							props={props}
+							saved={saved}
+							workspace={workspace}
+							archived={params.version !== undefined}
+							showNextStep={!tablet}
+							backToCurrent={() => router.replace(workspaceHref(id, tab))}
+						/>
+					</View>
 				</View>
+				<CoachSheet application={application} tab={tab} isOpen={coach} onOpenChange={setCoach} />
+				<InterviewSheet
+					applicationId={id}
+					interview={null}
+					isOpen={addingInterview}
+					onOpenChange={setAddingInterview}
+				/>
 			</View>
-			<CoachSheet application={application} tab={tab} isOpen={coach} onOpenChange={setCoach} />
-			<InterviewSheet applicationId={id} interview={null} isOpen={addingInterview} onOpenChange={setAddingInterview} />
-		</View>
+		</SafeAreaInsetsContext>
 	);
 }

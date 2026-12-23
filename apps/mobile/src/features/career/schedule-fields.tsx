@@ -116,6 +116,7 @@ export function PickRow({ title, value, options, onPick, placeholder, searchLabe
 				title={title}
 				closeLabel={t`Close`}
 				searchLabel={searchLabel}
+				clearLabel={t`Clear search`}
 				emptyLabel={(query) => t`Nothing matches “${query}”.`}
 				options={options}
 				value={chosen ? value : null}

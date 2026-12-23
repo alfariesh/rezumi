@@ -3,7 +3,8 @@
 // leading, which a paragraph type would make too loose for rows and chips (web DESIGN.md → Typography).
 import type { ReactNode } from "react";
 import type { TextProps as NativeTextProps } from "react-native";
-import { Text as NativeText } from "react-native";
+import { Platform, Text as NativeText } from "react-native";
+import { textOf, useAnnounce } from "./announce";
 import { cx } from "./cx";
 
 export { Typography } from "heroui-native";
@@ -33,7 +34,14 @@ export type TextProps = Omit<NativeTextProps, "style"> & {
 };
 
 /** One-line interface text. Grows with the system text size up to 1.6× so rows keep their shape. */
-export function Text({
+export function Text(props: TextProps) {
+	// A live region changes in place ("Saving…", "Saved"): Android reads the change itself, iOS has to be told.
+	const live = Platform.OS === "ios" && props.accessibilityLiveRegion && props.accessibilityLiveRegion !== "none";
+	useAnnounce(live ? textOf(props.children) : null, { onlyChanges: true });
+	return <PlainText {...props} />;
+}
+
+function PlainText({
 	size = "sm",
 	weight = "normal",
 	tone = "default",

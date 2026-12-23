@@ -4,7 +4,7 @@ import type { ReactNode, Ref } from "react";
 import type { ViewProps } from "react-native";
 import type { KeyboardAwareScrollViewRef } from "react-native-keyboard-controller";
 import { useThemeColor } from "heroui-native";
-import { RefreshControl, View } from "react-native";
+import { Platform, RefreshControl, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useKeyboardScrollSpace } from "./keyboard";
@@ -42,7 +42,11 @@ export function Screen({
 	const insets = useSafeAreaInsets();
 	const keyboardSpace = useKeyboardScrollSpace();
 	const pull = usePullRefresh(...(onRefresh ? [onRefresh] : []));
-	const content = bare ? undefined : { padding: space[4], gap: space[4] };
+	// Android draws behind its navigation bar; iOS insets the scroll view by itself (`contentInsetAdjustmentBehavior`).
+	const underBar = Platform.OS === "android" && scroll && !edges.includes("bottom") ? insets.bottom : 0;
+	const content = bare
+		? { paddingBottom: underBar }
+		: { padding: space[4], paddingBottom: space[4] + underBar, gap: space[4] };
 	return (
 		<View
 			testID={testID}

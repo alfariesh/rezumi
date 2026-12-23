@@ -1,13 +1,13 @@
 import * as Notifications from "expo-notifications";
 import { useRootNavigationState, useRouter } from "expo-router";
 import { useEffect } from "react";
-import { useSession } from "@/auth/session";
+import { getAccountScope, useSession } from "@/auth/session";
 import { routes } from "@/routes";
 
 /**
  * Tapping a reminder opens its application: a tap while the app runs, or the tap that launched it. Mounted once in
  * app/_layout.tsx, which renders after the session is restored; it waits for navigation too. Each tap is cleared once
- * handled. Signed out or expired, the tap is dropped and SessionGate's sign-in stands.
+ * handled. Signed out, expired or another account's, the tap is dropped and SessionGate's sign-in stands.
  */
 export function useOpenReminder() {
 	// Bind to this root; Android recreation can unbind the previous root's global router during cleanup.
@@ -19,10 +19,11 @@ export function useOpenReminder() {
 	useEffect(() => {
 		if (!response || !navigationReady || status === "loading") return;
 		Notifications.clearLastNotificationResponse();
-		const applicationId = response.notification.request.content.data?.applicationId;
+		const { account, applicationId } = response.notification.request.content.data ?? {};
 		if (
 			status === "signed-in" &&
 			response.actionIdentifier === Notifications.DEFAULT_ACTION_IDENTIFIER &&
+			account === getAccountScope() &&
 			typeof applicationId === "string"
 		)
 			router.push(routes.applicationDetails(applicationId));

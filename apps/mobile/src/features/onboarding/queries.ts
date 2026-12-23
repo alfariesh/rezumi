@@ -2,6 +2,7 @@ import type { KeyValueStorage } from "./saved-run";
 // Onboarding's reads: the Profile it fills, the Preferences its two questions keep, and which sources the account and
 // server offer. Keys carry the server, like every query in the app (the Preferences key matches features/career).
 import type { RouterOutput } from "@/api/client";
+import type { SourceAvailability } from "@rezumi/resume/profile-sources";
 import type { QueryClient } from "@tanstack/react-query";
 import { useQuery } from "@tanstack/react-query";
 import Storage from "expo-sqlite/kv-store";
@@ -28,6 +29,20 @@ const statusQuery = (server: string) => ({
 	queryKey: [...orpc.profile.sources.status.key(), server],
 });
 
+// The same key as Home's and the tabs' (features/home/queries.ts).
+const portfolioStatusQuery = (server: string) => ({
+	...orpc.portfolio.status.queryOptions({ input: {} }),
+	queryKey: [...orpc.portfolio.status.key(), server],
+});
+
+/** Without the sources' status (an older server, a failed read) a file and GitHub still work. */
+const fallbackStatus: SourcesStatus = {
+	linkedin: false,
+	github: true,
+	website: false,
+	account: { name: "", email: "", image: null, githubUsername: null, providers: [] },
+};
+
 // The same key as Documents' list (features/documents/queries.ts), so both read one cache.
 const documentsQuery = (server: string) => {
 	const options = orpc.documents.list.queryOptions({ input: { trashed: false } });
@@ -40,10 +55,30 @@ export function useOnboardingData() {
 	return {
 		profile: useQuery({ ...profileQuery(session.server), enabled }),
 		preferences: useQuery({ ...preferencesQuery(session.server), enabled }),
-		// An older server or a failed read: a file and GitHub still work (see `fallbackStatus`).
-		status: useQuery({ ...statusQuery(session.server), enabled, retry: false }),
+		sources: useSources(),
 	};
 }
+
+/**
+ * What the account and server offer to fill the Profile from; undefined until both answers are in, so a run picked up
+ * again never starts with a source it had missing. An own site's works need portfolios open to the account, and a
+ * server that imports sites.
+ */
+export function useSources(): { status: SourcesStatus; availability: SourceAvailability } | undefined {
+	const session = useSession();
+	const enabled = session.status === "signed-in";
+	const sources = useQuery({ ...statusQuery(session.server), enabled, retry: false });
+	const portfolio = useQuery({ ...portfolioStatusQuery(session.server), enabled, retry: false });
+	const status = sources.data ?? (sources.isError ? fallbackStatus : undefined);
+	if (!status || portfolio.isPending) return undefined;
+	const { linkedin, github, website, websiteImportFree } = status;
+	const websiteImport = website && websiteImportFree !== undefined && portfolio.data?.enabled === true;
+	return { status, availability: { linkedin, github, website, websiteImport } };
+}
+
+/** The account's free website import may be used now, so its price reads again. */
+export const refreshSources = (queryClient: QueryClient) =>
+	void queryClient.invalidateQueries({ queryKey: orpc.profile.sources.status.key() });
 
 /** Keeps a Profile onboarding saved in the cache, so Home and the next check see it at once. */
 export function storeSavedProfile(queryClient: QueryClient, server: string, profile: ProfileDto) {

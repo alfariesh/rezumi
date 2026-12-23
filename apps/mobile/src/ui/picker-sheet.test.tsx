@@ -44,6 +44,7 @@ describe("PickerSheet", () => {
 				title="Language"
 				closeLabel="Close"
 				searchLabel="Search languages"
+				clearLabel="Clear search"
 				emptyLabel={(query) => `No language matches “${query}”.`}
 				options={options}
 				value="en-US"
@@ -64,6 +65,7 @@ describe("PickerSheet", () => {
 				title="Language"
 				closeLabel="Close"
 				searchLabel="Search languages"
+				clearLabel="Clear search"
 				emptyLabel={(query) => `No language matches “${query}”.`}
 				options={options}
 				value={null}

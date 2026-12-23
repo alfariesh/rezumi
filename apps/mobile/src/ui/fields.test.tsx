@@ -1,6 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react-native";
 import { useState } from "react";
-import { View } from "react-native";
+import { AccessibilityInfo, View } from "react-native";
 import {
 	Checkbox,
 	ControlField,
@@ -188,5 +188,25 @@ describe("Select", () => {
 			</Select>,
 		);
 		expect(screen.getByLabelText("Country")).toBeDisabled();
+	});
+});
+
+describe("FieldError", () => {
+	it("is said out loud once the field turns invalid", async () => {
+		const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => undefined);
+		announce.mockClear();
+		const field = (isInvalid: boolean) => (
+			<TextField isInvalid={isInvalid}>
+				<Label>Email</Label>
+				<Input accessibilityLabel="Email" />
+				<FieldError>Enter your email.</FieldError>
+			</TextField>
+		);
+		const { rerender } = await renderUi(field(false));
+		expect(announce).not.toHaveBeenCalled();
+		await rerender(field(true));
+		await rerender(field(true));
+		expect(announce.mock.calls).toEqual([["Enter your email."]]);
+		announce.mockRestore();
 	});
 });

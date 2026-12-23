@@ -293,7 +293,8 @@ export function createDraftStore<D extends Document, T>(
 			} else await flush();
 		} catch (error) {
 			if (visit !== generation) return;
-			store.setState({ status: env.online() ? "error" : "offline" });
+			// "offline" means edits are safe on the device; without a copy there is nothing to edit, so the open failed.
+			store.setState({ status: record && !env.online() ? "offline" : "error" });
 			if (!record) throw error;
 		}
 	}

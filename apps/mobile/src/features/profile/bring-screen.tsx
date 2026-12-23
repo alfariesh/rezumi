@@ -4,6 +4,7 @@
 import type { SourcesStatus } from "@/features/onboarding/queries";
 import type { SourceAvailability } from "@rezumi/resume/profile-sources";
 import type { ProfileData } from "@rezumi/schema/profile/data";
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { Stack, useRouter } from "expo-router";
 import { useRef, useState } from "react";
@@ -14,26 +15,22 @@ import { emptyProfileData } from "@rezumi/schema/profile/data";
 import { useProfileQuery } from "./source";
 import { ProfileLoadError, ProfileSkeleton } from "./states";
 import { saveProfileNow, updateProfile, useProfileEditor } from "./store";
+import { getAccountScope } from "@/auth/session";
 import { useHasAIProvider } from "@/features/ai/provider-state";
-import { useOnboardingData } from "@/features/onboarding/queries";
+import { siteWorksProgressLabel } from "@/features/onboarding/messages";
+import { useSources } from "@/features/onboarding/queries";
 import { AccountSummary, SourceFields, SourcesNote } from "@/features/onboarding/source-fields";
 import { SourceProgress } from "@/features/onboarding/source-progress";
 import { SourceReview } from "@/features/onboarding/source-review";
 import { useSourcesFlow } from "@/features/onboarding/use-sources-flow";
+import { SiteWorksReview } from "@/features/site-import/site-works-review";
+import { useSiteWorks } from "@/features/site-import/use-site-works";
 import { Button, Card, EmptyState, Screen, Separator, Text, showToast, useWindowSafeAreaInsets } from "@/ui";
-
-const fallbackStatus: SourcesStatus = {
-	linkedin: false,
-	github: true,
-	website: false,
-	account: { name: "", email: "", image: null, githubUsername: null, providers: [] },
-};
 
 export function BringScreen() {
 	const { t } = useLingui();
 	const { query, ready } = useProfileQuery();
-	const { status } = useOnboardingData();
-	const sources: SourcesStatus | undefined = status.isError ? fallbackStatus : status.data;
+	const sources = useSources();
 
 	return (
 		<>
@@ -43,15 +40,15 @@ export function BringScreen() {
 			) : !ready || !sources ? (
 				<ProfileSkeleton />
 			) : (
-				<Bring status={sources} />
+				<Bring {...sources} />
 			)}
 		</>
 	);
 }
 
-type BringProps = { status: SourcesStatus };
+type BringProps = { status: SourcesStatus; availability: SourceAvailability };
 
-function Bring({ status }: BringProps) {
+function Bring({ status, availability }: BringProps) {
 	const { t } = useLingui();
 	const router = useRouter();
 	const insets = useWindowSafeAreaInsets();
@@ -64,11 +61,7 @@ function Bring({ status }: BringProps) {
 	const [step, setStep] = useState<"bring" | "review">("bring");
 	const [busy, setBusy] = useState(false);
 	const copied = useRef(new Map<string, string>());
-	const availability: SourceAvailability = {
-		linkedin: status.linkedin,
-		github: status.github,
-		website: status.website,
-	};
+	const [scope] = useState(getAccountScope);
 	const flow = useSourcesFlow({
 		base,
 		availability,
@@ -76,7 +69,9 @@ function Bring({ status }: BringProps) {
 		github: status.account.githubUsername ?? "",
 		aiAvailable: ai.hasAIProvider,
 		restore: null,
+		scope,
 	});
+	const siteWorks = useSiteWorks(flow.site?.result ?? null, base.sections.projects, scope);
 
 	const start = () => {
 		if (flow.start() === null) setStep("review");
@@ -108,6 +103,27 @@ function Bring({ status }: BringProps) {
 			);
 		}
 		const saved = await saveProfileNow();
+		if (siteWorks.count > 0) {
+			// The works go through the server, which adds their projects to the saved Profile: what's added here is saved
+			// first. A second try after a failure adds nothing twice.
+			const done = saved ? await siteWorks.save() : null;
+			setBusy(false);
+			if (!saved)
+				showToast({ title: t`Couldn't save your Profile, so the works weren't added. Try again.`, variant: "danger" });
+			// Saving the works says itself why it failed; what went into the Profile stays.
+			if (!done) return;
+			router.back();
+			showToast({
+				title: plural(done.added, {
+					0: "Added to your Profile. Your portfolio already had these works.",
+					one: "Added to your Profile, and # work to your portfolio.",
+					other: "Added to your Profile, and # works to your portfolio.",
+				}),
+				variant: "success",
+			});
+			if (photoFailed) showToast({ title: t`Couldn't copy the photo. You can add one in Details.` });
+			return;
+		}
 		setBusy(false);
 		router.back();
 		showToast({
@@ -117,7 +133,8 @@ function Bring({ status }: BringProps) {
 		if (photoFailed) showToast({ title: t`Couldn't copy the photo. You can add one in Details.` });
 	};
 
-	const found = flow.groups.length > 0 || flow.photos.length > 0;
+	const profileFound = flow.groups.length > 0 || flow.photos.length > 0;
+	const found = profileFound || siteWorks.works.length > 0;
 	const kept = countReviewEntries(flow.groups, flow.excluded);
 	const footerStyle = { paddingBottom: insets.bottom + 12 };
 
@@ -145,6 +162,7 @@ function Bring({ status }: BringProps) {
 									accountGithub={status.account.githubUsername}
 									restoredFile={flow.restoredFile}
 									onRemoveRestoredFile={flow.removeRestoredFile}
+									websiteImportFree={status.websiteImportFree === true}
 								/>
 							</Card.Body>
 						</Card>
@@ -154,10 +172,17 @@ function Bring({ status }: BringProps) {
 					<>
 						<Card>
 							<Card.Body>
-								<SourceProgress runs={flow.runs} onRetry={flow.retry} />
+								<SourceProgress runs={flow.runs} site={flow.site} onRetry={flow.retry} />
 							</Card.Body>
 						</Card>
-						{found ? (
+						{siteWorks.works.length > 0 ? (
+							<Card>
+								<Card.Body>
+									<SiteWorksReview site={siteWorks} />
+								</Card.Body>
+							</Card>
+						) : null}
+						{profileFound ? (
 							<Card>
 								<Card.Body className="gap-4">
 									<Text weight="medium" accessibilityLiveRegion="polite">
@@ -175,7 +200,7 @@ function Bring({ status }: BringProps) {
 									/>
 								</Card.Body>
 							</Card>
-						) : !flow.fetching ? (
+						) : !flow.fetching && !found ? (
 							<EmptyState
 								kind="page"
 								icon="magnifying-glass"
@@ -201,7 +226,13 @@ function Bring({ status }: BringProps) {
 							onPress={() => void save()}
 							testID="bring-save"
 						>
-							{flow.fetching ? t`Reading…` : busy ? t`Adding…` : t`Add to my Profile`}
+							{siteWorks.progress
+								? siteWorksProgressLabel(siteWorks.progress)
+								: flow.fetching
+									? t`Reading…`
+									: busy
+										? t`Adding…`
+										: t`Add to my Profile`}
 						</Button>
 					</>
 				)}

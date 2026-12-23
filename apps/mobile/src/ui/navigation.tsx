@@ -2,6 +2,8 @@
 // steps and Pro's FAB for the one floating action of a list screen (web DESIGN.md → Inputs; plans/mobile 01-desain 6:
 // the web's section menu becomes a scrollable segment under the title).
 import type { IconName } from "./icon";
+import type { TabsProps, TabsTriggerProps } from "heroui-native";
+import { Tabs as HeroTabs } from "heroui-native";
 import { FAB } from "heroui-native-pro/fab";
 import { Segment as ProSegment } from "heroui-native-pro/segment";
 import { Stepper as ProStepper } from "heroui-native-pro/stepper";
@@ -13,7 +15,22 @@ import { useWindowSafeAreaInsets } from "./safe-area";
 import { Text } from "./text";
 import { size, space } from "./tokens";
 
-export { Tabs } from "heroui-native";
+const tabSlop = { top: 4, bottom: 4 };
+
+/** HeroUI's tab is 36 pt tall; the slop brings the target to 44 pt. */
+function TabsTrigger(props: TabsTriggerProps) {
+	return <HeroTabs.Trigger hitSlop={tabSlop} {...props} />;
+}
+export const Tabs = Object.assign((props: TabsProps) => <HeroTabs {...props} />, {
+	List: HeroTabs.List,
+	ListBackground: HeroTabs.ListBackground,
+	ScrollView: HeroTabs.ScrollView,
+	Trigger: TabsTrigger,
+	Label: HeroTabs.Label,
+	Indicator: HeroTabs.Indicator,
+	Separator: HeroTabs.Separator,
+	Content: HeroTabs.Content,
+});
 
 const noop = () => undefined;
 
@@ -21,6 +38,8 @@ export type SegmentOption<T extends string> = {
 	value: T;
 	/** Shown, and read by screen readers; with `hideLabel` only read. */
 	label: string;
+	/** Read instead of `label`, when there is more to say than fits ("Check, 3 issues"). */
+	spokenLabel?: string | undefined;
 	icon?: IconName | undefined;
 	isDisabled?: boolean | undefined;
 };
@@ -77,7 +96,7 @@ export function Segment<T extends string>({
 							<ProSegment.Item
 								value={option.value}
 								isDisabled={option.isDisabled ?? false}
-								accessibilityLabel={option.label}
+								accessibilityLabel={option.spokenLabel ?? option.label}
 								hitSlop={{ top: slop, bottom: slop }}
 								className="flex-1"
 							>

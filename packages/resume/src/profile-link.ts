@@ -96,7 +96,8 @@ function applyPart(draft: WritableDraft<ResumeData>, next: ResumeData, part: Pro
 /**
  * Use Profile's: the edit that takes the Profile's version of parts, or adds Profile entries the resume doesn't have,
  * as one recipe (one undo step). `prepare` runs first in the same recipe (placing a section that wasn't on the page).
- * Null when there's nothing to take.
+ * Entries the resume keeps in another section (moved into a custom one) are left out: bringing them back would give
+ * two entries one id. Null when there's nothing to take.
  */
 export function takeProfilePartsEdit(
 	data: ResumeData,
@@ -104,11 +105,12 @@ export function takeProfilePartsEdit(
 	parts: readonly ProfilePart[],
 	prepare?: (draft: WritableDraft<ResumeData>) => void,
 ): ((draft: WritableDraft<ResumeData>) => void) | null {
-	if (parts.length === 0) return null;
-	const next = parts.reduce((current, part) => takeFromProfile(current, profile, part), data);
+	const taken = parts.filter((part) => part.kind !== "item" || !isKeptElsewhere(data, part.section, part.id));
+	if (taken.length === 0) return null;
+	const next = taken.reduce((current, part) => takeFromProfile(current, profile, part), data);
 	return (draft) => {
 		prepare?.(draft);
-		for (const part of parts) applyPart(draft, next, part);
+		for (const part of taken) applyPart(draft, next, part);
 	};
 }
 
@@ -131,6 +133,12 @@ function entryIdsOf(data: ResumeData): ReadonlySet<string> {
 	return ids;
 }
 
+/** The resume has this entry, but not in `section`: it was moved out, most often into a custom section. */
+function isKeptElsewhere(data: ResumeData, section: ProfileSectionType, id: string): boolean {
+	if (!entryIdsOf(data).has(id)) return false;
+	return !(data.sections[section].items as { id: string }[]).some((item) => item.id === id);
+}
+
 /**
  * The Profile entries a section of the resume doesn't have, in the Profile's order. An entry the resume keeps anywhere
  * else (moved into a custom section, say) still counts as had: adding it again would give two entries one id.
@@ -143,18 +151,20 @@ export function missingFromProfile(data: ResumeData, profile: ProfileData, secti
 
 /**
  * The sections Add section can fill from the Profile: those the resume doesn't use yet that the Profile has content
- * for, with how many entries come along (the summary counts as one).
+ * for, with how many entries come along (the summary counts as one). With `data`, entries the resume already keeps in
+ * another section aren't counted, as they don't come along either.
  */
 export function sectionsFromProfile(
 	profile: ProfileData,
 	unused: readonly ("summary" | ProfileSectionType)[],
+	data?: ResumeData | undefined,
 ): { type: "summary" | ProfileSectionType; count: number }[] {
-	return unused
-		.map((type) => ({
-			type,
-			count: type === "summary" ? (isBlank(stripHtml(profile.summary.content)) ? 0 : 1) : profile.sections[type].length,
-		}))
-		.filter((entry) => entry.count > 0);
+	const count = (type: "summary" | ProfileSectionType) => {
+		if (type === "summary") return isBlank(stripHtml(profile.summary.content)) ? 0 : 1;
+		const items = profile.sections[type] as { id: string }[];
+		return data ? items.filter((item) => !isKeptElsewhere(data, type, item.id)).length : items.length;
+	};
+	return unused.map((type) => ({ type, count: count(type) })).filter((entry) => entry.count > 0);
 }
 
 /** The parts that bring a whole section over from the Profile. */

@@ -1,8 +1,10 @@
+import type { PlanId } from "@rezumi/schema/billing";
 import type { PortfolioWork } from "@rezumi/schema/portfolio/data";
 import type { PortfolioImage } from "@rezumi/schema/portfolio/files";
 import type { PortfolioMetric } from "@rezumi/schema/portfolio/metric";
-import type { WorkDraft } from "@rezumi/schema/profile/website-import";
+import type { SiteWorksEvent, WebsiteImportEvent, WorkDraft } from "@rezumi/schema/profile/website-import";
 import type { ProjectItem } from "@rezumi/schema/resume/data";
+import { PLANS } from "@rezumi/schema/billing";
 import { uniquePortfolioSlug } from "@rezumi/schema/portfolio/data";
 import { parseEmbedUrl } from "@rezumi/schema/portfolio/embed";
 import { isResumeReferenceId, PORTFOLIO_LIMITS } from "@rezumi/schema/portfolio/limits";
@@ -288,4 +290,61 @@ export function toggleDraft(
 	if (!selected) next.delete(id);
 	else if (!options.imported.has(id) && next.size < options.room) next.add(id);
 	return next;
+}
+
+/** Where an import is while it runs. */
+export type SiteImportProgress = Exclude<WebsiteImportEvent, { type: "done" }>;
+
+/** Where saving works is while it runs. */
+export type SiteWorksProgress = Exclude<SiteWorksEvent, { type: "done" }>;
+
+/** What saving works did. */
+export type SiteWorksDone = Extract<SiteWorksEvent, { type: "done" }>;
+
+/**
+ * Reads an import's stream (the import itself, or saving its works) to its last event, reporting the steps before it.
+ * A stream that stops short lost its connection, so it fails like a request that never got through (`TypeError`).
+ */
+export async function readImportEvents<E extends { type: string }>(
+	events: AsyncIterable<E>,
+	onProgress: (progress: Exclude<E, { type: "done" }>) => void,
+): Promise<Extract<E, { type: "done" }>> {
+	for await (const event of events) {
+		if (event.type === "done") return event as Extract<E, { type: "done" }>;
+		onProgress(event as Exclude<E, { type: "done" }>);
+	}
+	throw new TypeError("The import's stream ended early.");
+}
+
+type AccountPortfolio = {
+	limits: { works: number };
+	portfolio: {
+		isPublic: boolean;
+		data: { works: { items: readonly Pick<PortfolioWork, "title" | "fromResumeItemId">[] } };
+	} | null;
+};
+
+/**
+ * How many more works the account's portfolio may hold and which drafts it already has, for the review of an import's
+ * works. `account` is `portfolio.get`; until it's in, the plan's limit stands in.
+ */
+export function siteWorksRoom(
+	account: AccountPortfolio | undefined,
+	plan: { enabled: boolean; planId: PlanId } | undefined,
+	drafts: readonly WorkDraft[],
+	projects: readonly Pick<ProjectItem, "id" | "name" | "website">[],
+) {
+	const planMax = plan?.enabled ? PLANS[plan.planId].limits.portfolioWorks : PORTFOLIO_LIMITS.works;
+	const max = account?.limits.works ?? planMax;
+	const works = account?.portfolio?.data.works.items ?? [];
+	return {
+		/** Works the plan still allows. */
+		room: Math.max(0, max - works.length),
+		max,
+		/** The room is the plan's, so another plan makes more. */
+		planLimited: Boolean(plan?.enabled) && max < PORTFOLIO_LIMITS.works,
+		hasPortfolio: Boolean(account?.portfolio),
+		published: Boolean(account?.portfolio?.isPublic),
+		imported: importedDrafts(drafts, works, projects),
+	};
 }

@@ -9,6 +9,7 @@ import { useProfile } from "./queries";
 import { SignOutRow } from "./sign-out";
 import { orpc } from "@/api/client";
 import { getServer } from "@/auth/session";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { EmptyState, Icon, ListRow, ListSection, Skeleton } from "@/ui";
 
 export default function AccountScreen() {
@@ -24,7 +25,11 @@ export default function AccountScreen() {
 
 	return (
 		<SettingsPage title={t`Account`} onRefresh={refresh}>
-			{profile.isPending ? <Skeleton variant="none" className="h-32 rounded-xl" /> : null}
+			{profile.isPending ? (
+				<UnlessOffline kind="inline">
+					<Skeleton variant="none" className="h-32 rounded-xl" />
+				</UnlessOffline>
+			) : null}
 			{profile.isError ? (
 				<EmptyState
 					kind="inline"

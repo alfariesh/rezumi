@@ -1,10 +1,11 @@
+// A draft was saved somewhere else while this device had unsent edits: a required choice. Native back, a tap beside
+// the sheet and a swipe cannot close it, so no unsaved draft is dropped by accident.
 import type { ConflictChoice } from "./types";
 import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
-import { Modal, ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { View } from "react-native";
 import { useLetterStore, useResumeStore } from "./runtime";
-import { Button, ConfirmDialog, Text, useTheme } from "@/ui-legacy";
+import { Alert, Button, ConfirmDialog, Sheet, Text, Typography } from "@/ui";
 
 type DraftConflictSheetProps = {
 	open: boolean;
@@ -14,14 +15,38 @@ type DraftConflictSheetProps = {
 	onResolve: (choice: ConflictChoice) => Promise<void>;
 };
 
-/** A required choice: native back, backdrop taps and swipe cannot discard an unsaved draft. */
+type ChoiceProps = {
+	label: string;
+	description: string;
+	primary?: boolean;
+	isDisabled: boolean;
+	onPress: () => void;
+};
+
+function Choice({ label, description, primary = false, isDisabled, onPress }: ChoiceProps) {
+	return (
+		<View className="gap-1.5">
+			<Button
+				variant={primary ? "primary" : "secondary"}
+				isDisabled={isDisabled}
+				accessibilityHint={description}
+				onPress={onPress}
+			>
+				{label}
+			</Button>
+			<Text size="xs" tone="muted" className="text-center">
+				{description}
+			</Text>
+		</View>
+	);
+}
+
 export function DraftConflictSheet({ open, kind, name, locked, onResolve }: DraftConflictSheetProps) {
 	const { t } = useLingui();
-	const { colors, radius, space } = useTheme();
-	const insets = useSafeAreaInsets();
 	const [confirm, setConfirm] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const [failed, setFailed] = useState(false);
+
 	const resolve = async (choice: ConflictChoice) => {
 		setConfirm(false);
 		setBusy(true);
@@ -36,73 +61,70 @@ export function DraftConflictSheet({ open, kind, name, locked, onResolve }: Draf
 	};
 
 	return (
-		<Modal visible={open} transparent animationType="none" onRequestClose={() => {}}>
-			<View style={{ flex: 1, justifyContent: "flex-end", backgroundColor: colors.scrimSheet }}>
-				<View
-					accessibilityViewIsModal
-					style={{
-						maxHeight: "90%",
-						backgroundColor: colors.raised,
-						borderTopStartRadius: radius.rLg,
-						borderTopEndRadius: radius.rLg,
-					}}
-				>
-					<ScrollView
-						contentContainerStyle={{ gap: space.s3, padding: space.s5, paddingBottom: insets.bottom + space.s5 }}
-					>
-						<Text
-							variant="heading"
-							accessibilityRole="header"
-							accessibilityHint={t`Choose a version to continue. Back will not close this sheet.`}
-						>
-							{kind === "resume" ? t`This resume changed elsewhere` : t`This letter changed elsewhere`}
-						</Text>
-						<Text color="ink2">{t`Changes to “${name}” were saved on another device. Your edits are still on this device. Choose which version to keep.`}</Text>
-						{locked ? (
-							<Text color="warnText">{t`This document is locked. Unlock it before keeping your edits here, or keep both.`}</Text>
-						) : null}
-						<Button
-							fullWidth
-							label={t`Keep mine`}
-							disabled={locked || busy}
-							onPress={() => void resolve("keep-mine")}
-						/>
-						<Text variant="callout" color="ink2">{t`Save your version over theirs.`}</Text>
-						<Button
-							fullWidth
-							variant="secondary"
-							label={t`Use theirs`}
-							disabled={busy}
-							onPress={() => setConfirm(true)}
-						/>
-						<Text variant="callout" color="ink2">{t`Discard your offline edits and load the saved version.`}</Text>
-						<Button
-							fullWidth
-							variant="secondary"
-							label={t`Keep both`}
-							disabled={busy}
-							onPress={() => void resolve("keep-both")}
-						/>
-						<Text variant="callout" color="ink2">{t`Save yours as a new document and keep theirs here.`}</Text>
-						{failed ? (
-							<Text
-								accessibilityRole="alert"
-								color="dangerText"
-							>{t`Couldn't save your changes. Your edits are still on this device. Try again.`}</Text>
-						) : null}
-					</ScrollView>
+		<>
+			<Sheet
+				isOpen={open}
+				onOpenChange={() => undefined}
+				canDismiss={false}
+				title={kind === "resume" ? t`This resume changed elsewhere` : t`This letter changed elsewhere`}
+				testID="draft-conflict"
+			>
+				<Typography type="body-sm" color="muted">
+					{t`Changes to “${name}” were saved on another device. Your edits are still on this device. Choose which version to keep.`}
+				</Typography>
+				{locked ? (
+					<Alert status="warning">
+						<Alert.Indicator />
+						<Alert.Content>
+							<Alert.Description>
+								{t`This document is locked. Unlock it before keeping your edits here, or keep both.`}
+							</Alert.Description>
+						</Alert.Content>
+					</Alert>
+				) : null}
+				{failed ? (
+					<Alert status="danger">
+						<Alert.Indicator />
+						<Alert.Content>
+							<Alert.Description>
+								{t`Couldn't save your changes. Your edits are still on this device. Try again.`}
+							</Alert.Description>
+						</Alert.Content>
+					</Alert>
+				) : null}
+				<View className="gap-4 pt-1">
+					<Choice
+						primary
+						label={t`Keep mine`}
+						description={t`Save your version over theirs.`}
+						isDisabled={locked || busy}
+						onPress={() => void resolve("keep-mine")}
+					/>
+					<Choice
+						label={t`Use theirs`}
+						description={t`Discard your offline edits and load the saved version.`}
+						isDisabled={busy}
+						onPress={() => setConfirm(true)}
+					/>
+					<Choice
+						label={t`Keep both`}
+						description={t`Save yours as a new document and keep theirs here.`}
+						isDisabled={busy}
+						onPress={() => void resolve("keep-both")}
+					/>
 				</View>
-			</View>
+			</Sheet>
 			<ConfirmDialog
-				open={open && confirm}
+				isOpen={open && confirm}
+				onOpenChange={setConfirm}
 				title={t`Discard your offline edits?`}
 				message={t`Your changes on this device will be replaced by the saved version.`}
 				confirmLabel={t`Use theirs`}
-				destructive
+				cancelLabel={t`Keep my changes`}
 				onConfirm={() => void resolve("use-theirs")}
-				onCancel={() => setConfirm(false)}
+				destructive
 			/>
-		</Modal>
+		</>
 	);
 }
 

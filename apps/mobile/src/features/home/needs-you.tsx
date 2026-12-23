@@ -17,6 +17,7 @@ import { useApplications } from "@/features/applications/queries";
 import { withUndo } from "@/features/career/undo";
 import { parseDeepLink } from "@/linking/parse";
 import { routes } from "@/routes";
+import { UnlessOffline } from "@/shell/unless-offline";
 import { Button, EmptyState, Icon, IconButton, Text, Typography, showToast } from "@/ui";
 
 type Kind = { icon: IconName; tone: ThemeColor; action: string };
@@ -111,10 +112,12 @@ export function NeedsYou({ now, time, onReview, onOpenSchedule }: NeedsYouProps)
 
 	return (
 		<HomeSection title={t`Needs you`} icon="tray" count={data ? unread.length : undefined} testID="home-needs-you">
-			{notifications.isError ? (
+			{notifications.isError && !data ? (
 				<LoadError onRetry={() => void notifications.refetch()} />
 			) : !data ? (
-				<RowsSkeleton />
+				<UnlessOffline kind="inline">
+					<RowsSkeleton />
+				</UnlessOffline>
 			) : rows.length === 0 ? (
 				<EmptyState
 					kind="inline"

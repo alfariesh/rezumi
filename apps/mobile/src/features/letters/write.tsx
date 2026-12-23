@@ -240,7 +240,7 @@ function ForSection({ application, applications, disabled }: ForSectionProps) {
 							<SearchField.Group>
 								<SearchField.SearchIcon />
 								<SearchField.Input placeholder={t`Search applications`} accessibilityLabel={t`Search applications`} />
-								<SearchField.ClearButton />
+								<SearchField.ClearButton accessibilityLabel={t`Clear search`} />
 							</SearchField.Group>
 						</SearchField>
 						<ListSection>
@@ -405,7 +405,7 @@ function FromSection({ letter, disabled }: { letter: LetterDocument; disabled: b
 					testID="letter-from-choice"
 				/>
 			</ListSection>
-			{resumes.isError ? (
+			{resumes.isError && !resumes.data ? (
 				<View className="gap-2">
 					<Notice status="warning" message={t`Couldn't load your resumes.`} />
 					<Button size="sm" variant="secondary" className="self-start" onPress={() => void resumes.refetch()}>
