@@ -34,7 +34,7 @@ The Worker has `workers_dev` and preview URLs off, so it answers only on the cus
 4. **Settings.** General: the Site URL reads `https://blog.rezumi.app` (setup records it; sitemaps and `robots.txt` use it). SEO: Google and Bing verification, optionally a default social image (otherwise the blog's own card in `public/og/` is used) and **Disallow AI training** if wanted. Social: the handles shown in the footer.
 5. **Search Console.** Submit `https://blog.rezumi.app/sitemap.xml`.
 6. **Automatic deploys.** Repository **Settings → Secrets and variables → Actions → Variables**: `BLOG_AUTO_DEPLOY` = `true`. Pushes to `main` that touch the blog then deploy it.
-7. **Link it from the app** (landing footer and docs) once it is live.
+7. **Link it from the app** once it is live: the landing footer, the marketing header and the docs header all use `blogUrl` (`apps/web/src/libs/links.ts`), which opens the blog in the reader's language where it has articles.
 
 ## Secrets and email
 
