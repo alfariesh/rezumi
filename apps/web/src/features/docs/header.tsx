@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { BrandIcon } from "@rezumi/ui/components/brand-icon";
 import { IconButton } from "@rezumi/ui/components/icon-button";
 import { ThemeToggleButton } from "@/features/theme/toggle-button";
+import { BLOG_URL } from "@/libs/links";
 
 type DocsHeaderProps = {
 	signedIn: boolean;
@@ -25,6 +26,9 @@ export function DocsHeader({ signedIn, onOpenMenu }: DocsHeaderProps) {
 				<Link to="/docs" className="text-sm font-medium text-muted hover:text-foreground">
 					{t`Docs`}
 				</Link>
+				<a href={BLOG_URL} className="hidden text-sm font-medium text-muted hover:text-foreground sm:inline">
+					{t`Blog`}
+				</a>
 
 				<div className="ms-auto flex items-center gap-2">
 					<ThemeToggleButton />

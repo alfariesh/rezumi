@@ -202,6 +202,7 @@ export function handleLlms(docsPages: DocsIndexEntry[] = []) {
 		`- [Resume templates](${baseUrl}/resume-templates): browse all ${templateLineup.length} templates, compare layouts and download sample PDFs.`,
 		`- [ATS checker](${baseUrl}/ats-checker): a free tool that shows the text applicant tracking systems extract from a resume PDF and what to fix. It runs in the browser; the file is never uploaded.`,
 		`- [Get started](${baseUrl}/dashboard): create an account and a first resume.`,
+		"- [Blog](https://blog.rezumi.app/): practical guides on resumes, applications and interviews. Its own index, with a Markdown copy of each article: https://blog.rezumi.app/llms.txt",
 		"",
 		"## Facts",
 		...(env.BILLING_MODE === "on"

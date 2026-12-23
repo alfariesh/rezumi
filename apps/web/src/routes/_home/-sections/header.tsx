@@ -7,6 +7,7 @@ import { BrandIcon } from "@rezumi/ui/components/brand-icon";
 import { Icon } from "@rezumi/ui/components/icon";
 import { LocaleCombobox } from "@/features/locale/combobox";
 import { ThemeToggleButton } from "@/features/theme/toggle-button";
+import { BLOG_URL } from "@/libs/links";
 
 export function Header() {
 	const [hidden, setHidden] = useState(false);
@@ -25,6 +26,10 @@ export function Header() {
 				<Link to="/" className="transition-opacity hover:opacity-80" aria-label={t`Rezumi - Go to homepage`}>
 					<BrandIcon className="size-10" />
 				</Link>
+
+				<a href={BLOG_URL} className="text-sm font-medium text-muted transition-colors hover:text-foreground">
+					{t`Blog`}
+				</a>
 
 				<div className="ml-auto flex items-center gap-x-2">
 					<LocaleCombobox aria-label={t`Change language`} />
