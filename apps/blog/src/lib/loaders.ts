@@ -83,7 +83,7 @@ async function localesWithPosts(
 }
 
 /** A term tree flattened, parents first. */
-function flattenTerms(terms: readonly TaxonomyTerm[]): TaxonomyTerm[] {
+export function flattenTerms(terms: readonly TaxonomyTerm[]): TaxonomyTerm[] {
 	return terms.flatMap((term) => [term, ...flattenTerms(term.children ?? [])]);
 }
 

@@ -20,6 +20,9 @@ export const tagPath = (locale: Locale, slug: string) => localized(locale, `/tag
 export const searchPath = (locale: Locale) => localized(locale, "/search");
 export const feedPath = (locale: Locale) => localized(locale, "/rss.xml");
 
+/** EmDash serves the articles' sitemap; `sitemap-endpoint.ts` serves the index and the home and topic pages. */
+export const SITEMAP_PATHS = { index: "/sitemap.xml", posts: "/sitemap-posts.xml", topics: "/sitemap-topics.xml" };
+
 /** An absolute URL on the blog's public origin, for canonical links, feeds and structured data. */
 export function absoluteUrl(path: string): string {
 	return new URL(path, SITE_URL).href;

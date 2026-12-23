@@ -6,7 +6,7 @@ How the marketing blog in `apps/blog` is deployed and run. Code conventions and 
 
 The blog is served from `blog.rezumi.app`, not `rezumi.app/blog`:
 
-- EmDash owns the root of its origin: the admin and APIs under `/_emdash/`, `/robots.txt`, `/sitemap.xml` and `/sitemap-{collection}.xml`, redirects and the 404 log. It has no base-path option, so a `/blog` mount would mean proxying through the app Worker and merging two robots files and sitemaps.
+- EmDash owns the root of its origin: the admin and APIs under `/_emdash/`, `/robots.txt` and `/sitemap-{collection}.xml` (the blog replaces its `/sitemap.xml`, see `apps/blog/AGENTS.md`), redirects and the 404 log. It has no base-path option, so a `/blog` mount would mean proxying through the app Worker and merging two robots files and sitemaps.
 - A separate origin keeps the CMS (editor sessions, passkeys, plugins, rich content) away from the app's session cookies and user data.
 - The blog deploys, caches and fails independently of the app; `docs.rezumi.app` already follows the same pattern.
 
