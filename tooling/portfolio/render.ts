@@ -7,7 +7,12 @@
  */
 import type { PersonaId, PersonaLang, PersonaVariant } from "./persona";
 import type { PortfolioDataInput } from "@rezumi/schema/portfolio/data";
-import type { PortfolioHeroEffect, PortfolioScheme, PortfolioTheme } from "@rezumi/schema/portfolio/themes";
+import type {
+	PortfolioFontPairId,
+	PortfolioHeroEffect,
+	PortfolioScheme,
+	PortfolioTheme,
+} from "@rezumi/schema/portfolio/themes";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { portfolioIconNames, renderPortfolioPage } from "@rezumi/portfolio";
@@ -27,6 +32,8 @@ export type PageOptions = {
 	scheme?: PortfolioScheme;
 	/** A custom accent, `#rrggbb`. */
 	accent?: string;
+	/** One of the font pairs instead of the theme's own. */
+	fonts?: PortfolioFontPairId;
 	effect?: PortfolioHeroEffect;
 	/** Section variants, such as `{ work: "grid-2" }`. */
 	variants?: Record<string, string>;
@@ -63,6 +70,14 @@ export type RenderedPage = {
 
 type HeroEffectInput = NonNullable<NonNullable<PortfolioDataInput["hero"]>["effect"]>;
 
+/** The pictures of a theme's own that its pages load, in the web app's `portfolio-themes` folder. */
+const THEME_ART: Partial<Record<PortfolioTheme, readonly string[]>> = {
+	irama: ["irama.webp", "irama-detail.webp"],
+	taman: ["taman.webp", "taman-detail.webp"],
+	semilir: ["semilir.webp", "semilir-night.webp", "semilir-dusk.webp", "semilir-grass.webp"],
+	kilat: ["kilat.webp", "kilat-dawn.webp", "kilat-alley.webp"],
+};
+
 let glyphs: Promise<Readonly<Record<string, string>>> | null = null;
 const copied = new Set<string>();
 
@@ -88,8 +103,8 @@ export async function writePersonaPage(dir: string, name: string, options: PageO
 	await mkdir(imageDir, { recursive: true });
 	for (const file of [...persona.files, photo]) await copyOnce(join(imageDir, file.name), file.read);
 
-	if (!options.sample && (options.theme === "irama" || options.theme === "taman")) {
-		for (const art of [options.theme + ".webp", options.theme + "-detail.webp"]) {
+	if (!options.sample && options.theme) {
+		for (const art of THEME_ART[options.theme] ?? []) {
 			await copyOnce(join(imageDir, art), () =>
 				readFile(join(import.meta.dirname, "../../apps/web/public/portfolio-themes", art)),
 			);
@@ -107,6 +122,7 @@ export async function writePersonaPage(dir: string, name: string, options: PageO
 			...data.design,
 			...(options.scheme ? { scheme: options.scheme } : {}),
 			...(options.accent ? { accent: { source: "custom", color: options.accent } } : {}),
+			...(options.fonts ? { fonts: { source: "pair", id: options.fonts } } : {}),
 			...options.design,
 			variants: { ...(data.design?.variants as Record<string, string> | undefined), ...options.variants },
 		},

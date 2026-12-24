@@ -22,6 +22,7 @@ import { BRUTAL_CSS } from "./themes/brutal/css";
 import { GALERI_CSS } from "./themes/galeri/css";
 import { IRAMA_CSS } from "./themes/irama/css";
 import { KANVAS_CSS } from "./themes/kanvas/css";
+import { KILAT_CSS } from "./themes/kilat/css";
 import { KONTUR_CSS } from "./themes/kontur/css";
 import { KRISTAL_CSS } from "./themes/kristal/css";
 import { LUGAS_CSS } from "./themes/lugas/css";
@@ -30,6 +31,7 @@ import { PAPER_CSS } from "./themes/paper/css";
 import { PRIMA_CSS } from "./themes/prima/css";
 import { RANCANG_CSS } from "./themes/rancang/css";
 import { SABLON_CSS } from "./themes/sablon/css";
+import { SEMILIR_CSS } from "./themes/semilir/css";
 import { SINTAKS_CSS } from "./themes/sintaks/css";
 import { SISI_CSS } from "./themes/sisi/css";
 import { TAMAN_CSS } from "./themes/taman/css";
@@ -93,6 +95,45 @@ describe("illustrated themes", () => {
 			expect(html).not.toContain(theme === "irama" ? 'class="ir-label"' : 'class="tm-photo"');
 		},
 	);
+});
+
+describe("themes that open on a painting", () => {
+	const PAINTED = [
+		{ theme: "semilir", light: "semilir.webp", dark: "semilir-night.webp", photo: 'class="sm-cel"' },
+		{ theme: "kilat", light: "kilat-dawn.webp", dark: "kilat.webp", photo: 'class="kl-shard"' },
+	] as const;
+	const art = (file: string) => `https://rezumi.example/portfolio-themes/${file}`;
+
+	it.each(PAINTED)("$theme paints the page's mode, and lets the device choose between both", (painted) => {
+		const page = (scheme: "light" | "dark" | "auto") =>
+			renderTestPage({ theme: painted.theme, design: { scheme } }, { resume: testResume() }).html;
+		expect(page("light")).toContain(`src="${art(painted.light)}" alt=""`);
+		expect(page("light")).not.toContain(art(painted.dark));
+		expect(page("dark")).toContain(`src="${art(painted.dark)}" alt=""`);
+		expect(page("dark")).not.toContain(art(painted.light));
+		expect(page("auto")).toContain(`<source media="(prefers-color-scheme: dark)" srcSet="${art(painted.dark)}"/>`);
+	});
+
+	it.each(PAINTED)(
+		"$theme leaves the painting out behind the person's own background, and the frame without a photo",
+		(painted) => {
+			const resume = testResume();
+			resume.picture.url = "";
+			const { html } = renderTestPage(
+				{ theme: painted.theme, hero: { background: { kind: "soft-gradient" } } },
+				{ resume },
+			);
+			expect(html).not.toContain(art(painted.light));
+			expect(html).not.toContain(art(painted.dark));
+			expect(html).not.toContain(painted.photo);
+		},
+	);
+
+	it("kilat draws speed lines behind a work without a cover", () => {
+		const { html, view } = renderTestPage({ ...fullPortfolioData, theme: "kilat" }, { resume: fullTestResume() });
+		const bare = view.works.filter((work) => !work.cover).length;
+		expect(count(html, /class="kl-panel__art"><span class="kl-lines"/g)).toBe(bare);
+	});
 });
 
 describe("every theme draws a sound work page", () => {
@@ -163,6 +204,8 @@ describe("shared and theme rules", () => {
 		SABLON_CSS,
 		TAMAN_CSS,
 		IRAMA_CSS,
+		SEMILIR_CSS,
+		KILAT_CSS,
 	];
 
 	it("draws the timeline on a list's own items only, so a job's roles get no dots or second rail", () => {
