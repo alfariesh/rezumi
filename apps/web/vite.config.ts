@@ -46,9 +46,11 @@ async function prerenderPages() {
 	const { docsSlugs, renderDocsPage }: DocsPrerenderModule = await import(
 		pathToFileURL(`${prerenderBundleDir}/docs-prerender.js`).href
 	);
-	// Production's switch lives in wrangler.jsonc and every change to it deploys a new build, so the first response can
+	// Production's switches live in wrangler.jsonc and every change to them deploys a new build, so the first response can
 	// match what the live route shows.
-	const portfolioEnabled = /"PORTFOLIO_MODE":\s*"on"/.test(await readFile(`${webRoot}../../wrangler.jsonc`, "utf8"));
+	const production = await readFile(`${webRoot}../../wrangler.jsonc`, "utf8");
+	const billingEnabled = /"BILLING_MODE":\s*"on"/.test(production);
+	const portfolioEnabled = /"PORTFOLIO_MODE":\s*"on"/.test(production);
 	const shell = await readFile(`${webRoot}dist/index.html`, "utf8");
 
 	// The page is readable before any script runs, so the app's JavaScript starts after the first contentful paint: the
@@ -105,7 +107,7 @@ async function prerenderPages() {
 		await mkdir(`${prerenderOutDir}/${name}`, { recursive: true });
 
 		for (const locale of locales) {
-			const page = await renderPage(name, locale, { portfolioEnabled });
+			const page = await renderPage(name, locale, { billingEnabled, portfolioEnabled });
 			await writeFile(`${prerenderOutDir}/${name}/${locale}.html`, fillShell({ ...page, locale }));
 			fingerprint(page.path, page);
 		}

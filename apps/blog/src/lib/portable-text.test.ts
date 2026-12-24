@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
-import { anchorHeadings, blockText, plainText, readingMinutes, slugifyHeading } from "./portable-text";
+import {
+	anchorHeadings,
+	blockText,
+	linkPortfolioPage,
+	plainText,
+	readingMinutes,
+	slugifyHeading,
+} from "./portable-text";
 
 const block = (text: string, style = "normal") => ({
 	_type: "block",
@@ -67,5 +74,23 @@ describe("heading anchors", () => {
 		expect(blocks[0]).toBe(body[0]);
 		expect(blocks[1]).toMatchObject({ anchor: "skills", style: "h2" });
 		expect(body[1]).not.toHaveProperty("anchor");
+	});
+});
+
+describe("linkPortfolioPage", () => {
+	const linked = (href: string) => ({ ...block("A portfolio"), markDefs: [{ _key: "a", _type: "link", href }] });
+	const hrefs = (href: string) => linkPortfolioPage([linked(href)]).map((item) => item.markDefs[0]?.href);
+
+	it("sends links to the homepage's portfolio section to the portfolio builder's page, in the same language", () => {
+		expect(hrefs("https://rezumi.app/#portfolio")).toEqual(["https://rezumi.app/portfolio"]);
+		expect(hrefs("https://rezumi.app/id#portfolio")).toEqual(["https://rezumi.app/id/portfolio"]);
+		expect(hrefs("https://rezumi.app/pt-br#portfolio")).toEqual(["https://rezumi.app/pt-br/portfolio"]);
+	});
+
+	it("leaves every other link and block alone", () => {
+		for (const href of ["https://rezumi.app/#pricing", "https://example.com/#portfolio", "#portfolio"])
+			expect(hrefs(href)).toEqual([href]);
+		const picture = { _type: "image" };
+		expect(linkPortfolioPage([picture])[0]).toBe(picture);
 	});
 });

@@ -6,6 +6,7 @@ import { translate } from "../i18n/messages";
 import { bylineNames, entrySlug } from "./entries";
 import { articleMarkdown, llmsTxt } from "./markdown";
 import { absoluteUrl, postMarkdownPath, postPath } from "./paths";
+import { linkPortfolioPage } from "./portable-text";
 import { APP_URL } from "./site";
 
 const LLMS_LIMIT = 100;
@@ -58,7 +59,7 @@ export function articleMarkdownEndpoint(locale: Locale): APIRoute {
 			publishedAt: post.data.publishedAt ?? null,
 			updatedAt: post.data.updatedAt ?? null,
 			authors: bylineNames(post),
-			body: post.data.content,
+			body: linkPortfolioPage(post.data.content ?? []),
 		});
 		return markdownResponse(context, body, drafts);
 	};

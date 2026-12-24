@@ -726,8 +726,10 @@ msgstr "Đã hiển thị {0} trong số {1} tin tuyển dụng đã trả phí"
 msgid "{0} per reply"
 msgstr "{0} mỗi lượt trả lời"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "Xem trước giao diện portfolio {0}"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "{total} mẫu, trong đó có {free} mẫu miễn phí."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "{total} giao diện cho mọi lĩnh vực"
 
@@ -1580,7 +1583,7 @@ msgstr "Mốc 95%"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "Phong cảnh giấy 3D tạo từ tên của bạn, các phần xếp chồng như những tờ giấy cắt."
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "Tiêu đề lớn cho một phần câu chuyện"
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "Bản vẽ kỹ thuật cho sự nghiệp của bạn: lưới phác thảo, đường kích thước và nhãn đóng dấu."
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "Xem trang cập nhật ngay khi chỉnh sửa"
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "Tấm vải 3D sống động dệt từ tên của bạn, với các dải hoa văn chạy suốt chiều dài trang."
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "Trang web một trang tại địa chỉ riêng, tạo từ Hồ sơ và tác phẩm của bạn."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "Mỗi dự án có một trang riêng, đặt mật khẩu khi cần"
 
@@ -1797,7 +1801,7 @@ msgstr "Một trang bị xoay."
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "Khu vườn được vẽ bao quanh phần giới thiệu, tác phẩm nằm trong những khung vòm."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "Hồ sơ trực tuyến (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "Một phòng tranh yên tĩnh: phông chữ có chân thanh nhã, lề rộng và tác phẩm hiển thị cỡ lớn."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "Bản quét hoặc ảnh chụp văn bản"
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "Áp phích in lụa: ảnh của bạn thành những chấm lớn hai màu mực, tên bạn to bằng cả trang."
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "Phần đầu trang chia đôi: tên ở một bên, các dòng liên h�
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "Màn hình chia đôi: phần giới thiệu giữ nguyên một bên, câu chuyện của bạn cuộn bên cạnh."
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "Kế hoạch theo thời gian, phần mở đầu của bạn, các câu
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "Khối pha lê 3D xoay, tách ánh sáng thành màu sắc bên tên bạn, trên trang tối và thoáng."
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "Đĩa than làm khung cho ảnh chân dung, các dự án xếp thành danh sách bài hát đánh số."
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "Thêm ảnh"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "Thêm ảnh, video, tệp PDF và số liệu cho thấy thay đổi."
 
@@ -2697,6 +2702,10 @@ msgstr "Thêm kết nối AI riêng trong Cài đặt hoặc chọn Rezumi AI."
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "Điền số WhatsApp trong mục Liên hệ để nút hiển thị."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "Thêm tác phẩm"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "Kinh doanh"
 msgid "Business card"
 msgstr "Danh thiếp"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "Danh thiếp kèm mã QR"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "Danh thiếp để in"
@@ -4141,6 +4154,10 @@ msgstr "Lượt gọi theo nhà cung cấp"
 msgid "Can I import a resume I already have?"
 msgstr "Tôi có thể nhập sơ yếu lý lịch mà tôi đã có không?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "Tôi có thể tạo portfolio khi không có sơ yếu lý lịch không?"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "Tôi có thể thanh toán bằng QRIS không?"
@@ -4148,6 +4165,10 @@ msgstr "Tôi có thể thanh toán bằng QRIS không?"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "Tôi có thể dùng khóa AI riêng không?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "Tôi có thể dùng tên miền riêng không?"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "Nghiên cứu tình huống"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "Nghiên cứu tình huống có số liệu kết quả"
 
@@ -4688,6 +4710,10 @@ msgstr "Chọn ảnh"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "Chọn một bản lý lịch trong Viết để phù hợp với thiết kế của nó. Cho đến lúc đó, bức thư có cái riêng của nó."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "Chọn giao diện và xuất bản"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Chọn tệp WebM, MP4, MP3, WAV hoặc Ogg tối đa 2 MB."
@@ -4772,6 +4798,10 @@ msgstr "Thành phố hoặc khu vực trên trang"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "Làm rõ"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "Bài tập trên lớp, đồ án cuối khóa, hoạt động tình nguyện, cuộc thi hoặc sản phẩm bạn làm để luyện tập. Với mỗi mục, hãy nêu nhiệm vụ là gì, bạn tự làm phần nào và kết quả ra sao."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "Email liên hệ"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "Biểu mẫu liên hệ"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS trỏ đến Rezumi"
 msgid "DNS records"
 msgstr "Bản ghi DNS"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "Tôi có cần biết lập trình hay thiết kế không?"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "Vì"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "trong 30 ngày, hoặc {yearly} mỗi năm"
 
@@ -8640,11 +8676,11 @@ msgstr "Dành cho nhà sáng tạo, người làm tự do và sinh viên."
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "Dành cho người làm văn hóa, thủ công, thời trang và dịch vụ lưu trú, người viết và nhiếp ảnh gia."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "Dành cho nhà thiết kế, người làm thương hiệu và sản phẩm muốn được nhớ đến."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "Dành cho nhà thiết kế, kỹ sư thiết kế và người làm s�
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "Dành cho nhà thiết kế, họa sĩ minh họa, nhạc sĩ, người làm marketing và bất kỳ ai muốn nổi bật."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "Dành cho lập trình viên, người làm dữ liệu và công nghệ
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "Dành cho lập trình viên, người làm dữ liệu, nhà thiết kế sản phẩm và người làm game."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "Cho mỗi câu chuyện: tình huống, nhiệm vụ, hành động củ
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "Dành cho kỹ sư, kiến trúc sư, quản lý sản phẩm và quản lý dự án."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "Dành cho ngành tài chính, tư vấn, doanh nghiệp nhà nước, v�
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "Dành cho họa sĩ minh họa, người viết và người thiết kế hoa."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "Dành cho LibreOffice và các trình soạn thảo mã nguồn mở kh�
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "Dành cho nhạc sĩ, nhà sản xuất và người sáng tạo hình ảnh."
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "Dành cho nhiếp ảnh gia, nhà thiết kế, stylist và nghệ sĩ."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "Dành cho các cổng thông tin hoặc nhà tuyển dụng yêu cầu W
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "Dành cho người làm sản phẩm, công nghệ, marketing và khởi nghiệp."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "Gian lận hoặc lừa đảo"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "Miễn phí {trialDays} ngày, sau đó tự gia hạn mỗi năm đến
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "Miễn phí với mọi gói. Tiện ích chỉ đọc trang tuyển dụng khi bạn yêu cầu và không tự bấm vào đâu."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "Gói Miễn phí, không cần thẻ, không cần viết mã."
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "Gói miễn phí, không cần thẻ. Tải PDF không có dấu chìm."
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "Tạo portfolio online miễn phí"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "Dựa trên múi giờ của bạn"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "Những tấm thẻ kính mờ nổi trên nền màu phát sáng."
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "“Xin nhận xét” sẽ gửi câu hỏi, câu trả lời của bạn, tin tuyển dụng này và các câu chuyện của bạn tới {providerName}."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "Giúp nhà tuyển dụng tìm thấy bạn"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "Ẩn ảnh"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "Ẩn huy hiệu Tạo bằng Rezumi"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "Bao gồm vị trí không công bố mức lương"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "Đã bao gồm"
 
@@ -11321,6 +11369,14 @@ msgstr "Điều hướng chính"
 msgid "Make"
 msgstr "Tạo"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "Tạo portfolio online miễn phí từ sơ yếu lý lịch"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "Tạo portfolio online miễn phí từ sơ yếu lý lịch. Thêm dự án, chọn trong {themeCount} giao diện, chia sẻ một liên kết. Không cần viết mã hay thẻ."
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "Đặt làm mặc định"
@@ -11675,6 +11731,10 @@ msgstr "Doanh thu định kỳ hằng tháng, trước thuế"
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "Số tháng"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "Tìm hiểu thêm về công cụ tạo portfolio"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "Không tìm thấy danh sách gạch đầu dòng nào."
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "Không cần thẻ"
 
@@ -12619,6 +12680,14 @@ msgstr "Chưa có tác phẩm"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "Không. Tệp PDF được đọc ngay trong trình duyệt của bạn bằng thư viện PDF.js và không bao giờ rời khỏi thiết bị. Tin tuyển dụng bạn dán vào cũng được so sánh ngay trong trình duyệt."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "Không. Bạn điền các mục và chọn giao diện, trang sẽ tự thích ứng với điện thoại và máy tính. Bạn vẫn có thể đổi màu sắc, phông chữ, góc bo, trình đơn và thứ tự các phần."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "Không ai cả cho đến khi bạn xuất bản. Sau đó, bất kỳ ai có liên kết đều mở được, trừ khi bạn bảo vệ bằng mật khẩu. Bạn chọn có cho công cụ tìm kiếm liệt kê trang hay không; portfolio của tài khoản mới sẽ không xuất hiện ở đó trong bảy ngày đầu."
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "Không có trong lý lịch của bạn · chỉ thêm nếu đúng"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "Không bao gồm"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "Mở cài đặt AI"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "Mở bất kỳ giao diện nào để xem toàn bộ trang mẫu. Bạn có thể đổi giao diện bất cứ lúc nào và giữ nguyên nội dung."
 
@@ -13725,6 +13796,10 @@ msgstr "Mật khẩu"
 msgid "Password changed"
 msgstr "Đã đổi mật khẩu"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "Bảo vệ bằng mật khẩu"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "Dán tin tuyển dụng…"
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "Dán liên kết"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Dán liên kết từ Behance, GitHub, Figma, YouTube hoặc bất kỳ trang công khai nào, tiêu đề, tóm tắt và hình ảnh sẽ tự điền. Hoặc tải ảnh lên và tự viết câu chuyện."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Người đang dùng Rezumi"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "mỗi tháng, hoặc {yearly} mỗi năm"
 
@@ -14123,6 +14203,7 @@ msgstr "Trình xem ảnh"
 msgid "Pictures"
 msgstr "Ảnh"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "Ảnh và PDF"
@@ -14264,6 +14345,7 @@ msgstr "Đang trau chuốt"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "Báo cáo về portfolio"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "Viết lại portfolio"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "Giao diện portfolio"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "Câu hỏi"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "Câu hỏi về công cụ kiểm tra ATS"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "Câu hỏi về công cụ tạo portfolio"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Tiện ích trình duyệt Rezumi"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Rezumi cho Chrome và Edge"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi là công cụ tạo website portfolio miễn phí cho người tìm việc và freelancer. Kinh nghiệm, học vấn và kỹ năng được điền từ sơ yếu lý lịch; bạn thêm các dự án đằng sau đó và xuất bản tại rezumi.app/your-name."
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "Rezumi tập hợp toàn bộ quá trình tìm việc ở một nơi, từ sơ yếu lý lịch, thư xin việc và hồ sơ ứng tuyển đến các buổi phỏng vấn."
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "Xem cách portfolio hoạt động"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "Xem số người đã truy cập và đọc tin nhắn họ gửi qua biểu mẫu liên hệ."
 
@@ -16995,6 +17090,10 @@ msgstr "Xem nghiên cứu tình huống"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "Xem trang trực tuyến"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "Xem giao diện"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "Gửi"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "Gửi liên kết thẳng đến một nghiên cứu tình huống, hoặc khóa toàn bộ portfolio khi bạn muốn chia sẻ có chọn lọc."
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "Chia sẻ"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "Chia sẻ theo cách của bạn"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "Hiện mục Liên hệ hoặc thêm nút Email hay WhatsApp vào phần giới thiệu."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "Giới thiệu tác phẩm"
 
@@ -18121,6 +18223,10 @@ msgstr "Bắt đầu từ đầu"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "Bắt đầu từ đầu hoặc nhập sơ yếu lý lịch hiện có. Bạn có thể dùng gói Miễn phí bao lâu tùy ý."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "Bắt đầu từ những gì bạn có"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "Bắt đầu từ sơ yếu lý lịch"
@@ -18466,11 +18572,11 @@ msgstr "Phù hợp với"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "Phù hợp với mọi lĩnh vực, từ lập trình viên đến tư vấn viên."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "Phù hợp với mọi lĩnh vực, từ tài chính, tư vấn đến hoạch định và nghiên cứu."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "Chuyển đổi mô hình"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "Đổi mẫu mà vẫn giữ nguyên nội dung"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "Đổi giao diện bất cứ lúc nào mà không mất nội dung. Sau đó chia sẻ một địa chỉ, hoặc gửi liên kết thẳng đến một dự án."
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "Không thể tải không gian làm việc này."
 msgid "Threads"
 msgstr "Chủ đề"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "Ba bước để có trang sẵn sàng gửi đi"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "Rút gọn"
@@ -21420,6 +21534,10 @@ msgstr "Dùng www.{0}"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "Sử dụng chức năng danh sách gạch đầu dòng thông thường của trình soạn thảo, để không có ký hiệu lạ xuất hiện giữa câu."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "Dùng Hồ sơ Rezumi hoặc một sơ yếu lý lịch. Bạn có thể nhập từ PDF hoặc LinkedIn. Tên, kinh nghiệm, học vấn và kỹ năng được điền sẵn và luôn cập nhật."
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "Đã dùng"
@@ -21692,6 +21810,10 @@ msgstr "lượt xem · 30 ngày"
 msgid "Visa sponsorship"
 msgstr "Bảo lãnh thị thực"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "Thống kê người xem"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "Khách truy cập"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "Khách truy cập và tin nhắn"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "Người xem theo quốc gia và thiết bị"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "Những gì con người nhìn thấy"
 msgid "What are you working on?"
 msgstr "Bạn đang làm gì?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "Tôi có thể trưng bày gì nếu chưa có kinh nghiệm làm việc?"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "Điều gì đã thay đổi? Để trống nếu bạn không thể chứng minh."
@@ -22039,6 +22170,10 @@ msgstr "Tôi nên luyện tập những câu trả lời phỏng vấn nào?"
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "Điểm AI là gì?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "Những gì miễn phí và những gì gói Plus bổ sung"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "Khi gói kết thúc, tài liệu không bị khóa hay xóa. Bạn vẫ
 msgid "When do they need your answer?"
 msgstr "Khi nào họ cần câu trả lời của bạn?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "Khi nào công cụ tạo website khác phù hợp hơn?"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "Khi bạn ứng tuyển trực tuyến, hệ thống theo dõi ứng viên (ATS) của nhà tuyển dụng sẽ lưu tệp của bạn, chuyển thành văn bản thuần và sắp xếp văn bản đó vào các trường: họ tên, thông tin liên hệ, chức danh, công ty, ngày tháng, học vấn và kỹ năng. Sau đó, chuyên viên tuyển dụng tìm kiếm và lọc theo các trường này."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "Khi bạn cần cửa hàng trực tuyến, blog hoặc trang tự do bố cục. Rezumi tạo một portfolio cá nhân từ giao diện có sẵn, mỗi dự án có một trang riêng."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "Nền trắng thoáng với tên dùng phông có chân thanh lịch. Th
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "Chữ màu trắng hoặc chữ ẩn vẫn được phần mềm đọc và bị chuyên viên tuyển dụng xem là hành vi lách kết quả tìm kiếm. Công cụ kiểm tra sẽ gắn cờ những chữ này."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "Ai xem được portfolio của tôi?"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "Dạng xem tác phẩm"
 msgid "Work: {0}"
 msgstr "Tác phẩm: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "Các tác phẩm"
@@ -22646,6 +22794,10 @@ msgstr "Có, nếu bạn ở Indonesia. Thanh toán bằng rupiah qua QRIS từ 
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "Có, với mọi gói. Thêm khóa của OpenAI, Anthropic, Google Gemini, OpenRouter hoặc nhà cung cấp khác và thanh toán trực tiếp cho họ. Bạn sẽ không dùng điểm Rezumi. Nếu chưa có khóa hoặc điểm, thông tin sẽ không được gửi đến dịch vụ AI."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "Có, với gói Plus hoặc Pro AI. Kết nối tên miền bạn sở hữu bằng cách thêm hai bản ghi DNS, Rezumi sẽ thiết lập HTTPS. Ở gói Miễn phí, địa chỉ của bạn là rezumi.app/your-name."
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "Có. Đăng ký Plus lần đầu được dùng miễn phí {plusTrialDays} ngày. Dodo Payments yêu cầu thẻ lúc thanh toán nhưng chỉ tính phí khi hết hạn dùng thử và sẽ gửi email nhắc trước vài ngày. Hủy trong thời gian dùng thử sẽ không mất phí."
@@ -22657,6 +22809,10 @@ msgstr "Có. Nhập tệp PDF, tệp xuất dữ liệu LinkedIn hoặc tệp JS
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "Có. Hoàn toàn miễn phí, không cần tài khoản và kiểm tra bao nhiêu tệp cũng được."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "Có. Bắt đầu từ Hồ sơ, nhập tên và tiêu đề giới thiệu, rồi thêm tác phẩm. Bạn có thể chuyển sang dùng sơ yếu lý lịch sau."
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "Tiêu đề của bạn đã thay đổi trên bản lý lịch. Bức t
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "Chữ cái đầu tên bạn ghép từ các khối 3D mà người xem có thể xô đổ, trên trang gồm những khối dày bấm được."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "Màu riêng (mã hex)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "Tên miền riêng"
 
@@ -23477,6 +23634,10 @@ msgstr "Hồ sơ đã được thay đổi ở nơi khác. Hãy kiểm tra nội
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "Hồ sơ, tài liệu và hồ sơ ứng tuyển ở dạng JSON, gói trong một tệp ZIP"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "Dự án của bạn và kết quả đạt được"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

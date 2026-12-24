@@ -1,5 +1,5 @@
 /**
- * Renders the public marketing pages, the landing page and the ATS checker, to HTML, one file per locale, at build time
+ * Renders the public marketing pages (the landing page, the portfolio builder, the templates and the ATS checker) to HTML, one file per locale, at build time
  * (see `prerenderPages` in vite.config.ts). The server sends the file for the visitor's locale, so every heading and
  * paragraph is in the first response and the page paints before any JavaScript runs; React renders the live page in
  * its place once the route has loaded.
@@ -17,17 +17,24 @@ import { isRTL, localeSchema, localizedPath } from "@rezumi/utils/locale";
 import { Homepage } from "./page";
 import { templates } from "@/dialogs/resume/template/data";
 import { AtsCheckerPage } from "@/features/ats-checker/page";
+import { PortfolioLandingPage } from "@/features/portfolio-landing/page";
 import { TemplateGallery } from "@/features/templates/gallery";
 import { TemplatePage } from "@/features/templates/page";
 import { ThemeProvider } from "@/features/theme/provider";
 import { getLocaleMessages, localeRewrite } from "@/libs/locale";
-import { getAtsCheckerMeta, getHomepageMeta, getTemplatePageMeta, getTemplatesMeta } from "@/libs/seo";
+import {
+	getAtsCheckerMeta,
+	getHomepageMeta,
+	getPortfolioMeta,
+	getTemplatePageMeta,
+	getTemplatesMeta,
+} from "@/libs/seo";
 import { Header } from "@/routes/_home/-sections/header";
 
 export const locales = localeSchema.options;
 
 /** What the build knows about the deployment; the live route reads the same from the flags. */
-export type PrerenderOptions = { portfolioEnabled: boolean };
+export type PrerenderOptions = { billingEnabled: boolean; portfolioEnabled: boolean };
 
 type Page = {
 	path: string;
@@ -56,7 +63,17 @@ const pages: Record<string, Page> = {
 	home: {
 		path: "/",
 		meta: getHomepageMeta,
-		render: ({ portfolioEnabled }: PrerenderOptions) => <Homepage portfolioEnabled={portfolioEnabled} />,
+		render: (options) => <Homepage {...options} />,
+	},
+	portfolio: {
+		path: "/portfolio",
+		meta: getPortfolioMeta,
+		render: ({ billingEnabled }) => (
+			<>
+				<Header />
+				<PortfolioLandingPage billingEnabled={billingEnabled} />
+			</>
+		),
 	},
 	"resume-templates": {
 		path: "/resume-templates",

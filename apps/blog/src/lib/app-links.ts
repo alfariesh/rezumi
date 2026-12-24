@@ -8,7 +8,7 @@ const APP_PATHS = {
 	register: "/auth/register",
 	// Signing up lands in the portfolio builder; someone already signed in goes straight there.
 	"create-portfolio": "/auth/register?callbackURL=%2Fdashboard%2Fportfolio",
-	portfolio: "/#portfolio",
+	portfolio: "/portfolio",
 	"ats-checker": "/ats-checker",
 	templates: "/resume-templates",
 	features: "/#features",

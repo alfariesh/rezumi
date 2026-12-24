@@ -18,7 +18,7 @@ describe("a template's own page", () => {
 	});
 
 	it("is prerendered in the visitor's language with the template's own sample and the local search words", async () => {
-		const page = await renderPage("resume-templates/kirana", "id-ID", { portfolioEnabled: true });
+		const page = await renderPage("resume-templates/kirana", "id-ID", { billingEnabled: true, portfolioEnabled: true });
 		expect(page.path).toBe("/id/resume-templates/kirana");
 		expect(page.title).toBe("Template CV Kirana | Rezumi");
 		expect(page.html).toContain('href="/templates/pdf/id/kirana.pdf"');

@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro";
+import { portfolioThemeLineup } from "@rezumi/schema/portfolio/themes";
 
 /**
  * The server writes every page's canonical link, hreflang alternates, social cards and site-wide structured data into
@@ -45,6 +46,15 @@ export const getTemplatesMeta = () => ({
 	title: `${t`Resume templates with PDF examples`} | ${appName}`,
 	description: t`Preview every resume template and download sample PDFs. Free gives you 8 templates; Plus and Pro AI unlock them all, with Word and ODT.`,
 });
+
+/** The portfolio builder's title and description in the active locale. The prerendered page and the route share them. */
+export const getPortfolioMeta = () => {
+	const themeCount = portfolioThemeLineup.length;
+	return {
+		title: `${t`Free portfolio website builder`} | ${appName}`,
+		description: t`Make a free portfolio website from your resume. Add your projects, choose from ${themeCount} themes and share one link. No code, no card needed.`,
+	};
+};
 
 /**
  * A template's own page: "<Name> resume template", and the template's description (translated, one per template) as the

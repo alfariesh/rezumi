@@ -4,7 +4,7 @@
  *
  *   pnpm --filter @rezumi/tooling opengraph:banners [--out <dir>]
  *
- * Writes `banner.jpg` (homepage), `resume-templates.jpg` and `ats-checker.jpg` at 1200×630 under
+ * Writes `banner.jpg` (homepage), `resume-templates.jpg`, `ats-checker.jpg` and `portfolio.jpg` at 1200×630 under
  * `apps/web/public/opengraph`, each language but English in a folder named after its address (`/de` → `de/`). The server
  * picks them by language (apps/server/src/static/web.ts). Rerun it after changing one of these texts. Needs Chrome.
  */
@@ -14,6 +14,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
+import { portfolioThemePicture } from "@rezumi/portfolio/theme-sample";
 import { templateSample } from "@rezumi/resume/template-sample";
 import { localeSlug, primaryLocales } from "@rezumi/utils/locale";
 import { readMessages } from "../i18n/po";
@@ -47,15 +48,22 @@ const pages = [
 		path: "/ats-checker",
 		papers: ["linen", "graphite"],
 	},
+	{
+		file: "portfolio.jpg",
+		title: "Free portfolio website builder",
+		line: "Free plan, no card and no code.",
+		path: "/portfolio",
+		themes: ["lugas", "aurora"],
+	},
 ] as const;
 
 const escapeHtml = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 const fonts = pathToFileURL(join(repo, "packages/ui/node_modules/@fontsource-variable/google-sans/wght.css")).href;
 const logo = await readFile(join(webPublic, "logo/light.svg"), "utf8");
 
-type Banner = { lang: string; title: string; line: string; address: string; papers: string[] };
+type Banner = { lang: string; title: string; line: string; address: string; pictures: string[]; wide: boolean };
 
-const html = ({ lang, title, line, address, papers }: Banner) => `<!doctype html>
+const html = ({ lang, title, line, address, pictures, wide }: Banner) => `<!doctype html>
 <html lang="${lang}"><meta charset="utf-8"><link rel="stylesheet" href="${fonts}">
 <style>
 	* { margin: 0; box-sizing: border-box; }
@@ -71,6 +79,10 @@ const html = ({ lang, title, line, address, papers }: Banner) => `<!doctype html
 	.panel img { position: absolute; width: 350px; box-shadow: 0 24px 60px rgb(0 20 60 / .35); }
 	.panel img:first-child { top: 56px; left: 210px; }
 	.panel img:last-child { top: 130px; left: 48px; }
+	/* A portfolio theme is a landscape page, shown from its left edge. */
+	.wide img { width: 560px; border-radius: 12px; }
+	.wide img:first-child { top: 72px; left: 112px; }
+	.wide img:last-child { top: 286px; left: 48px; }
 </style>
 <div class="text">
 	<div class="brand">${logo}<span>Rezumi</span></div>
@@ -78,7 +90,7 @@ const html = ({ lang, title, line, address, papers }: Banner) => `<!doctype html
 	<p>${escapeHtml(line)}</p>
 	<div class="address">${address}</div>
 </div>
-<div class="panel">${papers.map((paper) => `<img src="${paper}">`).join("")}</div>
+<div class="panel${wide ? " wide" : ""}">${pictures.map((picture) => `<img src="${picture}">`).join("")}</div>
 </html>`;
 
 const work = await mkdtemp(join(tmpdir(), "rezumi-opengraph-"));
@@ -103,7 +115,11 @@ try {
 					title: text(page.title),
 					line: text(page.line),
 					address: `rezumi.app${slug && `/${slug}`}${page.path}`,
-					papers: page.papers.map((paper) => pathToFileURL(join(webPublic, templateSample(paper, locale).image)).href),
+					pictures: ("themes" in page
+						? page.themes.map((theme) => portfolioThemePicture(theme, locale).full.replace(/\?.*$/, ""))
+						: page.papers.map((paper) => templateSample(paper, locale).image)
+					).map((picture) => pathToFileURL(join(webPublic, picture)).href),
+					wide: "themes" in page,
 				}),
 			);
 			const tab = await camera.open({ viewport: size, deviceScaleFactor: 2 }, file);

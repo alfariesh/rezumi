@@ -726,8 +726,10 @@ msgstr "পেমেন্ট করা {1}টি বিজ্ঞপ্তির
 msgid "{0} per reply"
 msgstr "প্রতি উত্তরে {0}"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "{0} পোর্টফোলিও থিমের পূর্বরূপ"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "মোট {total}টি টেমপ্লেট। এর মধ্যে {free}টি বিনা মূল্যে।"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "সব পেশার জন্য {total}টি থিম"
 
@@ -1580,7 +1583,7 @@ msgstr "৯৫ শতাংশ"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "আপনার নাম দিয়ে গড়া 3D কাগজের ভূদৃশ্য, যেখানে সেকশনগুলো কাটা কাগজের মতো স্তরে স্তরে সাজানো।"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "গল্পের একটি অংশের বড় শিরো�
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "আপনার ক্যারিয়ারের ব্লুপ্রিন্ট: ড্রাফটিং গ্রিড, মাপের রেখা ও সিল-মারা লেবেল।"
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "সম্পাদনার সঙ্গে সঙ্গেই পেজ
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "আপনার নাম দিয়ে বোনা এক জীবন্ত 3D কাপড়, যার নকশার পট্টি পেজের শেষ পর্যন্ত চলে গেছে।"
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "নিজস্ব ঠিকানায় এক পেজের ওয়েবসাইট, প্রোফাইল ও কাজ দিয়ে তৈরি।"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "প্রতিটি প্রকল্পের আলাদা পেজ, প্রয়োজনে পাসওয়ার্ড"
 
@@ -1797,7 +1801,7 @@ msgstr "একটি পৃষ্ঠা ঘোরানো আছে।"
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "আপনার পরিচিতি ঘিরে আঁকা বাগান, আর আপনার কাজের জন্য খিলান আকৃতির ফ্রেম।"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "একটি প্রোফাইল (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "এক শান্ত গ্যালারি: সূক্ষ্ম সেরিফ হরফ, চওড়া মার্জিন আর বড় করে দেখানো আপনার কাজ।"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "স্ক্যান করা পাতা বা লেখার ছ�
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "স্ক্রিন-প্রিন্ট পোস্টার: দুই রঙের বড় বড় বিন্দুতে আপনার ছবি, আর পেজজোড়া বড় আপনার নাম।"
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "ভাগ করা হেডার। একদিকে নাম, অ
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "দুই ভাগের স্ক্রিন: আপনার পরিচিতি পাশে স্থির থাকে, আর তার পাশে আপনার গল্প স্ক্রল হয়।"
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "সময় ধরে পরিকল্পনা, আপনার স�
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "গাঢ়, খোলামেলা পেজে আপনার নামের পাশে ঘুরতে থাকা 3D স্ফটিক, যা আলো ভেঙে রং ছড়ায়।"
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "একটি ভিনাইল রেকর্ড আপনার ছবিকে ঘিরে রাখে, আর প্রজেক্টগুলো হয় নম্বর দেওয়া গানের তালিকা।"
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "ছবি যোগ করুন"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "ছবি, ভিডিও, PDF ও পরিবর্তনের পরিসংখ্যান যোগ করুন।"
 
@@ -2697,6 +2702,10 @@ msgstr "সেটিংসে নিজের এআই সংযোগ যো�
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "বোতাম দেখাতে যোগাযোগে WhatsApp নম্বর দিন।"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "আপনার কাজ যোগ করুন"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "ব্যবসা"
 msgid "Business card"
 msgstr "ভিজিটিং কার্ড"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "QR কোডসহ বিজনেস কার্ড"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "ছাপার ভিজিটিং কার্ড"
@@ -4141,6 +4154,10 @@ msgstr "সেবাদাতা অনুযায়ী কল"
 msgid "Can I import a resume I already have?"
 msgstr "আমি কি আমার কাছে ইতিমধ্যেই আছে এমন একটি সারসংকলন আমদানি করতে পারি?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "জীবনবৃত্তান্ত ছাড়া কি পোর্টফোলিও বানানো যায়?"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "QRIS দিয়ে কি পেমেন্ট করতে পারি?"
@@ -4148,6 +4165,10 @@ msgstr "QRIS দিয়ে কি পেমেন্ট করতে পার
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "নিজের এআই কী কি ব্যবহার করতে পারি?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "আমি কি নিজের ডোমেইন ব্যবহার করতে পারি?"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "কেস স্টাডি"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "ফলাফলসহ কেস স্টাডি"
 
@@ -4688,6 +4710,10 @@ msgstr "ছবি বেছে নিন"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "এর ডিজাইনের সাথে মেলে লিখতে একটি জীবনবৃত্তান্ত চয়ন করুন। ততক্ষণ পর্যন্ত চিঠির নিজস্বতা আছে।"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "থিম বেছে প্রকাশ করুন"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "2 MB পর্যন্ত একটি WebM, MP4, MP3, WAV বা Ogg ফাইল বেছে নিন।"
@@ -4772,6 +4798,10 @@ msgstr "পেজে শহর বা অঞ্চল"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "স্পষ্ট করা দরকার"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "ক্লাসের অ্যাসাইনমেন্ট, ফাইনাল প্রজেক্ট, স্বেচ্ছাসেবা, প্রতিযোগিতা বা অনুশীলনের জন্য বানানো কিছু। প্রতিটির ক্ষেত্রে বলুন কাজটি কী ছিল, আপনি নিজে কী করেছেন এবং ফল কী হয়েছে।"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "যোগাযোগ ইমেল"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "যোগাযোগ ফর্ম"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS Rezumi-তে নির্দেশ করে"
 msgid "DNS records"
 msgstr "DNS রেকর্ড"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "কোডিং বা ডিজাইন জানা কি দরকার?"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "জন্য"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "৩০ দিনের জন্য, অথবা বছরে {yearly}"
 
@@ -8640,11 +8676,11 @@ msgstr "নির্মাতা, ফ্রিল্যান্সার ও �
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "সংস্কৃতি, কারুশিল্প, ফ্যাশন ও আতিথেয়তা খাতের মানুষ, লেখক ও ফটোগ্রাফারদের জন্য।"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "ডিজাইনার, ব্র্যান্ড ও প্রোডাক্টের সেই মানুষদের জন্য, যাঁরা মনে থেকে যেতে চান।"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "ডিজাইনার, ডিজাইন ইঞ্জিনিয়
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "ডিজাইনার, ইলাস্ট্রেটর, সঙ্গীতশিল্পী, মার্কেটার এবং যাঁরা আলাদা করে চোখে পড়তে চান তাঁদের সবার জন্য।"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "ডেভেলপার, ডেটা কর্মী ও আইটি 
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "ডেভেলপার, ডেটা নিয়ে কাজ করা মানুষ, প্রোডাক্ট ডিজাইনার ও গেম নির্মাতাদের জন্য।"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "প্রতিটির জন্য: পরিস্থিতি, ক�
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "ইঞ্জিনিয়ার, স্থপতি, প্রোডাক্ট ও প্রজেক্ট ম্যানেজারদের জন্য।"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "অর্থ, পরামর্শ, রাষ্ট্রায়ত�
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "ইলাস্ট্রেটর, লেখক ও ফুলের সাজসজ্জার ডিজাইনারদের জন্য।"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "LibreOffice এবং অন্যান্য ওপেন-সোর্
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "সঙ্গীতশিল্পী, প্রযোজক ও ভিজ্যুয়াল ক্রিয়েটরদের জন্য।"
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "ফটোগ্রাফার, ডিজাইনার, স্টাইলিস্ট ও শিল্পীদের জন্য।"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "পোর্টাল বা নিয়োগকারীদের জ
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "প্রোডাক্ট, টেক, মার্কেটিং ও স্টার্টআপের মানুষদের জন্য।"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "প্রতারণা বা স্ক্যাম"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "{trialDays} দিন ফ্রি, তারপর বাতিল ক�
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "সব প্ল্যানে ফ্রি। শুধু আপনার নির্দেশে চাকরির পেজ পড়ে। আপনার হয়ে কিছুতে ক্লিক করে না।"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "ফ্রি প্ল্যান, কার্ড বা কোড কিছুই লাগে না।"
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "ফ্রি প্ল্যান, কার্ড লাগে না। জলছাপ ছাড়া PDF ডাউনলোড।"
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "ফ্রি পোর্টফোলিও ওয়েবসাইট বিল্ডার"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "আপনার টাইমজোন থেকে"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "রঙের উজ্জ্বল আভার ওপর ভেসে থাকা ঘষা কাচের মতো কার্ড।"
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "“মতামত নিন” প্রশ্ন, আপনার উত্তর, এই চাকরির বিজ্ঞপ্তি এবং আপনার গল্পগুলো {providerName}-এ পাঠায়।"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "যাতে আপনাকে খুঁজে পাওয়া যায়"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "ছবি লুকান"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "“Rezumi দিয়ে তৈরি” ব্যাজ লুকান"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "বেতন উল্লেখ না করা চাকরিও দেখান"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "অন্তর্ভুক্ত"
 
@@ -11321,6 +11369,14 @@ msgstr "প্রধান নেভিগেশন"
 msgid "Make"
 msgstr "তৈরি করুন"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "জীবনবৃত্তান্ত থেকে ফ্রি পোর্টফোলিও ওয়েবসাইট বানান"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "জীবনবৃত্তান্ত থেকে ফ্রি পোর্টফোলিও ওয়েবসাইট বানান। প্রজেক্ট যোগ করুন, {themeCount}টি থিম থেকে বাছুন, একটি লিংক শেয়ার করুন। কোড বা কার্ড লাগে না।"
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "ডিফল্ট করুন"
@@ -11675,6 +11731,10 @@ msgstr "করের আগে মাসিক পুনরাবৃত্ত �
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "মাসসমূহ"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "পোর্টফোলিও বিল্ডার সম্পর্কে আরও জানুন"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "কোনো বুলেট তালিকা পাওয়া যায়নি।"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "কার্ড লাগে না"
 
@@ -12619,6 +12680,14 @@ msgstr "এখনো কাজ নেই"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "না। PDF-টি আপনার ব্রাউজারে PDF.js লাইব্রেরি দিয়ে পড়া হয়, আর ফাইলটি কখনো আপনার ডিভাইস ছেড়ে যায় না। আপনি যে চাকরির বিজ্ঞপ্তি পেস্ট করেন, সেটির তুলনাও আপনার ব্রাউজারেই হয়।"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "না। আপনি শুধু ঘরগুলো পূরণ করে থিম বেছে নেন, আর পেজটি ফোন ও কম্পিউটারের সঙ্গে মানিয়ে নেয়। তবু রং, ফন্ট, কোণা, মেনু ও সেকশনের ক্রম বদলাতে পারবেন।"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "প্রকাশ না করা পর্যন্ত কেউ না। প্রকাশের পর লিংক থাকলে যে কেউ খুলতে পারবে, যদি না পাসওয়ার্ড দিয়ে সুরক্ষিত করেন। সার্চ ইঞ্জিন এটি তালিকায় দেখাবে কি না তা আপনি ঠিক করেন; নতুন অ্যাকাউন্টের পোর্টফোলিও প্রথম সাত দিন সেখানে আসে না।"
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "আপনার জীবনবৃত্তান্তে নেই · সত্য হলেই যোগ করুন"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "অন্তর্ভুক্ত নয়"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "AI সেটিংস খুলুন"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "যেকোনো থিম খুলে পুরো নমুনা পেজ দেখুন। যেকোনো সময় থিম বদলান। লেখা একই থাকবে।"
 
@@ -13725,6 +13796,10 @@ msgstr "পাসওয়ার্ড"
 msgid "Password changed"
 msgstr "পাসওয়ার্ড পরিবর্তন করা হয়েছে"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "পাসওয়ার্ড সুরক্ষা"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "একটি চাকরির পোস্টিং পেস্ট �
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "একটি লিংক পেস্ট করুন"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Behance, GitHub, Figma, YouTube বা যেকোনো পাবলিক পেজের লিংক পেস্ট করুন, শিরোনাম, সারাংশ ও ছবি নিজে থেকেই বসে যাবে। অথবা ছবি আপলোড করে গল্পটি নিজে লিখুন।"
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Rezumi ব্যবহার করছেন যাঁরা"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "প্রতি মাসে, বা বছরে {yearly}"
 
@@ -14123,6 +14203,7 @@ msgstr "ছবি দেখার ভিউয়ার"
 msgid "Pictures"
 msgstr "ছবিসমূহ"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "ছবি ও PDF"
@@ -14264,6 +14345,7 @@ msgstr "ঘষামাজা করা হচ্ছে"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "পোর্টফোলিওর রিপোর্ট"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "পোর্টফোলিও নতুন করে লেখা"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "পোর্টফোলিও থিম"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "প্রশ্ন"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "ATS চেকার সম্পর্কে প্রশ্ন"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "পোর্টফোলিও বিল্ডার নিয়ে প্রশ্ন"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Rezumi ব্রাউজার এক্সটেনশন"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Chrome ও Edge-এর জন্য Rezumi"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi চাকরিপ্রার্থী ও ফ্রিল্যান্সারদের জন্য একটি ফ্রি পোর্টফোলিও ওয়েবসাইট বিল্ডার। অভিজ্ঞতা, শিক্ষা ও দক্ষতা আপনার জীবনবৃত্তান্ত থেকে পূরণ হয়; আপনি সেগুলোর পেছনের প্রজেক্ট যোগ করে rezumi.app/your-name ঠিকানায় প্রকাশ করেন।"
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "Rezumi পুরো চাকরির খোঁজ এক জায়গায় রাখে: জীবনবৃত্তান্ত, চিঠি, সব আবেদন ও পরের ইন্টারভিউ।"
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "পোর্টফোলিও কীভাবে কাজ করে দেখুন"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "কতজন এসেছেন দেখুন এবং যোগাযোগ ফর্মে পাঠানো বার্তা পড়ুন।"
 
@@ -16995,6 +17090,10 @@ msgstr "কেস স্টাডি দেখুন"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "লাইভ সাইট দেখুন"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "থিমগুলো দেখুন"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "পাঠান"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "একটি কেস স্টাডির সরাসরি লিংক পাঠান বা সবার দেখার জন্য তৈরি না হলে পুরো পোর্টফোলিওতে পাসওয়ার্ড দিন।"
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "শেয়ার করুন"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "নিজের মতো করে শেয়ার করুন"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "যোগাযোগ বিভাগ দেখান অথবা পরিচিতিতে ইমেইল বা WhatsApp বোতাম যোগ করুন।"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "কাজ দেখান"
 
@@ -18121,6 +18223,10 @@ msgstr "শুরু থেকে বানান"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "শুরু থেকে বানান বা বর্তমান জীবনবৃত্তান্ত ইমপোর্ট করুন। যত দিন দরকার ফ্রি প্ল্যান ব্যবহার করুন।"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "যা আছে তা দিয়েই শুরু করুন"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "নিজের জীবনবৃত্তান্ত থেকে শুরু করুন"
@@ -18466,11 +18572,11 @@ msgstr "উপযোগী"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "ডেভেলপার থেকে কনসালট্যান্ট, সব ক্ষেত্রের জন্য মানানসই।"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "ফাইন্যান্স ও কনসালটিং থেকে পরিকল্পনা ও গবেষণা, সব ক্ষেত্রের জন্য মানানসই।"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "সুইচ মডেল"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "লেখা আবার না লিখেই টেমপ্লেট বদলান"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "কনটেন্ট না হারিয়ে যখন খুশি থিম বদলান। তারপর একটি ঠিকানা শেয়ার করুন, বা সরাসরি কোনো একটি প্রজেক্টের লিংক দিন।"
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "এই ওয়ার্কস্পেসটি লোড করা �
 msgid "Threads"
 msgstr "থ্রেড"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "পাঠানোর মতো পেজ তিন ধাপে"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "আঁটসাঁট করুন"
@@ -21420,6 +21534,10 @@ msgstr "www.{0} ব্যবহার করুন"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "আপনার এডিটরের সাধারণ বুলেট তালিকা ব্যবহার করুন, যাতে বিচ্ছিন্ন গ্লিফ বাক্যের মাঝখানে না বসে।"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "আপনার Rezumi প্রোফাইল বা জীবনবৃত্তান্ত ব্যবহার করুন। PDF বা LinkedIn থেকে জীবনবৃত্তান্ত ইমপোর্ট করা যায়। নাম, অভিজ্ঞতা, শিক্ষা ও দক্ষতা বসে যায় এবং হালনাগাদ থাকে।"
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "ব্যবহৃত"
@@ -21692,6 +21810,10 @@ msgstr "ভিউ · 30 দিন"
 msgid "Visa sponsorship"
 msgstr "ভিসা স্পনসরশিপ"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "ভিজিটর পরিসংখ্যান"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "দর্শক"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "দর্শক ও বার্তা"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "দেশ ও ডিভাইস অনুযায়ী ভিজিটর"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "একজন মানুষ যা দেখেন"
 msgid "What are you working on?"
 msgstr "আপনি কী নিয়ে কাজ করছেন?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "কাজের অভিজ্ঞতা না থাকলে কী দেখাতে পারি?"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "কী বদলেছে? সমর্থন করতে না পারলে ফাঁকা রাখুন।"
@@ -22039,6 +22170,10 @@ msgstr "কোন ইন্টারভিউ উত্তরগুলো আম
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "এআই ক্রেডিট কী?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "কী ফ্রি, আর Plus-এ বাড়তি কী"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "প্ল্যান শেষ হলেও সব নথি সম্�
 msgid "When do they need your answer?"
 msgstr "কখন তাদের আপনার উত্তর প্রয়োজন?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "কখন অন্য ওয়েবসাইট বিল্ডার বেশি উপযুক্ত?"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "অনলাইনে আবেদন করলে নিয়োগকর্তার আবেদনকারী ট্র্যাকিং সিস্টেম (ATS) আপনার ফাইল সংরক্ষণ করে, সেটিকে সাধারণ লেখায় রূপান্তর করে এবং সেই লেখাকে বিভিন্ন ঘরে সাজায়: নাম, যোগাযোগের তথ্য, পদের নাম, নিয়োগকর্তা, তারিখ, শিক্ষা ও দক্ষতা। এরপর রিক্রুটাররা এই ঘরগুলোতে খোঁজেন ও ফিল্টার করেন।"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "যখন আপনার অনলাইন দোকান, ব্লগ বা ইচ্ছেমতো সাজানো পেজ দরকার। Rezumi একটি থিম থেকে একটি ব্যক্তিগত পোর্টফোলিও বানায়, যেখানে প্রতিটি প্রজেক্টের আলাদা পেজ থাকে।"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "সাদা ও খোলামেলা। সেরিফ ফন্�
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "সাদা বা অদৃশ্য লেখা সফটওয়্যার ঠিকই পড়ে, আর রিক্রুটাররা একে সার্চে কারসাজির চেষ্টা হিসেবে দেখেন। চেকারটি এটি চিহ্নিত করে।"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "আমার পোর্টফোলিও কে দেখতে পারে?"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "কাজের ভিউ"
 msgid "Work: {0}"
 msgstr "কাজ: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "কাজসমূহ"
@@ -22646,6 +22794,10 @@ msgstr "হ্যাঁ, ইন্দোনেশিয়া থেকে। �
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "হ্যাঁ, সব প্ল্যানে। OpenAI, Anthropic, Google Gemini, OpenRouter বা অন্য সেবাদাতার কী যোগ করে সরাসরি তাদের পেমেন্ট করুন। Rezumi ক্রেডিট খরচ হয় না। কী বা ক্রেডিট না থাকলে এআই সেবায় কিছু পাঠানো হয় না।"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "হ্যাঁ, Plus বা Pro AI থাকলে। দুটি DNS রেকর্ড যোগ করে নিজের ডোমেইন যুক্ত করুন, Rezumi HTTPS সেট আপ করে দেবে। ফ্রি প্ল্যানে আপনার ঠিকানা rezumi.app/your-name।"
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "হ্যাঁ। প্রথম Plus সাবস্ক্রিপশনে {plusTrialDays} দিন ফ্রি। চেকআউটে Dodo Payments কার্ড নেয়, তবে ট্রায়াল শেষের আগে টাকা কাটে না। কয়েক দিন আগে ইমেইলে মনে করিয়ে দেয়। ট্রায়ালে বাতিল করলে পেমেন্ট লাগবে না।"
@@ -22657,6 +22809,10 @@ msgstr "হ্যাঁ। PDF, LinkedIn ডেটা এক্সপোর্�
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "হ্যাঁ। এটি ফ্রি, কোনো অ্যাকাউন্ট লাগে না, আর যত খুশি ফাইল যাচাই করা যায়।"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "হ্যাঁ। প্রোফাইল থেকে শুরু করুন, নাম ও শিরোনাম লিখে আপনার কাজ যোগ করুন। পরে জীবনবৃত্তান্ত ব্যবহারে যেতে পারবেন।"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "জীবনবৃত্তান্তে আপনার শিরো�
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "3D কিউব দিয়ে গড়া আপনার নামের আদ্যক্ষর, যা ভিজিটররা ধাক্কা দিয়ে ফেলে দিতে পারেন, মোটা ও চাপ দেওয়া যায় এমন ব্লকের পেজে।"
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "নিজস্ব রং (হেক্স)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "নিজস্ব ডোমেইন"
 
@@ -23477,6 +23634,10 @@ msgstr "প্রোফাইল অন্য কোথাও বদলেছে
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "প্রোফাইল, নথি ও আবেদন JSON হিসেবে একটি ZIP ফাইলে"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "আপনার প্রজেক্ট, আর সেগুলোর ফল"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

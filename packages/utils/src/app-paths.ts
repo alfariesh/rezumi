@@ -13,6 +13,8 @@ export const RESERVED_SEGMENTS = [
 	"templates",
 	"ats-checker",
 	"resume-templates",
+	// The portfolio builder's public page.
+	"portfolio",
 	"docs",
 	// `/extension/removed`: where the browser sends someone who removes the Rezumi extension.
 	"extension",

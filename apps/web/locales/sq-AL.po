@@ -726,8 +726,10 @@ msgstr "U shfaqën {0} nga {1} shpallje të paguara"
 msgid "{0} per reply"
 msgstr "{0} për përgjigje"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "Pamje paraprake e temës së portofolit {0}"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "{total} shabllone. {free} prej tyre falas."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "{total} tema për çdo fushë"
 
@@ -1580,7 +1583,7 @@ msgstr "95 për qind"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "Një peizazh letre 3D i ndërtuar nga emri juaj, me seksione të vendosura si fletë të prera."
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "Titull i madh për një pjesë të historisë"
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "Një vizatim teknik i karrierës suaj: rrjetë vizatimi, vija përmasash dhe etiketa të vulosura."
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "Pamje e faqes pranë çdo ndryshimi"
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "Një pëlhurë 3D e gjallë e endur nga emri juaj, me breza të motivit deri në fund të faqes."
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "Faqe interneti njëfaqëshe në adresën tuaj, e krijuar nga profili dhe punimet."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "Një faqe për çdo projekt, me fjalëkalim kur ju duhet"
 
@@ -1797,7 +1801,7 @@ msgstr "Një faqe është e rrotulluar."
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "Një kopsht i pikturuar rrethon prezantimin tuaj, me korniza të harkuara për punimet."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "Profil (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "Një galeri e qetë: shkronja serif të holla, margjina të gjera dhe punimet të shfaqura të mëdha."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "Skanim ose fotografi e tekstit"
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "Një poster me serigrafi: fotoja juaj me pika gjigante me dy bojëra, emri sa vetë faqja."
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "Krye i ndarë me emrin në njërën anë dhe kontaktet pas një vije të
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "Ekran i ndarë: prezantimi qëndron anash, ndërsa historia juaj rrëshqet përbri."
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "Një plan me kohë, hyrja juaj, historitë që do të sillni dhe pyetjet
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "Një kristal 3D që rrotullohet dhe e ndan dritën në ngjyra pranë emrit, në një faqe të errët e të gjerë."
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "Një pllakë vinili kornizon portretin tuaj dhe projektet formojnë një listë të numëruar këngësh."
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "Shto figura"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "Shtoni fotografi, video, skedarë PDF dhe shifra që tregojnë çfarë ndryshoi."
 
@@ -2697,6 +2702,10 @@ msgstr "Shtoni lidhjen tuaj me IA te Parametrat ose zgjidhni Rezumi AI."
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "Shtoni numrin WhatsApp te Kontakti që butoni të shfaqet."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "Shtoni punimet"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "Biznes"
 msgid "Business card"
 msgstr "Kartëvizitë"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "Kartëvizitë me kod QR"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "Kartëvizita për printim"
@@ -4141,6 +4154,10 @@ msgstr "Thirrjet sipas ofruesit"
 msgid "Can I import a resume I already have?"
 msgstr "A mund të importoj një CV që e kam tashmë?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "A mund të krijoj portofol pa CV?"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "A mund të paguaj me QRIS?"
@@ -4148,6 +4165,10 @@ msgstr "A mund të paguaj me QRIS?"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "A mund të përdor çelësin tim për IA?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "A mund të përdor domenin tim?"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "Studime rasti"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "Studime rasti me rezultate"
 
@@ -4688,6 +4710,10 @@ msgstr "Zgjidhni një figurë"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "Zgjidhni një CV në Shkruaj që të përputhet me dizajnin e saj. Deri atëherë, letra ka të vetën."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "Zgjidhni një temë dhe publikoni"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Zgjidhni një skedar WebM, MP4, MP3, WAV ose Ogg deri në 2 MB."
@@ -4772,6 +4798,10 @@ msgstr "Qyteti ose rajoni në faqe"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "Sqaro"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "Detyra shkollore, projekti i diplomës, vullnetarizëm, gara ose diçka që e keni bërë për ushtrim. Për secilën, tregoni cila ishte detyra, çfarë bëtë vetë dhe si doli."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "Email kontakti"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "Formular kontakti"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS drejton te Rezumi"
 msgid "DNS records"
 msgstr "Rekordet DNS"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "A duhet të di programim ose dizajn?"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "Për"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "për 30 ditë ose {yearly} në vit"
 
@@ -8640,11 +8676,11 @@ msgstr "Për krijues, profesionistë të pavarur dhe studentë."
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "Për njerëz të kulturës, zejtarisë, modës dhe mikpritjes, shkrimtarë dhe fotografë."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "Për dizajnerë dhe profesionistë të markave e produkteve që duan të mbahen mend."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "Për dizajnerë, inxhinierë dizajni dhe krijues të kujdesshëm."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "Për dizajnerë, ilustrues, muzikantë, marketerë dhe këdo që do të dallohet."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "Për zhvillues dhe specialistë të të dhënave e të IT-së."
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "Për programues, specialistë të të dhënave, dizajnerë produktesh dhe krijues lojërash."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "Për secilën: situata, detyra, veprimi juaj, rezultati, reflektimi. Lin
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "Për inxhinierë, arkitektë, menaxherë produktesh dhe projektesh."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "Për financë, konsulencë, ndërmarrje shtetërore, drejtues dhe të sa
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "Për ilustrues, shkrimtarë dhe dizajnerë lulesh."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "Për LibreOffice dhe redaktues të tjerë me burim të hapur. Paraqitja 
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "Për muzikantë, producentë dhe krijues vizualë."
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "Për fotografë, dizajnerë, stilistë dhe artistë."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "Për portalet ose rekrutuesit që kërkojnë Word. Paraqitja është thj
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "Për njerëz të produktit, teknologjisë, marketingut dhe startup-eve."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "Mashtrim"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "Falas për {trialDays} ditë, pastaj rinovohet çdo vit deri në anulim.
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "Falas në çdo plan. Lexon shpalljen vetëm kur e kërkoni dhe nuk klikon gjë për ju."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "Plan falas, pa kartë dhe pa kod."
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "Plan falas pa kartë. Shkarkime PDF pa filigran."
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "Krijoni faqe portofoli falas"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "Bazuar në zonën tuaj kohore"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "Karta prej xhami të mjegullt që pluskojnë mbi një valë ngjyrash të ndritshme."
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "“Merr komente” dërgon pyetjen, përgjigjen tuaj, këtë shpallje dhe historitë tuaja te {providerName}."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "Bëhuni të dukshëm"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "Fshih foton"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "Fshih emblemën Krijuar me Rezumi"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "Përfshi edhe shpalljet pa pagë të shënuar"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "Përfshirë"
 
@@ -11321,6 +11369,14 @@ msgstr "Navigimi kryesor"
 msgid "Make"
 msgstr "Krijo"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "Krijoni faqe portofoli falas nga CV-ja"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "Krijoni faqe portofoli falas nga CV-ja. Shtoni projektet, zgjidhni mes {themeCount} temave dhe ndani një lidhje. Pa kod dhe pa kartë."
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "Bëje parazgjedhje"
@@ -11675,6 +11731,10 @@ msgstr "Pagesë mujore e përsëritur, pa taksë"
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "Muajt"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "Më shumë për krijuesin e portofolit"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "Nuk u gjetën lista me pika."
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "Nuk duhet kartë"
 
@@ -12619,6 +12680,14 @@ msgstr "Nuk ka ende punime"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "Jo. PDF-ja lexohet në shfletuesin tuaj me bibliotekën PDF.js dhe skedari nuk largohet kurrë nga pajisja juaj. Edhe shpallja e punës që ngjitni krahasohet në shfletuesin tuaj."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "Jo. Plotësoni fushat dhe zgjidhni një temë, dhe faqja u përshtatet telefonave e kompjuterëve. Mund të ndryshoni ende ngjyrat, shkronjat, qoshet, menynë dhe radhën e seksioneve."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "Askush, derisa ta publikoni. Pas kësaj, kushdo me lidhjen mund ta hapë, përveç nëse e mbroni me fjalëkalim. Ju zgjidhni nëse motorët e kërkimit mund ta listojnë; portofoli i një llogarie të re qëndron jashtë tyre për shtatë ditët e para."
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "Jo në rezymenë tuaj · shtoni vetëm nëse është e vërtetë"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "Nuk përfshihet"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "Hapni cilësimet e AI"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "Hapni një temë për të parë të gjithë faqen shembull. Mund ta ndryshoni në çdo kohë. Përmbajtja mbetet e njëjtë."
 
@@ -13725,6 +13796,10 @@ msgstr "Fjalëkalimi"
 msgid "Password changed"
 msgstr "Fjalëkalimi u ndryshua"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "Mbrojtje me fjalëkalim"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "Ngjit një postim pune…"
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "Ngjitni një lidhje"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Ngjisni një lidhje nga Behance, GitHub, Figma, YouTube ose çdo faqe publike, dhe titulli, përmbledhja e fotoja plotësohen. Ose ngarkoni foto dhe shkruajeni historinë vetë."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Përdorues të Rezumi"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "në muaj ose {yearly} në vit"
 
@@ -14123,6 +14203,7 @@ msgstr "Shikuesi i figurave"
 msgid "Pictures"
 msgstr "Figurat"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "Figura dhe PDF"
@@ -14264,6 +14345,7 @@ msgstr "Po lëmohet"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "Raportime për portofolet"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "Rishkrim i portofolit"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "Temat e portofolit"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "Pyetje"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "Pyetje për kontrolluesin ATS"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "Pyetje për krijuesin e portofolit"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Shtesa Rezumi për shfletues"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Rezumi për Chrome dhe Edge"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi është krijues falas faqesh portofoli për punëkërkues dhe të vetëpunësuar. Përvoja, arsimi dhe aftësitë plotësohen nga CV-ja; ju shtoni projektet pas tyre dhe publikoni te rezumi.app/your-name."
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "Rezumi mban në një vend të gjithë kërkimin e punës: CV-në, letrat, aplikimet dhe intervistat që pasojnë."
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "Shihni si funksionon portofoli"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "Shihni numrin e vizitorëve dhe lexoni mesazhet e dërguara nga formulari i kontaktit."
 
@@ -16995,6 +17090,10 @@ msgstr "Shih studimin e rastit"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "Shih faqen aktive"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "Shihni temat"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "Dërgo"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "Dërgoni një lidhje drejtpërdrejt te një studim rasti ose kyçni portofolin derisa të doni ta ndani me të gjithë."
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "Shpërndaje"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "Ndajeni siç dëshironi"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "Shfaqni seksionin Kontakti ose shtoni një buton Email apo WhatsApp në hyrje."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "Shfaqni punën"
 
@@ -18121,6 +18223,10 @@ msgstr "Fillo nga e para"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "Nisni nga e para ose importoni CV-në që keni. Planin falas mund ta përdorni për aq kohë sa ju duhet."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "Nisni nga ajo që keni"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "Fillo nga CV-ja"
@@ -18466,11 +18572,11 @@ msgstr "I përshtatshëm për"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "I përshtatet çdo fushe, nga programuesit te konsulentët."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "I përshtatet çdo fushe, nga financa e konsulenca te planifikimi e kërkimi."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "Modeli i ndërprerësit"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "Ndërroni shabllonin pa rishkruar"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "Ndërroni temë kur të doni pa humbur përmbajtje. Pastaj ndani një adresë, ose lidhni drejtpërdrejt një projekt të vetëm."
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "Kjo hapësirë pune nuk mund të ngarkohej."
 msgid "Threads"
 msgstr "Fije"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "Tri hapa drejt një faqeje që mund ta dërgoni"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "Shkurtoje"
@@ -21420,6 +21534,10 @@ msgstr "Përdor www.{0}"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "Përdorni listën normale me pika të redaktuesit tuaj, që shenja të rastësishme të mos bien në mes të fjalisë."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "Përdorni profilin tuaj në Rezumi ose një CV. Mund ta importoni nga PDF ose LinkedIn. Emri, përvoja, arsimi dhe aftësitë plotësohen dhe mbeten të përditësuara."
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "Përdorur"
@@ -21692,6 +21810,10 @@ msgstr "shikime · 30 ditë"
 msgid "Visa sponsorship"
 msgstr "Mbështetje për vizë"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "Statistikat e vizitorëve"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "Vizitorët"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "Vizitorët dhe mesazhet"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "Vizitorët sipas vendit dhe pajisjes"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "Çfarë sheh një person"
 msgid "What are you working on?"
 msgstr "Në çfarë po punoni?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "Çfarë mund të tregoj nëse s’kam përvojë pune?"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "Çfarë ndryshoi? Lëreni bosh nëse nuk mund ta mbështetni."
@@ -22039,6 +22170,10 @@ msgstr "Cilat përgjigje interviste duhet të ushtroj?"
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "Çfarë është një kredit për IA?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "Çfarë është falas dhe çfarë shton Plus"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "Kur plani mbaron, asgjë nuk bllokohet ose fshihet. Çdo dokument mund t
 msgid "When do they need your answer?"
 msgstr "Kur u duhet përgjigjja juaj?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "Kur përshtatet më mirë një tjetër krijues faqesh?"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "Kur aplikoni online, sistemi i gjurmimit të kandidatëve (ATS) i punëdhënësit e ruan skedarin tuaj, e konverton në tekst të thjeshtë dhe e ndan atë tekst në fusha: emri, të dhënat e kontaktit, pozicionet e punës, punëdhënësit, datat, arsimimi dhe aftësitë. Pastaj rekrutuesit kërkojnë dhe filtrojnë sipas këtyre fushave."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "Kur ju duhet dyqan online, blog ose faqe që e ndërtoni lirisht. Rezumi krijon një portofol personal nga një temë, me faqe të veçantë për çdo projekt."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "E bardhë dhe e hapur: emër elegant në serif, shirit djathtas i ndarë
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "Teksti i bardhë ose i padukshëm lexohet nga programi, ndërsa rekrutuesit e shohin si përpjekje për të manipuluar kërkimin. Kontrolluesi e shënon atë."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "Kush mund ta shohë portofolin tim?"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "Pamja e punimit"
 msgid "Work: {0}"
 msgstr "Punimi: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "Punimet"
@@ -22646,6 +22794,10 @@ msgstr "Po, nga Indonezia mund të paguani në rupi me QRIS nga çdo aplikacion 
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "Po, në çdo plan. Shtoni një çelës nga OpenAI, Anthropic, Google Gemini, OpenRouter ose një ofrues tjetër dhe paguajeni ofruesin drejtpërdrejt. Nuk përdoren kredite Rezumi. Pa çelës ose kredite, nuk i dërgohet asgjë një shërbimi IA."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "Po, me Plus ose Pro AI. Lidhni një domen tuajin duke shtuar dy regjistrime DNS dhe Rezumi konfiguron HTTPS. Në planin falas, adresa juaj është rezumi.app/your-name."
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "Po. Abonimi i parë Plus nis me {plusTrialDays} ditë falas. Dodo Payments kërkon një kartë gjatë porosisë, por nuk merr pagesë deri në fund të provës dhe ju kujton me email disa ditë më parë. Nëse anuloni gjatë provës, nuk paguani asgjë."
@@ -22657,6 +22809,10 @@ msgstr "Po. Importoni një PDF, eksport të dhënash nga LinkedIn ose skedar JSO
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "Po. Është falas, nuk kërkon llogari dhe kontrollon sa skedarë të doni."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "Po. Nisni nga profili, shkruani emrin dhe titullin profesional dhe shtoni punimet. Mund të kaloni te një CV më vonë."
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "Titulli juaj ndryshoi në rezyme. Letra u përditësua gjithashtu."
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "Inicialet tuaja të ndërtuara me kube 3D që vizitorët mund t’i rrëzojnë, në një faqe me blloqe të trasha që shtypen."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "Ngjyra juaj (hex)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "Domeni juaj"
 
@@ -23477,6 +23634,10 @@ msgstr "Profili juaj ndryshoi diku tjetër. Shikoni të rejat dhe ruajeni përs�
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "Profili, dokumentet dhe aplikimet si JSON, në një skedar ZIP"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "Projektet tuaja dhe çfarë doli prej tyre"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

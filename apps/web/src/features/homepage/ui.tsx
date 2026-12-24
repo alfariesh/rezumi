@@ -91,16 +91,26 @@ export function SectionTitle({ children, className }: SectionTitleProps) {
 	);
 }
 
-type CtaLinkProps = { size?: "sm" | "md" | "lg"; variant?: "primary" | "secondary"; className?: string };
+type CtaLinkProps = {
+	size?: "sm" | "md" | "lg";
+	variant?: "primary" | "secondary";
+	/** Signing up lands in the portfolio builder; a visitor who is signed in goes straight there. */
+	toPortfolio?: boolean;
+	className?: string;
+};
 
 /**
  * The page's one call to action, in the hero, the section bar and the closing panel: "Create your portfolio" once
  * portfolios are open, "Build your resume" before.
  */
-export function CtaLink({ size = "lg", variant = "primary", className }: CtaLinkProps) {
+export function CtaLink({ size = "lg", variant = "primary", toPortfolio = false, className }: CtaLinkProps) {
 	const portfolio = usePortfolioLanding();
 	return (
-		<Link to="/auth/register" className={cn(buttonVariants({ size, variant }), className)}>
+		<Link
+			to="/auth/register"
+			search={toPortfolio ? { callbackURL: "/dashboard/portfolio" } : {}}
+			className={cn(buttonVariants({ size, variant }), className)}
+		>
 			{portfolio ? t`Create your portfolio` : t`Build your resume`}
 			<Icon name="arrow-right" size={size === "lg" ? 20 : 16} />
 		</Link>

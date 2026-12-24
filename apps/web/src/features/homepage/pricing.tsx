@@ -38,8 +38,8 @@ function PlanPrice({ amount, currency, featured }: PlanPriceProps) {
 	);
 }
 
-/** A yearly price as words under the monthly one: "or $39 a year". */
-function useYearly(amount: number, currency: BillingCurrency) {
+/** A price in the page's language: "$39", "Rp 249.000". */
+export function useFormattedPrice(amount: number, currency: BillingCurrency) {
 	const { i18n } = useLingui();
 	const value = toMajorUnits(amount, currency);
 	return new Intl.NumberFormat(i18n.locale, {
@@ -56,7 +56,7 @@ function PlanCard({ plan, billingEnabled }: PlanCardProps) {
 	const { i18n } = useLingui();
 	const featured = plan.featured === true;
 	const currency = currencyForLocale(i18n.locale);
-	const yearly = useYearly(plan.prices?.year[currency] ?? 0, currency);
+	const yearly = useFormattedPrice(plan.prices?.year[currency] ?? 0, currency);
 	// Rupiah is paid by QRIS: a pass for 30 days or a year, with no free trial (that comes with a card).
 	const qris = currency === "idr";
 	const period =

@@ -726,8 +726,10 @@ msgstr "பணம் செலுத்திய {1} வேலை இடுக�
 msgid "{0} per reply"
 msgstr "பதிலுக்கு {0}"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "{0} போர்ட்ஃபோலியோ தீம் முன்னோட்டம்"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "{total} வார்ப்புருக்கள். அவற்றில் {free} இலவசம்."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "எல்லாத் துறைகளுக்குமான {total} தீம்கள்"
 
@@ -1580,7 +1583,7 @@ msgstr "95%"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "உங்கள் பெயரிலிருந்து உருவான 3D காகித நிலக்காட்சி. பகுதிகள் வெட்டிய தாள்கள் போல அடுக்கப்பட்டிருக்கும்."
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "கதையின் ஒரு பகுதிக்கான பெர
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "உங்கள் பணிவாழ்வின் வரைபடம்: வரைவுக் கட்டம், அளவுக் கோடுகள், முத்திரையிட்ட பெயர்ச்சீட்டுகள்."
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "திருத்தங்களுடன் உடனுக்கு�
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "உங்கள் பெயரிலிருந்து நெய்த உயிரோட்டமான 3D துணி. அதன் வடிவப் பட்டைகள் பக்கத்தின் அடிவரை தொடரும்."
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "உங்கள் சுயவிவரத்தையும் பணிகளையும் கொண்டு உங்கள் முகவரியில் உருவாக்கப்படும் ஒரு பக்க வலைத்தளம்."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "ஒவ்வொரு திட்டத்துக்கும் ஒரு பக்கம், தேவைப்பட்டால் கடவுச்சொல்"
 
@@ -1797,7 +1801,7 @@ msgstr "ஒரு பக்கம் சுழற்றப்பட்டுள�
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "ஓவியத் தோட்டம் உங்கள் அறிமுகத்தைச் சூழ்ந்திருக்கும். பணிகளுக்கு வளைவுச் சட்டங்கள்."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "ஒரு சுயவிவரம் (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "அமைதியான காட்சிக்கூடம்: நேர்த்தியான செரிஃப் எழுத்து, அகன்ற ஓரங்கள், பெரிதாகக் காட்டப்படும் உங்கள் பணிகள்."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "ஸ்கேன் செய்த ஆவணம் அல்லது �
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "ஸ்கிரீன் அச்சுச் சுவரொட்டி: இரு மைகளின் பெரிய புள்ளிகளில் உங்கள் படம், பக்கம் அளவுக்குப் பெரிதாக உங்கள் பெயர்."
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "பிரிந்த தலைப்புப் பகுதி: ஒ�
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "பிரித்த திரை: அறிமுகம் ஒரு பக்கத்தில் நிலையாக இருக்கும், உங்கள் கதை அதன் அருகே உருளும்."
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "நேரமிட்ட திட்டம், உங்கள் த�
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "ஒளியை வண்ணங்களாகப் பிரிக்கும் சுழலும் 3D படிகம் உங்கள் பெயரருகே, விசாலமான இருண்ட பக்கத்தில்."
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "வினைல் இசைத்தட்டு உங்கள் உருவப்படத்தைச் சூழும்; உங்கள் திட்டப்பணிகள் எண்ணிட்ட பாடல் பட்டியலாக அமையும்."
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "படங்களைச் சேர்"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "படங்கள், காணொளி, PDF கோப்புகள் மற்றும் மாறிய புள்ளிவிவரங்களைச் சேருங்கள்."
 
@@ -2697,6 +2702,10 @@ msgstr "அமைப்புகளில் சொந்த ஏஐ இணைப
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "தொடர்புப் பிரிவில் WhatsApp எண்ணைச் சேருங்கள். இல்லாவிட்டால் பொத்தான் தெரியாது."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "உங்கள் பணிகளைச் சேருங்கள்"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "வணிகம்"
 msgid "Business card"
 msgstr "வணிக அட்டை"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "QR குறியீடு கொண்ட வணிக அட்டை"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "அச்சிடுவதற்கான வணிக அட்டைகள்"
@@ -4141,6 +4154,10 @@ msgstr "வழங்குநர் வாரியான கோரிக்க�
 msgid "Can I import a resume I already have?"
 msgstr "என்னிடம் ஏற்கனவே உள்ள ரெஸ்யூமேவை இறக்குமதி செய்யலாமா?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "ரெஸ்யூம் இல்லாமல் போர்ட்ஃபோலியோ உருவாக்கலாமா?"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "QRIS மூலம் பணம் செலுத்தலாமா?"
@@ -4148,6 +4165,10 @@ msgstr "QRIS மூலம் பணம் செலுத்தலாமா?"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "என் சொந்த ஏஐ விசையைப் பயன்படுத்தலாமா?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "என் சொந்த டொமைனைப் பயன்படுத்தலாமா?"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "வழக்கு ஆய்வுகள்"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "முடிவுகளுடன் கூடிய ஆய்வுகள்"
 
@@ -4688,6 +4710,10 @@ msgstr "படத்தைத் தேர்வுசெய்"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "அதன் வடிவமைப்புடன் பொருந்த, எழுதுதலில் ஒரு ரெஸ்யூமே தேர்வு செய்யவும். அதுவரை, கடிதம் சொந்தமாக உள்ளது."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "தீமைத் தேர்ந்தெடுத்து வெளியிடுங்கள்"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "2 MB வரையிலான WebM, MP4, MP3, WAV அல்லது Ogg கோப்பைத் தேர்ந்தெடுக்கவும்."
@@ -4772,6 +4798,10 @@ msgstr "பக்கத்தில் காட்டப்படும் ந�
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "தெளிவுபடுத்து"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "வகுப்புப் பணிகள், இறுதியாண்டுத் திட்டப்பணி, தன்னார்வப் பணி, போட்டிகள் அல்லது பயிற்சிக்காக நீங்கள் உருவாக்கியவை. ஒவ்வொன்றிலும் பணி என்ன, நீங்களே என்ன செய்தீர்கள், முடிவு என்னவானது என்று சொல்லுங்கள்."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "தொடர்பு மின்னஞ்சல்"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "தொடர்புப் படிவம்"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS, Rezumi ஐச் சுட்டுகிறது"
 msgid "DNS records"
 msgstr "DNS பதிவுகள்"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "நிரலெழுதவோ வடிவமைக்கவோ தெரிய வேண்டுமா?"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "க்கு"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "30 நாட்களுக்கு, அல்லது ஆண்டுக்கு {yearly}"
 
@@ -8640,11 +8676,11 @@ msgstr "படைப்பாளிகள், தனிப்பணியாள�
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "பண்பாடு, கைவினை, ஃபேஷன், விருந்தோம்பல் துறையினர், எழுத்தாளர்கள், ஒளிப்படக் கலைஞர்களுக்கு."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "நினைவில் நிற்க விரும்பும் வடிவமைப்பாளர்கள், பிராண்ட் மற்றும் தயாரிப்புத் துறையினருக்கு."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "வடிவமைப்பாளர்கள், வடிவமைப�
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "வடிவமைப்பாளர்கள், ஓவியர்கள், இசைக்கலைஞர்கள், சந்தைப்படுத்துவோர் மற்றும் தனித்துத் தெரிய விரும்பும் எவருக்கும்."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "உருவாக்குநர்கள், தரவுப் பண
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "உருவாக்குநர்கள், தரவுப் பணியாளர்கள், தயாரிப்பு வடிவமைப்பாளர்கள், விளையாட்டு உருவாக்குநர்களுக்கு."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "ஒவ்வொன்றுக்கும்: சூழ்நிலை,
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "பொறியாளர்கள், கட்டடக் கலைஞர்கள், தயாரிப்பு மற்றும் திட்ட மேலாளர்களுக்கு."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "நிதி, ஆலோசனை, அரசுத் துறை நி
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "ஓவியர்கள், எழுத்தாளர்கள், மலர் வடிவமைப்பாளர்களுக்கு."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "LibreOffice மற்றும் பிற திறந்த மூல
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "இசைக்கலைஞர்கள், தயாரிப்பாளர்கள், காட்சிக் கலைப் படைப்பாளர்களுக்கு."
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "ஒளிப்படக் கலைஞர்கள், வடிவமைப்பாளர்கள், ஸ்டைலிஸ்ட்கள், கலைஞர்களுக்கு."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "Word கேட்கும் இணையதளங்கள் அல�
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "தயாரிப்பு, தொழில்நுட்பம், சந்தைப்படுத்தல், ஸ்டார்ட்அப் துறையினருக்கு."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "மோசடி அல்லது ஏமாற்று"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "{trialDays} நாட்கள் இலவசம். அதன்பி
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "எல்லாத் திட்டங்களிலும் இலவசம். நீங்கள் கேட்கும்போது மட்டுமே வேலைப் பக்கத்தைப் படிக்கும். உங்கள் சார்பில் எதையும் கிளிக் செய்யாது."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "இலவசத் திட்டம், அட்டையும் நிரலும் தேவையில்லை."
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "இலவசத் திட்டம், அட்டை தேவையில்லை. வாட்டர்மார்க் இல்லாமல் PDF பதிவிறக்கங்கள்."
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "இலவச போர்ட்ஃபோலியோ இணையதளம் உருவாக்குங்கள்"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "உங்கள் நேர மண்டலத்தின் அடி
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "ஒளிரும் வண்ணப் பரப்பின் மேல் மிதக்கும் மங்கிய கண்ணாடி அட்டைகள்."
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "‘கருத்து பெறு’ கேள்வி, உங்கள் பதில், இந்த வேலை அறிவிப்பு, உங்கள் கதைகள் ஆகியவற்றை {providerName}-க்கு அனுப்பும்."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "தேடலில் தெரியுங்கள்"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "புகைப்படத்தை மறை"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "‘Rezumi மூலம் உருவாக்கப்பட்டது’ பேட்ஜை மறை"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "சம்பளம் குறிப்பிடாத வேலைகளையும் சேர்"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "சேர்க்கப்பட்டுள்ளது"
 
@@ -11321,6 +11369,14 @@ msgstr "முதன்மை வழிசெலுத்தல்"
 msgid "Make"
 msgstr "உருவாக்கு"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "ரெஸ்யூமிலிருந்து இலவச போர்ட்ஃபோலியோ இணையதளம்"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "ரெஸ்யூமிலிருந்து இலவச போர்ட்ஃபோலியோ இணையதளம். பணிகளைச் சேர்த்து, {themeCount} தீம்களில் தேர்ந்து, ஒரே இணைப்பைப் பகிருங்கள். நிரல், அட்டை வேண்டாம்."
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "இயல்புநிலையாக்கு"
@@ -11675,6 +11731,10 @@ msgstr "மாதந்தோறும் வசூலிக்கப்பட�
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "மாதங்கள்"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "போர்ட்ஃபோலியோ உருவாக்கி பற்றி மேலும்"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "எந்த புல்லட் பட்டியலும் காணப்படவில்லை."
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "அட்டை தேவையில்லை"
 
@@ -12619,6 +12680,14 @@ msgstr "இன்னும் பணிகள் இல்லை"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "இல்லை. PDF உங்கள் உலாவியிலேயே PDF.js லைப்ரரி மூலம் படிக்கப்படுகிறது; கோப்பு உங்கள் சாதனத்தை விட்டு வெளியே செல்வதில்லை. நீங்கள் ஒட்டும் வேலை விளம்பரமும் உங்கள் உலாவியிலேயே ஒப்பிடப்படுகிறது."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "வேண்டாம். புலங்களை நிரப்பித் தீமைத் தேர்ந்தெடுத்தால், பக்கம் கைப்பேசிக்கும் கணினிக்கும் பொருந்திக்கொள்ளும். நிறங்கள், எழுத்துருக்கள், மூலைகள், மெனு, பகுதிகளின் வரிசை ஆகியவற்றையும் மாற்றலாம்."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "நீங்கள் வெளியிடும் வரை யாரும் பார்க்க முடியாது. அதன் பிறகு, கடவுச்சொல்லால் பாதுகாக்காவிட்டால் இணைப்பு உள்ள எவரும் திறக்கலாம். தேடுபொறிகள் அதைப் பட்டியலிடலாமா என்பதை நீங்களே தேர்வுசெய்யலாம்; புதிய கணக்கின் போர்ட்ஃபோலியோ முதல் ஏழு நாட்களுக்கு அவற்றில் தோன்றாது."
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "உங்கள் ரெஸ்யூமில் இல்லை · உண்மை என்றால் மட்டும் சேர்க்கவும்"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "சேர்க்கப்படவில்லை"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "AI அமைப்புகளைத் திறக்கவும்"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "முழு மாதிரிப் பக்கத்தையும் உருட்டிப் பார்க்க எந்தத் தீமையும் திறக்கலாம். எப்போது வேண்டுமானாலும் தீமை மாற்றலாம். உள்ளடக்கம் அப்படியே இருக்கும்."
 
@@ -13725,6 +13796,10 @@ msgstr "கடவுச்சொல்"
 msgid "Password changed"
 msgstr "கடவுச்சொல் மாற்றப்பட்டது"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "கடவுச்சொல் பாதுகாப்பு"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "வேலை இடுகையை ஒட்டவும்…"
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "இணைப்பை ஒட்டு"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Behance, GitHub, Figma, YouTube அல்லது எந்தப் பொதுப் பக்கத்தின் இணைப்பையும் ஒட்டுங்கள்; அதன் தலைப்பு, சுருக்கம், படம் தானாக நிரம்பும். அல்லது படங்களைப் பதிவேற்றி விவரத்தை நீங்களே எழுதுங்கள்."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Rezumi பயனர்கள்"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "மாதத்திற்கு, அல்லது ஆண்டுக்கு {yearly}"
 
@@ -14123,6 +14203,7 @@ msgstr "படக் காட்சி"
 msgid "Pictures"
 msgstr "படங்கள்"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "படங்களும் PDF கோப்புகளும்"
@@ -14264,6 +14345,7 @@ msgstr "மெருகேற்றுகிறது"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "போர்ட்ஃபோலியோ புகார்கள்"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "போர்ட்ஃபோலியோவை மீண்டும் எழுது"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "போர்ட்ஃபோலியோ தீம்கள்"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "கேள்விகள்"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "ATS சரிபார்ப்புக் கருவி பற்றிய கேள்விகள்"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "போர்ட்ஃபோலியோ உருவாக்கி பற்றிய கேள்விகள்"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Rezumi உலாவி நீட்டிப்பு"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Chrome, Edge க்கான Rezumi"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi வேலை தேடுவோருக்கும் ஃப்ரீலான்சர்களுக்குமான இலவச போர்ட்ஃபோலியோ இணையதள உருவாக்கி. அனுபவம், கல்வி, திறன்கள் ரெஸ்யூமிலிருந்து நிரம்பும்; அவற்றின் பின்னுள்ள திட்டப்பணிகளைச் சேர்த்து rezumi.app/your-name முகவரியில் வெளியிடுங்கள்."
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "ரெஸ்யூம், கடிதங்கள், விண்ணப்பங்கள், அதைத் தொடர்ந்து வரும் நேர்காணல்கள் என உங்கள் வேலைத் தேடல் முழுவதையும் Rezumi ஒரே இடத்தில் வைக்கிறது."
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "போர்ட்ஃபோலியோ எப்படிச் செயல்படுகிறது என்று பாருங்கள்"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "எத்தனை பேர் பார்த்தார்கள், தொடர்புப் படிவத்தில் என்ன அனுப்பினார்கள் என்று பாருங்கள்."
 
@@ -16995,6 +17090,10 @@ msgstr "வழக்கு ஆய்வைப் பார்"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "நேரடித் தளத்தைப் பார்"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "தீம்களைப் பாருங்கள்"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "அனுப்பு"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "ஒரு வழக்கு ஆய்வுக்கு நேரடி இணைப்பை அனுப்புங்கள். அல்லது சிலருக்கு மட்டும் காட்ட போர்ட்ஃபோலியோ முழுவதையும் கடவுச்சொல்லால் பூட்டுங்கள்."
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "பகிரவும்"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "உங்கள் விருப்பப்படி பகிருங்கள்"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "தொடர்புப் பிரிவைக் காட்டுங்கள் அல்லது அறிமுகத்தில் மின்னஞ்சல் அல்லது WhatsApp பொத்தானைச் சேருங்கள்."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "பணியைக் காட்டுங்கள்"
 
@@ -18121,6 +18223,10 @@ msgstr "புதிதாகத் தொடங்கு"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "புதிதாகத் தொடங்குங்கள் அல்லது இருக்கும் ரெஸ்யூமை இறக்குமதி செய்யுங்கள். தேவைப்படும் வரை இலவசத் திட்டத்தைப் பயன்படுத்துங்கள்."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "உங்களிடம் இருப்பதிலிருந்து தொடங்குங்கள்"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "உங்கள் ரெஸ்யூமிலிருந்து தொடங்குங்கள்"
@@ -18466,11 +18572,11 @@ msgstr "பொருத்தமானது"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "உருவாக்குநர்கள் முதல் ஆலோசகர்கள் வரை எல்லாத் துறைக்கும் பொருந்தும்."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "நிதி, ஆலோசனை முதல் திட்டமிடல், ஆய்வு வரை எல்லாத் துறைக்கும் பொருந்தும்."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "ஸ்விட்ச் மாடல்"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "மீண்டும் எழுதாமல் வார்ப்புருக்களை மாற்றுங்கள்"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "உள்ளடக்கத்தை இழக்காமல் எப்போது வேண்டுமானாலும் தீமை மாற்றுங்கள். பிறகு ஒரே முகவரியைப் பகிருங்கள், அல்லது ஒரு திட்டப்பணிக்கு நேரடி இணைப்பு கொடுங்கள்."
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "இந்தப் பணியிடத்தை ஏற்ற முட
 msgid "Threads"
 msgstr "த்ரெட்டுகள்"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "அனுப்பத் தயாரான பக்கத்துக்கு மூன்று படிகள்"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "சுருக்கு"
@@ -21420,6 +21534,10 @@ msgstr "www.{0} பயன்படுத்து"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "பிசகான எழுத்துருக் குறியீடுகள் வாக்கியத்தின் நடுவில் வராமல் இருக்க, உங்கள் எடிட்டரின் வழக்கமான புல்லட் பட்டியலைப் பயன்படுத்தவும்."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "உங்கள் Rezumi சுயவிவரத்தையோ ரெஸ்யூமையோ பயன்படுத்துங்கள். PDF அல்லது LinkedIn இலிருந்து ரெஸ்யூமை இறக்குமதி செய்யலாம். பெயர், அனுபவம், கல்வி, திறன்கள் தானாக நிரம்பிப் புதுப்பித்த நிலையில் இருக்கும்."
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "பயன்படுத்தியவை"
@@ -21692,6 +21810,10 @@ msgstr "காட்சிகள் · 30 நாட்கள்"
 msgid "Visa sponsorship"
 msgstr "விசா ஆதரவு"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "பார்வையாளர் புள்ளிவிவரங்கள்"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "பார்வையாளர்கள்"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "பார்வையாளர்களும் செய்திகளும்"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "நாடு, சாதனம் வாரியாகப் பார்வையாளர்கள்"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "ஒரு நபர் என்ன பார்க்கிறார்
 msgid "What are you working on?"
 msgstr "நீங்கள் எதில் வேலை செய்கிறீர்கள்?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "வேலை அனுபவம் இல்லையென்றால் எதைக் காட்டலாம்?"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "என்ன மாறியது? ஆதாரம் தர முடியாவிட்டால் காலியாக விடுங்கள்."
@@ -22039,6 +22170,10 @@ msgstr "நான் எந்த நேர்காணல் பதில்க
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "ஏஐ கிரெடிட் என்றால் என்ன?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "எது இலவசம், Plus கூடுதலாக என்ன தருகிறது"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "திட்டம் முடிந்ததும் எதுவு�
 msgid "When do they need your answer?"
 msgstr "அவர்களுக்கு உங்கள் பதில் எப்போது தேவை?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "வேறு இணையதள உருவாக்கி எப்போது அதிகப் பொருத்தமானது?"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "நீங்கள் ஆன்லைனில் விண்ணப்பிக்கும்போது, நிறுவனத்தின் விண்ணப்பதாரர் கண்காணிப்பு அமைப்பு (ATS) உங்கள் கோப்பைச் சேமித்து, அதை எளிய உரையாக மாற்றி, அந்த உரையைப் புலங்களாகப் பிரிக்கிறது: பெயர், தொடர்பு விவரங்கள், பணிப் பெயர்கள், பணிபுரிந்த நிறுவனங்கள், தேதிகள், கல்வி, திறன்கள். பிறகு ஆட்சேர்ப்பாளர்கள் அந்தப் புலங்களில் தேடி வடிகட்டுகிறார்கள்."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "ஆன்லைன் கடை, வலைப்பதிவு அல்லது விருப்பம்போல் அமைக்கும் பக்கம் தேவைப்படும்போது. Rezumi ஒரு தீமிலிருந்து ஒரு தனிப்பட்ட போர்ட்ஃபோலியோவை உருவாக்கும்; ஒவ்வொரு திட்டப்பணிக்கும் தனிப் பக்கம் இருக்கும்."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "வெள்ளையும் வெற்றிடமும் நி�
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "வெள்ளை அல்லது கண்ணுக்குத் தெரியாத உரையை மென்பொருள் படிக்கும்; ஆட்சேர்ப்பாளர்களோ அதைத் தேடலை ஏமாற்றும் முயற்சியாகவே பார்ப்பார்கள். சரிபார்ப்புக் கருவி அதைச் சுட்டிக்காட்டும்."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "என் போர்ட்ஃபோலியோவை யார் பார்க்கலாம்?"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "பணிக் காட்சி"
 msgid "Work: {0}"
 msgstr "பணி: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "பணிகள்"
@@ -22646,6 +22794,10 @@ msgstr "ஆம், இந்தோனேசியாவிலிருந்த�
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "ஆம், எந்தத் திட்டத்திலும் முடியும். OpenAI, Anthropic, Google Gemini, OpenRouter அல்லது வேறொரு வழங்குநரின் விசையைச் சேர்த்து அவர்களிடமே நேரடியாகச் செலுத்துங்கள். Rezumi கிரெடிட்கள் செலவாகாது. விசையோ கிரெடிட்களோ இல்லாவிட்டால் ஏஐ சேவைக்கு எதுவும் அனுப்பப்படாது."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "ஆம், Plus அல்லது Pro AI இல். இரண்டு DNS பதிவுகளைச் சேர்த்து உங்களுக்குச் சொந்தமான டொமைனை இணைத்தால், Rezumi HTTPS அமைத்துவிடும். இலவசத் திட்டத்தில் உங்கள் முகவரி rezumi.app/your-name."
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "ஆம், முதல் Plus சந்தாவில் {plusTrialDays} நாட்கள் இலவசம். Dodo Payments கட்டணப் பக்கத்தில் அட்டை விவரங்களைக் கேட்கும். சோதனைக் காலம் முடியும் வரை கட்டணம் வசூலிக்காது. முடிவதற்குச் சில நாட்கள் முன் மின்னஞ்சல் மூலம் நினைவூட்டும். அந்தக் காலத்துக்குள் ரத்துசெய்தால் கட்டணம் இல்லை."
@@ -22657,6 +22809,10 @@ msgstr "ஆம். PDF, LinkedIn தரவு ஏற்றுமதி அல்
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "ஆம். இது இலவசம், கணக்கு தேவையில்லை, நீங்கள் விரும்பும் அளவுக்குக் கோப்புகளைச் சரிபார்க்கலாம்."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "ஆம். சுயவிவரத்திலிருந்து தொடங்கி, பெயரையும் தலைப்பு வரியையும் தட்டச்சு செய்து, பணிகளைச் சேருங்கள். பிறகு ரெஸ்யூமுக்கு மாறலாம்."
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "ரெஸ்யூமில் உங்கள் தலைப்பு 
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "3D கனசதுரங்களால் ஆன உங்கள் பெயரின் முதலெழுத்துகளைப் பார்வையாளர்கள் தட்டிக் கவிழ்க்கலாம்; பக்கத்தில் அழுத்தக்கூடிய தடித்த கட்டங்கள்."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "உங்கள் சொந்த நிறம் (ஹெக்ஸ்)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "உங்கள் சொந்த டொமைன்"
 
@@ -23477,6 +23634,10 @@ msgstr "உங்கள் சுயவிவரம் வேறிடத்த�
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "உங்கள் சுயவிவரம், ஆவணங்கள், விண்ணப்பங்கள் JSON வடிவில் ஒரே ZIP கோப்பில்"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "உங்கள் திட்டப்பணிகளும் அவற்றின் விளைவுகளும்"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

@@ -89,6 +89,15 @@ it("names every template's page for AI readers", async () => {
 });
 
 describe("localized sitemap", () => {
+	it("lists the portfolio builder in every language once portfolios are open to everyone", async () => {
+		expect(await handlePagesSitemap().text()).not.toContain("/portfolio</loc>");
+		mockEnv.PORTFOLIO_MODE = "on";
+		const xml = await handlePagesSitemap().text();
+		delete mockEnv.PORTFOLIO_MODE;
+		expect(xml.match(/\/portfolio<\/loc>/g)).toHaveLength(indexedLocales.length);
+		expect(xml).toContain("<loc>https://rezumi.app/id/portfolio</loc>");
+	});
+
 	it("gives every localized public page its own entry with reciprocal alternates", async () => {
 		const response = handlePagesSitemap();
 		const xml = await response.text();
@@ -155,7 +164,9 @@ it("describes portfolios and their plans to AI readers only once portfolios are 
 	mockEnv.PORTFOLIO_MODE = "admins";
 	expect(await handleLlms().text()).not.toContain("- Portfolio:");
 	mockEnv.PORTFOLIO_MODE = "on";
-	expect(await handleLlms().text()).toContain("- Portfolio: every account can publish a web portfolio");
+	const open = await handleLlms().text();
+	expect(open).toContain("- Portfolio: every account can publish a web portfolio");
+	expect(open).toContain("- [Portfolio website builder](https://rezumi.app/portfolio):");
 	delete mockEnv.PORTFOLIO_MODE;
 });
 

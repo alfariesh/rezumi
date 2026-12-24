@@ -1,6 +1,7 @@
 import type { DocsIndexEntry } from "./web";
 import { env } from "@rezumi/env/server";
 import { publicResumeUrl } from "@rezumi/resume/sharing";
+import { portfolioThemeLineup } from "@rezumi/schema/portfolio/themes";
 import { templateLineup, templateSummaries } from "@rezumi/schema/templates";
 import { getLocaleAlternates } from "@rezumi/utils/locale";
 
@@ -48,8 +49,14 @@ export function handleRobots() {
 	return textResponse(body);
 }
 
-// The marketing pages; resumes whose owners opted in are listed on the sitemap's other pages.
-const sitemapPaths = ["/", "/ats-checker", "/resume-templates"];
+// The marketing pages; resumes whose owners opted in are listed on the sitemap's other pages. The portfolio builder has
+// no page until portfolios are open to everyone.
+const sitemapPaths = () => [
+	"/",
+	...(env.PORTFOLIO_MODE === "on" ? ["/portfolio"] : []),
+	"/ats-checker",
+	"/resume-templates",
+];
 
 const escapeXml = (value: string) =>
 	value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -123,7 +130,7 @@ export function handleTemplatesSitemap(lastmod: Record<string, string> = {}) {
 
 export function handlePagesSitemap(docsPaths: string[] = [], lastmod: Record<string, string> = {}) {
 	const baseUrl = appUrl();
-	const urls = localizedUrlEntries(baseUrl, sitemapPaths, lastmod);
+	const urls = localizedUrlEntries(baseUrl, sitemapPaths(), lastmod);
 	const docs = docsPaths.map((path) => {
 		const date = lastmod[path];
 		const loc = `<loc>${escapeXml(`${baseUrl}${path}`)}</loc>`;
@@ -187,10 +194,11 @@ function docsIndexLines(baseUrl: string, pages: DocsIndexEntry[]) {
 /** `/llms.txt`: what Rezumi is, its facts and prices, and every docs page; `docsPages` comes from the web build. */
 export function handleLlms(docsPages: DocsIndexEntry[] = []) {
 	const baseUrl = appUrl();
+	const portfolio = env.PORTFOLIO_MODE === "on";
 	const body = [
 		"# Rezumi",
 		"",
-		`> Rezumi is a resume builder and job search workspace. Write a resume in an editor beside a live page, pick one of ${templateLineup.length} templates, check that applicant tracking systems can read it, tailor it to a job posting, and share it at a public link or download it. Start on the free plan; paid plans are monthly or yearly subscriptions you can cancel any time, or QRIS plans in Rupiah from Indonesia.`,
+		`> Rezumi is a resume builder${portfolio ? ", a portfolio website builder" : ""} and ${portfolio ? "a " : ""}job search workspace. Write a resume in an editor beside a live page, pick one of ${templateLineup.length} templates, check that applicant tracking systems can read it, tailor it to a job posting, and share it at a public link or download it.${portfolio ? " Publish a portfolio website from the same details at rezumi.app/<username>." : ""} Start on the free plan; paid plans are monthly or yearly subscriptions you can cancel any time, or QRIS plans in Rupiah from Indonesia.`,
 		"",
 		"## Search",
 		"",
@@ -199,6 +207,11 @@ export function handleLlms(docsPages: DocsIndexEntry[] = []) {
 		"## Product",
 		"",
 		`- [Homepage](${baseUrl}/): what Rezumi does, with answers to common questions.`,
+		...(portfolio
+			? [
+					`- [Portfolio website builder](${baseUrl}/portfolio): make a free portfolio website from a resume or profile, with ${portfolioThemeLineup.length} themes, a page for each project, and what the free plan and Plus include. How to use it: ${docsUrl()}/guides/creating-a-portfolio`,
+				]
+			: []),
 		`- [Resume templates](${baseUrl}/resume-templates): browse all ${templateLineup.length} templates, compare layouts and download sample PDFs.`,
 		`- [ATS checker](${baseUrl}/ats-checker): a free tool that shows the text applicant tracking systems extract from a resume PDF and what to fix. It runs in the browser; the file is never uploaded.`,
 		`- [Get started](${baseUrl}/dashboard): create an account and a first resume.`,
@@ -211,7 +224,7 @@ export function handleLlms(docsPages: DocsIndexEntry[] = []) {
 		"",
 		"- Plans (by card in US dollars, before tax, which the checkout adds): Free ($0: 3 active resumes and 3 cover letters, 8 templates, every icon style, PDF without a watermark, ATS check, job tracker, 5 AI credits to try); Plus ($4.99 a month or $39 a year: 50 resumes and letters, every template, tool logos in skills, Word and ODT, custom styles, MCP and API); Pro AI ($9.99 a month or $79 a year: everything in Plus and 100 AI credits every month, no API key needed). Card plans are subscriptions you can cancel any time; access lasts until the paid period ends. A first Plus subscription starts with a 7-day free trial.",
 		"- Paying from Indonesia: QRIS in Rupiah from any bank or e-wallet app, at a final price with no tax added: Plus Rp29.000 for 30 days or Rp249.000 for a year; Pro AI Rp59.000 for 30 days or Rp499.000 for a year. QRIS plans don't renew on their own; paying again adds the time after the current plan. A card in US dollars is the other choice there.",
-		...(env.PORTFOLIO_MODE === "on"
+		...(portfolio
 			? [
 					"- Portfolio: every account can publish a web portfolio at rezumi.app/<username>. Free: 1 portfolio, 2 themes, up to 6 works, 100 MB of pictures and PDFs, and a Made with Rezumi badge. Plus and Pro AI: every theme and intro effect, hide the badge, your own domain, up to 50 works, 1 GB of pictures and PDFs.",
 				]

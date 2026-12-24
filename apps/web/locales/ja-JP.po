@@ -726,8 +726,10 @@ msgstr "支払い対象の求人{1}件中{0}件を表示"
 msgid "{0} per reply"
 msgstr "返信1件あたり{0}"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "ポートフォリオテーマ「{0}」のプレビュー"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "全{total}種類のテンプレート。うち{free}種類は無料。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "あらゆる分野に対応する{total}種類のテーマ"
 
@@ -1580,7 +1583,7 @@ msgstr "95%"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "名前から生まれる3Dの紙の風景。セクションは切り抜いた紙のように重なります。"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "エピソードの一部に付ける大見出し"
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "キャリアの設計図。製図グリッド、寸法線、スタンプ風のラベルで構成します。"
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "編集するたびにプレビューに反映"
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "名前を織り込んだ、動く3Dの布。その文様の帯がページの下まで続きます。"
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "プロフィールと作品をもとに、専用のアドレスで公開する1ページのWebサイト。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "作品ごとのページを、必要に応じてパスワード保護"
 
@@ -1797,7 +1801,7 @@ msgstr "ページが回転しています。"
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "描かれた庭が自己紹介を囲み、作品はアーチ形の枠に収まります。"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "プロフィール（LinkedIn、GitHubなど…）"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "静かなギャラリー。繊細なセリフ体と広い余白で、作品を大きく見せます。"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "スキャンした書類や文字を写した画像"
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "シルクスクリーン風のポスター。写真は2色の大きな網点で、名前はページいっぱいに表示されます。"
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "ヘッダーを分け、一方に氏名、もう一方に細線で区切
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "分割画面。自己紹介は横に固定され、その隣で経歴がスクロールします。"
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "時間配分付きのプラン、冒頭トーク、持っていくスト
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "余白のある暗いページで、名前の横の3Dクリスタルが回りながら光を色に分けます。"
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "レコード盤がポートレートを縁取り、プロジェクトは番号付きの曲目リストになります。"
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "画像を追加"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "画像や動画、PDF、成果を示す数値を追加できます。"
 
@@ -2697,6 +2702,10 @@ msgstr "設定で自分のAI接続を追加するか、Rezumi AIを選択して�
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "「お問い合わせ」にWhatsApp番号を追加するとボタンが表示されます。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "作品を追加する"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "ビジネス"
 msgid "Business card"
 msgstr "名刺"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "QRコード付きの名刺"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "印刷用名刺"
@@ -4141,6 +4154,10 @@ msgstr "提供元別の呼び出し"
 msgid "Can I import a resume I already have?"
 msgstr "すでに持っている履歴書をインポートできますか?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "履歴書がなくてもポートフォリオを作れますか？"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "QRISで支払えますか？"
@@ -4148,6 +4165,10 @@ msgstr "QRISで支払えますか？"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "自分のAIキーを使えますか？"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "独自ドメインは使えますか？"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "事例紹介"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "成果が伝わる事例紹介"
 
@@ -4688,6 +4710,10 @@ msgstr "画像を選ぶ"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "デザインに合わせて Write で履歴書を選択します。それまでは、手紙には独自のものがあります。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "テーマを選んで公開する"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "2 MBまでのWebM、MP4、MP3、WAV、Oggファイルを選択してください。"
@@ -4772,6 +4798,10 @@ msgstr "ページに表示する都市または地域"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "確認する"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "授業の課題、卒業制作、ボランティア、コンペ、練習で作ったものなど。それぞれについて、課題の内容、自分が担当したこと、結果を書きましょう。"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "連絡先メールアドレス"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "お問い合わせフォーム"
 
@@ -7103,6 +7134,10 @@ msgstr "DNSはRezumiを指しています"
 msgid "DNS records"
 msgstr "DNSレコード"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "コーディングやデザインの知識は必要ですか？"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "のために"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "30日間、または年額{yearly}"
 
@@ -8640,11 +8676,11 @@ msgstr "クリエイター、フリーランス、学生向け。"
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "文化、工芸、ファッション、ホスピタリティの仕事をする方、ライター、写真家に。"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "記憶に残りたいデザイナーや、ブランド・プロダクトに携わる方に。"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "デザイナー、デザインエンジニア、細部を大切にする
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "デザイナー、イラストレーター、ミュージシャン、マーケターなど、目立ちたいすべての方に。"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "開発者、データ分野、IT向け。"
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "開発者、データ職、プロダクトデザイナー、ゲーム制作者に。"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "それぞれについて：状況、課題、あなたの行動、結果
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "エンジニア、建築士、プロダクトマネージャー、プロジェクトマネージャーに。"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "金融、コンサルティング、国営企業、管理職、フォー
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "イラストレーター、ライター、フラワーデザイナーに。"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "LibreOffice などのオープンソースのエディター向け。レ
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "ミュージシャン、プロデューサー、ビジュアルクリエイターに。"
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "写真家、デザイナー、スタイリスト、アーティストに。"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "Word を要求するポータルまたは採用担当者向け。レイ�
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "プロダクト、テック、マーケティング、スタートアップで働く方に。"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "詐欺または不正行為"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "{trialDays}日間無料。その後は解約まで毎年更新されま�
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "どのプランでも無料です。指示したときだけ求人ページを読み取り、自動でクリックすることはありません。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "無料プランは、カード登録もコードも不要です。"
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "カード不要の無料プラン。PDFを透かしなしでダウンロードできます。"
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "無料ポートフォリオサイト作成"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "あなたのタイムゾーンに基づいて"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "光る色彩の上に、すりガラスのカードが浮かびます。"
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "「フィードバックをもらう」を押すと、質問、あなたの回答、この求人情報、あなたのストーリーが{providerName}に送信されます。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "見つけてもらう"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "写真を非表示"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "「Rezumiで作成」バッジを非表示"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "給与が記載されていない求人も含める"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "プランに含まれる"
 
@@ -11321,6 +11369,14 @@ msgstr "メインナビゲーション"
 msgid "Make"
 msgstr "作成"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "履歴書から無料でポートフォリオサイトを作成"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "履歴書から無料でポートフォリオサイトを作成。プロジェクトを追加し、{themeCount}種類のテーマから選んで、リンク1つで共有。コードもカードも不要です。"
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "デフォルトにする"
@@ -11675,6 +11731,10 @@ msgstr "月額の継続請求（税抜き）"
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "月数"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "ポートフォリオ作成機能の詳細"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "箇条書きが見つかりませんでした。"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "カード登録不要"
 
@@ -12619,6 +12680,14 @@ msgstr "作品はまだありません"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "いいえ。PDFはPDF.jsライブラリを使ってブラウザー内で読み取られ、ファイルがデバイスの外に出ることはありません。貼り付けた求人情報との照合もブラウザー内で行われます。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "いいえ。項目を入力してテーマを選ぶだけで、ページはスマートフォンとパソコンに合わせて表示されます。色、フォント、角の丸み、メニュー、セクションの順序も変更できます。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "公開するまでは誰にも見えません。公開後は、パスワードで保護しない限り、リンクを知っている人は誰でも開けます。検索エンジンへの掲載を許可するかは選べます。新規アカウントのポートフォリオは、最初の7日間は検索結果に掲載されません。"
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "履歴書に記載されていないため、真実の場合のみ追加してください"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "含まれません"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "AI設定を開く"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "テーマを開くと、サンプルページを最後まで見られます。内容を変えずに、いつでもテーマを切り替えられます。"
 
@@ -13725,6 +13796,10 @@ msgstr "パスワード"
 msgid "Password changed"
 msgstr "パスワードを変更しました"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "パスワード保護"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "求人情報を貼り付け…"
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "リンクを貼り付け"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Behance、GitHub、Figma、YouTubeや公開ページのリンクを貼り付けると、タイトル、概要、画像が自動で入力されます。画像をアップロードして、自分でストーリーを書くこともできます。"
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Rezumiの利用者"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "月額、または年額{yearly}"
 
@@ -14123,6 +14203,7 @@ msgstr "画像ビューアー"
 msgid "Pictures"
 msgstr "画像"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "画像とPDF"
@@ -14264,6 +14345,7 @@ msgstr "仕上げ中"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "ポートフォリオへの通報"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "ポートフォリオの書き直し"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "ポートフォリオのテーマ"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "質問"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "ATSチェッカーに関するよくある質問"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "ポートフォリオ作成についてのよくある質問"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Rezumiのブラウザー拡張機能"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Chrome・Edge向けRezumi"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumiは、求職者とフリーランス向けの無料ポートフォリオサイト作成ツールです。職歴、学歴、スキルは履歴書から入力されます。その裏付けとなるプロジェクトを追加して、rezumi.app/your-name で公開しましょう。"
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "履歴書、カバーレター、すべての応募と面接。Rezumiなら就職活動の全体を一か所で管理できます。"
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "ポートフォリオの見本を見る"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "訪問者数を確認し、お問い合わせフォームから届いたメッセージを読めます。"
 
@@ -16995,6 +17090,10 @@ msgstr "事例紹介を見る"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "公開サイトを見る"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "テーマを見る"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "送信"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "事例紹介へのリンクを直接送れます。公開範囲を限りたいときは、ポートフォリオ全体をパスワードで保護できます。"
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "共有"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "自分に合った方法で共有"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "「お問い合わせ」セクションを表示するか、導入部にメールまたはWhatsAppボタンを追加してください。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "作品を見せる"
 
@@ -18121,6 +18223,10 @@ msgstr "最初から作成"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "最初から作るか、お手持ちの履歴書を取り込めます。無料プランは必要なだけ使い続けられます。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "手元にあるものから始める"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "履歴書から作成"
@@ -18466,11 +18572,11 @@ msgstr "向いている分野"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "開発者からコンサルタントまで、あらゆる分野に合います。"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "金融やコンサルティングから企画、研究まで、あらゆる分野に合います。"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "スイッチモデル"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "書き直さずにテンプレートを切り替え"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "テーマは内容を失わずにいつでも切り替えられます。あとはアドレス1つを共有するか、特定のプロジェクトに直接リンクします。"
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "このワークスペースを読み込めませんでした。"
 msgid "Threads"
 msgstr "スレッド"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "送れるページができるまで3ステップ"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "簡潔にする"
@@ -21420,6 +21534,10 @@ msgstr "www.{0} を使う"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "エディタの標準の箇条書き機能を使用し、文中に余分な記号が紛れ込まないようにしてください。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "RezumiのプロフィールかRezumiの履歴書を使います。履歴書はPDFやLinkedInから読み込めます。名前、職歴、学歴、スキルが入力され、常に最新の状態に保たれます。"
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "使用した情報"
@@ -21692,6 +21810,10 @@ msgstr "閲覧回数 · 30 日間"
 msgid "Visa sponsorship"
 msgstr "ビザ取得支援"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "訪問者の統計"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "訪問者"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "訪問者とメッセージ"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "国別・デバイス別の訪問者数"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "人が見る内容"
 msgid "What are you working on?"
 msgstr "何に取り組んでいますか？"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "職務経験がない場合、何を載せられますか？"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "何が変わりましたか？裏付けられない場合は空欄にしてください。"
@@ -22039,6 +22170,10 @@ msgstr "どの面接回答を練習すべきですか？"
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "AIクレジットとは？"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "無料でできることと、Plusで増える機能"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "プラン終了後も書類はロックや削除されず、編集、共
 msgid "When do they need your answer?"
 msgstr "回答の期限はいつですか？"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "ほかのサイト作成サービスが向いているのはどんなとき？"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "オンラインで応募すると、企業の採用管理システム（ATS）がファイルを保存してプレーンテキストに変換し、そのテキストを氏名、連絡先、職種、勤務先、期間、学歴、スキルといった項目に振り分けます。採用担当者は、これらの項目で検索や絞り込みを行います。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "ネットショップ、ブログ、自由にレイアウトするページが必要なときです。Rezumiはテーマを使って個人ポートフォリオを1つ作り、プロジェクトごとに個別のページを用意します。"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "白くすっきりしたデザイン。上品なセリフ体の氏名と
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "白い文字や見えない文字もソフトウェアには読み取られ、採用担当者からは検索結果を操作しようとする行為とみなされます。チェッカーはこれを指摘します。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "ポートフォリオは誰が見られますか？"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "作品の表示"
 msgid "Work: {0}"
 msgstr "作品：{0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "作品"
@@ -22646,6 +22794,10 @@ msgstr "はい。インドネシアでは銀行アプリや電子ウォレット
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "はい。どのプランでも、OpenAI、Anthropic、Google Gemini、OpenRouterなどのキーを設定できます。料金は提供元に直接支払うため、Rezumiのクレジットは消費しません。キーもクレジットもない場合、AIサービスには何も送信されません。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "はい、PlusまたはPro AIで使えます。所有しているドメインにDNSレコードを2つ追加して接続すると、RezumiがHTTPSを設定します。無料プランのアドレスは rezumi.app/your-name です。"
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "はい。初回のPlus契約には{plusTrialDays}日間の無料期間が付きます。Dodo Paymentsの決済画面でカード登録が必要ですが、トライアル終了まで請求はなく、終了の数日前にメールでお知らせします。トライアル中に解約すれば費用はかかりません。"
@@ -22657,6 +22809,10 @@ msgstr "はい。PDF、LinkedInのエクスポートデータ、JSON Resumeフ�
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "はい。無料で、アカウントも不要です。ファイルはいくつでもチェックできます。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "はい。プロフィールから始めて、名前と肩書きを入力し、作品を追加してください。あとから履歴書に切り替えることもできます。"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "履歴書の見出しが変わりました。お手紙も更新しまし
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "訪問者が崩して遊べる3Dキューブでイニシャルを組み、押せる厚みのあるブロックでページを構成します。"
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "自分で選ぶ色（16進数）"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "独自ドメイン"
 
@@ -23477,6 +23634,10 @@ msgstr "プロフィールが別の場所で変更されました。新しい内
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "プロフィール、書類、応募をJSON形式でまとめたZIPファイル"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "あなたのプロジェクトと、その成果"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

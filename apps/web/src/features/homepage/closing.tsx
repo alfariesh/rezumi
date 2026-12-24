@@ -1,8 +1,13 @@
 import { t } from "@lingui/core/macro";
 import { Container, CtaLink, usePortfolioLanding } from "./ui";
 
+type ClosingProps = {
+	/** Signing up from here lands in the portfolio builder. */
+	toPortfolio?: boolean;
+};
+
 /** The closing call to action: one more invitation on the accent panel. */
-export function Closing() {
+export function Closing({ toPortfolio = false }: ClosingProps) {
 	const portfolio = usePortfolioLanding();
 	return (
 		<section aria-labelledby="closing-title" className="pb-20 sm:pb-28">
@@ -18,7 +23,7 @@ export function Closing() {
 							{t`Start from scratch or import the resume you have. The free plan is yours for as long as you need it.`}
 						</p>
 						<div className="mt-8">
-							<CtaLink variant="secondary" />
+							<CtaLink variant="secondary" toPortfolio={toPortfolio} />
 						</div>
 					</div>
 				</div>

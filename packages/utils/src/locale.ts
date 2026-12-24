@@ -158,7 +158,7 @@ const rank = (locale: Locale) => {
 };
 
 /** The public marketing pages that have an address in every language (`/de`, `/de/resume-templates`). */
-export const localizedPagePaths = ["/", "/resume-templates", "/ats-checker"] as const;
+export const localizedPagePaths = ["/", "/portfolio", "/resume-templates", "/ats-checker"] as const;
 
 /**
  * A template's own page (`/resume-templates/meridian`), which has an address in every language too. Only the shape is

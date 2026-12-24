@@ -17,6 +17,7 @@ import { Route as DocsRouteRouteImport } from "./routes/docs/route";
 import { Route as OnboardingRouteImport } from "./routes/onboarding";
 import { Route as HomeIndexRouteImport } from "./routes/_home/index";
 import { Route as HomeAtsCheckerRouteImport } from "./routes/_home/ats-checker";
+import { Route as HomePortfolioRouteImport } from "./routes/_home/portfolio";
 import { Route as HomeResumeTemplatesRouteImport } from "./routes/_home/resume-templates";
 import { Route as AgentIndexRouteImport } from "./routes/agent/index";
 import { Route as AgentThreadIdRouteImport } from "./routes/agent/$threadId";
@@ -124,6 +125,11 @@ const HomeIndexRoute = HomeIndexRouteImport.update({
 const HomeAtsCheckerRoute = HomeAtsCheckerRouteImport.update({
   id: "/ats-checker",
   path: "/ats-checker",
+  getParentRoute: () => HomeRouteRoute,
+} as any);
+const HomePortfolioRoute = HomePortfolioRouteImport.update({
+  id: "/portfolio",
+  path: "/portfolio",
   getParentRoute: () => HomeRouteRoute,
 } as any);
 const HomeResumeTemplatesRoute = HomeResumeTemplatesRouteImport.update({
@@ -512,6 +518,7 @@ export interface FileRoutesByFullPath {
   "/dashboard/profile": typeof DashboardProfileRouteRouteWithChildren;
   "/dashboard/settings": typeof DashboardSettingsRouteRouteWithChildren;
   "/ats-checker": typeof HomeAtsCheckerRoute;
+  "/portfolio": typeof HomePortfolioRoute;
   "/resume-templates": typeof HomeResumeTemplatesRoute;
   "/agent/$threadId": typeof AgentThreadIdRoute;
   "/agent/new": typeof AgentNewRoute;
@@ -582,6 +589,7 @@ export interface FileRoutesByTo {
   "/onboarding": typeof OnboardingRoute;
   "/dashboard/admin": typeof DashboardAdminRouteRouteWithChildren;
   "/ats-checker": typeof HomeAtsCheckerRoute;
+  "/portfolio": typeof HomePortfolioRoute;
   "/resume-templates": typeof HomeResumeTemplatesRoute;
   "/agent/$threadId": typeof AgentThreadIdRoute;
   "/agent/new": typeof AgentNewRoute;
@@ -662,6 +670,7 @@ export interface FileRoutesById {
   "/dashboard/profile": typeof DashboardProfileRouteRouteWithChildren;
   "/dashboard/settings": typeof DashboardSettingsRouteRouteWithChildren;
   "/_home/ats-checker": typeof HomeAtsCheckerRoute;
+  "/_home/portfolio": typeof HomePortfolioRoute;
   "/_home/resume-templates": typeof HomeResumeTemplatesRoute;
   "/agent/$threadId": typeof AgentThreadIdRoute;
   "/agent/new": typeof AgentNewRoute;
@@ -743,6 +752,7 @@ export interface FileRouteTypes {
     | "/dashboard/profile"
     | "/dashboard/settings"
     | "/ats-checker"
+    | "/portfolio"
     | "/resume-templates"
     | "/agent/$threadId"
     | "/agent/new"
@@ -813,6 +823,7 @@ export interface FileRouteTypes {
     | "/onboarding"
     | "/dashboard/admin"
     | "/ats-checker"
+    | "/portfolio"
     | "/resume-templates"
     | "/agent/$threadId"
     | "/agent/new"
@@ -892,6 +903,7 @@ export interface FileRouteTypes {
     | "/dashboard/profile"
     | "/dashboard/settings"
     | "/_home/ats-checker"
+    | "/_home/portfolio"
     | "/_home/resume-templates"
     | "/agent/$threadId"
     | "/agent/new"
@@ -1028,6 +1040,13 @@ declare module "@tanstack/react-router" {
       path: "/ats-checker";
       fullPath: "/ats-checker";
       preLoaderRoute: typeof HomeAtsCheckerRouteImport;
+      parentRoute: typeof HomeRouteRoute;
+    };
+    "/_home/portfolio": {
+      id: "/_home/portfolio";
+      path: "/portfolio";
+      fullPath: "/portfolio";
+      preLoaderRoute: typeof HomePortfolioRouteImport;
       parentRoute: typeof HomeRouteRoute;
     };
     "/_home/resume-templates": {
@@ -1518,6 +1537,7 @@ declare module "@tanstack/react-router" {
 
 interface HomeRouteRouteChildren {
   HomeAtsCheckerRoute: typeof HomeAtsCheckerRoute;
+  HomePortfolioRoute: typeof HomePortfolioRoute;
   HomeResumeTemplatesRoute: typeof HomeResumeTemplatesRoute;
   HomeIndexRoute: typeof HomeIndexRoute;
   HomeExtensionRemovedRoute: typeof HomeExtensionRemovedRoute;
@@ -1526,6 +1546,7 @@ interface HomeRouteRouteChildren {
 
 const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeAtsCheckerRoute: HomeAtsCheckerRoute,
+  HomePortfolioRoute: HomePortfolioRoute,
   HomeResumeTemplatesRoute: HomeResumeTemplatesRoute,
   HomeIndexRoute: HomeIndexRoute,
   HomeExtensionRemovedRoute: HomeExtensionRemovedRoute,

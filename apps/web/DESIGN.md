@@ -181,7 +181,7 @@ The shared `theme` cookie stores `light`, `dark` or `system` (the default). Syst
 
 ## Marketing site
 
-The public homepage in `apps/web/src/features/homepage` is built from HeroUI components and tokens like the app, in both themes. Its layout follows a book-launch page: a hero split around an accent panel, a short introduction, then numbered sections under a sticky section bar, a closing panel and the footer. The other public pages under `routes/_home` (templates, the ATS checker) are app surfaces with the shared marketing header.
+The public homepage in `apps/web/src/features/homepage` is built from HeroUI components and tokens like the app, in both themes. Its layout follows a book-launch page: a hero split around an accent panel, a short introduction, then numbered sections under a sticky section bar, a closing panel and the footer. The other public pages under `routes/_home` (the portfolio builder, templates, the ATS checker) are app surfaces with the shared marketing header.
 
 ### Layout
 
@@ -192,6 +192,7 @@ The public homepage in `apps/web/src/features/homepage` is built from HeroUI com
 - **Bento grids:** six columns from `lg`, tiles of span 3+3 then 2+2+2 (light) or 4+2 then 2+4 (dark). Tiles are `Card`s with `p-0`; only the grid's outer corners round to 2rem. Each tile draws its feature from the same surfaces as the app (`surface-secondary` fields, `Chip`s, stage dots, paper pages) over a 288px stage that can fade into the card. The second grid sits on a band scoped with the `dark` class, so it reads dark in both themes.
 - **Pricing:** three plans in one `surface-secondary` panel; the featured plan (Pro AI) is raised on a solid accent without a grid. Names, prices and lists start at the same height in every card. Prices come from `plans.ts`: Rupiah in every locale for the Indonesian pilot, formatted with the locale's `Intl.NumberFormat`, the currency set smaller than the figure. Paid plans say they last 30 days and never renew on their own; no plan is ever “coming soon”.
 - **FAQ:** an `Accordion` (`surface`) beside a sticky intro column; the same answers go out as `FAQPage` structured data.
+- **Portfolio builder (`/portfolio`, `features/portfolio-landing`):** the long version of the homepage's portfolio section, for people who search for a portfolio website. A headline with a definition that can be quoted on its own, beside a theme in a miniature browser; steps, bento, every theme with whom it suits, a table of what Free and Plus give (from `PLANS`, so it never drifts), and questions laid out open, not in an accordion, that also go out as `FAQPage` data. It reuses the homepage's graphics and theme grid; a new line of text there is a line in 54 languages.
 - **Closing and footer:** the accent panel again, rounded 2–3rem, with the call to action as a `secondary` button. The footer has the logomark, one line, three link columns and the version.
 
 ### Brand and controls
