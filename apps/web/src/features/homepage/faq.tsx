@@ -16,6 +16,17 @@ type Question = {
 	link?: { label: string; to: "/ats-checker" };
 };
 
+/** Whether the portfolio is free; the portfolio builder's own page asks it too (features/portfolio-landing). */
+export const getPortfolioQuestion = (): Question => {
+	const freeWorks = PLANS.free.limits.portfolioWorks;
+	const freeThemes = FREE_PORTFOLIO_THEMES.length;
+	return {
+		id: "portfolio",
+		question: t`Is the portfolio website free?`,
+		answer: t`Yes. The free plan publishes a one-page portfolio at rezumi.app/your-name with ${freeWorks} works and ${freeThemes} themes. It takes your experience, education and skills from your profile, so it stays in step with your resume. Plus adds every theme, your own domain and no Rezumi badge.`,
+	};
+};
+
 /**
  * The questions, in order. `qris` (the Indonesian page, which shows Rupiah) asks about QRIS before the card questions;
  * elsewhere it comes after them.
@@ -34,15 +45,8 @@ const getQuestions = (qris = false, portfolio = false): Question[] => {
 		question: t`Can I pay with QRIS?`,
 		answer: t`Yes, from Indonesia: pay in Rupiah with QRIS from any bank or e-wallet app, at a final price with no tax added. A QRIS plan runs for ${passDays} days or a year and doesn't renew on its own. Pay again whenever you like and the time is added after your current plan, so no day is lost; moving up to Pro AI starts it at once and the rest of Plus continues after it. You get an email three days before it ends.`,
 	};
-	const freeWorks = PLANS.free.limits.portfolioWorks;
-	const freeThemes = FREE_PORTFOLIO_THEMES.length;
-	const portfolioQuestion: Question = {
-		id: "portfolio",
-		question: t`Is the portfolio website free?`,
-		answer: t`Yes. The free plan publishes a one-page portfolio at rezumi.app/your-name with ${freeWorks} works and ${freeThemes} themes. It takes your experience, education and skills from your profile, so it stays in step with your resume. Plus adds every theme, your own domain and no Rezumi badge.`,
-	};
 	const questions: Question[] = [
-		...(portfolio ? [portfolioQuestion] : []),
+		...(portfolio ? [getPortfolioQuestion()] : []),
 		{
 			id: "free",
 			question: t`Is there a free plan?`,

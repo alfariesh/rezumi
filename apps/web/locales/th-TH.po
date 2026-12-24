@@ -726,8 +726,10 @@ msgstr "แสดงประกาศ {0} จาก {1} รายการท�
 msgid "{0} per reply"
 msgstr "{0} ต่อคำตอบ"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "ดูตัวอย่างธีมแฟ้มผลงาน {0}"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "เทมเพลต {total} แบบ ใช้ฟรี {free} แบบ"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "ธีม {total} แบบสำหรับทุกสายงาน"
 
@@ -1580,7 +1583,7 @@ msgstr "ระดับ 95%"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "ภูมิทัศน์กระดาษ 3D ที่สร้างจากชื่อของคุณ แต่ละส่วนซ้อนกันเหมือนแผ่นกระดาษตัด"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "ชื่อเรื่องขนาดใหญ่สำหรับ
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "พิมพ์เขียวของเส้นทางอาชีพคุณ: ตารางร่างแบบ เส้นบอกขนาด และป้ายแบบประทับตรา"
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "ดูหน้าเว็บอัปเดตทันทีทุก
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "ผืนผ้า 3D ที่เคลื่อนไหวได้ ทอจากชื่อของคุณ พร้อมแถบลวดลายทอดยาวลงไปตลอดหน้า"
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "เว็บไซต์หน้าเดียวที่ใช้ที่อยู่ของคุณ สร้างจากโปรไฟล์และผลงาน"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "หนึ่งหน้าต่อหนึ่งโปรเจกต์ ตั้งรหัสผ่านได้เมื่อต้องการ"
 
@@ -1797,7 +1801,7 @@ msgstr "หน้านี้ถูกหมุน"
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "สวนภาพวาดโอบล้อมคำแนะนำตัว พร้อมกรอบซุ้มโค้งสำหรับผลงานของคุณ"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "โปรไฟล์ออนไลน์ (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "แกลเลอรีอันเงียบสงบ: ฟอนต์มีเชิงละเอียดอ่อน ขอบกว้าง และผลงานที่แสดงขนาดใหญ่"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "ไฟล์สแกนหรือรูปภาพของข้อ
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "โปสเตอร์ซิลก์สกรีน: รูปของคุณเป็นจุดขนาดใหญ่จากหมึกสองสี ชื่อของคุณใหญ่เต็มหน้า"
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "ส่วนหัวแบ่งสองฝั่ง ชื่ออ�
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "หน้าจอแบ่งสองส่วน: คำแนะนำตัวอยู่ด้านข้าง ขณะที่เรื่องราวของคุณเลื่อนอยู่ข้างๆ"
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "แผนที่กำหนดเวลา การเปิดต�
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "คริสตัล 3D หมุนได้ที่แยกแสงเป็นสีสันข้างชื่อของคุณ บนหน้าสีเข้มที่โปร่งกว้าง"
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "แผ่นเสียงไวนิลล้อมกรอบรูปของคุณ และโปรเจกต์เรียงเป็นรายการเพลงพร้อมลำดับเลข"
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "เพิ่มรูปภาพ"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "เพิ่มรูปภาพ วิดีโอ ไฟล์ PDF และตัวเลขที่แสดงผลลัพธ์"
 
@@ -2697,6 +2702,10 @@ msgstr "เพิ่มการเชื่อมต่อ AI ของคุ�
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "เพิ่มหมายเลข WhatsApp ในส่วนติดต่อเพื่อให้ปุ่มแสดง"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "เพิ่มผลงานของคุณ"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "ธุรกิจ"
 msgid "Business card"
 msgstr "นามบัตร"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "นามบัตรพร้อมคิวอาร์โค้ด"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "นามบัตรสำหรับพิมพ์"
@@ -4141,6 +4154,10 @@ msgstr "การเรียกใช้แยกตามผู้ให้บ
 msgid "Can I import a resume I already have?"
 msgstr "ฉันสามารถนำเข้าเรซูเม่ที่ฉันมีอยู่แล้วได้หรือไม่?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "สร้างแฟ้มผลงานโดยไม่มีเรซูเม่ได้ไหม"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "ชำระด้วย QRIS ได้ไหม"
@@ -4148,6 +4165,10 @@ msgstr "ชำระด้วย QRIS ได้ไหม"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "ใช้คีย์ AI ของตัวเองได้ไหม"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "ใช้โดเมนของตัวเองได้ไหม"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "กรณีศึกษา"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "กรณีศึกษาพร้อมผลลัพธ์"
 
@@ -4688,6 +4710,10 @@ msgstr "เลือกรูปภาพ"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "เลือกเรซูเม่ใน Write เพื่อให้ตรงกับดีไซน์ จนกระทั่งถึงตอนนั้นจดหมายก็มีเป็นของตัวเอง"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "เลือกธีมแล้วเผยแพร่"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "เลือกไฟล์ WebM, MP4, MP3, WAV หรือ Ogg ขนาดไม่เกิน 2 MB"
@@ -4772,6 +4798,10 @@ msgstr "เมืองหรือภูมิภาคบนหน้าเว
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "ชี้แจงเพิ่มเติม"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "งานในชั้นเรียน โปรเจกต์จบ งานอาสา การแข่งขัน หรือสิ่งที่ทำเพื่อฝึกฝน แต่ละชิ้นให้บอกว่าโจทย์คืออะไร คุณลงมือทำอะไรเอง และผลเป็นอย่างไร"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "อีเมล์ติดต่อ"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "แบบฟอร์มติดต่อ"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS ชี้ไปยัง Rezumi"
 msgid "DNS records"
 msgstr "ระเบียน DNS"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "ต้องเขียนโค้ดหรือออกแบบเป็นไหม"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "สำหรับ"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "สำหรับ 30 วัน หรือ {yearly} ต่อปี"
 
@@ -8640,11 +8676,11 @@ msgstr "สำหรับครีเอเตอร์ ฟรีแลนซ�
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "สำหรับคนทำงานด้านวัฒนธรรม งานฝีมือ แฟชั่น และการบริการ นักเขียน และช่างภาพ"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "สำหรับนักออกแบบ คนทำแบรนด์และผลิตภัณฑ์ที่อยากให้คนจดจำ"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "สำหรับนักออกแบบ วิศวกรออ�
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "สำหรับนักออกแบบ นักวาดภาพประกอบ นักดนตรี นักการตลาด และทุกคนที่อยากโดดเด่น"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "สำหรับนักพัฒนา คนทำงานข้�
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "สำหรับนักพัฒนา คนทำงานด้านข้อมูล นักออกแบบผลิตภัณฑ์ และคนทำเกม"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "สำหรับแต่ละเรื่อง: สถานกา�
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "สำหรับวิศวกร สถาปนิก ผู้จัดการผลิตภัณฑ์และผู้จัดการโครงการ"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "สำหรับการเงิน งานที่ปรึก�
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "สำหรับนักวาดภาพประกอบ นักเขียน และนักออกแบบดอกไม้"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "สำหรับ LibreOffice และโปรแกรมแก้�
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "สำหรับนักดนตรี โปรดิวเซอร์ และครีเอเตอร์สายภาพ"
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "สำหรับช่างภาพ นักออกแบบ สไตลิสต์ และศิลปิน"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "สำหรับพอร์ทัลหรือนายหน้า
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "สำหรับคนทำงานด้านผลิตภัณฑ์ เทคโนโลยี การตลาด และสตาร์ตอัป"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "การฉ้อโกงหรือหลอกลวง"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "ใช้ฟรี {trialDays} วัน แล้วต่ออาย�
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "ใช้ฟรีทุกแพ็กเกจ ส่วนขยายจะอ่านหน้าประกาศงานเมื่อคุณขอเท่านั้น และจะไม่กดอะไรแทนคุณ"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "แพ็กเกจฟรี ไม่ต้องใช้บัตรและไม่ต้องเขียนโค้ด"
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "แพ็กเกจฟรี ไม่ต้องใช้บัตร ดาวน์โหลด PDF แบบไม่มีลายน้ำ"
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "สร้างเว็บพอร์ตโฟลิโอออนไลน์ฟรี"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "ตามเขตเวลาของคุณ"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "การ์ดกระจกฝ้าลอยอยู่เหนือสีสันเรืองแสง"
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "“รับคำติชม” จะส่งคำถาม คำตอบของคุณ ประกาศงานนี้ และเรื่องราวของคุณไปยัง {providerName}"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "ให้คนค้นพบคุณ"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "ซ่อนรูปภาพ"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "ซ่อนป้ายสร้างด้วย Rezumi"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "รวมงานที่ไม่ระบุค่าตอบแทน"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "รวมอยู่แล้ว"
 
@@ -11321,6 +11369,14 @@ msgstr "เมนูนำทางหลัก"
 msgid "Make"
 msgstr "สร้าง"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "สร้างเว็บพอร์ตโฟลิโอฟรีจากเรซูเม่ของคุณ"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "สร้างเว็บพอร์ตโฟลิโอฟรีจากเรซูเม่ เพิ่มโปรเจกต์ เลือกจาก {themeCount} ธีม แล้วแชร์ด้วยลิงก์เดียว ไม่ต้องเขียนโค้ดหรือใช้บัตร"
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "ตั้งเป็นค่าเริ่มต้น"
@@ -11675,6 +11731,10 @@ msgstr "รายได้ประจำรายเดือนก่อนภ
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "จำนวนเดือน"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "ข้อมูลเพิ่มเติมเกี่ยวกับเครื่องมือสร้างแฟ้มผลงาน"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "ไม่พบรายการหัวข้อย่อย"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "ไม่ต้องใช้บัตร"
 
@@ -12619,6 +12680,14 @@ msgstr "ยังไม่มีผลงาน"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "ไม่ ไฟล์ PDF ถูกอ่านในเบราว์เซอร์ของคุณด้วยไลบรารี PDF.js และไฟล์จะไม่ออกจากอุปกรณ์ของคุณเลย ประกาศงานที่คุณวางก็ถูกเปรียบเทียบในเบราว์เซอร์เช่นกัน"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "ไม่ต้อง เพียงกรอกข้อมูลและเลือกธีม หน้าเว็บจะปรับให้เหมาะกับโทรศัพท์และคอมพิวเตอร์ คุณยังเปลี่ยนสี ฟอนต์ มุม เมนู และลำดับของส่วนต่างๆ ได้"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "ไม่มีใครเห็นจนกว่าคุณจะเผยแพร่ หลังจากนั้นทุกคนที่มีลิงก์จะเปิดดูได้ เว้นแต่คุณจะป้องกันด้วยรหัสผ่าน คุณเลือกได้ว่าจะให้เครื่องมือค้นหาแสดงหน้านี้หรือไม่ แฟ้มผลงานของบัญชีใหม่จะไม่แสดงในผลการค้นหาในเจ็ดวันแรก"
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "ไม่อยู่ในเรซูเม่ของคุณ · เพิ่มเฉพาะในกรณีที่เป็นจริงเท่านั้น"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "ไม่รวมอยู่"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "เปิดการตั้งค่า AI"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "เปิดธีมใดก็ได้เพื่อเลื่อนดูหน้าตัวอย่างแบบเต็ม สลับธีมได้ทุกเมื่อโดยเนื้อหาจะคงเดิม"
 
@@ -13725,6 +13796,10 @@ msgstr "รหัสผ่าน"
 msgid "Password changed"
 msgstr "เปลี่ยนรหัสผ่านแล้ว"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "การป้องกันด้วยรหัสผ่าน"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "วางประกาศรับสมัครงาน..."
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "วางลิงก์"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "วางลิงก์จาก Behance, GitHub, Figma, YouTube หรือหน้าสาธารณะใดก็ได้ แล้วชื่อ สรุป และรูปภาพจะถูกกรอกให้ หรืออัปโหลดรูปและเขียนเรื่องราวเอง"
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "ผู้ใช้ Rezumi"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "ต่อเดือน หรือ {yearly} ต่อปี"
 
@@ -14123,6 +14203,7 @@ msgstr "ตัวแสดงรูปภาพ"
 msgid "Pictures"
 msgstr "รูปภาพ"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "รูปภาพและ PDF"
@@ -14264,6 +14345,7 @@ msgstr "กำลังขัดเกลา"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "รายงานเกี่ยวกับแฟ้มผลงาน
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "เขียนแฟ้มผลงานใหม่"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "ธีมแฟ้มผลงาน"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "คำถาม"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "คำถามเกี่ยวกับตัวตรวจ ATS"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "คำถามเกี่ยวกับเครื่องมือสร้างแฟ้มผลงาน"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "ส่วนขยายเบราว์เซอร์ Rezumi"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Rezumi สำหรับ Chrome และ Edge"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi คือเครื่องมือสร้างเว็บพอร์ตโฟลิโอฟรีสำหรับผู้หางานและฟรีแลนซ์ ประสบการณ์ การศึกษา และทักษะจะกรอกจากเรซูเม่ของคุณ เพียงเพิ่มโปรเจกต์ที่อยู่เบื้องหลัง แล้วเผยแพร่ที่ rezumi.app/your-name"
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "Rezumi เก็บทุกขั้นตอนการหางานไว้ในที่เดียว ทั้งเรซูเม่ จดหมายสมัครงาน ใบสมัคร และการสัมภาษณ์"
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "ดูวิธีใช้แฟ้มผลงาน"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "ดูจำนวนผู้เข้าชมและอ่านข้อความที่ส่งผ่านแบบฟอร์มติดต่อ"
 
@@ -16995,6 +17090,10 @@ msgstr "ดูกรณีศึกษา"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "ดูเว็บไซต์จริง"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "ดูธีม"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "ส่ง"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "ส่งลิงก์ตรงไปยังกรณีศึกษา หรือกำหนดรหัสผ่านให้แฟ้มผลงานทั้งหมดเมื่อต้องการจำกัดผู้เข้าชม"
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "แบ่งปัน"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "แชร์ในแบบของคุณ"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "แสดงส่วนติดต่อ หรือเพิ่มปุ่มอีเมลหรือ WhatsApp ในบทนำ"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "แสดงผลงาน"
 
@@ -18121,6 +18223,10 @@ msgstr "เริ่มจากศูนย์"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "เริ่มจากศูนย์หรือนำเข้าเรซูเม่ที่มีอยู่ คุณใช้แพ็กเกจฟรีได้นานเท่าที่ต้องการ"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "เริ่มจากสิ่งที่คุณมีอยู่"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "เริ่มจากเรซูเม่ของคุณ"
@@ -18466,11 +18572,11 @@ msgstr "เหมาะกับ"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "เหมาะกับทุกสายงาน ตั้งแต่นักพัฒนาไปจนถึงที่ปรึกษา"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "เหมาะกับทุกสายงาน ตั้งแต่การเงินและงานที่ปรึกษาไปจนถึงงานวางแผนและวิจัย"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "สลับรุ่น"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "เปลี่ยนเทมเพลตได้โดยเก็บเนื้อหาเดิม"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "เปลี่ยนธีมได้ทุกเมื่อโดยเนื้อหาไม่หาย แล้วแชร์ที่อยู่เดียว หรือส่งลิงก์ตรงไปยังโปรเจกต์ใดโปรเจกต์หนึ่ง"
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "โหลดพื้นที่ทำงานนี้ไม่ได
 msgid "Threads"
 msgstr "กระทู้"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "สามขั้นตอนสู่หน้าเว็บที่พร้อมส่ง"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "กระชับ"
@@ -21420,6 +21534,10 @@ msgstr "ใช้ www.{0}"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "ใช้รายการหัวข้อย่อยปกติของโปรแกรมแก้ไข เพื่อไม่ให้มีอักขระหลงเหลืออยู่กลางประโยค"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "ใช้โปรไฟล์ Rezumi หรือเรซูเม่ของคุณ นำเข้าเรซูเม่จาก PDF หรือ LinkedIn ได้ ชื่อ ประสบการณ์ การศึกษา และทักษะจะถูกกรอกให้และอัปเดตอยู่เสมอ"
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "ที่ใช้"
@@ -21692,6 +21810,10 @@ msgstr "จำนวนการดู · 30 วัน"
 msgid "Visa sponsorship"
 msgstr "การสนับสนุนวีซ่า"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "สถิติผู้เข้าชม"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "ผู้เยี่ยมชม"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "ผู้เข้าชมและข้อความ"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "ผู้เข้าชมแยกตามประเทศและอุปกรณ์"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "สิ่งที่คนมองเห็น"
 msgid "What are you working on?"
 msgstr "คุณกำลังทำอะไรอยู่?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "ถ้าไม่มีประสบการณ์ทำงาน จะแสดงอะไรได้บ้าง"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "อะไรเปลี่ยนไปบ้าง? เว้นว่างไว้หากคุณไม่มีหลักฐาน"
@@ -22039,6 +22170,10 @@ msgstr "ฉันควรฝึกตอบคำถามสัมภาษณ
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "เครดิต AI คืออะไร"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "อะไรที่ใช้ได้ฟรี และ Plus เพิ่มอะไร"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "เมื่อแพ็กเกจสิ้นสุด เอกส�
 msgid "When do they need your answer?"
 msgstr "พวกเขาต้องการคำตอบของคุณเมื่อไร?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "เมื่อไรที่เครื่องมือสร้างเว็บไซต์อื่นเหมาะกว่า"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "เมื่อคุณสมัครงานออนไลน์ ระบบติดตามผู้สมัครงาน (ATS) ของนายจ้างจะจัดเก็บไฟล์ของคุณ แปลงเป็นข้อความธรรมดา แล้วจัดข้อความนั้นลงในช่องข้อมูลต่าง ๆ ได้แก่ ชื่อ ข้อมูลติดต่อ ตำแหน่งงาน นายจ้าง วันที่ การศึกษา และทักษะ จากนั้นผู้สรรหาบุคลากรจะค้นหาและกรองข้อมูลจากช่องเหล่านั้น"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "เมื่อคุณต้องการร้านค้าออนไลน์ บล็อก หรือหน้าที่จัดวางได้อย่างอิสระ Rezumi สร้างแฟ้มผลงานส่วนตัวหนึ่งชุดจากธีม โดยแต่ละโปรเจกต์มีหน้าของตัวเอง"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "พื้นขาวโปร่ง ชื่อใช้ฟอนต�
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "ซอฟต์แวร์อ่านข้อความสีขาวหรือข้อความที่มองไม่เห็นได้ และผู้สรรหาบุคลากรจะมองว่าเป็นความพยายามโกงผลการค้นหา ตัวตรวจจะแจ้งเตือนข้อความลักษณะนี้"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "ใครเห็นแฟ้มผลงานของฉันได้บ้าง"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "มุมมองผลงาน"
 msgid "Work: {0}"
 msgstr "ผลงาน: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "ผลงาน"
@@ -22646,6 +22794,10 @@ msgstr "ได้สำหรับผู้ที่อยู่ในอิน
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "ได้ทุกแพ็กเกจ เพิ่มคีย์จาก OpenAI, Anthropic, Google Gemini, OpenRouter หรือผู้ให้บริการอื่นและจ่ายให้ผู้ให้บริการโดยตรง ระบบจะไม่ใช้เครดิต Rezumi หากไม่มีคีย์หรือเครดิต ระบบจะไม่ส่งข้อมูลไปยังบริการ AI"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "ได้ ด้วย Plus หรือ Pro AI เชื่อมต่อโดเมนที่คุณเป็นเจ้าของโดยเพิ่มระเบียน DNS สองรายการ แล้ว Rezumi จะตั้งค่า HTTPS ให้ ในแพ็กเกจฟรี ที่อยู่ของคุณคือ rezumi.app/your-name"
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "ได้ สมัคร Plus ครั้งแรกใช้ฟรี {plusTrialDays} วัน Dodo Payments จะขอข้อมูลบัตรตอนชำระเงินและเริ่มคิดค่าบริการเมื่อสิ้นสุดการทดลองใช้ โดยส่งอีเมลเตือนล่วงหน้าสองสามวัน หากยกเลิกในช่วงทดลองใช้จะไม่เสียค่าใช้จ่าย"
@@ -22657,6 +22809,10 @@ msgstr "ได้ นำเข้า PDF, ไฟล์ข้อมูลจา�
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "ใช่ ใช้ฟรี ไม่ต้องมีบัญชี และตรวจได้ไม่จำกัดจำนวนไฟล์"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "ได้ เริ่มจากโปรไฟล์ พิมพ์ชื่อและคำโปรยของคุณ แล้วเพิ่มผลงาน คุณเปลี่ยนไปใช้เรซูเม่ภายหลังได้"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "พาดหัวของคุณเปลี่ยนไปในเ
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "ชื่อย่อของคุณสร้างจากลูกบาศก์ 3D ที่ผู้เข้าชมผลักให้ล้มได้ บนหน้าที่ประกอบด้วยบล็อกหนาที่กดได้"
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "สีที่คุณกำหนดเอง (Hex)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "โดเมนของคุณเอง"
 
@@ -23477,6 +23634,10 @@ msgstr "โปรไฟล์ถูกแก้ไขจากที่อื่
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "โปรไฟล์ เอกสาร และใบสมัครในรูปแบบ JSON รวมในไฟล์ ZIP เดียว"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "โปรเจกต์ของคุณ และผลที่ได้จากโปรเจกต์"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

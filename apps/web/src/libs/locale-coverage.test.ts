@@ -11,6 +11,8 @@ import { suggestMessages } from "@/features/locale-suggest/messages";
  */
 const publicSources = [
 	"src/features/homepage/",
+	"src/features/portfolio-landing/",
+	"src/features/portfolio/themes.ts",
 	"src/features/templates/",
 	"src/features/ats-checker/",
 	"src/features/auth/",

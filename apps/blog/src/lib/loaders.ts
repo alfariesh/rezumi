@@ -28,7 +28,7 @@ import { resolveCta } from "./cta";
 import { bylineNames } from "./entries";
 import { imageUrl } from "./media";
 import { categoryPath, homePath, postPath, tagPath } from "./paths";
-import { anchorHeadings, readingMinutes } from "./portable-text";
+import { anchorHeadings, linkPortfolioPage, readingMinutes } from "./portable-text";
 import { SITE_URL } from "./site";
 import { loadSettings } from "./site-settings";
 
@@ -199,7 +199,7 @@ export async function loadPost(Astro: AstroGlobal, locale: Locale): Promise<Load
 
 	// Visual editing renders the body in an inline editor that needs the queried value as it is.
 	const editing = getEditMeta(post.data.content) !== undefined;
-	const anchored = anchorHeadings(post.data.content ?? []);
+	const anchored = anchorHeadings(linkPortfolioPage(post.data.content ?? []));
 
 	return {
 		type: "ok",

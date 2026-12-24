@@ -5,23 +5,26 @@ import { Link } from "@tanstack/react-router";
 import { LEGAL_URLS } from "@rezumi/schema/billing";
 import { BrandIcon } from "@rezumi/ui/components/brand-icon";
 import { hreflangFor, localizedPath } from "@rezumi/utils/locale";
-import { Container } from "./ui";
+import { Container, usePortfolioLanding } from "./ui";
 import { nativeLocaleName, sortedLocales } from "@/features/locale/locale-options";
 import { blogUrl } from "@/libs/links";
 
 type FooterLink =
 	| { label: string; href: string }
-	| { label: string; to: "/ats-checker" | "/auth/register" | "/resume-templates" };
+	| { label: string; to: "/ats-checker" | "/portfolio" | "/resume-templates" }
+	// A section of the homepage, from any page that has this footer.
+	| { label: string; to: "/"; hash: string };
 
-const getColumns = (locale: string): { id: string; title: string; links: FooterLink[] }[] => [
+const getColumns = (locale: string, portfolio: boolean): { id: string; title: string; links: FooterLink[] }[] => [
 	{
 		id: "product",
 		title: t`Product`,
 		links: [
-			{ label: t`Features`, href: "#features" },
+			{ label: t`Features`, to: "/", hash: "features" },
+			...(portfolio ? [{ label: t`Portfolio`, to: "/portfolio" } as const] : []),
 			{ label: t`Templates`, to: "/resume-templates" },
 			{ label: t`ATS checker`, to: "/ats-checker" },
-			{ label: t`Pricing`, href: "#pricing" },
+			{ label: t`Pricing`, to: "/", hash: "pricing" },
 		],
 	},
 	{
@@ -57,7 +60,7 @@ type FooterLinkItemProps = { link: FooterLink };
 function FooterLinkItem({ link }: FooterLinkItemProps) {
 	if ("to" in link) {
 		return (
-			<Link to={link.to} className={linkClass}>
+			<Link to={link.to} {...("hash" in link ? { hash: link.hash } : {})} className={linkClass}>
 				{link.label}
 			</Link>
 		);
@@ -102,6 +105,7 @@ function FooterLanguages() {
 /** The footer: the brand and its promise, the links, the languages, and the build. */
 export function LandingFooter() {
 	const { i18n } = useLingui();
+	const portfolio = usePortfolioLanding();
 	return (
 		<footer className="border-t border-separator">
 			<Container className="grid gap-12 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -116,7 +120,7 @@ export function LandingFooter() {
 				</div>
 
 				<div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
-					{getColumns(i18n.locale).map((column) => (
+					{getColumns(i18n.locale, portfolio).map((column) => (
 						<nav key={column.id} aria-labelledby={`footer-${column.id}`} className="flex flex-col gap-3 text-sm">
 							<h2 id={`footer-${column.id}`} className="font-semibold">
 								{column.title}

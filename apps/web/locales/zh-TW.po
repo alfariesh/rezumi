@@ -726,8 +726,10 @@ msgstr "付費取得的 {1} 筆職缺中，有 {0} 筆已顯示"
 msgid "{0} per reply"
 msgstr "每次回覆 {0}"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "{0} 作品集主題預覽"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "共 {total} 款範本，其中 {free} 款免費。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "{total} 款適合各領域的主題"
 
@@ -1580,7 +1583,7 @@ msgstr "百分之九十五"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "用你的名字構成的 3D 紙藝風景，各區塊像剪紙一樣層層堆疊。"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "為故事的一部分加上大標題"
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "你的職涯藍圖：製圖格線、尺寸標註線和印章式標籤。"
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "一邊編輯，一邊預覽即時結果"
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "用你的名字織成的靈動 3D 織物，花紋色帶一路延伸到頁面底部。"
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "取用個人設置和作品，建立設於專屬網址的單頁網站。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "每個專案都有獨立頁面，需要時可以加上密碼"
 
@@ -1797,7 +1801,7 @@ msgstr "有一頁被旋轉了。"
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "手繪花園環繞你的自我介紹，拱形畫框展示你的作品。"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "個人檔案（LinkedIn、GitHub 等…）"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "安靜的藝廊：細緻的襯線字體、寬闊的留白，作品大幅呈現。"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "掃描檔或文字圖片"
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "網版印刷海報：照片由雙色大網點構成，名字大到占滿頁面。"
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "左右分割的頁首，一側放姓名，另一側則是用細線分開
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "分割畫面：自我介紹固定在一側，你的經歷在旁邊捲動。"
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "依時間分配的計畫、您的開場白、要準備的故事和要提
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "在深色開闊的頁面上，旋轉的 3D 水晶在你的名字旁將光分解成色彩。"
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "黑膠唱片框住你的肖像，專案排成有編號的曲目清單。"
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "新增圖片"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "加入圖片、影片、PDF，以及能呈現變化的數據。"
 
@@ -2697,6 +2702,10 @@ msgstr "請在設定中加入自己的 AI 連線，或選用 Rezumi AI。"
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "請在聯絡方式中填寫 WhatsApp 號碼，按鈕才會顯示。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "新增作品"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "商務"
 msgid "Business card"
 msgstr "名片"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "附 QR code 的名片"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "可列印的名片"
@@ -4141,6 +4154,10 @@ msgstr "各供應商的呼叫次數"
 msgid "Can I import a resume I already have?"
 msgstr "我可以匯入已有的履歷嗎？"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "沒有履歷也能製作作品集嗎？"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "可以用 QRIS 付款嗎？"
@@ -4148,6 +4165,10 @@ msgstr "可以用 QRIS 付款嗎？"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "可以用自己的 AI 金鑰嗎？"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "可以使用自己的網域嗎？"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "案例研究"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "展現成果的案例"
 
@@ -4688,6 +4710,10 @@ msgstr "選擇圖片"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "在 Write 中選擇一份與其設計相符的履歷。到那時，這封信就有了它自己的。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "選擇主題並發布"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "選擇不超過 2 MB 的 WebM、MP4、MP3、WAV 或 Ogg 檔案。"
@@ -4772,6 +4798,10 @@ msgstr "頁面上顯示的城市或地區"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "釐清"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "課堂作業、畢業專題、志工服務、競賽，或練習時做的東西都可以。每一項請說明任務是什麼、你自己做了什麼、結果如何。"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "聯絡信箱"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "聯絡表單"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS 已指向 Rezumi"
 msgid "DNS records"
 msgstr "DNS 記錄"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "需要會寫程式或設計嗎？"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "為了"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "30 天，或每年 {yearly}"
 
@@ -8640,11 +8676,11 @@ msgstr "適合創作者、自由工作者和學生。"
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "適合文化、工藝、時尚與餐旅服務從業者，以及作家和攝影師。"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "適合想讓人留下印象的設計師、品牌和產品從業者。"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "適合設計師、設計工程師，以及講究細節的創作者。"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "適合設計師、插畫家、音樂人、行銷人員，以及任何想脫穎而出的人。"
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "適合開發者、資料和資訊技術工作者。"
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "適合開發者、資料從業者、產品設計師和遊戲開發者。"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "每個故事包括：情境、任務、您的行動、結果、反思。
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "適合工程師、建築師、產品經理和專案經理。"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "適合金融、顧問、公營企業、管理職，以及需要正式履
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "適合插畫家、作家和花藝設計師。"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "適用於 LibreOffice 及其他開源編輯器。版面已簡化。"
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "適合音樂人、製作人和視覺創作者。"
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "適合攝影師、設計師、造型師和藝術家。"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "對於要求 Word 的入口網站或招募人員。佈局被簡化。"
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "適合產品、科技、行銷和新創領域的人。"
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "詐欺或詐騙"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "免費使用 {trialDays} 天，之後每年自動續訂，直到取消�
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "所有方案皆可免費使用。擴充功能只在你要求時讀取職缺頁面，不會替你點擊。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "免費方案，不需信用卡，不需寫程式。"
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "免費方案無須信用卡，可下載無浮水印 PDF。"
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "免費作品集網站製作"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "根據您的時區"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "毛玻璃卡片浮在發光的色彩暈染上。"
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "「取得回饋」會將問題、您的回答、此職缺公告和您的故事傳送給 {providerName}。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "讓別人找到你"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "隱藏照片"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "隱藏「由 Rezumi 製作」標章"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "包含未列出薪資的職缺"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "已包含"
 
@@ -11321,6 +11369,14 @@ msgstr "主導覽"
 msgid "Make"
 msgstr "建立"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "用履歷免費製作作品集網站"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "用履歷免費製作作品集網站。新增專案，從 {themeCount} 款主題中挑選，用一個連結分享。不需寫程式，不需信用卡。"
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "設為預設"
@@ -11675,6 +11731,10 @@ msgstr "每月定期收入（未稅）"
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "月"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "進一步了解作品集製作工具"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "未找到項目符號清單。"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "無須信用卡"
 
@@ -12619,6 +12680,14 @@ msgstr "目前沒有作品"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "不會。PDF 是透過 PDF.js 函式庫在你的瀏覽器中讀取，檔案從不會離開你的裝置。你貼上的職缺公告也同樣在瀏覽器中比對。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "不需要。填寫欄位、選擇主題即可，頁面會自動配合手機和電腦。你仍可調整顏色、字型、圓角、選單和區塊順序。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "發布之前沒有人看得到。發布後，除非設定密碼保護，否則任何擁有連結的人都能開啟。是否讓搜尋引擎收錄由你決定；新帳號的作品集在前七天不會被收錄。"
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "不在您的履歷中·僅在屬實時添加"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "未包含"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "開啟AI設定"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "開啟任一主題就能瀏覽完整的範例頁面。隨時替換主題，內容都會保留。"
 
@@ -13725,6 +13796,10 @@ msgstr "密碼"
 msgid "Password changed"
 msgstr "密碼已變更"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "密碼保護"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "貼上招募資訊..."
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "貼上連結"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "貼上 Behance、GitHub、Figma、YouTube 或任何公開頁面的連結，標題、摘要和圖片會自動帶入。也可以上傳圖片，自己撰寫故事。"
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Rezumi 使用者"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "每月，或每年 {yearly}"
 
@@ -14123,6 +14203,7 @@ msgstr "圖片檢視器"
 msgid "Pictures"
 msgstr "圖片"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "圖片和 PDF"
@@ -14264,6 +14345,7 @@ msgstr "正在潤飾"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "作品集檢舉"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "作品集改寫"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "作品集主題"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "問題"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "ATS 檢測工具常見問題"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "關於作品集製作工具的問題"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Rezumi 瀏覽器擴充功能"
 msgid "Rezumi for Chrome and Edge"
 msgstr "適用於 Chrome 和 Edge 的 Rezumi"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi 是為求職者和自由工作者打造的免費作品集網站製作工具。工作經歷、學歷和技能從履歷自動帶入；你只要新增背後的專案，再發布到 rezumi.app/your-name。"
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "從履歷、求職信到每次應徵和後續面試，Rezumi 將求職過程集中在同一處。"
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "看看作品集的效果"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "查看瀏覽人數，以及透過聯絡表單收到的訊息。"
 
@@ -16995,6 +17090,10 @@ msgstr "查看案例研究"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "查看正式網站"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "查看主題"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "傳送"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "可以直接分享某個案例的連結，也能在只想給部分人看時用密碼保護整個作品集。"
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "分享"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "選擇自己喜歡的方式分享"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "請顯示「聯絡方式」區段，或在簡介加入電子郵件或 WhatsApp 按鈕。"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "展示作品"
 
@@ -18121,6 +18223,10 @@ msgstr "從頭開始"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "可以從頭開始，也能匯入已有的履歷。免費方案可依需求長期使用。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "從手邊現有的內容開始"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "以我的履歷為起點"
@@ -18466,11 +18572,11 @@ msgstr "適合"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "適合各個領域，從開發者到顧問。"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "適合各個領域，從金融、顧問到企劃與研究。"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "開關型號"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "不必重寫，即可換用其他範本"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "隨時切換主題，內容不會遺失。接著分享一個網址，或直接連到某個專案。"
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "無法載入此工作區。"
 msgid "Threads"
 msgstr "對話串"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "三個步驟，做出可以寄出的頁面"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "精簡"
@@ -21420,6 +21534,10 @@ msgstr "使用 www.{0}"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "使用編輯器自帶的一般項目符號清單功能，避免出現落在句子中間的雜散符號。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "使用你的 Rezumi 個人設置或一份履歷，履歷可從 PDF 或 LinkedIn 匯入。姓名、工作經歷、學歷和技能會自動帶入並保持更新。"
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "已使用"
@@ -21692,6 +21810,10 @@ msgstr "觀看次數 · 30 天"
 msgid "Visa sponsorship"
 msgstr "簽證擔保"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "訪客統計"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "訪客"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "訪客與訊息"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "依國家/地區和裝置統計訪客"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "人看到的內容"
 msgid "What are you working on?"
 msgstr "您在忙什麼？"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "沒有工作經驗，可以展示什麼？"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "有什麼改變？如果無法佐證，請留空。"
@@ -22039,6 +22170,10 @@ msgstr "我應該練習哪些面試回答？"
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "什麼是 AI 點數？"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "免費內容與 Plus 加值功能"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "方案到期後，文件不會被鎖定或刪除，你仍可編輯、分
 msgid "When do they need your answer?"
 msgstr "對方何時需要您的答覆？"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "什麼情況下其他架站工具更適合？"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "你在網路上應徵時，雇主的應徵者追蹤系統（ATS）會儲存你的檔案，將它轉換為純文字，再把文字分類到各個欄位：姓名、聯絡資料、職稱、雇主、日期、學歷和技能。招募人員接著會搜尋並篩選這些欄位。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "當你需要網路商店、部落格或可自由排版的頁面時。Rezumi 依主題製作一個個人作品集，每個專案都有獨立頁面。"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "純白而留白充足。姓名採優雅的襯線字體，右側欄由一
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "白色或隱形文字會被軟體讀取，招募人員則會視為企圖操弄搜尋結果。檢測工具會標示出這類文字。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "誰看得到我的作品集？"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "作品檢視"
 msgid "Work: {0}"
 msgstr "作品：{0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "作品"
@@ -22646,6 +22794,10 @@ msgstr "可以。在印尼可以從任意銀行或電子錢包 App 用 QRIS 以�
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "可以，各方案都支援。新增 OpenAI、Anthropic、Google Gemini、OpenRouter 或其他供應商的金鑰，就可以直接向該供應商付費，不會使用 Rezumi 點數。沒有金鑰或點數時，不會將任何資料送到 AI 服務。"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "可以，需使用 Plus 或 Pro AI。新增兩筆 DNS 記錄即可連接你擁有的網域，Rezumi 會設定 HTTPS。免費方案的網址是 rezumi.app/your-name。"
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "有。首次訂閱 Plus 可免費試用 {plusTrialDays} 天。Dodo Payments 在結帳時會要求提供卡片，但試用結束前不會扣款，且會在結束前幾天寄送提醒。試用期間取消不必付費。"
@@ -22657,6 +22809,10 @@ msgstr "可以。匯入 PDF、LinkedIn 匯出資料或 JSON Resume 檔案，就�
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "是的。完全免費，不需要帳號，想檢查多少檔案都可以。"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "可以。從個人設置開始，輸入姓名和標題，再新增作品。之後可以改用履歷。"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "您履歷上的標題發生了變化。這封信也更新了。"
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "用 3D 方塊拼出你的姓名縮寫，訪客可以把它推倒；頁面由厚實、可按壓的區塊組成。"
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "自訂色彩（十六進位色碼）"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "自訂網域"
 
@@ -23477,6 +23634,10 @@ msgstr "個人設置已在其他地方修改。檢查更新的內容後，再次
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "將個人設置、文件和應徵紀錄以 JSON 格式打包成一個 ZIP 檔"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "你的專案與成果"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

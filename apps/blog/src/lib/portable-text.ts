@@ -3,7 +3,7 @@
  * the functions stay pure and testable.
  */
 type Span = { _type?: string; text?: unknown };
-type Block = { _type?: string; _key?: string; style?: string; children?: unknown };
+type Block = { _type?: string; _key?: string; style?: string; children?: unknown; markDefs?: unknown };
 
 const WORDS_PER_MINUTE = 220;
 /** Japanese has no spaces between words, so its characters are counted instead. */
@@ -37,6 +37,20 @@ export function readingMinutes(blocks: readonly unknown[] | null | undefined): n
 	// A Japanese sentence would otherwise add one "word" per run between punctuation or spaces.
 	const words = text.replaceAll(JAPANESE_CHARACTER, " ").match(/[\p{L}\p{N}]\S*/gu)?.length ?? 0;
 	return Math.max(1, Math.round(words / WORDS_PER_MINUTE + japanese / JAPANESE_CHARACTERS_PER_MINUTE));
+}
+
+/** The app's homepage in any language, at its portfolio section: where articles pointed before `/portfolio` existed. */
+const PORTFOLIO_SECTION = /^(https:\/\/rezumi\.app(?:\/[a-z]{2}(?:-[a-z]{2})?)?)\/?#portfolio$/;
+
+/** A body whose links to the homepage's portfolio section lead to the portfolio builder's own page instead. */
+export function linkPortfolioPage<T>(blocks: readonly T[]): T[] {
+	return blocks.map((block) => {
+		if (!isTextBlock(block) || !Array.isArray(block.markDefs)) return block;
+		const markDefs = block.markDefs.map((def: { href?: unknown }) =>
+			typeof def.href === "string" ? { ...def, href: def.href.replace(PORTFOLIO_SECTION, "$1/portfolio") } : def,
+		);
+		return { ...block, markDefs };
+	});
 }
 
 export type HeadingAnchor = { id: string; text: string; level: 2 | 3 };

@@ -726,8 +726,10 @@ msgstr "Parādīti {0} no {1} apmaksātiem sludinājumiem"
 msgid "{0} per reply"
 msgstr "{0} par atbildi"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "Portfolio tēmas „{0}” priekšskatījums"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "{total} veidnes, no tām {free} bezmaksas."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "{total} tēmas visām nozarēm"
 
@@ -1580,7 +1583,7 @@ msgstr "95 procenti"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "No jūsu vārda veidota 3D papīra ainava, kurā sadaļas sakrautas kā izgrieztas loksnes."
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "Liels virsraksts stāsta daļai"
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "Jūsu karjeras rasējums: rasēšanas režģis, izmēru līnijas un spiedogotas etiķetes."
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "Tiešs lapas priekšskatījums blakus redaktoram"
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "Dzīvs 3D audums, austs no jūsu vārda, ar tā raksta joslām visas lapas garumā."
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "Vienas lapas vietne jūsu adresē, veidota no profila un darbiem."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "Lapa katram projektam, parole pēc vajadzības"
 
@@ -1797,7 +1801,7 @@ msgstr "Lapa ir pagriezta."
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "Gleznots dārzs ieskauj jūsu iepazīstināšanu, bet darbus ierāmē arkveida rāmji."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "Profils (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "Klusa galerija: smalks šrifts ar serifiem, platas malas un jūsu darbi lielā izmērā."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "Skenēts dokuments vai teksta attēls"
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "Sietspiedes plakāts: jūsu foto milzīgos divu krāsu punktos, bet vārds tikpat liels kā lapa."
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "Dalīta galvene: vārds vienā pusē, kontaktu rindas aiz smalkas līnij
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "Dalīts ekrāns: iepazīstināšana paliek malā, kamēr jūsu stāsts ritinās blakus."
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "Plāns ar laiku, jūsu ievads, stāsti, ko pieminēt, un jautājumi, ko 
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "Rotējošs 3D kristāls, kas blakus jūsu vārdam sadala gaismu krāsās, tumšā un plašā lapā."
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "Vinila plate ierāmē jūsu portretu, un projekti veido numurētu dziesmu sarakstu."
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "Pievienot attēlus"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "Pievienojiet attēlus, video, PDF failus un skaitļus, kas parāda pārmaiņas."
 
@@ -2697,6 +2702,10 @@ msgstr "Iestatījumos pievienojiet savu MI savienojumu vai izvēlieties Rezumi A
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "Pievienojiet WhatsApp numuru sadaļā Kontakti, lai parādītu pogu."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "Pievienojiet darbus"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "Uzņēmējdarbība"
 msgid "Business card"
 msgstr "Vizītkarte"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "Vizītkarte ar QR kodu"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "Drukājamas vizītkartes"
@@ -4141,6 +4154,10 @@ msgstr "Pieprasījumi pa sniedzējiem"
 msgid "Can I import a resume I already have?"
 msgstr "Vai es varu importēt CV, kas man jau ir?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "Vai varu izveidot portfolio bez CV?"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "Vai varu maksāt ar QRIS?"
@@ -4148,6 +4165,10 @@ msgstr "Vai varu maksāt ar QRIS?"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "Vai varu izmantot savu MI atslēgu?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "Vai varu izmantot savu domēnu?"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "Gadījumu izpētes"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "Gadījumu izpēte ar rezultātiem"
 
@@ -4688,6 +4710,10 @@ msgstr "Izvēlieties attēlu"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "Izvēlieties CV, lai tas atbilstu tā noformējumam. Līdz tam vēstulei ir sava."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "Izvēlieties tēmu un publicējiet"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Izvēlieties WebM, MP4, MP3, WAV vai Ogg failu līdz 2 MB."
@@ -4772,6 +4798,10 @@ msgstr "Lapā redzamā pilsēta vai reģions"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "Precizēt"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "Mācību uzdevumi, noslēguma projekts, brīvprātīgais darbs, konkursi vai kaut kas, ko izveidojāt prakses nolūkā. Par katru pastāstiet, kāds bija uzdevums, ko darījāt pats un kā tas beidzās."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "Saziņas e-pasts"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "Saziņas veidlapa"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS norāda uz Rezumi"
 msgid "DNS records"
 msgstr "DNS ieraksti"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "Vai man jāprot programmēt vai veidot dizainu?"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "Priekš"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "par 30 dienām vai {yearly} gadā"
 
@@ -8640,11 +8676,11 @@ msgstr "Satura veidotājiem, ārštata speciālistiem un studentiem."
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "Kultūras, amatniecības, modes un viesmīlības nozaru cilvēkiem, rakstniekiem un fotogrāfiem."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "Dizaineriem, zīmolu un produktu speciālistiem, kas vēlas palikt atmiņā."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "Dizaineriem, dizaina inženieriem un rūpīgiem veidotājiem."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "Dizaineriem, ilustratoriem, mūziķiem, mārketinga speciālistiem un ikvienam, kas vēlas izcelties."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "Programmētājiem, datu un IT speciālistiem."
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "Izstrādātājiem, datu speciālistiem, produktu dizaineriem un spēļu veidotājiem."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "Katram: situācija, uzdevums, jūsu darbība, rezultāts, refleksija. Ne
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "Inženieriem, arhitektiem, produktu un projektu vadītājiem."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "Finansēm, konsultācijām, valsts uzņēmumiem, vadītājiem un absolve
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "Ilustratoriem, rakstniekiem un ziedu dizaineriem."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "LibreOffice un citiem atvērtā koda redaktoriem. Izkārtojums ir vienk�
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "Mūziķiem, producentiem un vizuālā satura veidotājiem."
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "Fotogrāfiem, dizaineriem, stilistiem un māksliniekiem."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "Portāliem vai vervētājiem, kuri lūdz Word. Izkārtojums ir vienkār�
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "Produktu, tehnoloģiju, mārketinga un jaunuzņēmumu cilvēkiem."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "Krāpšana vai maldināšana"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "Bezmaksas {trialDays} dienas, pēc tam atjaunojas katru gadu līdz atcel
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "Bez maksas visos plānos. Nolasa sludinājuma lapu tikai pēc pieprasījuma un neko nenospiež jūsu vietā."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "Bezmaksas plāns, bez kartes un bez koda."
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "Bezmaksas plāns bez kartes. PDF lejupielādes bez ūdenszīmes."
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "Bezmaksas portfolio mājaslapas izveide"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "Pēc jūsu laika joslas"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "Matēta stikla kartītes, kas lidinās virs mirdzoša krāsu klājiena."
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "Nospiežot “Saņemt atsauksmi”, {providerName} saņems jautājumu, jūsu atbildi, šo sludinājumu un jūsu stāstus."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "Kļūstiet pamanāms"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "Paslēpt fotoattēlu"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "Paslēpt emblēmu Izveidots ar Rezumi"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "Iekļaut vakances bez norādītas algas"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "Iekļauts"
 
@@ -11321,6 +11369,14 @@ msgstr "Galvenā navigācija"
 msgid "Make"
 msgstr "Izveidot"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "Izveidojiet bezmaksas portfolio mājaslapu no CV"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "Izveidojiet bezmaksas portfolio mājaslapu no CV. Pievienojiet projektus, izvēlieties no {themeCount} tēmām un kopīgojiet saiti. Bez koda un kartes."
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "Iestatīt kā noklusējumu"
@@ -11675,6 +11731,10 @@ msgstr "Ikmēneša maksa pirms nodokļa"
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "Mēneši"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "Vairāk par portfolio veidošanas rīku"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "Aizzīmju saraksti nav atrasti."
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "Karte nav vajadzīga"
 
@@ -12619,6 +12680,14 @@ msgstr "Darbu vēl nav"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "Nē. PDF tiek nolasīts jūsu pārlūkprogrammā ar PDF.js bibliotēku, un fails nekad nepamet jūsu ierīci. Arī ielīmētais darba sludinājums tiek salīdzināts jūsu pārlūkprogrammā."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "Nē. Jūs aizpildāt laukus un izvēlaties tēmu, un lapa pielāgojas tālruņiem un datoriem. Joprojām varat mainīt krāsas, fontus, stūrus, izvēlni un sadaļu secību."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "Neviens, kamēr to nepublicējat. Pēc tam to var atvērt ikviens, kam ir saite, ja vien neaizsargājat to ar paroli. Jūs izvēlaties, vai meklētājprogrammas drīkst to rādīt; jauna konta portfolio tajās neparādās pirmās septiņas dienas."
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "Nav jūsu CV · pievienojiet tikai tad, ja patiess"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "Nav iekļauts"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "Atveriet AI iestatījumus"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "Atveriet jebkuru tēmu un apskatiet visu parauga lapu. Tēmu varat mainīt jebkurā laikā. Saturs nemainās."
 
@@ -13725,6 +13796,10 @@ msgstr "Parole"
 msgid "Password changed"
 msgstr "Parole nomainīta"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "Aizsardzība ar paroli"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "Ielīmējiet darba sludinājumu…"
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "Ielīmējiet saiti"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Ielīmējiet saiti no Behance, GitHub, Figma, YouTube vai jebkuras publiskas lapas, un virsraksts, kopsavilkums un attēls aizpildīsies. Vai augšupielādējiet attēlus un uzrakstiet stāstu pats."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Rezumi lietotāji"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "mēnesī vai {yearly} gadā"
 
@@ -14123,6 +14203,7 @@ msgstr "Attēlu skatītājs"
 msgid "Pictures"
 msgstr "Attēli"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "Attēli un PDF faili"
@@ -14264,6 +14345,7 @@ msgstr "Pulē"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "Ziņojumi par portfolio"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "Portfolio pārrakstīšana"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "Portfolio tēmas"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "Jautājumi"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "Jautājumi par ATS pārbaudītāju"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "Jautājumi par portfolio veidošanas rīku"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Rezumi pārlūka paplašinājums"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Rezumi pārlūkiem Chrome un Edge"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi ir bezmaksas portfolio mājaslapu veidošanas rīks darba meklētājiem un ārštata speciālistiem. Pieredze, izglītība un prasmes aizpildās no jūsu CV; jūs pievienojat projektus, kas tās pamato, un publicējat adresē rezumi.app/your-name."
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "Rezumi apkopo darba meklējumus vienuviet: CV, vēstules, visus pieteikumus un turpmākās intervijas."
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "Apskatiet, kā darbojas portfolio"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "Uzziniet apmeklētāju skaitu un lasiet ziņas, kas nosūtītas saziņas veidlapā."
 
@@ -16995,6 +17090,10 @@ msgstr "Skatīt gadījuma izpēti"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "Skatīt publicēto vietni"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "Skatīt tēmas"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "Sūtīt"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "Nosūtiet tiešu saiti uz gadījuma izpēti vai aizsargājiet visu portfolio, kamēr to vēlaties rādīt tikai dažiem cilvēkiem."
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "Dalīties"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "Kopīgojiet sev ērtā veidā"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "Parādiet sadaļu Kontakti vai ievadā pievienojiet e-pasta vai WhatsApp pogu."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "Parādiet savu darbu"
 
@@ -18121,6 +18223,10 @@ msgstr "Sākt no nulles"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "Sāciet no nulles vai importējiet esošo CV. Bezmaksas plānu varat izmantot tik ilgi, cik nepieciešams."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "Sāciet ar to, kas jums ir"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "Sākt no CV"
@@ -18466,11 +18572,11 @@ msgstr "Piemērota"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "Der jebkurai nozarei, no izstrādātājiem līdz konsultantiem."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "Der jebkurai nozarei, no finansēm un konsultācijām līdz plānošanai un pētniecībai."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "Pārslēdziet modeli"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "Mainiet veidnes bez pārrakstīšanas"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "Mainiet tēmas, kad vien vēlaties, nezaudējot saturu. Pēc tam kopīgojiet vienu adresi vai saiti tieši uz vienu projektu."
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "Šo darba telpu nevarēja ielādēt."
 msgid "Threads"
 msgstr "Pavedieni"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "Trīs soļi līdz lapai, ko varat nosūtīt"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "Saīsināt"
@@ -21420,6 +21534,10 @@ msgstr "Izmantot www.{0}"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "Izmantojiet redaktora parasto aizzīmju sarakstu, lai nejauši glifi nenokļūtu teikuma vidū."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "Izmantojiet savu Rezumi profilu vai CV. To var importēt no PDF vai LinkedIn. Vārds, pieredze, izglītība un prasmes aizpildās un saglabājas aktuālas."
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "Izmantots"
@@ -21692,6 +21810,10 @@ msgstr "skatījumi · 30 dienas"
 msgid "Visa sponsorship"
 msgstr "Atbalsts vīzas saņemšanai"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "Apmeklētāju statistika"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "Apmeklētāji"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "Apmeklētāji un ziņas"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "Apmeklētāji pēc valsts un ierīces"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "Ko redz cilvēks"
 msgid "What are you working on?"
 msgstr "Pie kā jūs strādājat?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "Ko parādīt, ja man nav darba pieredzes?"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "Kas mainījās? Atstājiet tukšu, ja nevarat to pamatot."
@@ -22039,6 +22170,10 @@ msgstr "Kuras intervijas atbildes man vajadzētu vingrināt?"
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "Kas ir MI kredīts?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "Kas ir bez maksas un ko pievieno Plus"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "Plāna beigās nekas netiek bloķēts vai dzēsts. Visus dokumentus vara
 msgid "When do they need your answer?"
 msgstr "Līdz kuram laikam viņiem vajadzīga jūsu atbilde?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "Kad labāk noderēs cits mājaslapu veidošanas rīks?"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "Kad piesakāties tiešsaistē, darba devēja kandidātu atlases sistēma (ATS) saglabā jūsu failu, pārvērš to vienkāršā tekstā un sadala šo tekstu laukos: vārds, kontaktinformācija, amati, darba devēji, datumi, izglītība un prasmes. Pēc tam personāla atlases speciālisti šajos laukos meklē un filtrē."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "Kad vajag interneta veikalu, emuāru vai brīvi maketējamu lapu. Rezumi pēc tēmas izveido vienu personīgo portfolio ar atsevišķu lapu katram projektam."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "Balts un gaisīgs: elegants vārds serifā, labā sānjosla atdalīta ar
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "Baltu vai neredzamu tekstu programmatūra nolasa, un personāla atlases speciālisti to uztver kā mēģinājumu apmānīt meklēšanu. Pārbaudītājs to atzīmē."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "Kas var redzēt manu portfolio?"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "Darba skats"
 msgid "Work: {0}"
 msgstr "Darbs: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "Darbi"
@@ -22646,6 +22794,10 @@ msgstr "Jā, Indonēzijā varat maksāt rūpijās ar QRIS no jebkuras bankas vai
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "Jā, jebkurā plānā. Pievienojiet OpenAI, Anthropic, Google Gemini, OpenRouter vai cita pakalpojuma atslēgu un maksājiet tieši pakalpojuma sniedzējam. Rezumi kredīti netiek tērēti. Bez atslēgas vai kredītiem MI pakalpojumam nekas netiek sūtīts."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "Jā, ar Plus vai Pro AI. Pievienojiet sev piederošu domēnu, pievienojot divus DNS ierakstus, un Rezumi iestatīs HTTPS. Bezmaksas plānā jūsu adrese ir rezumi.app/your-name."
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "Jā. Pirmais Plus abonements sākas ar {plusTrialDays} bezmaksas dienām. Dodo Payments maksājuma lapā prasa karti, bet naudu ietur tikai pēc izmēģinājuma. Dažas dienas iepriekš saņemsiet atgādinājumu e-pastā. Atceļot izmēģinājuma laikā, nekas nav jāmaksā."
@@ -22657,6 +22809,10 @@ msgstr "Jā. Importējiet PDF failu, LinkedIn datu eksportu vai JSON Resume fail
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "Jā. Tas ir bezmaksas, konts nav vajadzīgs, un varat pārbaudīt tik daudz failu, cik vēlaties."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "Jā. Sāciet ar profilu, ierakstiet vārdu un profesionālo virsrakstu un pievienojiet darbus. Vēlāk varat pāriet uz CV."
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "Jūsu CV virsraksts ir mainīts. Vēstule arī atjaunināta."
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "Jūsu iniciāļi no 3D kubiem, kurus apmeklētāji var apgāzt, lapā no bieziem, nospiežamiem blokiem."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "Sava krāsa (hex)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "Savs domēns"
 
@@ -23477,6 +23634,10 @@ msgstr "Profils ir mainīts citur. Pārbaudiet jaunumus un saglabājiet vēlreiz
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "Jūsu profils, dokumenti un pieteikumi JSON formātā vienā ZIP failā"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "Jūsu projekti un to rezultāti"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

@@ -726,8 +726,10 @@ msgstr "Prikazanih {0} od {1} plačanih oglasov"
 msgid "{0} per reply"
 msgstr "{0} na odgovor"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "Predogled teme portfelja {0}"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "{total} predlog. Od tega {free} brezplačnih."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "{total} tem za vsa področja"
 
@@ -1580,7 +1583,7 @@ msgstr "95 %"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "Papirnata 3D-pokrajina iz vašega imena z razdelki, zloženimi kot izrezani listi."
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "Velik naslov dela zgodbe"
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "Tehnični načrt vaše kariere: risalna mreža, kotne črte in žigosane oznake."
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "Predogled strani ob vsaki spremembi"
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "Živa 3D-tkanina, stkana iz vašega imena, s pasovi njenega vzorca vzdolž celotne strani."
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "Enostransko spletno mesto na lastnem naslovu, ustvarjeno iz vašega profila in vašega dela."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "Stran za vsak projekt, geslo po potrebi"
 
@@ -1797,7 +1801,7 @@ msgstr "Stran je zasukana."
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "Naslikan vrt obdaja vašo predstavitev, dela pa imajo obokane okvirje."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "Profil (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "Mirna galerija: izbrana serifna pisava, široki robovi in vaša dela v velikem formatu."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "Skeniran dokument ali slika besedila"
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "Sitotiskani plakat: vaša fotografija iz velikih pik v dveh barvah in ime čez vso stran."
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "Razdeljena glava z imenom na eni strani in podatki za stik za tanko črt
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "Razdeljen zaslon: predstavitev ostane ob strani, ob njej pa se pomika vaša zgodba."
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "Časovno razporejen načrt, vaš uvod, zgodbe, ki jih pripravite, in vpr
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "Vrteči se 3D-kristal ob vašem imenu lomi svetlobo v barve na temni, zračni strani."
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "Vinilna plošča obroblja vaš portret, projekti pa sestavljajo oštevilčen seznam skladb."
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "Dodaj slike"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "Dodajte slike, videoposnetke, datoteke PDF in številke, ki kažejo spremembo."
 
@@ -2697,6 +2702,10 @@ msgstr "V nastavitvah dodajte svojo povezavo z umetno inteligenco ali izberite R
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "Dodajte številko WhatsApp v razdelek Stik, da se gumb prikaže."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "Dodajte svoja dela"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "Poslovanje"
 msgid "Business card"
 msgstr "Vizitka"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "Vizitka s kodo QR"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "Vizitke za tisk"
@@ -4141,6 +4154,10 @@ msgstr "Klici po ponudnikih"
 msgid "Can I import a resume I already have?"
 msgstr "Ali lahko uvozim življenjepis, ki ga že imam?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "Ali lahko naredim portfelj brez življenjepisa?"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "Ali lahko plačam s QRIS?"
@@ -4148,6 +4165,10 @@ msgstr "Ali lahko plačam s QRIS?"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "Ali lahko uporabim svoj ključ za umetno inteligenco?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "Ali lahko uporabim svojo domeno?"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "Študije primerov"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "Študije primerov z rezultati"
 
@@ -4688,6 +4710,10 @@ msgstr "Izberite sliko"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "V aplikaciji Write izberite življenjepis, ki bo ustrezal njegovemu dizajnu. Do takrat pa ima pismo svoje."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "Izberite temo in objavite"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Izberite datoteko WebM, MP4, MP3, WAV ali Ogg do 2 MB."
@@ -4772,6 +4798,10 @@ msgstr "Mesto ali regija na strani"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "Pojasni"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "Študijske naloge, zaključni projekt, prostovoljstvo, tekmovanja ali nekaj, kar ste naredili za vajo. Pri vsakem delu povejte, kakšna je bila naloga, kaj ste naredili sami in kako se je izteklo."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "Kontaktni email"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "Obrazec za stik"
 
@@ -7103,6 +7134,10 @@ msgstr "DNS kaže na Rezumi"
 msgid "DNS records"
 msgstr "Zapisi DNS"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "Ali moram znati programirati ali oblikovati?"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "Za"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "za 30 dni ali {yearly} na leto"
 
@@ -8640,11 +8676,11 @@ msgstr "Za ustvarjalce, samostojne podjetnike in študente."
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "Za ljudi v kulturi, obrti, modi in gostinstvu, za pisce in fotografe."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "Za oblikovalce ter ljudi iz znamk in produktov, ki si želijo ostati v spominu."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "Za oblikovalce, oblikovalske inženirje in premišljene ustvarjalce."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "Za oblikovalce, ilustratorje, glasbenike, tržnike in vse, ki želijo izstopati."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "Za razvijalce, podatkovne strokovnjake in IT."
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "Za razvijalce, podatkovne strokovnjake, produktne oblikovalce in ustvarjalce iger."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "Za vsako: situacija, naloga, vaše dejanje, rezultat, refleksija. Izpust
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "Za inženirje, arhitekte ter produktne in projektne vodje."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "Za finance, svetovanje, državna podjetja, vodje in diplomante, ki išč
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "Za ilustratorje, pisce in cvetlične oblikovalce."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "Za LibreOffice in druge odprtokodne urejevalnike. Postavitev je poenosta
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "Za glasbenike, producente in vizualne ustvarjalce."
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "Za fotografe, oblikovalce, stiliste in umetnike."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "Za portale ali zaposlovalce, ki zahtevajo Word. Postavitev je poenostavl
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "Za ljudi iz produktov, tehnologije, trženja in zagonskih podjetij."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "Goljufija ali prevara"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "Brezplačno {trialDays} dni, nato letno podaljšanje do preklica."
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "Brezplačno v vsakem paketu. Stran z oglasom prebere le na vašo zahtevo in ničesar ne klikne namesto vas."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "Brezplačni paket, brez kartice in brez kode."
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "Brezplačni paket brez kartice. Prenos PDF brez vodnega žiga."
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "Brezplačna spletna stran za portfolio"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "Glede na vaš časovni pas"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "Kartice iz motnega stekla, ki lebdijo nad žarečim barvnim ozadjem."
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "»Pridobi povratne informacije« pošlje vprašanje, vaš odgovor, ta oglas in vaše zgodbe. Prejemnik: {providerName}."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "Postanite vidni"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "Skrij fotografijo"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "Skrij oznako Ustvarjeno z Rezumi"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "Vključi oglase brez navedene plače"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "Vključeno"
 
@@ -11321,6 +11369,14 @@ msgstr "Glavna navigacija"
 msgid "Make"
 msgstr "Ustvari"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "Brezplačna spletna stran za portfolio iz življenjepisa"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "Brezplačna spletna stran za portfolio iz življenjepisa. Dodajte projekte, izberite med {themeCount} temami in delite povezavo. Brez kode in brez kartice."
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "Nastavi kot privzeto"
@@ -11675,6 +11731,10 @@ msgstr "Mesečno ponavljajoče se plačilo, brez davka"
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "Meseci"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "Več o orodju za izdelavo portfelja"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "Alinejnih seznamov ni bilo mogoče najti."
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "Kartica ni potrebna"
 
@@ -12619,6 +12680,14 @@ msgstr "Še ni del"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "Ne. PDF se prebere v vašem brskalniku s knjižnico PDF.js in datoteka nikoli ne zapusti vaše naprave. Tudi prilepljeni oglas za delo se primerja v vašem brskalniku."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "Ne. Izpolnite polja in izberete temo, stran pa se prilagodi telefonom in računalnikom. Še vedno lahko spremenite barve, pisave, vogale, meni in vrstni red razdelkov."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "Nihče, dokler ga ne objavite. Potem ga lahko odpre vsak, ki ima povezavo, razen če ga zaščitite z geslom. Sami izberete, ali ga smejo prikazovati iskalniki; portfelj novega računa se v njih prvih sedem dni ne pojavi."
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "Ni v vašem življenjepisu · dodajte samo, če je res"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "Ni vključeno"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "Odprite nastavitve AI"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "Odprite poljubno temo in si oglejte celotno vzorčno stran. Temo lahko kadar koli zamenjate. Vsebina ostane enaka."
 
@@ -13725,6 +13796,10 @@ msgstr "Geslo"
 msgid "Password changed"
 msgstr "Geslo spremenjeno"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "Zaščita z geslom"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "Prilepite objavo za delo ..."
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "Prilepite povezavo"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Prilepite povezavo z Behance, GitHub, Figma, YouTube ali katere koli javne strani in naslov, povzetek ter slika se izpolnijo. Lahko pa naložite slike in zgodbo napišete sami."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "Uporabniki Rezumi"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "na mesec ali {yearly} na leto"
 
@@ -14123,6 +14203,7 @@ msgstr "Prikazovalnik slik"
 msgid "Pictures"
 msgstr "Slike"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "Slike in datoteke PDF"
@@ -14264,6 +14345,7 @@ msgstr "Brušenje"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "Prijave portfeljev"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "Preoblikovanje portfelja"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "Teme portfelja"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "Vprašanja"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "Vprašanja o preverjalniku ATS"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "Vprašanja o orodju za izdelavo portfelja"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Razširitev Rezumi za brskalnik"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Rezumi za Chrome in Edge"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "Rezumi je brezplačno orodje za izdelavo spletne strani s portfeljem za iskalce dela in samostojne delavce. Izkušnje, izobrazba in spretnosti se izpolnijo iz življenjepisa; vi dodate projekte, ki stojijo za njimi, in objavite na rezumi.app/your-name."
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "Z Rezumi imate celotno iskanje zaposlitve na enem mestu: življenjepis, pisma, vse prijave in intervjuje, ki sledijo."
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "Oglejte si, kako deluje portfelj"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "Preverite, koliko ljudi je obiskalo stran, in preberite sporočila iz obrazca za stik."
 
@@ -16995,6 +17090,10 @@ msgstr "Oglej si študijo primera"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "Oglej si objavljeno stran"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "Oglejte si teme"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "Pošlji"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "Pošljite povezavo neposredno do študije primera ali zaklenite celoten portfelj, dokler ga želite deliti le z izbranimi."
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "Delite"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "Delite po svoje"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "Prikažite razdelek Stik ali v uvod dodajte gumb E-pošta ali WhatsApp."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "Pokažite svoje delo"
 
@@ -18121,6 +18223,10 @@ msgstr "Začni od začetka"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "Začnite od začetka ali uvozite obstoječi življenjepis. Brezplačni paket je na voljo, dokler ga potrebujete."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "Začnite s tem, kar imate"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "Začni iz življenjepisa"
@@ -18466,11 +18572,11 @@ msgstr "Primerna za"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "Primerna za vsako področje, od razvijalcev do svetovalcev."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "Primerna za vsako področje, od financ in svetovanja do načrtovanja in raziskav."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "Preklopni model"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "Menjajte predloge brez prepisovanja"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "Teme menjajte, kadar koli želite, brez izgube vsebine. Nato delite en naslov ali povezavo neposredno na posamezen projekt."
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "Tega delovnega prostora ni bilo mogoče naložiti."
 msgid "Threads"
 msgstr "Niti"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "Trije koraki do strani, ki jo lahko pošljete"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "Zgosti"
@@ -21420,6 +21534,10 @@ msgstr "Uporabi www.{0}"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "Uporabite navaden alinejni seznam svojega urejevalnika, da se naključni znaki ne znajdejo sredi stavka."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "Uporabite svoj profil Rezumi ali življenjepis. Uvozite ga lahko iz PDF-ja ali LinkedIna. Ime, izkušnje, izobrazba in spretnosti se izpolnijo in ostanejo posodobljeni."
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "Uporabljeno"
@@ -21692,6 +21810,10 @@ msgstr "ogledov · 30 dni"
 msgid "Visa sponsorship"
 msgstr "Pomoč pri pridobitvi vizuma"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "Statistika obiskovalcev"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "Obiskovalci"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "Obiskovalci in sporočila"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "Obiskovalci po državah in napravah"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "Kaj vidi človek"
 msgid "What are you working on?"
 msgstr "Na čem delate?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "Kaj lahko pokažem, če nimam delovnih izkušenj?"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "Kaj se je spremenilo? Pustite prazno, če tega ne morete podpreti."
@@ -22039,6 +22170,10 @@ msgstr "Katere odgovore za intervju naj vadim?"
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "Kaj je kredit za umetno inteligenco?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "Kaj je brezplačno in kaj doda Plus"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "Ob koncu paketa se nič ne zaklene ali izbriše. Vse dokumente lahko še
 msgid "When do they need your answer?"
 msgstr "Do kdaj potrebujejo vaš odgovor?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "Kdaj je primernejše drugo orodje za izdelavo spletnih strani?"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "Ko se prijavite prek spleta, delodajalčev sistem za sledenje kandidatom (ATS) shrani vašo datoteko, jo pretvori v golo besedilo in to besedilo razvrsti v polja: ime, kontaktni podatki, nazivi delovnih mest, delodajalci, datumi, izobrazba in znanja. Kadroviki nato po teh poljih iščejo in filtrirajo."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "Ko potrebujete spletno trgovino, blog ali stran s poljubno postavitvijo. Rezumi iz teme naredi en osebni portfelj, z ločeno stranjo za vsak projekt."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "Belo in zračno: elegantno serifno ime, desno stransko vrstico ločuje e
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "Belo ali nevidno besedilo programi preberejo, kadroviki pa ga razumejo kot poskus prelisičiti iskanje. Preverjalnik ga označi."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "Kdo lahko vidi moj portfelj?"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "Ogled dela"
 msgid "Work: {0}"
 msgstr "Delo: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "Dela"
@@ -22646,6 +22794,10 @@ msgstr "Da, v Indoneziji lahko plačate v rupijah s QRIS iz katere koli bančne 
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "Da, v vsakem paketu. Dodajte ključ ponudnika OpenAI, Anthropic, Google Gemini, OpenRouter ali drugega ponudnika in plačujte neposredno njemu. Krediti Rezumi se ne porabijo. Brez ključa ali kreditov se storitvi umetne inteligence nič ne pošlje."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "Da, s paketom Plus ali Pro AI. Povežite svojo domeno tako, da dodate dva zapisa DNS, in Rezumi nastavi HTTPS. V brezplačnem paketu je vaš naslov rezumi.app/your-name."
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "Da. Prva naročnina Plus se začne z {plusTrialDays} brezplačnimi dnevi. Dodo Payments ob naročilu zahteva kartico, zaračuna pa šele po preizkusu. Nekaj dni prej vam pošlje e-poštni opomnik. Če naročnino prekličete med preizkusom, ne plačate ničesar."
@@ -22657,6 +22809,10 @@ msgstr "Da. Uvozite PDF, izvoz podatkov LinkedIn ali datoteko JSON Resume in nad
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "Da. Je brezplačen, ne potrebuje računa in preveri poljubno število datotek."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "Da. Začnite s profilom, vpišite ime in naslovno vrstico ter dodajte svoja dela. Pozneje lahko preklopite na življenjepis."
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "Vaš naslov se je spremenil v življenjepisu. Tudi pismo je posodobljeno
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "Vaše začetnice iz 3D-kock, ki jih obiskovalci lahko prevrnejo, na strani iz debelih blokov, ki se dajo pritisniti."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "Lastna barva (hex)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "Lastna domena"
 
@@ -23477,6 +23634,10 @@ msgstr "Vaš profil je bil spremenjen drugje. Preglejte novosti in znova shranit
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "Vaš profil, dokumenti in prijave v obliki JSON v eni datoteki ZIP"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "Vaši projekti in kaj je iz njih nastalo"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"

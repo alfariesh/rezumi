@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const mocks = vi.hoisted(() => ({
-	env: { APP_URL: "https://rezumi.app" },
+	env: { APP_URL: "https://rezumi.app", PORTFOLIO_MODE: "on" } as { APP_URL: string; PORTFOLIO_MODE?: string },
 	serveStatic: vi.fn(() => vi.fn()),
 }));
 
@@ -283,7 +283,32 @@ describe("web app fallback classification", () => {
 		});
 	});
 
-	describe.each(["ats-checker", "resume-templates"])("the %s page", (path) => {
+	it("has no portfolio page until portfolios are open to everyone", async () => {
+		mocks.env.PORTFOLIO_MODE = "admins";
+		try {
+			for (const path of ["/portfolio", "/id/portfolio"]) {
+				const response = await handleWebApp(new Request(`https://rezumi.app${path}`));
+				expect(response.status).toBe(404);
+				expect(response.headers.get("X-Robots-Tag")).toBe("noindex, follow");
+			}
+		} finally {
+			mocks.env.PORTFOLIO_MODE = "on";
+		}
+	});
+
+	it("describes the portfolio builder and its price in structured data", async () => {
+		vi.mocked(fs.readFile).mockResolvedValue("<html><head></head><body></body></html>");
+		const html = await (await handleWebApp(new Request("https://rezumi.app/portfolio"))).text();
+		const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+		expect(data["@graph"][1]).toMatchObject({
+			name: "Rezumi portfolio website builder",
+			url: "https://rezumi.app/portfolio",
+			isAccessibleForFree: true,
+		});
+		expect(data["@graph"][1].offers.length).toBeGreaterThan(1);
+	});
+
+	describe.each(["ats-checker", "portfolio", "resume-templates"])("the %s page", (path) => {
 		const shell = `<html><head><title>Rezumi — Resume builder</title><meta name="description" content="Marketing copy."></head><body></body></html>`;
 
 		it("serves an indexable shell rather than a 404", async () => {
@@ -298,7 +323,7 @@ describe("web app fallback classification", () => {
 
 		it("serves the prerendered page in the requested locale, with its own title on the social cards", async () => {
 			vi.mocked(fs.readFile).mockImplementation((path) => {
-				const match = String(path).match(/dist-prerender\/(?:ats-checker|resume-templates)\/(.+)\.html$/);
+				const match = String(path).match(/dist-prerender\/(?:ats-checker|portfolio|resume-templates)\/(.+)\.html$/);
 				if (!match) return Promise.resolve(shell);
 				return Promise.resolve(
 					`<html><head><title>ATS-Prüfung &amp; mehr</title><meta name="description" content="Lesbar?"></head><body><div id="app">${match[1]}</div></body></html>`,

@@ -53,6 +53,7 @@ describe("locale paths", () => {
 	it("prefixes the marketing pages and leaves other paths alone", () => {
 		expect(localizedPath("/", "id-ID")).toBe("/id");
 		expect(localizedPath("/resume-templates", "pt-BR")).toBe("/pt-br/resume-templates");
+		expect(localizedPath("/portfolio", "id-ID")).toBe("/id/portfolio");
 		expect(localizedPath("/ats-checker/", "de-DE")).toBe("/de/ats-checker");
 		expect(localizedPath("/ats-checker", "en-US")).toBe("/ats-checker");
 		expect(localizedPath("/dashboard", "de-DE")).toBe("/dashboard");

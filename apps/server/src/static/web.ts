@@ -7,7 +7,8 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { env } from "@rezumi/env/server";
 import { jsonLdScript, socialMetaTags } from "@rezumi/pdf/web-page-document";
 import { templateSample } from "@rezumi/resume/template-sample";
-import { currencyForLocale, PLANS, toMajorUnits } from "@rezumi/schema/billing";
+import { currencyForLocale, FREE_PORTFOLIO_THEMES, PLANS, toMajorUnits } from "@rezumi/schema/billing";
+import { portfolioThemeLineup } from "@rezumi/schema/portfolio/themes";
 import { formerTemplateSuccessor, templateLineup, templateSchema, templateSummaries } from "@rezumi/schema/templates";
 import { isAppSectionPath, RESERVED_PROFILE_SEGMENTS, RESERVED_SEGMENTS } from "@rezumi/utils/app-paths";
 import {
@@ -52,7 +53,7 @@ const prerenderRoot = `${staticRoot}-prerender`;
  * Without an entry here the fallback below returns 404 for the path in production — the dev Vite
  * server serves the shell for anything, so this failure only ever shows up once deployed.
  */
-const indexableAppPaths = new Set(["/ats-checker", "/resume-templates"]);
+const indexableAppPaths = new Set(["/ats-checker", "/portfolio", "/resume-templates"]);
 /**
  * Public pages the SPA owns that must stay out of search results: the page the browser opens when the Rezumi extension is
  * removed (`chrome.runtime.setUninstallURL`). Served like an app page: the shell, `noindex, follow`.
@@ -258,6 +259,8 @@ function htmlResponse(
 const ROOT_TITLE = "Resume builder with ATS check and AI tailoring | Rezumi";
 const ROOT_DESCRIPTION =
 	"Build an ATS-friendly resume, tailor it to every job and track each application. Start free, or unlock every template, Word export and AI.";
+const PORTFOLIO_TITLE = "Free portfolio website builder | Rezumi";
+const PORTFOLIO_DESCRIPTION = `Make a free portfolio website from your resume. Add your projects, choose from ${portfolioThemeLineup.length} themes and share one link. No code, no card needed.`;
 const ATS_CHECKER_TITLE = "Free ATS resume checker | Rezumi";
 const ATS_CHECKER_DESCRIPTION =
 	"Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.";
@@ -345,6 +348,9 @@ function homepageStructuredData(origin: string, locale: Locale, description: str
 				publisher: { "@id": `${origin}/#organization` },
 				featureList: [
 					"Resume editor with a live page preview",
+					...(env.PORTFOLIO_MODE === "on"
+						? [`Portfolio website builder with ${portfolioThemeLineup.length} themes and a page for each project`]
+						: []),
 					`${templateLineup.length} templates`,
 					"PDF, Word (DOCX), Markdown and JSON export",
 					"Import from PDF, LinkedIn and JSON Resume, or Word with an AI provider",
@@ -375,6 +381,38 @@ function atsCheckerStructuredData(origin: string, locale: Locale, description: s
 				offers: { "@type": "Offer", price: "0", priceCurrency: currencyForLocale(locale).toUpperCase() },
 				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "Rezumi", url: `${origin}/` },
 				provider: { "@id": `${origin}/#organization` },
+			},
+		],
+	};
+}
+
+/** The portfolio builder as an application of its own, so a search engine or assistant can name it and its price. */
+function portfolioStructuredData(origin: string, locale: Locale, description: string): StructuredData {
+	return {
+		"@context": "https://schema.org",
+		"@graph": [
+			organization(origin),
+			{
+				"@type": ["SoftwareApplication", "WebApplication"],
+				name: "Rezumi portfolio website builder",
+				url: pageUrlIn(origin, "/portfolio", locale),
+				description,
+				inLanguage: hreflangFor(locale),
+				applicationCategory: "DesignApplication",
+				operatingSystem: "Web",
+				isAccessibleForFree: true,
+				offers: planOffers(locale),
+				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "Rezumi", url: `${origin}/` },
+				publisher: { "@id": `${origin}/#organization` },
+				featureList: [
+					"Fills in experience, education and skills from a resume or profile",
+					`${portfolioThemeLineup.length} themes, ${FREE_PORTFOLIO_THEMES.length} of them free`,
+					"A page with its own address for each project",
+					"Pictures, metrics, video, PDFs and embeds",
+					"Contact form, password protection and a business card with a QR code",
+					"Visitor statistics",
+					"Your own domain with a paid plan",
+				],
 			},
 		],
 	};
@@ -571,6 +609,12 @@ const prerenderedPages: Record<string, PrerenderedPage> = {
 		meta: { title: ROOT_TITLE, description: ROOT_DESCRIPTION },
 		image: "banner.jpg",
 		structuredData: homepageStructuredData,
+	},
+	"/portfolio": {
+		name: "portfolio",
+		meta: { title: PORTFOLIO_TITLE, description: PORTFOLIO_DESCRIPTION },
+		image: "portfolio.jpg",
+		structuredData: portfolioStructuredData,
 	},
 	"/ats-checker": {
 		name: "ats-checker",
@@ -825,8 +869,11 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 	// other name is a 404 (the app shell says so).
 	const { locale: addressLocale, path: addressPath } = splitLocalePath(pathname);
 	const templateId = templatePageId(addressPath);
-	if (templateId !== null && !templateSchema.safeParse(templateId).success) {
-		const successor = formerTemplateSuccessor(templateId);
+	const missingTemplate = templateId !== null && !templateSchema.safeParse(templateId).success;
+	// The portfolio builder has no page until portfolios are open to everyone.
+	const closedPortfolio = addressPath === "/portfolio" && env.PORTFOLIO_MODE !== "on";
+	if (missingTemplate || closedPortfolio) {
+		const successor = missingTemplate ? formerTemplateSuccessor(templateId) : undefined;
 		if (successor) {
 			const target = new URL(
 				localizedPath(`/resume-templates/${successor}`, addressLocale ?? defaultLocale),

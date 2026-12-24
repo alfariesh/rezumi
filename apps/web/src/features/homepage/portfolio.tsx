@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Chip } from "@heroui/react";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { portfolioThemeLineup } from "@rezumi/schema/portfolio/themes";
 import { Icon } from "@rezumi/ui/components/icon";
@@ -11,12 +12,12 @@ import { BentoCard } from "./bento-card";
 import { useSamplePerson } from "./sample-people";
 import { ThemePreview } from "./theme-preview";
 import { Container, SectionHeading, SectionTitle } from "./ui";
-import { themePicture } from "@/features/portfolio/themes";
+import { themeAudience, themePicture } from "@/features/portfolio/themes";
 
 type MiniBrowserProps = { address: string; className?: string; children: ReactNode };
 
 /** A browser window in miniature: three dots, the address, then the page. The page is a website, so it stays light. */
-function MiniBrowser({ address, className, children }: MiniBrowserProps) {
+export function MiniBrowser({ address, className, children }: MiniBrowserProps) {
 	return (
 		<div className={cn("light overflow-hidden rounded-xl bg-paper text-foreground shadow-page", className)}>
 			<div className="flex items-center gap-2 border-b border-separator bg-surface-secondary px-3 py-2">
@@ -73,7 +74,7 @@ function FromResumeGraphic() {
 }
 
 /** A case study card with its result as a metric widget, before and after. */
-function WorkGraphic() {
+export function WorkGraphic() {
 	const { companies } = useSamplePerson();
 	const company = companies[0];
 	return (
@@ -97,7 +98,7 @@ function WorkGraphic() {
 }
 
 /** The address, this week's visitors as a small bar chart and the messages from the contact form. */
-function AddressGraphic() {
+export function AddressGraphic() {
 	const { handle } = useSamplePerson();
 	const week = ["h-[30%]", "h-[45%]", "h-[35%]", "h-[60%]", "h-[50%]", "h-[85%]", "h-[70%]"];
 	return (
@@ -130,7 +131,7 @@ function AddressGraphic() {
 }
 
 /** A work page at its own address, with the portfolio closed behind a password. */
-function PrivateGraphic() {
+export function PrivateGraphic() {
 	const { handle } = useSamplePerson();
 	return (
 		<div className="absolute inset-0 flex items-start justify-center px-8 pt-10">
@@ -164,6 +165,79 @@ function PrivateGraphic() {
 	);
 }
 
+/** The step-by-step guide in the docs. */
+export function PortfolioGuideLink() {
+	return (
+		<a
+			href="/docs/guides/creating-a-portfolio"
+			className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline hover:underline-offset-4"
+		>
+			{t`See how a portfolio works`}
+			<Icon name="arrow-right" size={16} />
+		</a>
+	);
+}
+
+type ThemeGridProps = {
+	/** Shows each theme's plan. */
+	billingEnabled: boolean;
+	/** Says whom each theme suits, under its name. */
+	showAudience?: boolean;
+};
+
+/** Every theme as a picture with its name; selecting one opens its whole sample page (`ThemePreview`). */
+export function ThemeGrid({ billingEnabled, showAudience = false }: ThemeGridProps) {
+	const { i18n } = useLingui();
+	const [previewing, setPreviewing] = useState<PortfolioTheme | null>(null);
+
+	return (
+		<>
+			<ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+				{portfolioThemeLineup.map((theme) => (
+					<li key={theme.id}>
+						<button
+							type="button"
+							onClick={() => setPreviewing(theme.id)}
+							aria-label={t`Preview the ${theme.name} theme`}
+							className="group relative block w-full cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+						>
+							<img
+								{...themePicture(theme.id, i18n.locale)}
+								alt={t`${theme.name} portfolio theme preview`}
+								width={600}
+								height={375}
+								sizes="auto, (min-width: 1024px) 280px, 42vw"
+								loading="lazy"
+								decoding="async"
+								className="aspect-[600/375] w-full rounded-lg bg-surface-secondary object-cover shadow-surface"
+							/>
+							<span
+								aria-hidden="true"
+								className="absolute inset-0 grid place-items-center rounded-lg bg-foreground/35 opacity-0 transition-opacity duration-quick group-hover:opacity-100 group-focus-visible:opacity-100"
+							>
+								<span className="inline-flex items-center gap-1.5 rounded-full bg-overlay px-4 py-2 text-sm font-medium text-foreground shadow-overlay">
+									<Icon name="eye" size={16} />
+									{t`Preview`}
+								</span>
+							</span>
+						</button>
+						<div className="mt-3 flex items-center justify-between gap-2">
+							<p className="font-medium">{theme.name}</p>
+							{billingEnabled && (
+								<Chip size="sm" variant="soft" color={theme.plan === "free" ? "success" : "accent"}>
+									{theme.plan === "free" ? t`Free` : "Plus"}
+								</Chip>
+							)}
+						</div>
+						{showAudience && <p className="mt-1 text-body-sm text-pretty text-muted">{themeAudience(theme.id)}</p>}
+					</li>
+				))}
+			</ul>
+			<ThemePreview theme={previewing} onThemeChange={setPreviewing} billingEnabled={billingEnabled} />
+		</>
+	);
+}
+
 type PortfolioShowcaseProps = {
 	/** Plans apply to accounts: each theme shows its plan. Without plans every theme is open, so none is labelled. */
 	billingEnabled?: boolean;
@@ -176,8 +250,6 @@ type PortfolioShowcaseProps = {
 export function PortfolioShowcase({ billingEnabled = true }: PortfolioShowcaseProps) {
 	const { i18n } = useLingui();
 	const total = i18n.number(portfolioThemeLineup.length);
-	const [previewing, setPreviewing] = useState<PortfolioTheme | null>(null);
-
 	return (
 		<section
 			id="portfolio"
@@ -228,57 +300,19 @@ export function PortfolioShowcase({ billingEnabled = true }: PortfolioShowcasePr
 				<p className="mt-2 max-w-2xl text-pretty text-muted">
 					{t`Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same.`}
 				</p>
-				<ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-					{portfolioThemeLineup.map((theme) => (
-						<li key={theme.id}>
-							<button
-								type="button"
-								onClick={() => setPreviewing(theme.id)}
-								aria-label={t`Preview the ${theme.name} theme`}
-								className="group relative block w-full cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-							>
-								<img
-									{...themePicture(theme.id, i18n.locale)}
-									alt={t`${theme.name} portfolio theme preview`}
-									width={600}
-									height={375}
-									sizes="auto, (min-width: 1024px) 280px, 42vw"
-									loading="lazy"
-									decoding="async"
-									className="aspect-[600/375] w-full rounded-lg bg-surface-secondary object-cover shadow-surface"
-								/>
-								<span
-									aria-hidden="true"
-									className="absolute inset-0 grid place-items-center rounded-lg bg-foreground/35 opacity-0 transition-opacity duration-quick group-hover:opacity-100 group-focus-visible:opacity-100"
-								>
-									<span className="inline-flex items-center gap-1.5 rounded-full bg-overlay px-4 py-2 text-sm font-medium text-foreground shadow-overlay">
-										<Icon name="eye" size={16} />
-										{t`Preview`}
-									</span>
-								</span>
-							</button>
-							<div className="mt-3 flex items-center justify-between gap-2">
-								<p className="font-medium">{theme.name}</p>
-								{billingEnabled && (
-									<Chip size="sm" variant="soft" color={theme.plan === "free" ? "success" : "accent"}>
-										{theme.plan === "free" ? t`Free` : "Plus"}
-									</Chip>
-								)}
-							</div>
-						</li>
-					))}
-				</ul>
+				<ThemeGrid billingEnabled={billingEnabled} />
 
-				<a
-					href="/docs/guides/creating-a-portfolio"
-					className="mt-10 inline-flex items-center gap-1.5 font-medium text-accent hover:underline hover:underline-offset-4"
-				>
-					{t`See how a portfolio works`}
-					<Icon name="arrow-right" size={16} />
-				</a>
+				<div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+					<Link
+						to="/portfolio"
+						className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline hover:underline-offset-4"
+					>
+						{t`More about the portfolio builder`}
+						<Icon name="arrow-right" size={16} />
+					</Link>
+					<PortfolioGuideLink />
+				</div>
 			</Container>
-
-			<ThemePreview theme={previewing} onThemeChange={setPreviewing} billingEnabled={billingEnabled} />
 		</section>
 	);
 }

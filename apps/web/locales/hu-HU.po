@@ -726,8 +726,10 @@ msgstr "A(z) {1} kifizetett hirdetésből {0} jelent meg"
 msgid "{0} per reply"
 msgstr "{0} válaszonként"
 
+#. placeholder {0}: "Lugas"
 #. placeholder {0}: theme.name
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{0} portfolio theme preview"
 msgstr "A(z) {0} portfóliótéma előnézete"
 
@@ -1408,6 +1410,7 @@ msgid "{total} templates. {free} of them free."
 msgstr "{total} sablon, ebből {free} ingyenes."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "{total} themes for every field"
 msgstr "{total} téma minden szakterületre"
 
@@ -1580,7 +1583,7 @@ msgstr "95 százalék"
 
 #: src/features/portfolio/themes.ts
 msgid "A 3D paper landscape made from your name, with sections stacked like cut sheets."
-msgstr ""
+msgstr "A nevedből formált 3D-s papírtáj, kivágott lapokként egymásra rétegzett szakaszokkal."
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
@@ -1600,7 +1603,7 @@ msgstr "Nagy cím a történet egyik részéhez"
 
 #: src/features/portfolio/themes.ts
 msgid "A blueprint of your career: drafting grid, dimension lines and stamped labels."
-msgstr ""
+msgstr "A karriered tervrajza: szerkesztőrács, méretvonalak és pecsételt címkék."
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "A CAA record on this domain blocks its HTTPS certificate. Remove that record or allow the certificate authority, then check again."
@@ -1753,7 +1756,7 @@ msgstr "Élő előnézet minden szerkesztés mellett"
 
 #: src/features/portfolio/themes.ts
 msgid "A living 3D cloth woven from your name, with bands of its pattern all the way down the page."
-msgstr ""
+msgstr "A nevedből szőtt, élő 3D-s szövet, amelynek mintasávjai végigfutnak az oldalon."
 
 #: src/features/portfolio/themes.ts
 msgid "A magazine: your name as the masthead, a cover story and articles with reading times."
@@ -1788,6 +1791,7 @@ msgid "A one-page website at your own address, made from your Profile and your w
 msgstr "Egyoldalas webhely saját címen, a profilodból és a munkáidból."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "A page for every project, a password when you need one"
 msgstr "Minden projekthez külön oldal, szükség esetén jelszóval"
 
@@ -1797,7 +1801,7 @@ msgstr "Egy oldal el van forgatva."
 
 #: src/features/portfolio/themes.ts
 msgid "A painted garden surrounds your introduction, with arched frames for your work."
-msgstr ""
+msgstr "Festett kert veszi körül a bemutatkozásodat, a munkáidnak íves keretekkel."
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
@@ -1829,7 +1833,7 @@ msgstr "Profil (LinkedIn, GitHub…)"
 
 #: src/features/portfolio/themes.ts
 msgid "A quiet gallery: fine serif type, wide margins and your work shown large."
-msgstr ""
+msgstr "Csendes galéria: finom talpas betűk, széles margók és nagy méretben a munkáid."
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "A reminder to check in, shown as the next step until you do."
@@ -1857,7 +1861,7 @@ msgstr "Beszkennelt vagy képként mentett szöveg"
 
 #: src/features/portfolio/themes.ts
 msgid "A screen-printed poster: your photo in giant dots of two inks, your name as large as the page."
-msgstr ""
+msgstr "Szitanyomott plakát: a fotód két festék óriási pontjaiból, a neved akkora, mint az oldal."
 
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
@@ -1905,7 +1909,7 @@ msgstr "Osztott fejléc: egyik oldalon a név, a másikon hajszálvonal mögött
 
 #: src/features/portfolio/themes.ts
 msgid "A split screen: your intro stays at the side while your story scrolls beside it."
-msgstr ""
+msgstr "Osztott képernyő: a bemutatkozásod oldalt marad, miközben a történeted mellette gördül."
 
 #: src/features/career/coach-chat.tsx
 msgid "A story you've since deleted"
@@ -1929,11 +1933,11 @@ msgstr "Időzített terv, a nyitásod, a magaddal viendő történetek és a fel
 
 #: src/features/portfolio/themes.ts
 msgid "A turning 3D crystal that splits light into color beside your name, on a dark, spacious page."
-msgstr ""
+msgstr "Forgó 3D-s kristály bontja színekre a fényt a neved mellett, egy sötét, tágas oldalon."
 
 #: src/features/portfolio/themes.ts
 msgid "A vinyl record frames your portrait and your projects form a numbered track list."
-msgstr ""
+msgstr "Bakelitlemez keretezi a portrédat, a projektjeid pedig számozott dallistát alkotnak."
 
 #: src/features/ats-checker/messages.ts
 msgid "A web address is written without https://."
@@ -2516,6 +2520,7 @@ msgid "Add pictures"
 msgstr "Képek hozzáadása"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Add pictures, video, PDFs and the numbers that changed."
 msgstr "Adj hozzá képeket, videót, PDF-fájlokat és az eredményeket mutató számokat."
 
@@ -2697,6 +2702,10 @@ msgstr "Adj hozzá saját MI-kapcsolatot a Beállításokban, vagy válaszd a Re
 #: src/features/portfolio/editor/offer-forms.tsx
 msgid "Add your WhatsApp number in Contact, or the button won't show."
 msgstr "Adj meg WhatsApp-számot a Kapcsolat alatt, hogy a gomb megjelenjen."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Add your work"
+msgstr "Add hozzá a munkáidat"
 
 #. placeholder {0}: role.trim()
 #. placeholder {1}: company.trim()
@@ -4087,6 +4096,10 @@ msgstr "Üzlet"
 msgid "Business card"
 msgstr "Névjegykártya"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Business card with a QR code"
+msgstr "Névjegykártya QR-kóddal"
+
 #: src/features/portfolio/card/business-card-dialog.tsx
 msgid "Business cards to print"
 msgstr "Nyomtatható névjegykártyák"
@@ -4141,6 +4154,10 @@ msgstr "Hívások szolgáltatónként"
 msgid "Can I import a resume I already have?"
 msgstr "Importálhatok egy már meglévő önéletrajzot?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I make a portfolio without a resume?"
+msgstr "Készíthetek portfóliót önéletrajz nélkül?"
+
 #: src/features/homepage/faq.tsx
 msgid "Can I pay with QRIS?"
 msgstr "Fizethetek QRIS-szel?"
@@ -4148,6 +4165,10 @@ msgstr "Fizethetek QRIS-szel?"
 #: src/features/homepage/faq.tsx
 msgid "Can I use my own AI key?"
 msgstr "Használhatom a saját MI-kulcsomat?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Can I use my own domain?"
+msgstr "Használhatom a saját domainemet?"
 
 #: src/features/ats-checker/guide.tsx
 msgid "Can it check a Word file?"
@@ -4237,6 +4258,7 @@ msgid "Case studies"
 msgstr "Esettanulmányok"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Case studies with results"
 msgstr "Esettanulmányok eredményekkel"
 
@@ -4688,6 +4710,10 @@ msgstr "Válassz képet"
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
 msgstr "Válasszon önéletrajzot az Írásban, hogy illeszkedjen a tervéhez. Addig a levélnek megvan a maga."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Choose a theme and publish"
+msgstr "Válassz témát, és tedd közzé"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Choose a WebM, MP4, MP3, WAV or Ogg file up to 2 MB."
 msgstr "Válassz egy legfeljebb 2 MB-os WebM, MP4, MP3, WAV vagy Ogg fájlt."
@@ -4772,6 +4798,10 @@ msgstr "Város vagy régió az oldalon"
 #: src/features/career/workspace/fit.tsx
 msgid "Clarify"
 msgstr "Pontosítás"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Class assignments, a final project, volunteering, competitions, or something you made for practice. For each one, say what the task was, what you did yourself and how it turned out."
+msgstr "Órai feladatok, záróprojekt, önkéntes munka, versenyek vagy bármi, amit gyakorlásként készítettél. Mindegyiknél írd le, mi volt a feladat, te mit csináltál, és mi lett belőle."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5231,6 +5261,7 @@ msgid "Contact email"
 msgstr "Kapcsolattartási e-mail"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Contact form"
 msgstr "Kapcsolatfelvételi űrlap"
 
@@ -7103,6 +7134,10 @@ msgstr "A DNS a Rezumi felé mutat"
 msgid "DNS records"
 msgstr "DNS-rekordok"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Do I need to code or design?"
+msgstr "Kell tudnom programozni vagy tervezni?"
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/docs/header.tsx
 #: src/features/help/help-page.tsx
@@ -8622,6 +8657,7 @@ msgid "For"
 msgstr "Mert"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "for 30 days, or {yearly} a year"
 msgstr "30 napra, vagy évi {yearly}"
 
@@ -8640,11 +8676,11 @@ msgstr "Alkotóknak, szabadúszóknak és diákoknak."
 
 #: src/features/portfolio/themes.ts
 msgid "For culture, craft, fashion and hospitality people, writers and photographers."
-msgstr ""
+msgstr "A kultúra, a kézművesség, a divat és a vendéglátás szakembereinek, íróknak és fotósoknak."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, brand and product people who want to be remembered."
-msgstr ""
+msgstr "Tervezőknek, márka- és termékszakembereknek, akik emlékezetesek akarnak lenni."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, design engineers and thoughtful makers."
@@ -8652,7 +8688,7 @@ msgstr "Tervezőknek, tervezőmérnököknek és átgondoltan dolgozó alkotókn
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, illustrators, musicians, marketers and anyone who wants to stand out."
-msgstr ""
+msgstr "Tervezőknek, illusztrátoroknak, zenészeknek, marketingeseknek és mindenkinek, aki ki akar tűnni."
 
 #: src/features/portfolio/themes.ts
 msgid "For designers, photographers, architects and content creators."
@@ -8668,7 +8704,7 @@ msgstr "Fejlesztőknek, adatszakembereknek és informatikusoknak."
 
 #: src/features/portfolio/themes.ts
 msgid "For developers, data people, product designers and game makers."
-msgstr ""
+msgstr "Fejlesztőknek, adatszakembereknek, terméktervezőknek és játékkészítőknek."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "For each: situation, task, your action, result, reflection. Leave out numbers you're unsure of."
@@ -8676,7 +8712,7 @@ msgstr "Mindegyikhez: helyzet, feladat, a te tevékenységed, eredmény, tanuls�
 
 #: src/features/portfolio/themes.ts
 msgid "For engineers, architects, product and project managers."
-msgstr ""
+msgstr "Mérnököknek, építészeknek, termék- és projektmenedzsereknek."
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "For example, note which companies you sent this resume to, or links to the job descriptions."
@@ -8697,7 +8733,7 @@ msgstr "Pénzügyi és tanácsadói munkához, állami vállalatokhoz, vezetőkn
 
 #: src/features/portfolio/themes.ts
 msgid "For illustrators, writers and floral designers."
-msgstr ""
+msgstr "Illusztrátoroknak, íróknak és virágtervezőknek."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
@@ -8705,11 +8741,11 @@ msgstr "LibreOffice-hoz és más nyílt forráskódú szerkesztőkhöz. Az elren
 
 #: src/features/portfolio/themes.ts
 msgid "For musicians, producers and visual creators."
-msgstr ""
+msgstr "Zenészeknek, producereknek és vizuális alkotóknak."
 
 #: src/features/portfolio/themes.ts
 msgid "For photographers, designers, stylists and artists."
-msgstr ""
+msgstr "Fotósoknak, tervezőknek, stylistoknak és művészeknek."
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
@@ -8717,7 +8753,7 @@ msgstr "Portáloknak vagy toborzóknak, akik a Word-t kérik. Az elrendezés egy
 
 #: src/features/portfolio/themes.ts
 msgid "For product, tech, marketing and startup people."
-msgstr ""
+msgstr "A termék, a technológia, a marketing és a startupok szakembereinek."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
@@ -8805,6 +8841,7 @@ msgstr "Csalás vagy átverés"
 #: src/features/homepage/portfolio.tsx
 #: src/features/homepage/templates.tsx
 #: src/features/homepage/theme-preview.tsx
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/theme-gallery.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
@@ -8827,9 +8864,17 @@ msgstr "{trialDays} napig ingyenes, utána évente megújul lemondásig."
 msgid "Free on every plan. It reads a job page only when you ask, and clicks nothing for you."
 msgstr "Minden csomagban ingyenes. Csak kérésre olvassa be a hirdetést, és nem kattint helyetted."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Free plan, no card and no code."
+msgstr "Ingyenes csomag, bankkártya és kódolás nélkül."
+
 #: src/features/homepage/hero.tsx
 msgid "Free plan, no card needed. PDF downloads without a watermark."
 msgstr "Ingyenes csomag bankkártya nélkül. Vízjel nélküli PDF-letöltések."
+
+#: src/libs/seo.ts
+msgid "Free portfolio website builder"
+msgstr "Ingyenes portfólió weboldal készítés"
 
 #: src/features/billing/ai-source-menu.tsx
 msgid "free this time"
@@ -9005,7 +9050,7 @@ msgstr "Az időzónád alapján"
 
 #: src/features/portfolio/themes.ts
 msgid "Frosted glass cards floating over a glowing wash of color."
-msgstr ""
+msgstr "Tejüveg kártyák lebegnek egy izzó színfolyam fölött."
 
 #: src/features/profile/sources/source-review.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9068,6 +9113,7 @@ msgid "Get feedback sends the question, your answer, this posting and your stori
 msgstr "A Visszajelzés kérése elküldi a kérdést, a válaszodat, ezt a hirdetést és a történeteidet ide: {providerName}."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Get found"
 msgstr "Mutasd meg magad"
 
@@ -9435,6 +9481,7 @@ msgid "Hide photo"
 msgstr "Fotó elrejtése"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Hide the Made with Rezumi badge"
 msgstr "A Készült a Rezumival jelvény elrejtése"
 
@@ -9874,6 +9921,7 @@ msgid "Include jobs that don't list pay"
 msgstr "Fizetési adat nélküli állások is"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Included"
 msgstr "A csomag része"
 
@@ -11321,6 +11369,14 @@ msgstr "Fő navigáció"
 msgid "Make"
 msgstr "Létrehozás"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Make a free portfolio website from your resume"
+msgstr "Készíts ingyen portfólió weboldalt az önéletrajzodból"
+
+#: src/libs/seo.ts
+msgid "Make a free portfolio website from your resume. Add your projects, choose from {themeCount} themes and share one link. No code, no card needed."
+msgstr "Ingyenes portfólió weboldal az önéletrajzodból. Add hozzá a projektjeidet, válassz {themeCount} témából, és ossz meg egy linket. Kód és kártya nélkül."
+
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "Legyen az alapértelmezett"
@@ -11675,6 +11731,10 @@ msgstr "Havi ismétlődő díj adó nélkül"
 #: src/features/portfolio/metrics/metric-form.tsx
 msgid "Months"
 msgstr "Hónapok"
+
+#: src/features/homepage/portfolio.tsx
+msgid "More about the portfolio builder"
+msgstr "Bővebben a portfóliókészítőről"
 
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12231,6 +12291,7 @@ msgid "No bullet lists were found."
 msgstr "Nem található felsorolás."
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "No card needed"
 msgstr "Nem kell bankkártya"
 
@@ -12619,6 +12680,14 @@ msgstr "Még nincs munka"
 msgid "No. The PDF is read in your browser with the PDF.js library, and the file never leaves your device. A job posting you paste is compared in your browser too."
 msgstr "Nem. A PDF-et a böngésződ olvassa be a PDF.js könyvtárral, és a fájl soha nem hagyja el az eszközödet. A beillesztett álláshirdetéssel való összevetés is a böngésződben történik."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "No. You fill in fields and choose a theme, and the page adapts to phones and computers. You can still change the colors, fonts, corners, menu and order of sections."
+msgstr "Nem. Mezőket töltesz ki és témát választasz, az oldal pedig alkalmazkodik a telefonokhoz és a számítógépekhez. Ettől még módosíthatod a színeket, betűtípusokat, sarkokat, a menüt és a szakaszok sorrendjét."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Nobody until you publish it. After that, anyone with the link can open it, unless you protect it with a password. You choose whether search engines may list it; a new account's portfolio stays out of them for the first seven days."
+msgstr "Senki, amíg közzé nem teszed. Utána bárki megnyithatja, aki ismeri a linket, hacsak nem véded jelszóval. Te döntöd el, hogy a keresők listázhatják-e; egy új fiók portfóliója az első hét napban nem jelenik meg bennük."
+
 #: src/features/applications/components/list-view.tsx
 #: src/features/applications/document-options.ts
 #: src/features/portfolio/works/work-document.tsx
@@ -12739,6 +12808,7 @@ msgid "Not in your resume · add only if true"
 msgstr "Nem szerepel az önéletrajzában · csak akkor írja be, ha igaz"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Not included"
 msgstr "Nincs benne"
 
@@ -13237,6 +13307,7 @@ msgid "Open AI settings"
 msgstr "Nyissa meg az AI beállításokat"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Open any theme to scroll through a whole sample page. Switch themes at any time; your content stays the same."
 msgstr "Nyiss meg bármelyik témát, és görgesd végig a teljes mintaoldalt. A témát bármikor módosíthatod. A tartalmad megmarad."
 
@@ -13725,6 +13796,10 @@ msgstr "Jelszó"
 msgid "Password changed"
 msgstr "Jelszó módosítva"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Password protection"
+msgstr "Jelszavas védelem"
+
 #: src/features/portfolio/editor/password-group.tsx
 #: src/features/resume/share/share-panel.tsx
 msgid "Password removed"
@@ -13755,6 +13830,10 @@ msgstr "Álláshirdetés beillesztése…"
 #: src/features/portfolio/works/add-work/add-work-dialog.tsx
 msgid "Paste a link"
 msgstr "Illessz be egy linket"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Paste a link from Behance, GitHub, Figma, YouTube or any public page, and its title, summary and picture fill in. Or upload pictures and write the story yourself."
+msgstr "Illessz be egy linket a Behance-ről, GitHubról, Figmáról, YouTube-ról vagy bármely nyilvános oldalról, és a cím, az összefoglaló és a kép kitöltődik. Vagy tölts fel képeket, és írd meg te a történetet."
 
 #: src/features/portfolio/blocks/add-media-block.tsx
 msgid "Paste a link to Behance, Dribbble, GitHub, Figma, Medium or any site. The card fills itself in."
@@ -13964,6 +14043,7 @@ msgid "People using Rezumi"
 msgstr "A Rezumi felhasználói"
 
 #: src/features/homepage/pricing.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "per month, or {yearly} a year"
 msgstr "havonta, vagy évi {yearly}"
 
@@ -14123,6 +14203,7 @@ msgstr "Képnézegető"
 msgid "Pictures"
 msgstr "Képek"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/works/storage-meter.tsx
 msgid "Pictures and PDFs"
 msgstr "Képek és PDF-ek"
@@ -14264,6 +14345,7 @@ msgstr "Csiszolás"
 #: src/features/assistant/assistant-panel.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/footer.tsx
 #: src/features/homepage/ui.tsx
 #: src/features/portfolio/admin/reports-page.tsx
 #: src/features/portfolio/admin/review-page.tsx
@@ -14297,6 +14379,10 @@ msgstr "Portfólióbejelentések"
 #: src/features/billing/credits.ts
 msgid "Portfolio rewrite"
 msgstr "Portfólió átírása"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Portfolio themes"
+msgstr "Portfóliótémák"
 
 #: src/features/portfolio/errors.ts
 msgid "Portfolios aren't available for your account right now."
@@ -14946,6 +15032,10 @@ msgstr "Kérdések"
 #: src/features/ats-checker/guide.tsx
 msgid "Questions about the ATS checker"
 msgstr "Kérdések az ATS-ellenőrzőről"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Questions about the portfolio builder"
+msgstr "Kérdések a portfóliókészítőről"
 
 #: src/features/career/offers.tsx
 msgid "Questions copied"
@@ -16316,6 +16406,10 @@ msgstr "Rezumi böngészőbővítmény"
 msgid "Rezumi for Chrome and Edge"
 msgstr "Rezumi Chrome és Edge böngészőhöz"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Rezumi is a free portfolio website builder for job seekers and freelancers. Your experience, education and skills fill in from your resume; you add the projects behind them and publish at rezumi.app/your-name."
+msgstr "A Rezumi ingyenes portfólió weboldal készítő álláskeresőknek és szabadúszóknak. A tapasztalatod, tanulmányaid és készségeid az önéletrajzodból töltődnek ki; te hozzáadod a mögöttük álló projekteket, és közzéteszed a rezumi.app/your-name címen."
+
 #: src/features/homepage/introduction.tsx
 msgid "Rezumi keeps your whole job search in one place: the resume, the letters, every application and the interviews that follow."
 msgstr "A Rezumi egy helyen tartja az álláskeresésedet: az önéletrajzot, a leveleket, minden jelentkezést és az utánuk következő interjúkat."
@@ -16974,6 +17068,7 @@ msgid "See how a portfolio works"
 msgstr "Nézd meg, hogyan működik a portfólió"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "See how many people visited, and read what they sent through your contact form."
 msgstr "Nézd meg, hányan látogatták meg az oldalad, és olvasd el a kapcsolatfelvételi űrlapon küldött üzeneteiket."
 
@@ -16995,6 +17090,10 @@ msgstr "Esettanulmány megtekintése"
 #: src/features/portfolio/works/work-document.tsx
 msgid "See the live site"
 msgstr "Közzétett oldal megtekintése"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "See the themes"
+msgstr "Nézd meg a témákat"
 
 #. {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -17081,6 +17180,7 @@ msgid "Send"
 msgstr "Elküld"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Send a link straight to one case study, or lock the whole portfolio while it isn't for everyone."
 msgstr "Küldj közvetlen linket egy esettanulmányhoz, vagy zárd le a teljes portfóliót, amíg csak kiválasztottakkal osztanád meg."
 
@@ -17319,6 +17419,7 @@ msgid "Share"
 msgstr "Megosztás"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Share it your way"
 msgstr "Oszd meg a saját módodon"
 
@@ -17573,6 +17674,7 @@ msgid "Show the Contact section, or add an Email or WhatsApp button to your intr
 msgstr "Jelenítsd meg a Kapcsolat szakaszt, vagy adj hozzá E-mail vagy WhatsApp gombot a bevezetőhöz."
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Show the work"
 msgstr "Mutasd meg a munkát"
 
@@ -18121,6 +18223,10 @@ msgstr "Kezdés üres lapról"
 msgid "Start from scratch or import the resume you have. The free plan is yours for as long as you need it."
 msgstr "Kezdj üres lapról, vagy importáld a meglévő önéletrajzodat. Az ingyenes csomagot addig használhatod, amíg szükséged van rá."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Start from what you have"
+msgstr "Indulj abból, amid van"
+
 #: src/features/homepage/portfolio.tsx
 msgid "Start from your resume"
 msgstr "Kezdés önéletrajzból"
@@ -18466,11 +18572,11 @@ msgstr "Kinek ajánlott"
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from developers to consultants."
-msgstr ""
+msgstr "Minden szakterülethez illik, a fejlesztőktől a tanácsadókig."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field, from finance and consulting to planning and research."
-msgstr ""
+msgstr "Minden szakterülethez illik, a pénzügytől és a tanácsadástól a tervezésig és a kutatásig."
 
 #: src/features/portfolio/themes.ts
 msgid "Suits every field."
@@ -18549,6 +18655,10 @@ msgstr "Modell váltás"
 #: src/features/homepage/features.tsx
 msgid "Switch templates without rewriting"
 msgstr "Válts sablont átírás nélkül"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Switch themes whenever you like without losing content. Then share one address, or link straight to a single project."
+msgstr "Bármikor válthatsz témát a tartalom elvesztése nélkül. Aztán ossz meg egyetlen címet, vagy linkelj közvetlenül egy projektre."
 
 #. Button; {language} is the language's own name, e.g. Deutsch
 #: src/features/locale-suggest/source-text.ts
@@ -20297,6 +20407,10 @@ msgstr "Ezt a munkateret nem sikerült betölteni."
 msgid "Threads"
 msgstr "Szálak"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Three steps to a page you can send"
+msgstr "Három lépés egy elküldhető oldalig"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Tighten"
 msgstr "Tömörítés"
@@ -21420,6 +21534,10 @@ msgstr "A www.{0} használata"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "Használd a szerkesztőd normál felsorolásfunkcióját, hogy elkóborolt karakterjelek ne kerüljenek mondat közepére."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Use your Rezumi profile or a resume. You can import one from a PDF or LinkedIn. Your name, experience, education and skills fill in and stay up to date."
+msgstr "Használd a Rezumi-profilodat vagy egy önéletrajzot. Importálhatod PDF-ből vagy LinkedInről. A neved, tapasztalatod, tanulmányaid és készségeid kitöltődnek, és naprakészek maradnak."
+
 #: src/features/career/coach-chat.tsx
 msgid "Used"
 msgstr "Felhasználva"
@@ -21692,6 +21810,10 @@ msgstr "megtekintés · 30 nap"
 msgid "Visa sponsorship"
 msgstr "Vízumigénylés támogatása"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitor statistics"
+msgstr "Látogatói statisztikák"
+
 #: src/features/homepage/portfolio.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 #: src/features/resume/share/share-panel.tsx
@@ -21699,8 +21821,13 @@ msgid "Visitors"
 msgstr "Látogatók"
 
 #: src/features/homepage/portfolio.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Visitors and messages"
 msgstr "Látogatók és üzenetek"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Visitors by country and device"
+msgstr "Látogatók ország és eszköz szerint"
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors can download the PDF"
@@ -21984,6 +22111,10 @@ msgstr "Amit egy ember lát"
 msgid "What are you working on?"
 msgstr "Min dolgozol?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "What can I show if I have no work experience?"
+msgstr "Mit mutathatok, ha nincs munkatapasztalatom?"
+
 #: src/features/career/knowledge/stories.tsx
 msgid "What changed? Leave blank if you can’t support it."
 msgstr "Mi változott? Hagyd üresen, ha nem tudod alátámasztani."
@@ -22039,6 +22170,10 @@ msgstr "Milyen interjúválaszokat gyakoroljak?"
 #: src/features/homepage/faq.tsx
 msgid "What is an AI credit?"
 msgstr "Mi az az MI-kredit?"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "What is free, and what Plus adds"
+msgstr "Mi ingyenes, és mit ad hozzá a Plus?"
 
 #: src/features/career/offers.tsx
 msgid "What is the base salary, and is it negotiable?"
@@ -22236,9 +22371,17 @@ msgstr "A csomag lejártakor semmi nem zárolódik vagy törlődik. Minden dokum
 msgid "When do they need your answer?"
 msgstr "Mikorra kell nekik a válaszod?"
 
+#: src/features/portfolio-landing/page.tsx
+msgid "When is another website builder a better fit?"
+msgstr "Mikor jobb választás egy másik weboldal-készítő?"
+
 #: src/features/ats-checker/guide.tsx
 msgid "When you apply online, the employer's applicant tracking system (ATS) stores your file, converts it to plain text and sorts that text into fields: name, contact details, job titles, employers, dates, education and skills. Recruiters then search and filter those fields."
 msgstr "Amikor online jelentkezel, a munkáltató jelentkezéskezelő rendszere (ATS) eltárolja a fájlodat, egyszerű szöveggé alakítja, és ezt a szöveget mezőkbe rendezi: név, elérhetőségek, beosztások, munkáltatók, dátumok, tanulmányok és készségek. A toborzók ezután ezekben a mezőkben keresnek és szűrnek."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "When you need an online shop, a blog or a page you lay out freely. Rezumi makes one personal portfolio from a theme, with a separate page for each project."
+msgstr "Ha webáruházra, blogra vagy szabadon tördelhető oldalra van szükséged. A Rezumi egy téma alapján egyetlen személyes portfóliót készít, minden projektnek külön oldallal."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Where applications come from"
@@ -22315,6 +22458,10 @@ msgstr "Fehér és szellős: elegáns talpas név, hajszálvonallal elkülönít
 #: src/features/ats-checker/guide.tsx
 msgid "White or invisible text is read by the software and seen by recruiters as an attempt to game the search. The checker flags it."
 msgstr "A fehér vagy láthatatlan szöveget a szoftver beolvassa, a toborzók pedig a keresés kijátszására tett kísérletnek tekintik. Az ellenőrző megjelöli."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Who can see my portfolio?"
+msgstr "Ki láthatja a portfóliómat?"
 
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
@@ -22417,6 +22564,7 @@ msgstr "Munka megtekintése"
 msgid "Work: {0}"
 msgstr "Munka: {0}"
 
+#: src/features/portfolio-landing/page.tsx
 #: src/features/portfolio/statistics/portfolio-statistics.tsx
 msgid "Works"
 msgstr "Munkák"
@@ -22646,6 +22794,10 @@ msgstr "Igen, Indonéziából rúpiában fizethetsz QRIS-szel bármely banki vag
 msgid "Yes, on every plan. Add a key from OpenAI, Anthropic, Google Gemini, OpenRouter or another provider and you pay that provider directly; it doesn’t use Rezumi credits. Without a key or credits, nothing is sent to an AI service."
 msgstr "Igen, minden csomagban. Adj hozzá OpenAI-, Anthropic-, Google Gemini-, OpenRouter- vagy más szolgáltatói kulcsot, és közvetlenül a szolgáltatónak fizetsz. Ez nem használ Rezumi-kreditet. Kulcs és kredit nélkül semmi sem megy MI-szolgáltatáshoz."
 
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes, with Plus or Pro AI. Connect a domain you own by adding two DNS records, and Rezumi sets up HTTPS. On the free plan, your address is rezumi.app/your-name."
+msgstr "Igen, Plus vagy Pro AI csomaggal. Csatlakoztasd a saját domainedet két DNS-rekord hozzáadásával, a Rezumi pedig beállítja a HTTPS-t. Az ingyenes csomagban a címed rezumi.app/your-name."
+
 #: src/features/homepage/faq.tsx
 msgid "Yes: a first Plus subscription starts with {plusTrialDays} free days. Dodo Payments takes a card at checkout but charges nothing until the trial ends, and emails you a reminder a few days before. Cancel during the trial and you pay nothing."
 msgstr "Igen. Az első Plus-előfizetés {plusTrialDays} ingyenes nappal indul. A Dodo Payments a fizetésnél kártyát kér, de csak a próba végén terheli meg. Előtte néhány nappal küld egy e-mailes emlékeztetőt. Ha a próba alatt lemondod, nem fizetsz semmit."
@@ -22657,6 +22809,10 @@ msgstr "Igen. Importálj PDF-et, LinkedIn-adatexportot vagy JSON Resume fájlt, 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. It's free, needs no account and checks as many files as you like."
 msgstr "Igen. Ingyenes, nem kell hozzá fiók, és annyi fájlt ellenőrizhetsz vele, amennyit csak szeretnél."
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Yes. Start from your profile, type your name and headline, and add your work. You can switch to a resume later."
+msgstr "Igen. Indulj a profilodból, írd be a neved és a szakmai címsorod, és add hozzá a munkáidat. Később átválthatsz önéletrajzra."
 
 #: src/features/ats-checker/guide.tsx
 msgid "Yes. The checks for readability, layout and contact details work in any language, and dates written with numbers, such as 03/2022, are read in every language. The section heading checks only run on resumes written in English."
@@ -23099,7 +23255,7 @@ msgstr "A címsor megváltozott az önéletrajzon. A levél is frissült."
 
 #: src/features/portfolio/themes.ts
 msgid "Your initials built from 3D cubes that visitors can knock over, on a page of thick, pressable blocks."
-msgstr ""
+msgstr "A monogramod 3D-s kockákból, amelyeket a látogatók feldönthetnek, vastag, lenyomható tömbökből álló oldalon."
 
 #: src/features/billing/buy-plans.tsx
 msgid "Your last payment didn't go through. Update your payment method in billing first."
@@ -23229,6 +23385,7 @@ msgid "Your own color (hex)"
 msgstr "Saját szín (hex)"
 
 #: src/features/billing/plan-page.tsx
+#: src/features/portfolio-landing/page.tsx
 msgid "Your own domain"
 msgstr "Saját domain"
 
@@ -23477,6 +23634,10 @@ msgstr "A profilod máshol megváltozott. Nézd meg az új adatokat, és mentsd 
 #: src/features/settings/account/data.tsx
 msgid "Your Profile, documents and applications as JSON, in one zip"
 msgstr "Profilod, dokumentumaid és jelentkezéseid JSON formátumban, egy ZIP-fájlban"
+
+#: src/features/portfolio-landing/page.tsx
+msgid "Your projects, and what came of them"
+msgstr "A projektjeid, és ami lett belőlük"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "your provider"
