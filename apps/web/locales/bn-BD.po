@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "আংশিক: {partial}"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} এর {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "নাম, ইমেইল ও বার্তা যাচাই করে আবার চেষ্টা করুন।"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "আপনার CV এর ATS পাঠযোগ্যতা পরীক্ষা করুন"
 
@@ -7743,6 +7745,7 @@ msgstr "শিক্ষা"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "শিক্ষা"
@@ -8147,6 +8150,7 @@ msgstr "অভিজ্ঞতা"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "অভিজ্ঞতা"
@@ -9580,6 +9584,10 @@ msgstr "সাবস্ক্রিপশন কীভাবে কাজ কর
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "চাকরির আবেদন কতদূর পর্যন্ত যায়"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "নিয়োগের সফ্টওয়্যার এটি কীভাবে পড়ে"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "একটি সংযত কলাম, বড় নাম ও কা�
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "এক কলাম"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "এক কলাম না দুই?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "পঠনযোগ্যতা"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "পাঠযোগ্যতা একটি ইন্টারভিউ বা একটি নির্দিষ্ট ATS ফলাফলের গ্যারান্টি দেয় না।"
 
@@ -16148,6 +16159,10 @@ msgstr "জীবনবৃত্তান্তের বিষয়বস্�
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "সারসংকলন বিবরণ"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "সিভির উদাহরণ: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Lumen-এ পাঠানো হয়েছে"
 msgid "Sent with your message"
 msgstr "আপনার বার্তার সঙ্গে পাঠানো হয়েছে"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "পৃষ্ঠার এপাশ থেকে ওপাশ পড়লে যেসব বাক্য অটুট থাকে: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "সার্বিয়ান"
@@ -17869,6 +17888,7 @@ msgstr "দক্ষতা"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "দক্ষতা"
@@ -18589,6 +18609,7 @@ msgstr "আপনার চলমান আবেদনগুলোর সার
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "সারাংশ"
@@ -19493,6 +19514,10 @@ msgstr "PDF যোগ হয়নি। শুধু ফাইলটি ছে�
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "মেয়াদ নতুন সাইন আপের জন্য প্রযোজ্য (দিন WIB-তে)। কার্যকলাপে ব্যবহৃত সাইন ইন ধরা হয় এবং প্রায় প্রতিদিন হালনাগাদ হয়।"
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "ব্যক্তি ও নিয়োগকর্তারা কাল্পনিক। এই এক পৃষ্ঠার নমুনার শব্দসংখ্যা: {words}।"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "দুটি পয়েন্ট দুই লাইন করে হ�
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "দুই কলাম"
 
@@ -21968,6 +21994,10 @@ msgstr "এগোলে শুধু এখানে যোগ করা অং�
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "আমরা পৃষ্ঠাটি পড়ি এবং চেক, সহকারী এবং আপনার চিঠির জন্য চাকরির পোস্টিং সংরক্ষণ করি।"
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "নিজস্ব নমুনা আছে এমন প্রতিটি ভাষায় আমরা প্রতিটি Rezumi টেমপ্লেটের নমুনা PDF পৃষ্ঠার এপাশ থেকে ওপাশ পড়েছি, আমাদের ATS চেকার যেভাবে পড়ে। এতগুলি বাক্য অটুট ছিল।"
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "হোমপেজ ও কাজের সর্বোচ্চ দশটি পেজ পড়ে যা পাই দেখাই। আপনি বেছে না নেওয়া পর্যন্ত কিছু যোগ হয় না।"
@@ -22000,6 +22030,14 @@ msgstr "আমরা {0} এ একটি নতুন যাচাইকরণ 
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "{email}-এ নতুন যাচাইকরণ লিংক পাঠিয়েছি।"
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "আমরা এই নমুনা PDF পরীক্ষা করেছি। সফ্টওয়্যার ফাইলের নিজস্ব ক্রম অনুসরণ করলে প্রতিটি বাক্য অটুট বেরিয়ে আসে, কিন্তু পৃষ্ঠার এপাশ থেকে ওপাশ পড়লে দুটি কলাম মিশে যায়। অনলাইন আবেদনের জন্য এক-কলামের টেমপ্লেট বেশি নিরাপদ।"
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "আমরা এই নমুনা PDF পরীক্ষা করেছি। সফ্টওয়্যার পৃষ্ঠার এপাশ থেকে ওপাশ পড়লেও প্রতিটি বাক্য অটুট বেরিয়ে আসে।"
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

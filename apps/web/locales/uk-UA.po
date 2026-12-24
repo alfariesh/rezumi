@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "Частково: {partial}"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} з {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Перевірте ім’я, пошту й повідомлення та спробуйте ще раз."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Перевірте читабельність ATS свого резюме"
 
@@ -7743,6 +7745,7 @@ msgstr "освіта"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Освіта"
@@ -8147,6 +8150,7 @@ msgstr "досвід"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Досвід"
@@ -9580,6 +9584,10 @@ msgstr "Як працює підписка?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Як далеко йдуть заявки на роботу"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Як його читає програмне забезпечення для найму"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Одна спокійна колонка, велике ім’я й чі
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Одна колонка"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Один стовпчик чи два?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Читабельність"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "Читабельність не гарантує співбесіди чи конкретного результату ATS."
 
@@ -16148,6 +16159,10 @@ msgstr "Зміст резюме"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "деталі резюме"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "Приклад резюме: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Надіслано Lumen"
 msgid "Sent with your message"
 msgstr "Надіслано з вашим повідомленням"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Речення, що залишаються цілими під час читання поперек сторінки: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "Сербська"
@@ -17869,6 +17888,7 @@ msgstr "навички"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Навички"
@@ -18589,6 +18609,7 @@ msgstr "Підсумки ваших відкритих заявок"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Загальні відомості"
@@ -19493,6 +19514,10 @@ msgstr "PDF не додано. Перетягніть лише цей файл."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "Період стосується нових реєстрацій, дні за WIB. Активність враховує використані входи й оновлюється приблизно раз на день."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "Особа та роботодавці вигадані. Кількість слів у цьому односторінковому зразку: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Два пункти займають по два рядки"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Дві колонки"
 
@@ -21968,6 +21994,10 @@ msgstr "Після продовження читаємо лише те, що в�
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Ми читаємо сторінку та зберігаємо оголошення про роботу для Чека, асистента та вашого листа."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Ми прочитали зразок PDF кожного шаблону Rezumi поперек сторінки, як це робить наша перевірка ATS, кожною мовою, яка має власні зразки. Ось скільки речень залишилися цілими."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Прочитаємо головну й до десяти сторінок про ваші роботи, тоді покажемо знайдене. Нічого не додамо, доки ви не виберете."
@@ -22000,6 +22030,14 @@ msgstr "Ми надіслали нове посилання для підтве�
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "Ми надіслали нове посилання для підтвердження на {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "Ми протестували цей зразок PDF. Кожне речення виходить цілим, коли програма дотримується порядку у файлі, але два стовпці змішуються, коли вона читає поперек сторінки. Для онлайн-заявок безпечніший вибір — шаблон з одним стовпцем."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "Ми протестували цей зразок PDF. Кожне речення виходить цілим, навіть коли програма читає поперек сторінки."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

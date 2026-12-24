@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { indexedLocales } from "@rezumi/utils/locale";
+import { templateLineup } from "@rezumi/schema/templates";
+import { indexedLocales, primaryLocales } from "@rezumi/utils/locale";
 
 const mockEnv = vi.hoisted(() => ({ APP_URL: "https://rezumi.app/" }) as { APP_URL: string; PORTFOLIO_MODE?: string });
 vi.mock("@rezumi/env/server", () => ({ env: mockEnv }));
@@ -76,11 +77,13 @@ it("lists every docs page by group, linked to its Markdown copy, and the one-fil
 	);
 });
 
-it("lists each template's page in every indexed language in its own sitemap, linked from the index", async () => {
+it("lists each template's page in the languages with their own samples, in a sitemap linked from the index", async () => {
 	const xml = await handleTemplatesSitemap({ "/de/resume-templates/kirana": "2026-12-12" }).text();
 	expect(xml).toContain("<loc>https://rezumi.app/resume-templates/meridian</loc>");
 	expect(xml).toContain("<loc>https://rezumi.app/de/resume-templates/kirana</loc>\n    <lastmod>2026-12-12</lastmod>");
 	expect(xml).toContain('hreflang="id" href="https://rezumi.app/id/resume-templates/kirana"');
+	expect(xml.match(/<loc>/g)).toHaveLength(templateLineup.length * primaryLocales.length);
+	expect(xml).not.toContain("https://rezumi.app/ja/resume-templates/");
 	expect(await (await handleSitemap()).text()).toContain("<loc>https://rezumi.app/sitemaps/templates.xml</loc>");
 });
 

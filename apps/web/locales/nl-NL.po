@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} gedeeltelijk"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} van {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Controleer je naam, e-mailadres en bericht en probeer het opnieuw."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Controleer de ATS-leesbaarheid van je cv"
 
@@ -7743,6 +7745,7 @@ msgstr "opleiding"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Opleiding"
@@ -8147,6 +8150,7 @@ msgstr "ervaring"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Ervaring"
@@ -9580,6 +9584,10 @@ msgstr "Hoe werkt een abonnement?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Hoe ver sollicitaties komen"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Hoe wervingssoftware het leest"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Een rustige kolom, een grote naam en een overzichtelijke projectlijst."
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Eén kolom"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Eén kolom of twee?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Leesbaarheid"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "De leesbaarheid garandeert geen interview of een bepaald ATS-resultaat."
 
@@ -16148,6 +16159,10 @@ msgstr "Inhoud van het cv"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "CV-details"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "CV-voorbeeld: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Verzonden naar Lumen"
 msgid "Sent with your message"
 msgstr "Verstuurd met je bericht"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Zinnen die heel blijven bij lezen dwars over de pagina: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "Servisch"
@@ -17869,6 +17888,7 @@ msgstr "vaardigheden"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Vaardigheden"
@@ -18589,6 +18609,7 @@ msgstr "Samenvattingen van je openstaande sollicitaties"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Overzicht"
@@ -19493,6 +19514,10 @@ msgstr "De PDF is niet toegevoegd. Sleep het bestand apart."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "De periode geldt voor nieuwe registraties (dagen in WIB). Activiteit telt aanmeldingen en wordt ongeveer dagelijks vernieuwd."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "De persoon en werkgevers zijn verzonnen. Aantal woorden van dit voorbeeld van één pagina: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Twee opsommingstekens nemen twee regels in"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Twee kolommen"
 
@@ -21968,6 +21994,10 @@ msgstr "Als je doorgaat, lezen we alleen wat je hier toevoegt. Je controleert al
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "We lezen de pagina en bewaren de vacature voor Check, de assistent en je brief."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "We hebben de voorbeeld-PDF van elk Rezumi-sjabloon dwars over de pagina gelezen, zoals onze ATS-controleur doet, in elke taal met eigen voorbeelden. Zoveel zinnen bleven heel."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "We lezen je homepage en maximaal tien projectpagina’s en tonen wat we vinden. Jij kiest wat wordt toegevoegd."
@@ -22000,6 +22030,14 @@ msgstr "We hebben een nieuwe verificatielink naar {0} gestuurd."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "We stuurden een nieuwe bevestigingslink naar {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "We hebben deze voorbeeld-PDF getest. Elke zin komt er heel uit als software de volgorde van het bestand volgt, maar de twee kolommen lopen door elkaar als die dwars over de pagina leest. Voor online sollicitaties is een sjabloon met één kolom de veiligere keuze."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "We hebben deze voorbeeld-PDF getest. Elke zin komt er heel uit, ook als software dwars over de pagina leest."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

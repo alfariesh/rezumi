@@ -6,7 +6,7 @@ import { templateLineup, templateSummaries } from "@rezumi/schema/templates";
 import { getLocaleAlternates } from "@rezumi/utils/locale";
 
 export const CONTEXT7_ASK_URL = "https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac";
-export const CONTEXT7_ASK_DESCRIPTION = `This site has a search endpoint: ${CONTEXT7_ASK_URL}&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.`;
+const CONTEXT7_ASK_DESCRIPTION = `This site has a search endpoint: ${CONTEXT7_ASK_URL}&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.`;
 
 function appUrl() {
 	return env.APP_URL.replace(/\/+$/, "");
@@ -93,14 +93,9 @@ export async function handleSitemap() {
 }
 
 /**
- * The marketing pages, once for each language listed to search engines (`indexedLocales`), each at its own address
- * with the same set of alternates; then the docs pages (`docsPaths`), which are written in English only. `lastmod`
- * gives the day a page's content last changed, by path (`/de/ats-checker`), as the deploy recorded it
- * (tooling/seo/page-dates.ts); a page it doesn't know has no date.
- */
-/**
- * `<url>` entries for pages with an address in every language: each address once, dated when the deploy recorded its
- * last change, with the same set of hreflang alternates.
+ * `<url>` entries for pages with an address per language, in the languages listed to search engines
+ * (`indexedLocalesFor`): each address once, dated when the deploy recorded its last change, with the same set of
+ * hreflang alternates.
  */
 function localizedUrlEntries(baseUrl: string, paths: readonly string[], lastmod: Record<string, string>) {
 	const lastmodLine = (href: string) => {
@@ -122,12 +117,18 @@ function localizedUrlEntries(baseUrl: string, paths: readonly string[], lastmod:
 const LOCALIZED_URLSET =
 	'urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"';
 
-/** `/sitemaps/templates.xml`: each template's own page, in every language listed to search engines. */
+/** `/sitemaps/templates.xml`: each template's own page, in the languages with their own samples. */
 export function handleTemplatesSitemap(lastmod: Record<string, string> = {}) {
 	const paths = templateLineup.map((template) => `/resume-templates/${template}`);
 	return xmlResponse(LOCALIZED_URLSET, localizedUrlEntries(appUrl(), paths, lastmod));
 }
 
+/**
+ * The marketing pages, once for each language listed to search engines (`indexedLocales`), each at its own address
+ * with the same set of alternates; then the docs pages (`docsPaths`), which are written in English only. `lastmod`
+ * gives the day a page's content last changed, by path (`/de/ats-checker`), as the deploy recorded it
+ * (tooling/seo/page-dates.ts); a page it doesn't know has no date.
+ */
 export function handlePagesSitemap(docsPaths: string[] = [], lastmod: Record<string, string> = {}) {
 	const baseUrl = appUrl();
 	const urls = localizedUrlEntries(baseUrl, sitemapPaths(), lastmod);

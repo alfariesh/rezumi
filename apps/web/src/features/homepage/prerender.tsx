@@ -13,11 +13,12 @@ import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvid
 import { I18nProvider as AriaI18nProvider } from "react-aria-components";
 import { renderToString } from "react-dom/server";
 import { templateLineup } from "@rezumi/schema/templates";
-import { isRTL, localeSchema, localizedPath } from "@rezumi/utils/locale";
+import { isIndexedLocale, isRTL, localeSchema, localizedPath } from "@rezumi/utils/locale";
 import { Homepage } from "./page";
 import { templates } from "@/dialogs/resume/template/data";
 import { AtsCheckerPage } from "@/features/ats-checker/page";
 import { PortfolioLandingPage } from "@/features/portfolio-landing/page";
+import { loadTemplateExamples } from "@/features/templates/examples";
 import { TemplateGallery } from "@/features/templates/gallery";
 import { TemplatePage } from "@/features/templates/page";
 import { ThemeProvider } from "@/features/theme/provider";
@@ -39,7 +40,7 @@ export type PrerenderOptions = { billingEnabled: boolean; portfolioEnabled: bool
 type Page = {
 	path: string;
 	meta: () => { title: string; description: string };
-	render: (options: PrerenderOptions) => ReactNode;
+	render: (options: PrerenderOptions) => ReactNode | Promise<ReactNode>;
 };
 
 /** Each template's own page, named like its address under the gallery (`resume-templates/meridian`). */
@@ -49,12 +50,15 @@ const templatePages = Object.fromEntries(
 		{
 			path: `/resume-templates/${id}`,
 			meta: () => getTemplatePageMeta(templates[id].name, i18n._(templates[id].description)),
-			render: () => (
-				<>
-					<Header />
-					<TemplatePage template={id} />
-				</>
-			),
+			render: async () => {
+				const examples = await loadTemplateExamples(id);
+				return (
+					<>
+						<Header />
+						<TemplatePage template={id} examples={examples} />
+					</>
+				);
+			},
 		},
 	]),
 );
@@ -116,18 +120,25 @@ export async function renderPage(name: PrerenderedPage, locale: Locale, options:
 		rewrite: localeRewrite(locale),
 	});
 	const dir = isRTL(locale) ? "rtl" : "ltr";
+	const content = await page.render(options);
 
 	const html = renderToString(
 		<RouterContextProvider router={router}>
 			<QueryClientProvider client={new QueryClient()}>
 				<I18nProvider i18n={i18n}>
 					<ThemeProvider theme="system">
-						<AriaI18nProvider locale={locale}>{page.render(options)}</AriaI18nProvider>
+						<AriaI18nProvider locale={locale}>{content}</AriaI18nProvider>
 					</ThemeProvider>
 				</I18nProvider>
 			</QueryClientProvider>
 		</RouterContextProvider>,
 	);
 
-	return { html, dir, path: localizedPath(page.path, locale), ...page.meta() };
+	return {
+		html,
+		dir,
+		path: localizedPath(page.path, locale),
+		indexed: isIndexedLocale(locale, page.path),
+		...page.meta(),
+	};
 }

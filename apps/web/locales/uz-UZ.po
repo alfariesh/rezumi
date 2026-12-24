@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} qisman"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} ning {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Ismingiz, e-pochta manzilingiz va xabaringizni tekshirib, qayta urinib koʻring."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "CV ning ATS o'qilishi mumkinligini tekshiring"
 
@@ -7743,6 +7745,7 @@ msgstr "taʼlim"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Ta'lim"
@@ -8147,6 +8150,7 @@ msgstr "tajriba"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Tajriba"
@@ -9580,6 +9584,10 @@ msgstr "Obuna qanday ishlaydi?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Ishga oid arizalar qanchalik uzoqda"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Ishga olish dasturi uni qanday o'qiydi"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Bitta sodda ustun, katta ism va ishlaringizning tushunarli roʻyxati."
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Bir ustun"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Bir ustunmi yoki ikkitami?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Oʻqilishi"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "O'qilishi intervyu yoki ma'lum bir ATS natijasini kafolatlamaydi."
 
@@ -16148,6 +16159,10 @@ msgstr "Rezyume mazmuni"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "rezyume tafsilotlari"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "CV namunasi: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Lumen'ga yuborildi"
 msgid "Sent with your message"
 msgstr "Xabaringiz bilan yuborilgan"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Sahifa bo'ylab ko'ndalang o'qilganda butun qoladigan gaplar: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "Serb tili"
@@ -17869,6 +17888,7 @@ msgstr "koʻnikmalar"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Koʻnikmalar"
@@ -18589,6 +18609,7 @@ msgstr "Ochiq arizalaringiz xulosalari"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Qisqacha ma'lumot"
@@ -19493,6 +19514,10 @@ msgstr "PDF qoʻshilmadi. Uni alohida sudrab tashlang."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "Davr yangi roʻyxatdan oʻtishlarga tegishli (kunlar WIB boʻyicha). Faollik hisobga kirishlar boʻyicha hisoblanadi va taxminan kuniga bir marta yangilanadi."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "Shaxs va ish beruvchilar o'ylab topilgan. Ushbu bir sahifalik namunadagi so'zlar soni: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Ikki band ikki qatordan oshib ketgan"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Ikki ustun"
 
@@ -21968,6 +21994,10 @@ msgstr "Davom etganingizda faqat shu yerda qoʻshganingizni oʻqiymiz. Siz teksh
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Biz sahifani o'qib chiqdik va ish e'lonini Check, assistent va sizning xatingiz uchun saqlaymiz."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Har bir Rezumi andozasining namuna PDF faylini, o'z namunalari bor har bir tilda, ATS tekshiruvimiz kabi sahifaning bir chetidan ikkinchi chetigacha o'qidik. Shuncha gap butun qoldi."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Bosh sahifangiz va ishlaringiz haqidagi oʻntagacha sahifani oʻqib, topganlarimizni koʻrsatamiz. Oʻzingiz tanlamaguningizcha hech narsa qoʻshilmaydi."
@@ -22000,6 +22030,14 @@ msgstr "Biz {0} ga yangi tasdiqlash havolasini yubordik."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "{email} manziliga yangi tasdiqlash havolasini yubordik."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "Ushbu namuna PDF faylini sinab ko'rdik. Dastur faylning o'z tartibiga amal qilganda har bir gap butun chiqadi, lekin sahifani bir chetdan ikkinchi chetgacha o'qiganda ikki ustun aralashib ketadi. Onlayn arizalar uchun bir ustunli andoza xavfsizroq tanlovdir."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "Ushbu namuna PDF faylini sinab ko'rdik. Dastur sahifani bir chetdan ikkinchi chetgacha o'qiganda ham har bir gap butun chiqadi."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

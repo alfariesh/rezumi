@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "חלקית: {partial}"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} של {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "כדאי לבדוק את השם, האימייל וההודעה ולנסות שוב."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "בדוק את קריאות ה-ATS של קורות החיים שלך"
 
@@ -7743,6 +7745,7 @@ msgstr "השכלה"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "השכלה"
@@ -8147,6 +8150,7 @@ msgstr "ניסיון"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "ניסיון"
@@ -9580,6 +9584,10 @@ msgstr "איך עובד המינוי?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "כמה רחוק מגיעות הגשת מועמדות לעבודה"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "איך תוכנות גיוס קוראות אותו"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "עמודה אחת נקייה, שם גדול ורשימת עבודות ב
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "עמודה אחת"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "טור אחד או שניים?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "קריאות"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "הקריאה אינה מבטיחה ראיון או תוצאת ATS מסוימת."
 
@@ -16148,6 +16159,10 @@ msgstr "תוכן קורות חיים"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "פרטי קורות חיים"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "דוגמה לקורות חיים: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "נשלח אל Lumen"
 msgid "Sent with your message"
 msgstr "נשלח עם ההודעה שלך"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "משפטים שנשארים שלמים בקריאה לרוחב העמוד: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "סרבית"
@@ -17869,6 +17888,7 @@ msgstr "מיומנויות"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "מיומנויות"
@@ -18589,6 +18609,7 @@ msgstr "סיכומים של המועמדויות הפתוחות שלך"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "תקציר"
@@ -19493,6 +19514,10 @@ msgstr "ה־PDF לא נוסף. יש לגרור אותו בנפרד."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "התקופה חלה על הרשמות חדשות (ימים לפי WIB). הפעילות מבוססת על כניסות בפועל ומתעדכנת בערך פעם ביום."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "האדם והמעסיקים בדויים. מספר המילים בדוגמה זו בת עמוד אחד: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "שני סעיפים מתפרסים על יותר משתי שורות"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "שני עמודים"
 
@@ -21968,6 +21994,10 @@ msgstr "לאחר שתמשיכו, נקרא רק את מה שיוסף כאן. דב
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "אנו קוראים את העמוד ושומרים את מודעת הדרושים עבור צ'ק, הסייעת והמכתב שלך."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "קראנו את קובץ ה-PDF לדוגמה של כל תבנית של Rezumi לרוחב העמוד, כפי שבודק ה-ATS שלנו עושה, בכל שפה שיש לה דוגמאות משלה. זה מספר המשפטים שנשארו שלמים."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "נקרא את דף הבית ועד עשרה דפים על העבודות שלך ונציג מה מצאנו. רק מה שבוחרים יתווסף."
@@ -22000,6 +22030,14 @@ msgstr "שלחנו קישור אימות חדש אל {0}."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "שלחנו קישור אימות חדש ל־{email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "בדקנו את קובץ ה-PDF לדוגמה הזה. כל משפט יוצא שלם כשהתוכנה פועלת לפי הסדר שבקובץ, אבל שני הטורים מתערבבים כשהיא קוראת לרוחב העמוד. להגשת מועמדות אונליין, תבנית בטור אחד היא הבחירה הבטוחה יותר."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "בדקנו את קובץ ה-PDF לדוגמה הזה. כל משפט יוצא שלם, גם כשהתוכנה קוראת לרוחב העמוד."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

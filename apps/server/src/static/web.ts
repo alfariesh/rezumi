@@ -16,6 +16,7 @@ import {
 	getLocaleAlternates,
 	hreflangFor,
 	indexedLocales,
+	indexedLocalesFor,
 	isIndexedLocale,
 	isLocale,
 	isLocalizedPagePath,
@@ -27,7 +28,7 @@ import {
 	splitLocalePath,
 } from "@rezumi/utils/locale";
 import { escapeHtml } from "@rezumi/utils/string";
-import { CONTEXT7_ASK_DESCRIPTION, CONTEXT7_ASK_URL } from "./seo";
+import { CONTEXT7_ASK_URL } from "./seo";
 
 function resolveWebDistPath() {
 	const candidates = [
@@ -238,10 +239,12 @@ function htmlResponse(
 	const page = withAnalytics(html, analytics, locale);
 	const tagged = withAnalytics(template, analytics, locale);
 	const verification = new URL(CONTEXT7_ASK_URL).searchParams.get("siteKey") ?? "";
-	const note = `<blockquote data-context7-ask="true" aria-hidden="true" class="sr-only"><h2>Search</h2><p>Page index: https://rezumi.app/llms.txt.</p><p>${escapeHtml(CONTEXT7_ASK_DESCRIPTION)}</p></blockquote>`;
-	const body = page
-		.replace("</head>", () => `<meta name="context7-site-verification" content="${verification}"></head>`)
-		.replace(/<body\b[^>]*>/i, (tag) => `${tag}${note}`);
+	// Context7 Ask is announced here, in the Link header and in /llms.txt, never in the page's text: hidden English
+	// words before every page's heading, in all languages, are what search engines call hidden text.
+	const body = page.replace(
+		"</head>",
+		() => `<meta name="context7-site-verification" content="${verification}"></head>`,
+	);
 	return new Response(body, {
 		status,
 		headers: {
@@ -432,19 +435,20 @@ type PageSeoOptions = {
 const ogLocale = (locale: Locale) => locale.replace("-", "_");
 
 /**
- * A page's canonical address (its own language's), hreflang alternates and social cards. A language not yet listed to
- * search engines (`indexedLocales`) is still served, but marked noindex and left out of the alternates.
+ * A page's canonical address (its own language's), hreflang alternates and social cards. A language the page isn't
+ * listed in (`indexedLocalesFor`) is still served, but marked noindex and left out of the alternates.
  */
 function createPageSeoMarkup(options: PageSeoOptions) {
 	const url = escapeHtml(localizedUrl(options.pageUrl, options.locale));
-	const indexed = isIndexedLocale(options.locale);
+	const { path } = splitLocalePath(new URL(options.pageUrl).pathname);
+	const indexed = isIndexedLocale(options.locale, path);
 	const alternates = indexed
 		? getLocaleAlternates(options.pageUrl)
 				.map(({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}">`)
 				.join("")
 		: "";
 	const otherLocales = indexed
-		? indexedLocales
+		? indexedLocalesFor(path)
 				.filter((locale) => locale !== options.locale)
 				.map((locale) => `<meta property="og:locale:alternate" content="${ogLocale(locale)}">`)
 				.join("")
@@ -574,6 +578,16 @@ function marketingRedirect(request: Request): Response | null {
 	}
 	return null;
 }
+
+/**
+ * Addresses that hold no page but that people and AI assistants guess, with where each one's content is. All are
+ * reserved names (`RESERVED_SEGMENTS`), so none can become someone's profile.
+ */
+const SHORT_ADDRESSES: Record<string, string> = {
+	"/pricing": "/#pricing",
+	"/templates": "/resume-templates",
+	"/blog": "https://blog.rezumi.app/",
+};
 
 /** Swaps the page's <title> and description. Function replacers keep `$&`, `$'` etc. in user text literal. */
 const withMeta = (html: string, meta: { title: string; description: string }) =>
@@ -787,7 +801,12 @@ const unescapeHtml = (text: string) =>
 		.replaceAll("&#39;", "'")
 		.replaceAll("&amp;", "&");
 
-function docsStructuredData(origin: string, url: string, meta: { title: string; description: string }): StructuredData {
+function docsStructuredData(
+	origin: string,
+	url: string,
+	meta: { title: string; description: string },
+	dateModified: string | undefined,
+): StructuredData {
 	return {
 		"@context": "https://schema.org",
 		"@graph": [
@@ -798,6 +817,7 @@ function docsStructuredData(origin: string, url: string, meta: { title: string; 
 				description: unescapeHtml(meta.description),
 				url,
 				inLanguage: "en",
+				...(dateModified ? { dateModified } : {}),
 				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "Rezumi", url: `${origin}/` },
 				publisher: { "@id": `${origin}/#organization` },
 			},
@@ -828,12 +848,13 @@ async function handleDocsPage(
 	const origin = new URL(env.APP_URL).origin;
 	const url = new URL(pathname.replace(/(.)\/+$/, "$1"), env.APP_URL).toString();
 	const meta = readPageMeta(page, { title: "Rezumi Docs", description: "" });
+	const dateModified = (await readPageDates(readFile))[new URL(url).pathname];
 	const markup = `
 		<link rel="canonical" href="${escapeHtml(url)}">
 		<link rel="alternate" type="text/markdown" href="${escapeHtml(docsMarkdownUrl(url))}">
 		<meta property="og:locale" content="en_US">
 		${socialMetaTags({ type: "article", title: meta.title, description: meta.description, url: escapeHtml(url), image: `${origin}/opengraph/banner.jpg` })}
-		${jsonLdScript(docsStructuredData(origin, url, meta))}
+		${jsonLdScript(docsStructuredData(origin, url, meta, dateModified))}
 	`;
 	return htmlResponse(
 		page.replace("</head>", () => `${markup}</head>`),
@@ -854,6 +875,9 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 	if (!isAppSectionPath(pathname) && isAssetPath(pathname)) {
 		return new Response("Not Found", { status: 404 });
 	}
+
+	const shortAddress = SHORT_ADDRESSES[pathname.replace(/(.)\/+$/, "$1")];
+	if (shortAddress) return new Response(null, { status: 301, headers: { Location: shortAddress } });
 
 	const headers = getFallbackResponseHeaders(pathname);
 	if (!headers)
@@ -915,10 +939,10 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = rea
 		});
 
 		// A language's own address always shows that language. The plain address answers a saved language with a redirect
-		// (above), so caches key it on the cookie. The app's script removes the robots meta tag, so a language not yet
-		// listed to search engines says noindex in a header too.
+		// (above), so caches key it on the cookie. The app's script removes the robots meta tag, so a language the page
+		// isn't listed in says noindex in a header too.
 		const pageHeaders: Record<string, string> = pathLocale
-			? isIndexedLocale(locale)
+			? isIndexedLocale(locale, pagePath)
 				? headers
 				: { ...headers, "X-Robots-Tag": "noindex, follow" }
 			: { ...headers, Vary: "Cookie" };

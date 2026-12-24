@@ -39,3 +39,38 @@ export const templateSample = (id: Template, locale: string) => {
 		smallThumbnail: `/templates/thumb/${folder}${id}-small.webp`,
 	};
 };
+
+/**
+ * How a sample's sentences (its summary and job points) survive being read straight across the page, line by line, as
+ * our ATS checker reads a PDF: how many there are, and how many stay in one piece. In the file's own order all of them
+ * do; `templates:examples` refuses a sample where they don't.
+ */
+export type SampleReading = { sentences: number; whole: number };
+
+/**
+ * A sample resume as words, for the template's page: what the picture shows, minus the made-up person's name and
+ * contact details, with what the checker found in the PDF. Written by `templates:examples` in the tooling.
+ */
+export type TemplateExample = {
+	headline: string;
+	/** Empty for a template that doesn't draw one (Cendekia). */
+	summary: string;
+	experience: { position: string; company: string; period: string; bullets: string[] }[];
+	education: { title: string; school: string; period: string }[];
+	skills: string[];
+	/** Words read from the PDF, contact details included. Every sample is one page. */
+	words: number;
+	reading: SampleReading;
+};
+
+/** One template's examples, one per sample language. */
+export type TemplateExamples = Record<TemplateSampleLocale, TemplateExample>;
+
+/** The example a page in `locale` shows, and the language it's written in: its own, or English. */
+export const templateExample = (examples: TemplateExamples, locale: string) => {
+	const own = templateSampleLocales.find((sample) => sample === locale) ?? "en-US";
+	return { locale: own, example: examples[own] };
+};
+
+/** The same reading summed over every sample (templates × languages), by number of columns. */
+export type ReadingSummary = { oneColumn: SampleReading; twoColumn: SampleReading };

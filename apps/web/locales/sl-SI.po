@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} delno"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} od {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Preverite ime, e-poštni naslov in sporočilo ter poskusite znova."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Preverite ATS berljivost svojega življenjepisa"
 
@@ -7743,6 +7745,7 @@ msgstr "izobrazba"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Izobrazba"
@@ -8147,6 +8150,7 @@ msgstr "izkušnje"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Izkušnje"
@@ -9580,6 +9584,10 @@ msgstr "Kako deluje naročnina?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Kako daleč sežejo prijave za zaposlitev"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Kako ga bere programska oprema za zaposlovanje"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Umirjen stolpec, veliko ime in jasen seznam vaših del."
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "En stolpec"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "En stolpec ali dva?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Berljivost"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "Berljivost ne zagotavlja intervjuja ali določenega rezultata ATS."
 
@@ -16148,6 +16159,10 @@ msgstr "Vsebina življenjepisa"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "podrobnosti življenjepisa"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "Primer življenjepisa: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Poslano Lumnu"
 msgid "Sent with your message"
 msgstr "Poslano z vašim sporočilom"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Stavki, ki ostanejo celi pri branju počez čez stran: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "srbščina"
@@ -17869,6 +17888,7 @@ msgstr "spretnosti"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Spretnosti"
@@ -18589,6 +18609,7 @@ msgstr "Povzetki vaših odprtih prijav"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Povzetek"
@@ -19493,6 +19514,10 @@ msgstr "PDF ni bil dodan. Spustite ga samostojno."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "Obdobje velja za nove registracije (dnevi v WIB). Dejavnost se šteje po uporabljenih prijavah in se osveži približno enkrat dnevno."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "Oseba in delodajalci so izmišljeni. Število besed tega enostranskega vzorca: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Dve alineji sta dolgi dve vrstici"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Dva stolpca"
 
@@ -21968,6 +21994,10 @@ msgstr "Ko nadaljujete, preberemo le dodano. Nič se ne doda v profil brez vaše
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Preberemo stran in shranimo objavo za Čeka, asistenta in vaše pismo."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Vzorčni PDF vsake predloge Rezumi smo prebrali počez čez stran, kot to počne naš kontrolnik ATS, v vsakem jeziku, ki ima svoje vzorce. Toliko stavkov je ostalo celih."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Preberemo začetno stran in največ deset strani o vašem delu ter pokažemo, kaj smo našli. Sami izberete, kaj se doda."
@@ -22000,6 +22030,14 @@ msgstr "Poslali smo novo povezavo za preverjanje na {0}."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "Novo potrditveno povezavo smo poslali na {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "Ta vzorčni PDF smo preizkusili. Vsak stavek je izpisan v celoti, če programska oprema sledi vrstnemu redu v datoteki, stolpca pa se pomešata, če bere počez čez stran. Za spletne prijave je varnejša izbira predloga z enim stolpcem."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "Ta vzorčni PDF smo preizkusili. Vsak stavek je izpisan v celoti, tudi če programska oprema bere počez čez stran."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

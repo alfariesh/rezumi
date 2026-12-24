@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "บางส่วน: {partial}"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} ของ {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "ตรวจสอบชื่อ อีเมล และข้อความ แล้วลองอีกครั้ง"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "ตรวจสอบความสามารถในการอ่าน ATS ของ CV ของคุณ"
 
@@ -7743,6 +7745,7 @@ msgstr "การศึกษา"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "การศึกษา"
@@ -8147,6 +8150,7 @@ msgstr "ประสบการณ์"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "ประสบการณ์"
@@ -9580,6 +9584,10 @@ msgstr "การสมัครแพ็กเกจทำงานอย่า
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "การสมัครงานไปได้ไกลแค่ไหน"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "ซอฟต์แวร์จ้างงานอ่านอย่างไร"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "คอลัมน์เดียวแบบโปร่ง ชื่�
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "หนึ่งคอลัมน์"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "หนึ่งหรือสองคอลัมน์?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "ความอ่านง่าย"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "ความสามารถในการอ่านไม่ได้รับประกันการสัมภาษณ์หรือผล ATS โดยเฉพาะ"
 
@@ -16148,6 +16159,10 @@ msgstr "เนื้อหาเรซูเม่"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "รายละเอียดเรซูเม่"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "ตัวอย่าง CV: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "ส่งถึง Lumen แล้ว"
 msgid "Sent with your message"
 msgstr "ส่งไปพร้อมข้อความของคุณ"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "ประโยคที่ยังครบถ้วนเมื่ออ่านขวางหน้า: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "เซอร์เบีย"
@@ -17869,6 +17888,7 @@ msgstr "ทักษะ"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "ทักษะ"
@@ -18589,6 +18609,7 @@ msgstr "สรุปใบสมัครที่ยังเปิดอยู
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "ประวัติโดยย่อ"
@@ -19493,6 +19514,10 @@ msgstr "ยังไม่ได้เพิ่ม PDF ลากไฟล์น�
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "ช่วงเวลานี้ใช้กับการลงทะเบียนใหม่ (นับวันตามเวลา WIB) กิจกรรมนับจากการเข้าสู่ระบบจริงและอัปเดตประมาณวันละครั้ง"
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "บุคคลและนายจ้างเป็นเรื่องสมมติ จำนวนคำของตัวอย่างหนึ่งหน้านี้: {words}"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "หัวข้อย่อยสองข้อยาวเกินบ
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "สองคอลัมน์"
 
@@ -21968,6 +21994,10 @@ msgstr "เมื่อคุณดำเนินการต่อ เรา�
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "เราอ่านหน้านี้และบันทึกประกาศรับสมัครงานให้กับเช็ค ผู้ช่วย และจดหมายของคุณ"
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "เราอ่าน PDF ตัวอย่างของทุกเทมเพลตของ Rezumi ขวางเต็มความกว้างของหน้า เหมือนที่ตัวตรวจสอบ ATS ของเราทำ ในทุกภาษาที่มีตัวอย่างเป็นของตัวเอง นี่คือจำนวนประโยคที่ยังครบถ้วน"
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "เราอ่านหน้าหลักและหน้าเกี่ยวกับผลงานของคุณอีกไม่เกินสิบหน้า แล้วแสดงสิ่งที่พบ ระบบจะเพิ่มเฉพาะสิ่งที่คุณเลือก"
@@ -22000,6 +22030,14 @@ msgstr "เราได้ส่งลิงก์การยืนยันใ
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "เราส่งลิงก์ยืนยันใหม่ถึง {email} แล้ว"
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "เราทดสอบ PDF ตัวอย่างนี้แล้ว ทุกประโยคออกมาครบถ้วนเมื่อซอฟต์แวร์อ่านตามลำดับในไฟล์ แต่สองคอลัมน์จะปนกันเมื่ออ่านขวางเต็มความกว้างของหน้า สำหรับการสมัครงานออนไลน์ เทมเพลตแบบคอลัมน์เดียวเป็นตัวเลือกที่ปลอดภัยกว่า"
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "เราทดสอบ PDF ตัวอย่างนี้แล้ว ทุกประโยคออกมาครบถ้วน แม้ซอฟต์แวร์จะอ่านขวางเต็มความกว้างของหน้า"
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

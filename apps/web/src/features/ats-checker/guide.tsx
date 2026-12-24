@@ -1,6 +1,7 @@
 import { Typography } from "@heroui/react";
 import { t } from "@lingui/core/macro";
 import { useId } from "react";
+import { ColumnReadings } from "@/features/templates/reading";
 import { serializeJsonLd } from "@/libs/seo";
 import { renderAsH2, renderAsH3 } from "@/libs/typography";
 
@@ -131,6 +132,13 @@ export function AtsCheckerGuide() {
 						</div>
 					))}
 				</div>
+			</section>
+
+			<section aria-labelledby={`${id}-columns`} className="grid gap-5">
+				<Typography type="h3" render={renderAsH2} id={`${id}-columns`}>
+					{t`One column or two?`}
+				</Typography>
+				<ColumnReadings />
 			</section>
 
 			<section aria-labelledby={`${id}-steps`} className="grid gap-3">

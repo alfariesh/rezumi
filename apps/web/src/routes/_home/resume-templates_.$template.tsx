@@ -2,6 +2,7 @@ import { i18n } from "@lingui/core";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { formerTemplateSuccessor, templateSchema } from "@rezumi/schema/templates";
 import { templates } from "@/dialogs/resume/template/data";
+import { loadTemplateExamples } from "@/features/templates/examples";
 import { TemplatePage } from "@/features/templates/page";
 import { createNoindexFollowMeta, getTemplatePageMeta } from "@/libs/seo";
 
@@ -15,7 +16,10 @@ export const Route = createFileRoute("/_home/resume-templates_/$template")({
 			throw redirect({ to: "/resume-templates/$template", params: { template: successor }, replace: true });
 		throw notFound();
 	},
-	loader: ({ context }) => ({ template: context.template }),
+	loader: async ({ context }) => ({
+		template: context.template,
+		examples: await loadTemplateExamples(context.template),
+	}),
 	head: ({ loaderData }) => {
 		if (!loaderData) return { meta: [createNoindexFollowMeta()] };
 		const { name, description } = templates[loaderData.template];
@@ -26,6 +30,6 @@ export const Route = createFileRoute("/_home/resume-templates_/$template")({
 });
 
 function RouteComponent() {
-	const { template } = Route.useLoaderData();
-	return <TemplatePage template={template} />;
+	const { template, examples } = Route.useLoaderData();
+	return <TemplatePage template={template} examples={examples} />;
 }

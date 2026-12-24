@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} parcialment"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} de {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Comprova el nom, el correu electrònic i el missatge i torna-ho a provar."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Comproveu la llegibilitat de l'ATS del vostre currículum"
 
@@ -7743,6 +7745,7 @@ msgstr "formació"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Educació"
@@ -8147,6 +8150,7 @@ msgstr "experiència"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Experiència"
@@ -9580,6 +9584,10 @@ msgstr "Com funciona una subscripció?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Fins on arriben les sol·licituds de feina"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Com el llegeix el programari de contractació"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Una columna senzilla amb el nom gran i una llista clara de treballs."
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Una columna"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Una columna o dues?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Llegibilitat"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "La llegibilitat no garanteix una entrevista o un resultat ATS determinat."
 
@@ -16148,6 +16159,10 @@ msgstr "Contingut del currículum"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "detalls del currículum"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "Exemple de currículum: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Enviat a Lumen"
 msgid "Sent with your message"
 msgstr "Enviat amb el missatge"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Frases que queden senceres en llegir de banda a banda: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "Serbi"
@@ -17869,6 +17888,7 @@ msgstr "competències"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Habilitats"
@@ -18589,6 +18609,7 @@ msgstr "Resums de les vostres candidatures obertes"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Resum"
@@ -19493,6 +19514,10 @@ msgstr "No s’ha afegit el PDF. Deixa-l’hi anar sol."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "El període s’aplica a les altes noves (dies en horari WIB). L’activitat compta els inicis de sessió i s’actualitza aproximadament un cop al dia."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "La persona i les empreses són inventades. Nombre de paraules d'aquest exemple d'una pàgina: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Dos punts ocupen dues línies cadascun"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Dues columnes"
 
@@ -21968,6 +21994,10 @@ msgstr "Quan continuïs, només llegirem el que afegeixis aquí. No s’afegirà
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Llegim la pàgina i guardem l'oferta de feina per a Check, l'assistent i la teva carta."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Hem llegit el PDF d'exemple de cada plantilla de Rezumi de banda a banda de la pàgina, com fa el nostre comprovador ATS, en cada idioma que té exemples propis. Aquestes són les frases que han quedat senceres."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Llegim la pàgina d’inici i fins a deu pàgines sobre els treballs, i et mostrem què hem trobat. No s’hi afegeix res fins que ho triïs."
@@ -22000,6 +22030,14 @@ msgstr "Hem enviat un enllaç de verificació nou a {0}."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "Hem enviat un enllaç de verificació nou a {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "Hem provat aquest PDF d'exemple. Totes les frases surten senceres quan el programari segueix l'ordre del fitxer, però les dues columnes es barregen quan llegeix la pàgina de banda a banda. Per a candidatures en línia, una plantilla d'una columna és l'opció més segura."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "Hem provat aquest PDF d'exemple. Totes les frases surten senceres, fins i tot quan el programari llegeix la pàgina de banda a banda."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

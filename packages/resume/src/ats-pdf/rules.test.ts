@@ -2,7 +2,8 @@ import type { PdfRuleCode } from "./catalog";
 import type { FixtureOptions } from "./test-fixtures";
 import type { PdfAtsReport, RawExtraction } from "./types";
 import { describe, expect, it } from "vite-plus/test";
-import { analyzePdfResume } from "./index";
+import { analyzeDates } from "./analyze/dates";
+import { analyzePdfResume, buildExtractedDocument, buildResumeSemantics } from "./index";
 import { healthyResume, healthyResumeLines, makeRawExtraction, scannedResume, twoColumnResume } from "./test-fixtures";
 
 const NOW = new Date("2024-06-15T00:00:00Z");
@@ -183,6 +184,25 @@ describe("section checks", () => {
 		expect(skipReasonOf(report(german), "NO_EXPERIENCE_SECTION")).toBe("not-english");
 	});
 
+	it("believes a file's own language over the English words it borrows, unless the text is plainly English", () => {
+		const german = [
+			"Max Mustermann, Senior Software Engineer",
+			"Berufserfahrung in der Entwicklung interner Systeme für eine Musterfirma in Berlin",
+			"Leitung der Cloud Migration mit sechs Kollegen, Verantwortung für Design und Betrieb",
+			"Automatische Prüfungen eingeführt, dadurch halbierte sich die Zahl der Ausfälle pro Quartal",
+			"Ausbildung an der Technischen Universität München, Abschluss mit Auszeichnung",
+		];
+		const quality = (lines: readonly string[], language: string | null) => {
+			const raw = withLines(lines, { metadata: { language } });
+			return buildResumeSemantics(raw, buildExtractedDocument(raw), { now: NOW }).quality;
+		};
+		expect(quality(german, "de-DE").lexiconHitRatio).toBeGreaterThan(0.15);
+		expect(quality(german, "de-DE").isEnglish).toBe(false);
+		// The export left German on, but the words are English.
+		const english = healthyResumeLines.map((line) => (typeof line === "string" ? line : line.text));
+		expect(quality(english, "de-DE").isEnglish).toBe(true);
+	});
+
 	/**
 	 * The Atlas template sets each section title in a narrow column beside the section's
 	 * content, so baseline clustering merges the heading into the first content line
@@ -305,6 +325,22 @@ describe("date checks", () => {
 		const codes = codesOf(healthyResume({ lines: [...healthyResumeLines, "Analyst, Somewhere | Jan 20 - Mar 22"] }));
 		expect(codes).toContain("UNPARSEABLE_DATE_RANGE");
 	});
+
+	it.each(["+55 11 95555-3142", "+62 811-5550-1847", "ORCID 0000-0002-5550-2936", "ORCID 0000-0001-2015-2019"])(
+		"does not read %s as a date range",
+		(number) => {
+			const codes = codesOf(healthyResume({ lines: [...healthyResumeLines, number] }));
+			expect(codes).not.toContain("UNPARSEABLE_DATE_RANGE");
+		},
+	);
+
+	it.each(["2019-2022", "2019–2022", "2019-Present", "Jan 2019-2022", "03/2019-04/2022"])(
+		"reads the tight range %s whole",
+		(range) => {
+			const document = buildExtractedDocument(withLines([`Engineer | ${range}`]));
+			expect(analyzeDates(document, "en-US", NOW).tokens).toMatchObject([{ raw: range, kind: "range", parsed: true }]);
+		},
+	);
 
 	it("does not read a product name beside two years as a date range", () => {
 		// "Framework 2021 - 2023" matches the shape of a period and is not one.

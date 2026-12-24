@@ -221,6 +221,7 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 						</DropZone.Trigger>
 					</DropZone.Area>
 					<DropZone.Input
+						aria-label={t`Choose a file`}
 						accept="application/pdf,.pdf"
 						onSelect={(files) => {
 							const file = files[0];

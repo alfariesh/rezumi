@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "部分：{partial}"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "请核对姓名、邮箱和消息后重试。"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "检查您的简历的 ATS 可读性"
 
@@ -7743,6 +7745,7 @@ msgstr "教育经历"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "教育经历"
@@ -8147,6 +8150,7 @@ msgstr "工作经历"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "工作经历"
@@ -9580,6 +9584,10 @@ msgstr "订阅如何运作？"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "工作申请进展如何"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "招聘软件如何读取"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "清爽的单栏、大号姓名和清晰的作品列表。"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "一栏"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "一栏还是两栏？"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "可读性"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "可读性并不能保证访谈或特定的 ATS 结果。"
 
@@ -16148,6 +16159,10 @@ msgstr "简历内容"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "简历详情"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "简历示例：{headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "已发送给 Lumen"
 msgid "Sent with your message"
 msgstr "随你的消息一同发送"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "横贯页面读取时仍保持完整的句子：{whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "塞尔维亚语"
@@ -17869,6 +17888,7 @@ msgstr "技能"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "技能"
@@ -18589,6 +18609,7 @@ msgstr "您进行中申请的摘要"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "总结"
@@ -19493,6 +19514,10 @@ msgstr "PDF 未添加。请单独拖放该文件。"
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "周期应用于新注册账号（日期按 WIB 计算）。活跃度按登录记录统计，约每天更新一次。"
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "人物和雇主均为虚构。这份单页示例的词数：{words}。"
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "有两个项目符号条目超过两行"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "两列"
 
@@ -21968,6 +21994,10 @@ msgstr "继续后，只会读取你在这里添加的内容。你确认前不会
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "我们会读取该页面并保存职位发布，供检查、助理和您的信件使用。"
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "我们用与自家 ATS 检查器相同的方式，横贯整个页面读取了每个 Rezumi 模板的示例 PDF，涵盖所有拥有独立示例的语言。以下是保持完整的句子数量。"
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "我们会读取首页和最多十个作品相关页面，并展示找到的内容。只添加你选中的内容。"
@@ -22000,6 +22030,14 @@ msgstr "我们向 {0} 发送了新的验证链接。"
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "我们已向 {email} 发送新的验证链接。"
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "我们测试了这份示例 PDF。软件按文件自身的顺序读取时，每个句子都完整；但横贯整个页面读取时，两栏内容会混在一起。在线申请时，单栏模板是更稳妥的选择。"
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "我们测试了这份示例 PDF。即使软件横贯整个页面读取，每个句子也都完整。"
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} daļēji"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} no {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Pārbaudiet vārdu, e-pastu un ziņu un mēģiniet vēlreiz."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Pārbaudiet sava CV ATS lasāmību"
 
@@ -7743,6 +7745,7 @@ msgstr "izglītība"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Izglītība"
@@ -8147,6 +8150,7 @@ msgstr "pieredze"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Pieredze"
@@ -9580,6 +9584,10 @@ msgstr "Kā darbojas abonements?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Cik tālu nokļūst darba pieteikumi"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Kā to nolasa personāla atlases programmatūra"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Viena vienkārša sleja ar lielu vārdu un skaidru darbu sarakstu."
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Viena kolonna"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Viena kolonna vai divas?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Lasāmība"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "Lasāmība negarantē interviju vai konkrētu ATS rezultātu."
 
@@ -16148,6 +16159,10 @@ msgstr "CV saturs"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "CV informācija"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "CV piemērs: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Nosūtīts uz Lumen"
 msgid "Sent with your message"
 msgstr "Nosūtīts kopā ar ziņu"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Teikumi, kas paliek veseli, lasot šķērsām pāri lapai: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "Serbu"
@@ -17869,6 +17888,7 @@ msgstr "prasmes"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Prasmes"
@@ -18589,6 +18609,7 @@ msgstr "Jūsu aktīvo pieteikumu kopsavilkumi"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Kopsavilkums"
@@ -19493,6 +19514,10 @@ msgstr "PDF netika pievienots. Nometiet to atsevišķi."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "Periods attiecas uz jaunām reģistrācijām (dienas pēc WIB). Aktivitāti skaita pēc pieteikšanās reizēm un atjaunina apmēram reizi dienā."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "Persona un darba devēji ir izdomāti. Šī vienas lapas parauga vārdu skaits: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Divi punkti aizņem pa divām rindām"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Divas kolonnas"
 
@@ -21968,6 +21994,10 @@ msgstr "Turpinot nolasām tikai to, ko te pievienojat. Profilam neko nepievieno 
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Mēs lasām lapu un saglabājam darba sludinājumu Čekam, asistentam un jūsu vēstulei."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Katras Rezumi veidnes parauga PDF izlasījām šķērsām pāri lapai, kā to dara mūsu ATS pārbaudītājs, visās valodās, kurām ir savi paraugi. Tik daudz teikumu palika veseli."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Nolasām sākumlapu un līdz desmit lapām par jūsu darbiem un parādām atrasto. Jūs izvēlaties, ko pievienot."
@@ -22000,6 +22030,14 @@ msgstr "Mēs nosūtījām jaunu verifikācijas saiti uz {0}."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "Nosūtījām jaunu apstiprinājuma saiti uz {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "Mēs pārbaudījām šo parauga PDF. Katrs teikums tiek nolasīts vesels, ja programmatūra ievēro faila secību, taču abas kolonnas sajaucas, ja tā lasa šķērsām pāri lapai. Tiešsaistes pieteikumiem drošāka izvēle ir vienas kolonnas veidne."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "Mēs pārbaudījām šo parauga PDF. Katrs teikums tiek nolasīts vesels pat tad, ja programmatūra lasa šķērsām pāri lapai."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

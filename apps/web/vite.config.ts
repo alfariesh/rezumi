@@ -1,7 +1,6 @@
 import type { Plugin, ProxyOptions } from "vite-plus";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { lingui } from "@lingui/vite-plugin";
@@ -15,6 +14,7 @@ import { docsPlugins, loadDocsSite } from "./src/features/docs/build";
 import { docsMarkdownPath, mdxToMarkdown } from "./src/features/docs/markdown";
 import { docsPath } from "./src/features/docs/paths";
 import { publicResumeProxyPattern } from "./src/libs/dev-server-proxy";
+import { pageFingerprint } from "./src/libs/page-fingerprint";
 
 const rootPackageJsonPath = new URL("../../package.json", import.meta.url);
 const rootPackageJson = JSON.parse(readFileSync(rootPackageJsonPath, "utf-8")) as { version: string | undefined };
@@ -34,8 +34,8 @@ const escapeHtml = (value: string) =>
  * language, direction, title and description. The server sends them for "/" and "/ats-checker"
  * (apps/server/src/static/web.ts). The docs, written in English, render once, each at its address: docs.html for
  * /docs, docs/<slug>.html for /docs/<slug>, and docs/pages.json, the addresses, for the sitemap. seo/content.json
- * fingerprints what each address shows (title, description, rendered page; not the app's scripts), so a deploy can tell
- * which pages changed (tooling/seo/page-dates.ts).
+ * fingerprints the content of each address listed to search engines (src/libs/page-fingerprint.ts), so a deploy can
+ * tell which pages changed (tooling/seo/page-dates.ts).
  */
 async function prerenderPages() {
 	type PrerenderModule = typeof import("./src/features/homepage/prerender");
@@ -78,8 +78,16 @@ async function prerenderPages() {
 	// A browser that reports no paint, or a tab opened in the background, starts anyway.
 	setTimeout(start, 3000);
 })();</script>`;
+	// The interface font, named only inside the stylesheet, would start downloading after it: the page would paint in the
+	// system font first, and again, in other sizes, once React renders it. Every page shows Latin text.
+	const interfaceFont = (await readdir(`${webRoot}dist/assets`)).find((file) =>
+		/^google-sans-latin-wght-normal-[\w-]+\.woff2$/.test(file),
+	);
+	if (!interfaceFont) throw new Error("Missing the interface font (Google Sans, Latin) in dist/assets");
+	const fontPreload = `<link rel="preload" as="font" type="font/woff2" href="/assets/${interfaceFont}" crossorigin>`;
 	const pageShell = modulePreloads
 		.reduce((html, [tag]) => html.replace(tag, ""), shell.replace(entry[0], ""))
+		.replace("</title>", () => `</title>${fontPreload}`)
 		.replace("</body>", () => `${loadApp}</body>`);
 
 	type RenderedPage = { locale: string; dir: string; title: string; description: string; html: string };
@@ -96,20 +104,13 @@ async function prerenderPages() {
 	await rm(prerenderOutDir, { recursive: true, force: true });
 
 	const fingerprints: Record<string, string> = {};
-	const fingerprint = (path: string, page: { title: string; description: string; html: string }) => {
-		fingerprints[path] = createHash("sha256")
-			.update(`${page.title}\n${page.description}\n${page.html}`)
-			.digest("hex")
-			.slice(0, 16);
-	};
-
 	for (const name of prerenderedPages) {
 		await mkdir(`${prerenderOutDir}/${name}`, { recursive: true });
 
 		for (const locale of locales) {
 			const page = await renderPage(name, locale, { billingEnabled, portfolioEnabled });
 			await writeFile(`${prerenderOutDir}/${name}/${locale}.html`, fillShell({ ...page, locale }));
-			fingerprint(page.path, page);
+			if (page.indexed) fingerprints[page.path] = pageFingerprint(page);
 		}
 	}
 
@@ -120,7 +121,7 @@ async function prerenderPages() {
 		await mkdir(dirname(file), { recursive: true });
 		await writeFile(file, fillShell({ ...page, dir: "ltr" }));
 		docsPaths.push(page.path);
-		fingerprint(page.path, page);
+		fingerprints[page.path] = pageFingerprint(page);
 	}
 	await writeFile(`${prerenderOutDir}/docs/pages.json`, JSON.stringify(docsPaths));
 	await writeDocsMarkdown(docsSlugs);

@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "일부: {partial}"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{total}의 {passed}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "이름, 이메일, 메시지를 확인하고 다시 시도하세요."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "이력서의 ATS 가독성을 확인하세요"
 
@@ -7743,6 +7745,7 @@ msgstr "학력"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "학력"
@@ -8147,6 +8150,7 @@ msgstr "경력"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "경력"
@@ -9580,6 +9584,10 @@ msgstr "구독은 어떻게 이루어지나요?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "입사 지원서가 얼마나 멀리까지 가는지"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "채용 소프트웨어가 읽는 방식"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "차분한 한 열에 큰 이름과 보기 쉬운 작업물 목록을 배
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "열 1개"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "하나 또는 두 개의 열?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "가독성"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "가독성은 인터뷰나 특정 ATS 결과를 보장하지 않습니다."
 
@@ -16148,6 +16159,10 @@ msgstr "이력서 내용"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "이력서 세부정보"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "이력서 예시: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Lumen에 보냄"
 msgid "Sent with your message"
 msgstr "메시지와 함께 전송됨"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "페이지를 가로질러 읽어도 온전한 문장: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "세르비아어"
@@ -17869,6 +17888,7 @@ msgstr "기술"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "기술"
@@ -18589,6 +18609,7 @@ msgstr "진행 중인 지원 요약"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "요약"
@@ -19493,6 +19514,10 @@ msgstr "PDF를 추가하지 못했습니다. PDF 파일만 놓으세요."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "기간은 신규 가입에 적용됩니다(날짜는 WIB 기준). 활동은 로그인 기록으로 집계하며 하루에 한 번 정도 업데이트합니다."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "인물과 회사는 가상입니다. 이 한 페이지 샘플의 단어 수: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "글머리 기호 항목 2개가 두 줄을 넘습니다"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "두 개의 열"
 
@@ -21968,6 +21994,10 @@ msgstr "계속하면 여기에 추가한 내용만 읽습니다. 확인하기 �
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "우리는 페이지를 읽고 수표, 조수 및 귀하의 편지에 대한 채용 공고를 저장합니다."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "자체 샘플이 있는 모든 언어로, Rezumi의 모든 템플릿 샘플 PDF를 저희 ATS 체커처럼 페이지를 가로질러 읽었습니다. 온전하게 남은 문장 수입니다."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "홈페이지와 최대 10개의 작업물 페이지를 읽고 찾은 내용을 보여 드립니다. 선택한 내용만 추가됩니다."
@@ -22000,6 +22030,14 @@ msgstr "{0}로 새로운 확인 링크를 보냈습니다."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "{email}에 새 인증 링크를 보냈습니다."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "이 샘플 PDF를 테스트했습니다. 소프트웨어가 파일에 저장된 순서를 따르면 모든 문장이 온전하게 추출되지만, 페이지를 가로질러 읽으면 두 열이 섞입니다. 온라인 지원에는 1열 템플릿이 더 안전합니다."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "이 샘플 PDF를 테스트했습니다. 소프트웨어가 페이지를 가로질러 읽어도 모든 문장이 온전하게 추출됩니다."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

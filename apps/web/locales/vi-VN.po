@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "Hoàn tất một phần: {partial}"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} của {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Hãy kiểm tra tên, email và tin nhắn rồi thử lại."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Kiểm tra khả năng đọc ATS của CV của bạn"
 
@@ -7743,6 +7745,7 @@ msgstr "học vấn"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Giáo dục"
@@ -8147,6 +8150,7 @@ msgstr "kinh nghiệm"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Kinh nghiệm"
@@ -9580,6 +9584,10 @@ msgstr "Gói đăng ký hoạt động như thế nào?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Đơn xin việc đi được bao xa"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Phần mềm tuyển dụng đọc mẫu này như thế nào"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Bố cục một cột thoáng, tên cỡ lớn và danh sách tác ph�
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Một cột"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Một hay hai cột?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Khả năng đọc"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "Khả năng đọc không đảm bảo một cuộc phỏng vấn hoặc một kết quả ATS cụ thể."
 
@@ -16148,6 +16159,10 @@ msgstr "Nội dung sơ yếu lý lịch"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "chi tiết sơ yếu lý lịch"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "Ví dụ CV: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Đã gửi cho Lumen"
 msgid "Sent with your message"
 msgstr "Được gửi cùng tin nhắn của bạn"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Số câu vẫn nguyên vẹn khi đọc ngang trang: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "Serbia"
@@ -17869,6 +17888,7 @@ msgstr "kỹ năng"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Kỹ năng"
@@ -18589,6 +18609,7 @@ msgstr "Tóm tắt các hồ sơ ứng tuyển đang mở của bạn"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Tóm tắt"
@@ -19493,6 +19514,10 @@ msgstr "Tệp PDF chưa được thêm. Hãy thả riêng tệp đó."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "Kỳ này tính cho các đăng ký mới theo ngày giờ WIB. Hoạt động được tính theo lượt đăng nhập thực tế và cập nhật khoảng mỗi ngày một lần."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "Người và công ty trong mẫu là hư cấu. Số từ của mẫu một trang này: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Hai mục gạch đầu dòng dài hơn một dòng"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Hai cột"
 
@@ -21968,6 +21994,10 @@ msgstr "Khi bạn tiếp tục, chúng tôi chỉ đọc nội dung bạn thêm 
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Chúng tôi đọc trang và lưu tin tuyển dụng cho Check, trợ lý và thư của bạn."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Chúng tôi đã đọc PDF mẫu của mọi mẫu Rezumi theo chiều ngang trang, như công cụ kiểm tra ATS của chúng tôi, ở mỗi ngôn ngữ có mẫu riêng. Đây là số câu vẫn nguyên vẹn."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Chúng tôi đọc trang chủ và tối đa mười trang về tác phẩm của bạn rồi hiển thị nội dung tìm được. Chỉ nội dung bạn chọn mới được thêm."
@@ -22000,6 +22030,14 @@ msgstr "Chúng tôi đã gửi liên kết xác minh mới tới {0}."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "Chúng tôi đã gửi liên kết xác minh mới tới {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "Chúng tôi đã kiểm tra PDF mẫu này. Mọi câu đều nguyên vẹn khi phần mềm đọc theo thứ tự trong tệp, nhưng hai cột bị trộn lẫn khi phần mềm đọc ngang trang. Khi ứng tuyển trực tuyến, mẫu một cột là lựa chọn an toàn hơn."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "Chúng tôi đã kiểm tra PDF mẫu này. Mọi câu đều nguyên vẹn, ngay cả khi phần mềm đọc ngang trang."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

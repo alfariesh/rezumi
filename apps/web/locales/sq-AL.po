@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} pjesërisht"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} e {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Kontrolloni emrin, emailin dhe mesazhin dhe provoni përsëri."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Kontrolloni lexueshmërinë ATS të CV-së tuaj"
 
@@ -7743,6 +7745,7 @@ msgstr "arsimi"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Arsimimi"
@@ -8147,6 +8150,7 @@ msgstr "përvoja"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Eksperienca"
@@ -9580,6 +9584,10 @@ msgstr "Si funksionon abonimi?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Sa larg arrijnë aplikimet për punë"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Si e lexon softueri i punësimit"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Një kolonë e qetë, emër i madh dhe lista e qartë e punimeve."
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Një kolonë"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Një kolonë apo dy?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Lexueshmëria"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "Lexueshmëria nuk garanton një intervistë ose një rezultat të veçantë ATS."
 
@@ -16148,6 +16159,10 @@ msgstr "Përmbajtja e rifillimit"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "detajet e rezymesë"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "Shembull CV-je: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "U dërgua te Lumen"
 msgid "Sent with your message"
 msgstr "Dërguar me mesazhin tuaj"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Fjali që mbeten të plota kur faqja lexohet tejpërtej: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "Serbisht"
@@ -17869,6 +17888,7 @@ msgstr "aftësitë"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Aftësi"
@@ -18589,6 +18609,7 @@ msgstr "Përmbledhjet e aplikimeve tuaja të hapura"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Përmbledhja"
@@ -19493,6 +19514,10 @@ msgstr "PDF-ja nuk u shtua. Hidheni veçmas."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "Periudha vlen për regjistrimet e reja (ditët sipas WIB). Aktiviteti mat kyçjet dhe përditësohet afërsisht një herë në ditë."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "Personi dhe punëdhënësit janë të trilluar. Numri i fjalëve të kësaj mostre njëfaqëshe: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Dy pika zënë nga dy rreshta"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Dy kolona"
 
@@ -21968,6 +21994,10 @@ msgstr "Kur vazhdoni, lexojmë vetëm çfarë shtoni këtu. Asgjë nuk shtohet n
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Ne lexojmë faqen dhe ruajmë postimin e punës për Check, asistentin dhe letrën tuaj."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Lexuam PDF-në mostër të çdo shablloni të Rezumi tejpërtej faqes, siç bën kontrolluesi ynë ATS, në çdo gjuhë që ka mostrat e veta. Kaq fjali mbetën të plota."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Lexojmë faqen kryesore dhe deri në dhjetë faqe për punimet dhe shfaqim çfarë gjetëm. Ju zgjidhni çfarë shtohet."
@@ -22000,6 +22030,14 @@ msgstr "Ne dërguam një lidhje të re verifikimi te {0}."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "Dërguam një lidhje verifikimi në {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "E testuam këtë PDF mostër. Çdo fjali del e plotë kur softueri ndjek rendin e vetë skedarit, por dy kolonat përzihen kur lexon tejpërtej faqes. Për aplikimet në internet, një shabllon me një kolonë është zgjedhja më e sigurt."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "E testuam këtë PDF mostër. Çdo fjali del e plotë, edhe kur softueri lexon tejpërtej faqes."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."
