@@ -34,7 +34,8 @@ export function createPlugin(): ResolvedPlugin {
 	return definePlugin({
 		id: "rezumi-seo",
 		version: "1.0.0",
-		capabilities: ["network:request"],
+		// Each hook needs its own capability: without `content:read`, EmDash leaves the publish hooks out and only logs it.
+		capabilities: ["content:read", "network:request"],
 		allowedHosts: ["api.indexnow.org"],
 		hooks: {
 			"page:metadata": (event) => ({
