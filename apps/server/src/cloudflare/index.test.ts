@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { writePortfolioEvent } from "@rezumi/api/features/portfolio/analytics";
 import { getPool } from "@rezumi/db/client";
 import worker from "./index";
+import { isScheduledWorkRequest, SCHEDULED_WORK_PATH, scheduledWorkRequest } from "./scheduled";
 
 const mocks = vi.hoisted(() => ({
 	run: vi.fn<(options?: { dispatch?: (count: number) => Promise<void> }) => Promise<{ processed: number }>>(),
@@ -45,6 +46,7 @@ vi.mock("@rezumi/env/server", () => ({
 		STORAGE_BACKEND: "r2",
 		FLAG_DISABLE_IMAGE_PROCESSING: true,
 		APP_URL: "https://resume.example",
+		AUTH_SECRET: "synthetic-auth-secret-for-tests-only",
 		DATABASE_URL: "postgresql://synthetic:test@localhost/test",
 		DATABASE_POOL_MAX: 1,
 		DEPLOYMENT_NAMESPACE: "test",
@@ -295,6 +297,79 @@ describe("Cloudflare invocation lifetime", () => {
 		// Portfolio upkeep still ran after career jobs failed.
 		expect(mocks.portfolio).toHaveBeenCalledOnce();
 		expect(pool.end).toHaveBeenCalledOnce();
+	});
+
+	it("hands the tick to its own fetch, which runs the work and closes the pool before it answers", async () => {
+		const tick = invocation();
+		const placed = invocation();
+		const calls: Request[] = [];
+		const self = {
+			fetch: vi.fn(async (url: string, init: RequestInit) => {
+				const request = new Request(url, init);
+				calls.push(request);
+				return worker.fetch(request, placed.bindings, placed.ctx);
+			}),
+		};
+		Object.assign(tick.bindings, { SELF: self });
+		worker.scheduled(tick.controller, tick.bindings, tick.ctx);
+		await Promise.all(tick.pending);
+		expect(new URL(calls[0]?.url ?? "").pathname).toBe(SCHEDULED_WORK_PATH);
+		expect(self.fetch).toHaveBeenCalledOnce();
+		expect(mocks.billing).toHaveBeenCalledOnce();
+		expect(mocks.run).toHaveBeenCalledOnce();
+		expect(mocks.portfolio).toHaveBeenCalledOnce();
+		// Only the placed call opens a pool, and nothing is left for after its response.
+		expect(mocks.pools).toHaveLength(1);
+		expect(invocationPool().end).toHaveBeenCalledOnce();
+		expect(placed.pending).toHaveLength(0);
+	});
+
+	it("fails the tick when the placed work fails", async () => {
+		const log = vi.spyOn(console, "error").mockImplementation(() => {});
+		const tick = invocation();
+		const placed = invocation();
+		mocks.run.mockRejectedValue(new Error("Synthetic scheduled failure"));
+		Object.assign(tick.bindings, {
+			SELF: {
+				fetch: (url: string, init: RequestInit) => worker.fetch(new Request(url, init), placed.bindings, placed.ctx),
+			},
+		});
+		worker.scheduled(tick.controller, tick.bindings, tick.ctx);
+		await expect(tick.pending[0]).rejects.toThrow("Scheduled work failed (500)");
+		expect(log).toHaveBeenCalledOnce();
+		expect(invocationPool().end).toHaveBeenCalledOnce();
+		log.mockRestore();
+	});
+
+	it("answers 404 on the scheduled path to anyone but the Worker itself", async () => {
+		const fixture = invocation();
+		const { url, headers } = scheduledWorkRequest();
+		const signed = headers.get("x-rezumi-scheduled") ?? "";
+		const attempts = [
+			new Request(url),
+			new Request(url, { method: "POST" }),
+			new Request(url, { headers }),
+			new Request(url, { method: "POST", headers: { "x-rezumi-scheduled": `${signed.slice(0, -1)}x` } }),
+			new Request(url, { method: "POST", headers: { "x-rezumi-scheduled": `9${signed}` } }),
+			new Request(url, { method: "POST", headers: { "x-rezumi-scheduled": signed.replace(/^\d+/, "9999999999999") } }),
+		];
+		for (const attempt of attempts) {
+			const response = await worker.fetch(attempt, fixture.bindings, fixture.ctx);
+			expect(response.status).toBe(404);
+		}
+		expect(mocks.pools).toHaveLength(0);
+		expect(mocks.billing).not.toHaveBeenCalled();
+		expect(mocks.fetch).not.toHaveBeenCalled();
+	});
+
+	it("accepts its own token for a minute only", () => {
+		const now = 1_800_000_000_000;
+		const request = scheduledWorkRequest(now);
+		expect(isScheduledWorkRequest(request, now)).toBe(true);
+		expect(isScheduledWorkRequest(request, now + 59_999)).toBe(true);
+		expect(isScheduledWorkRequest(request, now + 60_000)).toBe(false);
+		// Signed for later than any tick would: not one of ours.
+		expect(isScheduledWorkRequest(request, now - 1)).toBe(false);
 	});
 
 	it("closes the invocation pool when initialization fails before scheduled work starts", async () => {

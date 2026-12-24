@@ -50,6 +50,7 @@ import { configurePortfolioVisitLifetime } from "../static/portfolio-page";
 import { configureResvgWasm } from "../static/resvg";
 import { createImagesProcessor } from "./images";
 import { R2StorageService } from "./r2";
+import { isScheduledWorkRequest, SCHEDULED_WORK_PATH, scheduledWorkRequest } from "./scheduled";
 
 export { Coordination } from "./coordination";
 
@@ -58,6 +59,8 @@ export type CloudflareBindings = {
 	HYPERDRIVE: Hyperdrive;
 	BUCKET: R2Bucket;
 	COORDINATION: DurableObjectNamespace;
+	/** This Worker's own `fetch()`, which Placement runs beside the database; without it a cron tick works where it is. */
+	SELF?: Fetcher;
 	EMAIL?: SendEmail;
 	/** Runs career jobs side by side (one message per waiting account); without it the cron tick runs two itself. */
 	CAREER_JOBS?: Queue<CareerJobMessage>;
@@ -288,9 +291,56 @@ function closePoolAfterResponse(response: Response, pool: Pool, store: RequestSt
 	);
 }
 
+/** One cron tick's work. It settles once everything it started has, so nothing runs on after the call that asked for it. */
+async function runScheduledWork(bindings: CloudflareBindings, ctx: ExecutionContext): Promise<void> {
+	const { pool, store, run } = createInvocation(bindings, ctx);
+	// Billing first: its work is short. A failure there never keeps career jobs from running. Portfolio file
+	// cleanup goes last (it can wait), and runs whatever happened to career jobs.
+	const jobs = async () => {
+		await runBillingJobs().catch(() => console.error("[billing] Scheduled work failed; it retries next run."));
+		try {
+			await runCareerJobs(careerDispatch(bindings));
+		} finally {
+			await runPortfolioJobs().catch(() => console.error("[portfolio] Scheduled work failed; it retries next run."));
+			await runCustomDomainJobs().catch(() =>
+				console.error("[custom-domain] Scheduled work failed; it retries next run."),
+			);
+			await runExtensionJobs().catch(() => console.error("[extension] Scheduled work failed; it retries next run."));
+			await runJobListingJobs().catch((error: unknown) =>
+				console.error("[jobs] Daily listing upkeep failed; it retries next run.", error),
+			);
+			await runWebsiteImportJobs().catch(() => console.error("[website-import] Upkeep failed; it retries next run."));
+		}
+	};
+	try {
+		await run(jobs);
+	} finally {
+		await closePool(pool, store);
+	}
+}
+
+/** Runs the tick's work through this Worker's own `fetch()`, beside the database (see ./scheduled.ts). */
+async function runPlacedScheduledWork(self: Fetcher): Promise<void> {
+	const { url, method, headers } = scheduledWorkRequest();
+	const response = await self.fetch(url, { method, headers: Object.fromEntries(headers) });
+	// The call that did the work logged why. Failing the tick too shows it in the Cron Trigger's own history.
+	if (!response.ok) throw new Error(`Scheduled work failed (${response.status})`);
+}
+
 export default {
 	async fetch(request: Request, bindings: CloudflareBindings, ctx: ExecutionContext): Promise<Response> {
-		if (new URL(request.url).pathname.startsWith("/_prerender")) return new Response("Not Found", { status: 404 });
+		const { pathname } = new URL(request.url);
+		if (pathname.startsWith("/_prerender")) return new Response("Not Found", { status: 404 });
+		if (pathname === SCHEDULED_WORK_PATH) {
+			if (!isScheduledWorkRequest(request)) return new Response("Not Found", { status: 404 });
+			try {
+				await runScheduledWork(bindings, ctx);
+				return new Response(null, { status: 204 });
+			} catch (error) {
+				console.error("[cloudflare] Scheduled work failed; it retries next run.", error);
+				return new Response(null, { status: 500 });
+			}
+		}
 		const headers = new Headers(request.headers);
 		const ip = headers.get("cf-connecting-ip");
 		for (const name of TRUSTED_IP_HEADERS) headers.delete(name);
@@ -309,26 +359,7 @@ export default {
 		}
 	},
 	scheduled(_controller: ScheduledController, bindings: CloudflareBindings, ctx: ExecutionContext): void {
-		const { pool, store, run } = createInvocation(bindings, ctx);
-		// Billing first: its work is short. A failure there never keeps career jobs from running. Portfolio file
-		// cleanup goes last (it can wait), and runs whatever happened to career jobs.
-		const jobs = async () => {
-			await runBillingJobs().catch(() => console.error("[billing] Scheduled work failed; it retries next run."));
-			try {
-				return await runCareerJobs(careerDispatch(bindings));
-			} finally {
-				await runPortfolioJobs().catch(() => console.error("[portfolio] Scheduled work failed; it retries next run."));
-				await runCustomDomainJobs().catch(() =>
-					console.error("[custom-domain] Scheduled work failed; it retries next run."),
-				);
-				await runExtensionJobs().catch(() => console.error("[extension] Scheduled work failed; it retries next run."));
-				await runJobListingJobs().catch((error: unknown) =>
-					console.error("[jobs] Daily listing upkeep failed; it retries next run.", error),
-				);
-				await runWebsiteImportJobs().catch(() => console.error("[website-import] Upkeep failed; it retries next run."));
-			}
-		};
-		ctx.waitUntil(run(jobs).finally(() => closePool(pool, store)));
+		ctx.waitUntil(bindings.SELF ? runPlacedScheduledWork(bindings.SELF) : runScheduledWork(bindings, ctx));
 	},
 	/** Each `career-job` message runs one due career job; the database lease, not the message, tracks retries. */
 	async queue(

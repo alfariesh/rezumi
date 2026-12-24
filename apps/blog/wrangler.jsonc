@@ -19,5 +19,13 @@
 	"images": { "binding": "IMAGES" },
 	// Publishes scheduled posts and runs EmDash maintenance (src/worker.ts).
 	"triggers": { "crons": ["* * * * *"] },
-	"observability": { "enabled": true },
+	// As for the app Worker: every console line and exception, grouped into Issues, but no invocation logs, which hold each
+	// reader's IP address and headers. A tenth of the requests is traced instead, without the IP address.
+	"observability": {
+		"enabled": true,
+		"redact_query_string": true,
+		"issues": { "enabled": true },
+		"logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false },
+		"traces": { "enabled": true, "head_sampling_rate": 0.1 },
+	},
 }

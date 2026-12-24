@@ -20,6 +20,10 @@ await build({
 	conditions: ["workerd", "worker", "browser"],
 	target: "es2022",
 	minify: true,
+	// Wrangler uploads index.js.map beside the script, so a logged error names the source file and line. The sources
+	// themselves stay out: they would triple the map, and the repository has them.
+	sourcemap: true,
+	sourcesContent: false,
 	external: ["node:*", "cloudflare:*", ...builtinModules],
 	banner: {
 		js: 'import { createRequire } from "node:module"; const require = createRequire("file:///bundle/index.js");',
