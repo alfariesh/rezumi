@@ -105,6 +105,11 @@ try {
 	assert.match(await response.text(), /rel="canonical"/);
 	assert.equal((await request("/_prerender/home/en-US.html")).status, 404);
 	assert.equal((await request("/missing.js")).status, 404);
+	// Browsers keep hashed files for good and pictures for a month (apps/web/public/_headers).
+	const [script] = /\/assets\/[^"]+\.js/.exec(await (await request("/dashboard")).text()) ?? [];
+	assert(script, "The app shell must load a script from /assets");
+	assert.equal((await request(script)).headers.get("cache-control"), "public, max-age=31536000, immutable");
+	assert.equal((await request("/favicon.svg")).headers.get("cache-control"), "public, max-age=2592000");
 	assert.match((await request("/dashboard")).headers.get("x-robots-tag"), /noindex/);
 	// MCP loads on its first request, not at Worker startup (see createApp); both of its routes must still answer.
 	response = await request("/.well-known/mcp/server-card.json");
@@ -155,6 +160,8 @@ try {
 	// Native scheduled events run without an HTTP token, and repeated ticks cannot publish twice.
 	assert.equal((await client.flags.get({})).careerSchedulingEnabled, true);
 	assert.equal((await request("/api/career/run")).status, 404);
+	// The tick below reaches this path through the SELF binding with its own token; from outside it isn't there.
+	assert.equal((await request("/api/internal/scheduled", { method: "POST" })).status, 404);
 	const applicationId = await client.applications.create({
 		company: "Cron test company",
 		role: "Reliability engineer",

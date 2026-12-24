@@ -28,3 +28,60 @@
 
 /templates/pdf/pt-br/:name
   Link: <https://rezumi.app/pt-br/resume-templates>; rel="canonical"
+
+# How long browsers keep a file, as the Node server sends it (serveWebDistStatic in apps/server/src/static/web.ts).
+# Without a rule Cloudflare answers "max-age=0, must-revalidate": every visit asks again about every script, font and
+# picture. Vite puts a hash of the content in each name under /assets, so a file there never changes. The others keep
+# their name when their content does, so a replaced picture reaches a returning visitor within 30 days.
+# Two rules that match one file join their values, so no file may match two of these.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/flags/*
+  Cache-Control: public, max-age=2592000
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/gradients/*
+  Cache-Control: public, max-age=2592000
+
+/icon/*
+  Cache-Control: public, max-age=2592000
+
+/logo/*
+  Cache-Control: public, max-age=2592000
+
+/opengraph/*
+  Cache-Control: public, max-age=2592000
+
+/photos/*
+  Cache-Control: public, max-age=2592000
+
+/portfolio-themes/*
+  Cache-Control: public, max-age=2592000
+
+/screenshots/*
+  Cache-Control: public, max-age=2592000
+
+/sounds/*
+  Cache-Control: public, max-age=2592000
+
+/templates/jpg/*
+  Cache-Control: public, max-age=2592000
+
+/templates/thumb/*
+  Cache-Control: public, max-age=2592000
+
+/favicon.*
+  Cache-Control: public, max-age=2592000
+
+/apple-touch-icon-180x180.png
+  Cache-Control: public, max-age=2592000
+
+/maskable-icon-512x512.png
+  Cache-Control: public, max-age=2592000
+
+/pwa-*
+  Cache-Control: public, max-age=2592000

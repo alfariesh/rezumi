@@ -20,6 +20,8 @@ const inputSchema = z.discriminatedUnion("operation", [
 	z.object({ operation: z.literal("publish"), value: z.string().max(8192) }),
 ]);
 type Entry = { expiresAt: number; count?: number; value?: string };
+/** Close codes an endpoint may report but never send (RFC 6455, section 7.4.1). */
+const RESERVED_CLOSE_CODES = new Set([1004, 1005, 1006, 1015]);
 declare const WebSocketPair: new () => { 0: WebSocket; 1: WebSocket };
 
 /** One object per key: unrelated users never contend for the same counter or run state. */
@@ -77,7 +79,9 @@ export class Coordination {
 	}
 
 	webSocketClose(socket: WebSocket, code: number, reason: string): void {
-		socket.close(code, reason);
+		// 1006 and the other reserved codes report a connection that dropped without a Close frame: there is nothing to
+		// answer, and `close()` refuses them.
+		if (code >= 1000 && code < 5000 && !RESERVED_CLOSE_CODES.has(code)) socket.close(code, reason);
 	}
 	webSocketError(socket: WebSocket): void {
 		socket.close(1011, "Connection failed");

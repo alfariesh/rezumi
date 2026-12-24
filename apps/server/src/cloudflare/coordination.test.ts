@@ -1,4 +1,4 @@
-import type { DurableObjectState } from "@cloudflare/workers-types";
+import type { DurableObjectState, WebSocket } from "@cloudflare/workers-types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { Coordination } from "./coordination";
 
@@ -76,6 +76,17 @@ describe("Coordination", () => {
 		const object = new Coordination(fakeState().state);
 		expect(await call(object, { operation: "consume", window: 60_000, max: 1 })).toMatchObject({ allowed: true });
 		expect(await call(object, { operation: "consume", window: 60_000, max: 1 })).toMatchObject({ allowed: false });
+	});
+
+	it("answers a close frame with its code, and nothing when the connection just dropped", () => {
+		const object = new Coordination(fakeState().state);
+		const close = vi.fn();
+		const socket = { close } as unknown as WebSocket;
+		object.webSocketClose(socket, 1000, "Subscription ended");
+		expect(close).toHaveBeenCalledExactlyOnceWith(1000, "Subscription ended");
+		// The runtime throws for these: they only ever report a connection that ended without a frame.
+		for (const code of [1004, 1005, 1006, 1015, 999]) object.webSocketClose(socket, code, "");
+		expect(close).toHaveBeenCalledOnce();
 	});
 
 	it("rejects a negative or fractional amount", async () => {

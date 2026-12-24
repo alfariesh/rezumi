@@ -86,6 +86,9 @@
 		"JOB_SEARCH_DAILY_BUDGET_USD": "5",
 	},
 	"send_email": [{ "name": "EMAIL" }],
+	// The Worker's own fetch(), for the cron tick: "placement" below applies to fetch() only, so scheduled() hands its work
+	// to this binding and it runs next to PostgreSQL (apps/server/src/cloudflare/scheduled.ts). Same name as the Worker.
+	"services": [{ "binding": "SELF", "service": "vitaekit" }],
 	"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "f2e0cd8d0b084ed5bdbfb8a1de8a80dc" }],
 	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "vitaekit" }],
 	// Resizes uploaded pictures (800 px JPEG, as sharp does on the Node server); see apps/server/src/cloudflare/images.ts.
@@ -123,8 +126,19 @@
 	// Runs the Worker next to PostgreSQL (Tencent ap-jakarta, reached through Hyperdrive) instead of next to the visitor:
 	// a request makes several sequential queries, each ~1-3 ms near the database instead of 20-30 ms or more from far
 	// away. Static assets are still served from the visitor's nearest location. The VPS only listens on localhost, so
-	// a "host" probe can't reach it; GCP's Jakarta region is the nearest cloud region Placement knows.
+	// a "host" probe can't reach it; GCP's Jakarta region is the nearest cloud region Placement knows. Only fetch() is
+	// placed: scheduled() goes through SELF, and queue() runs wherever Cloudflare starts it.
 	"placement": { "mode": "targeted", "region": "gcp:asia-southeast2" },
 	"limits": { "cpu_ms": 30000 },
-	"observability": { "enabled": true, "head_sampling_rate": 0.1 },
+	// Every console line and exception is kept (7 days) and grouped into Issues. Invocation logs are off because they hold
+	// each visitor's IP address and headers; a tenth of the requests is traced instead, with timing, status and the time
+	// spent in each database, R2 and outgoing call, and no IP address. Query strings are dropped: they carry reset tokens
+	// and the access tokens of locked portfolio files.
+	"observability": {
+		"enabled": true,
+		"redact_query_string": true,
+		"issues": { "enabled": true },
+		"logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false },
+		"traces": { "enabled": true, "head_sampling_rate": 0.1 },
+	},
 }
