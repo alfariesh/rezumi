@@ -24,6 +24,12 @@ const RUN_ON_MIN_LENGTH = 25;
 
 /** Above this share of common-word hits, the text reads as English and lexicon signals are trustworthy. */
 const ENGLISH_LEXICON_THRESHOLD = 0.15;
+/**
+ * The same for a file that says it's in another language. Loanwords and short words English shares ("a", "me",
+ * "design") carry a French or German resume to 0.23 in our samples; English ones start at 0.27, so a resume whose
+ * writer left the wrong language on still reads as English.
+ */
+const ENGLISH_DESPITE_TAG_THRESHOLD = 0.25;
 
 export type TextQualityInput = {
 	fullText: string;
@@ -76,7 +82,9 @@ export function analyzeTextQuality(input: TextQualityInput): TextQuality {
 
 	const runOn = alphabetic.filter((token) => token.length >= RUN_ON_MIN_LENGTH).length;
 
-	const declaresEnglish = (input.languageTag ?? "").toLowerCase().startsWith("en");
+	const language = (input.languageTag ?? "").toLowerCase();
+	const declaresEnglish = language.startsWith("en");
+	const englishThreshold = language ? ENGLISH_DESPITE_TAG_THRESHOLD : ENGLISH_LEXICON_THRESHOLD;
 	const looksLatin = charCount === 0 ? false : latinCount / charCount > 0.4 || LATIN.test(fullText);
 
 	return {
@@ -86,7 +94,7 @@ export function analyzeTextQuality(input: TextQualityInput): TextQuality {
 		ligatureCount,
 		vowellessRatio: alphabetic.length === 0 ? 0 : vowelless / alphabetic.length,
 		lexiconHitRatio,
-		isEnglish: declaresEnglish || (looksLatin && lexiconHitRatio >= ENGLISH_LEXICON_THRESHOLD),
+		isEnglish: declaresEnglish || (looksLatin && lexiconHitRatio >= englishThreshold),
 		runOnTokenRatio: alphabetic.length === 0 ? 0 : runOn / alphabetic.length,
 		singleCharItemRatio: input.singleCharItemRatio,
 	};

@@ -2,11 +2,18 @@ import type { DateToken, ExtractedDocument } from "../types";
 import { isFutureEndpoint, isReversedPeriod, parsePeriod, parseSingleDate } from "@rezumi/schema/resume/period";
 
 const MONTH_WORD = String.raw`[A-Za-z]{3,9}\.?`;
-const ENDPOINT = String.raw`(?:${MONTH_WORD}\s*'?\d{2,4}|\d{1,2}[/.\-]\d{2,4}|\d{4})`;
+// A year is this century's or the last one's, and no date is part of a longer number: "+55 11 95555-3142" is a phone
+// number and "0000-0002-5550-2936" an ORCID.
+const YEAR = String.raw`(?:19|20)\d{2}(?!-?\d)`;
+const START_YEAR = String.raw`(?:19|20)\d{2}(?!\d)`;
+const MONTH_AND_YEAR = String.raw`${MONTH_WORD}\s*'?\d{2,4}`;
+const NUMERIC_DATE = String.raw`\d{1,2}[/.\-]\d{2,4}`;
+const START = String.raw`(?:${MONTH_AND_YEAR}|(?<!\d-?)(?:${NUMERIC_DATE}|${START_YEAR}))`;
+const END = `(?:${MONTH_AND_YEAR}|${NUMERIC_DATE}|${YEAR})`;
 const ONGOING = String.raw`(?:present|current|currently|now|ongoing|to\s?date|today)`;
 const SEPARATOR = String.raw`\s*(?:[-–—~]|to|through|until)\s*`;
 
-const RANGE_PATTERN = new RegExp(`${ENDPOINT}${SEPARATOR}(?:${ENDPOINT}|${ONGOING})`, "gi");
+const RANGE_PATTERN = new RegExp(`${START}${SEPARATOR}(?:${END}|${ONGOING})`, "gi");
 const SINGLE_PATTERN = new RegExp(String.raw`\b(?:${MONTH_WORD}\s+\d{4}|\d{1,2}/\d{4})\b`, "gi");
 
 /** A numeric date whose first two components could each be a month or a day. */
