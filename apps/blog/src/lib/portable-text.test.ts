@@ -31,12 +31,22 @@ describe("plain text", () => {
 		expect(readingMinutes([])).toBe(1);
 		expect(readingMinutes([block(Array.from({ length: 660 }, () => "word").join(" "))])).toBe(3);
 	});
+
+	it("counts characters in Japanese, which has no spaces between words", () => {
+		expect(readingMinutes([block("就活のポートフォリオ".repeat(150))])).toBe(3);
+		expect(readingMinutes([block("RezumiでPDFを作る。")])).toBe(1);
+	});
 });
 
 describe("heading anchors", () => {
 	it("slugifies text to ASCII words", () => {
 		expect(slugifyHeading("What a useful check measures")).toBe("what-a-useful-check-measures");
 		expect(slugifyHeading("Café & CV: résumé!")).toBe("cafe-cv-resume");
+		expect(slugifyHeading("Đặt link portfolio ở đâu?")).toBe("dat-link-portfolio-o-dau");
+	});
+
+	it("keeps other scripts, so a Japanese heading has an address of its own", () => {
+		expect(slugifyHeading("ポートフォリオとは？ 就活での意味")).toBe("ポートフォリオとは-就活での意味");
 	});
 
 	it("anchors h2 and h3 blocks with unique ids and leaves the rest untouched", () => {

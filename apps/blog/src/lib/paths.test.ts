@@ -30,6 +30,7 @@ describe("paths", () => {
 	it("reads the locale from a path's first segment", () => {
 		expect(localeFromPath("/id/missing")).toBe("id");
 		expect(localeFromPath("/id")).toBe("id");
+		expect(localeFromPath("/pt-br/o-que-e-portfolio")).toBe("pt-br");
 		expect(localeFromPath("/idea")).toBe("en");
 		expect(localeFromPath("/")).toBe("en");
 	});

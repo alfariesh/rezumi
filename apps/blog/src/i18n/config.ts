@@ -3,7 +3,7 @@
  * `prefix-other-locales` routing; a prefixed default locale would break the EmDash admin). Add a locale here, in
  * `src/i18n/messages.ts` and as a route folder under `src/pages/<locale>/`.
  */
-export const locales = ["en", "id"] as const;
+export const locales = ["en", "id", "pt-br", "ja", "vi"] as const;
 
 export type Locale = (typeof locales)[number];
 

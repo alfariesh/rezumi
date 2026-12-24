@@ -1,10 +1,9 @@
 ---
 /**
  * Links to this page in the blog's other languages: the translation when it exists, otherwise that language's home.
- * With two languages it is a single link, labelled with the target language.
+ * With one other language it is a single link; with more it is a menu that opens without JavaScript.
  */
 import type { Locale } from "../i18n/config";
-import { locales } from "../i18n/config";
 import { getTranslator } from "../i18n/messages";
 import { homePath } from "../lib/paths";
 import Icon from "./Icon.astro";
@@ -13,31 +12,82 @@ export type LocaleLinks = Partial<Record<Locale, string>>;
 
 type Props = {
 	locale: Locale;
+	/** The languages the blog has articles in; an empty one is not offered. */
+	available: readonly Locale[];
 	/** Paths of this page in other languages, as found by the view. */
 	links?: LocaleLinks | undefined;
 };
 
-const { locale, links = {} } = Astro.props;
+const { locale, available, links = {} } = Astro.props;
 const t = getTranslator(locale);
-const targets = locales
+const languageName = (language: Locale) => t(`language.${language}`);
+/** "PT-BR" is Brazil's Portuguese, the only one the blog has, so the button says "PT". */
+const code = (language: Locale) => language.split("-")[0]?.toUpperCase();
+const targets = available
 	.filter((other) => other !== locale)
-	.map((other) => ({ locale: other, href: links[other] ?? homePath(other), label: t(`language.${other}`) }));
+	.map((other) => ({ locale: other, href: links[other] ?? homePath(other), label: languageName(other) }));
+const [only] = targets;
+const buttonClass = "button button--ghost button--sm gap-1.5 px-2.5";
 ---
 
-<nav aria-label={t("nav.language")} class="flex items-center">
-	{
-		targets.map((target) => (
-			<a
-				href={target.href}
-				hreflang={target.locale}
-				lang={target.locale}
-				class="button button--ghost button--sm gap-1.5 px-2.5"
-				aria-label={target.label}
-				title={target.label}
-			>
+{
+	targets.length === 1 && only && (
+		<nav aria-label={t("nav.language")} class="flex items-center">
+			<a href={only.href} hreflang={only.locale} lang={only.locale} class={buttonClass} aria-label={only.label} title={only.label}>
 				<Icon name="translate" size={16} />
-				<span class="text-xs font-semibold">{target.locale.toUpperCase()}</span>
+				<span class="text-xs font-semibold">{code(only.locale)}</span>
 			</a>
-		))
-	}
-</nav>
+		</nav>
+	)
+}
+{
+	targets.length > 1 && (
+		<nav aria-label={t("nav.language")}>
+			<details data-language-menu class="group/language relative">
+				<summary
+					class={`${buttonClass} list-none [&::-webkit-details-marker]:hidden`}
+					aria-label={`${t("nav.language")}: ${languageName(locale)}`}
+				>
+					<Icon name="translate" size={16} />
+					<span class="text-xs font-semibold">{code(locale)}</span>
+					<Icon name="chevron-down" size={16} class="text-muted transition-transform group-open/language:rotate-180" />
+				</summary>
+				<ul class="absolute end-0 top-full z-50 mt-2 min-w-48 rounded-2xl bg-overlay p-1.5 shadow-overlay">
+					<li>
+						<span aria-current="true" class="flex min-h-10 items-center rounded-xl bg-default px-3 text-sm font-medium">
+							{languageName(locale)}
+						</span>
+					</li>
+					{targets.map((target) => (
+						<li>
+							<a
+								href={target.href}
+								hreflang={target.locale}
+								lang={target.locale}
+								class="flex min-h-10 items-center rounded-xl px-3 text-sm text-foreground transition-colors hover:bg-default"
+							>
+								{target.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</details>
+		</nav>
+	)
+}
+
+<script>
+	// A click elsewhere or Escape closes the menu, as people expect of one; without the script the button still does.
+	const menus = document.querySelectorAll<HTMLDetailsElement>("[data-language-menu]");
+	document.addEventListener("click", (event) => {
+		for (const menu of menus) if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+	});
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		for (const menu of menus) {
+			if (!menu.open) continue;
+			menu.open = false;
+			menu.querySelector("summary")?.focus();
+		}
+	});
+</script>

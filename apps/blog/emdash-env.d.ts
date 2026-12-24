@@ -13,7 +13,7 @@ export interface Post {
   excerpt: string;
   featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   content: PortableTextBlock[];
-  cta?: "build-resume" | "ats-checker" | "templates" | "none";
+  cta?: "build-resume" | "portfolio" | "ats-checker" | "templates" | "none";
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
