@@ -6,6 +6,9 @@ type Span = { _type?: string; text?: unknown };
 type Block = { _type?: string; _key?: string; style?: string; children?: unknown };
 
 const WORDS_PER_MINUTE = 220;
+/** Japanese has no spaces between words, so its characters are counted instead. */
+const JAPANESE_CHARACTERS_PER_MINUTE = 500;
+const JAPANESE_CHARACTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/gu;
 
 function isTextBlock(block: unknown): block is Block & { children: Span[] } {
 	return (
@@ -29,19 +32,24 @@ export function plainText(blocks: readonly unknown[] | null | undefined): string
 
 /** Minutes to read a body at an unhurried pace; never less than one. */
 export function readingMinutes(blocks: readonly unknown[] | null | undefined): number {
-	const words = plainText(blocks).split(/\s+/).filter(Boolean).length;
-	return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+	const text = plainText(blocks);
+	const japanese = text.match(JAPANESE_CHARACTER)?.length ?? 0;
+	// A Japanese sentence would otherwise add one "word" per run between punctuation or spaces.
+	const words = text.replaceAll(JAPANESE_CHARACTER, " ").match(/[\p{L}\p{N}]\S*/gu)?.length ?? 0;
+	return Math.max(1, Math.round(words / WORDS_PER_MINUTE + japanese / JAPANESE_CHARACTERS_PER_MINUTE));
 }
 
 export type HeadingAnchor = { id: string; text: string; level: 2 | 3 };
 
-/** A URL fragment for a heading: lowercase ASCII words joined by hyphens, accents dropped. */
+/** A URL fragment for a heading: lowercase words joined by hyphens, Latin accents dropped, other scripts kept. */
 export function slugifyHeading(text: string): string {
 	return text
 		.normalize("NFKD")
 		.replaceAll(/[̀-ͯ]/g, "")
+		.normalize("NFC")
 		.toLowerCase()
-		.replaceAll(/[^a-z0-9]+/g, "-")
+		.replaceAll("đ", "d")
+		.replaceAll(/[^\p{L}\p{N}ー]+/gu, "-")
 		.replaceAll(/^-+|-+$/g, "");
 }
 

@@ -38,6 +38,35 @@ describe("portableTextToMarkdown", () => {
 		expect(markdown).toBe("Use the [**ATS checker**](https://rezumi.app/ats-checker) on \\*your\\* file\n");
 	});
 
+	it("renders tables, with the first row as the header", () => {
+		const cell = (text: string, extra: Record<string, unknown> = {}) => ({
+			_type: "tableCell",
+			content: [{ _type: "span", text, marks: [] }],
+			markDefs: [],
+			...extra,
+		});
+		const linked = cell("Guide", {
+			content: [{ _type: "span", text: "Guide", marks: ["l1"] }],
+			markDefs: [{ _key: "l1", _type: "link", href: "https://rezumi.app/docs" }],
+		});
+		const markdown = portableTextToMarkdown([
+			block("normal", "Compare."),
+			{
+				_type: "table",
+				hasHeaderRow: true,
+				rows: [
+					{ cells: [cell("Document"), cell("Shows")] },
+					{ cells: [cell("CV | resume"), linked] },
+					{ cells: [cell("Only")] },
+				],
+			},
+		]);
+		expect(markdown).toBe(
+			"Compare.\n\n| Document | Shows |\n| --- | --- |\n| CV \\| resume | [Guide](https://rezumi.app/docs) |\n| Only |  |\n",
+		);
+		expect(portableTextToMarkdown([{ _type: "table", rows: "broken" }, block("normal", "Text")])).toBe("Text\n");
+	});
+
 	it("drops blocks it cannot express", () => {
 		expect(portableTextToMarkdown([{ _type: "embed", url: "x" }, block("normal", "Text")])).toBe("Text\n");
 	});

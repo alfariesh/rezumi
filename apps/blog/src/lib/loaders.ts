@@ -65,7 +65,7 @@ function listPosts(
  * The languages among `candidates` that have at least one published article (matching `where`, when given). A
  * language without one has nothing to index yet: its pages are `noindex` and the others' hreflang links skip it.
  */
-async function localesWithPosts(
+export async function localesWithPosts(
 	Astro: AstroGlobal,
 	candidates: readonly Locale[],
 	where?: (locale: Locale) => Record<string, string> | undefined,

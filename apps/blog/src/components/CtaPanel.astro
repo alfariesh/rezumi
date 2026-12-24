@@ -3,7 +3,7 @@ import type { Locale } from "../i18n/config";
 import type { CtaKind } from "../lib/cta";
 import { getTranslator } from "../i18n/messages";
 import { appLink } from "../lib/app-links";
-import { CTA_DESTINATIONS } from "../lib/cta";
+import { CTA_DESTINATIONS, ctaPicture } from "../lib/cta";
 import Icon from "./Icon.astro";
 
 type Props = { locale: Locale; kind: CtaKind; campaign: string };
@@ -24,7 +24,7 @@ const href = appLink(CTA_DESTINATIONS[kind], { locale, placement: "article", cam
 		</a>
 	</div>
 	<div aria-hidden="true" class="absolute inset-y-0 end-0 hidden w-[29%] overflow-hidden rounded-es-[3rem] bg-accent-soft sm:block">
-		<img src={`/editorial/meridian-${locale}.webp`} alt="" width="300" height="424" loading="lazy"
+		<img src={ctaPicture(kind, locale)} alt="" width="300" height="424" loading="lazy"
 			class="absolute start-[18%] top-[18%] w-full max-w-none -rotate-6 shadow-lg" />
 	</div>
 </section>

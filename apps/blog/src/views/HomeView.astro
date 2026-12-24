@@ -18,6 +18,12 @@ const localeLinks = Object.fromEntries(locales.map((other) => [other, homePath(o
 const tools = [
 	{ destination: "templates", icon: "grid-view", title: "home.templates", description: "home.templatesDescription" },
 	{ destination: "ats-checker", icon: "document-check", title: "home.ats", description: "home.atsDescription" },
+	{
+		destination: "create-portfolio",
+		icon: "globe",
+		title: "home.portfolio",
+		description: "home.portfolioDescription",
+	},
 ] as const;
 const ListHeading = isPaged ? "h1" : "h2";
 ---
@@ -103,7 +109,7 @@ const ListHeading = isPaged ? "h1" : "h2";
 		<section aria-labelledby="tools-title" class="dark bg-background text-foreground">
 			<div class="journal-wrap py-12 sm:py-16">
 				<h2 id="tools-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">{t("home.tools")}</h2>
-				<ul class="mt-6 grid gap-3 md:grid-cols-2">
+				<ul class="mt-6 grid gap-3 lg:grid-cols-3">
 					{tools.map((tool) => (
 						<li>
 							<a href={appLink(tool.destination, { locale, placement: "toolkit" })}

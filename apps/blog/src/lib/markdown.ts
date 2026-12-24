@@ -15,6 +15,7 @@ type Block = {
 	markDefs?: unknown;
 	alt?: unknown;
 	asset?: unknown;
+	rows?: unknown;
 };
 
 const DECORATORS: Record<string, [string, string]> = {
@@ -47,7 +48,28 @@ function renderSpans(block: Block): string {
 		.join("");
 }
 
+/** A `table` block as a Markdown table. Markdown needs a header row, so the first row is it. */
+function renderTable(block: Block): string | null {
+	const rows = (Array.isArray(block.rows) ? (block.rows as { cells?: unknown }[]) : [])
+		.map((row) => (Array.isArray(row?.cells) ? (row.cells as { content?: unknown; markDefs?: unknown }[]) : []))
+		.filter((cells) => cells.length > 0)
+		.map((cells) =>
+			cells.map((cell) =>
+				renderSpans({ children: cell.content, markDefs: cell.markDefs })
+					.replaceAll("|", "\\|")
+					.replaceAll(/\s*\n\s*/g, " ")
+					.trim(),
+			),
+		);
+	const columns = Math.max(0, ...rows.map((cells) => cells.length));
+	if (columns === 0) return null;
+	const line = (cells: string[]) => `| ${Array.from({ length: columns }, (_, n) => cells[n] ?? "").join(" | ")} |`;
+	const [header = [], ...body] = rows;
+	return [line(header), line(Array.from({ length: columns }, () => "---")), ...body.map(line)].join("\n");
+}
+
 function renderBlock(block: Block, numbered: number): string | null {
+	if (block._type === "table") return renderTable(block);
 	if (block._type === "image") {
 		const asset = block.asset as { url?: unknown } | undefined;
 		const url = typeof asset?.url === "string" ? asset.url : null;

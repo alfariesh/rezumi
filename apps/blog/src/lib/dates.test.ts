@@ -8,6 +8,8 @@ describe("formatDate", () => {
 	it("dates in the newsroom's timezone and the reader's language", () => {
 		expect(formatDate(lateEvening, "en")).toBe("November 5, 2026");
 		expect(formatDate(lateEvening, "id")).toBe("5 November 2026");
+		expect(formatDate(lateEvening, "pt-br")).toBe("5 de novembro de 2026");
+		expect(formatDate(lateEvening, "ja")).toBe("2026年11月5日");
 	});
 
 	it("accepts the timezone from site settings", () => {
