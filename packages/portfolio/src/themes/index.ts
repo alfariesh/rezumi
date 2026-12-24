@@ -11,6 +11,7 @@ import { GALERI_RENDERER } from "./galeri";
 import { IRAMA_RENDERER } from "./irama";
 import { KANVAS_CSS } from "./kanvas/css";
 import { KanvasPage } from "./kanvas/theme";
+import { KILAT_RENDERER } from "./kilat";
 import { KONTUR_RENDERER } from "./kontur";
 import { KRISTAL_RENDERER } from "./kristal";
 import { LUGAS_CSS } from "./lugas/css";
@@ -31,6 +32,7 @@ import { PRIMA_CSS } from "./prima/css";
 import { PrimaPage } from "./prima/theme";
 import { RANCANG_RENDERER } from "./rancang";
 import { SABLON_RENDERER } from "./sablon";
+import { SEMILIR_RENDERER } from "./semilir";
 import { SINTAKS_RENDERER } from "./sintaks";
 import { SISI_RENDERER } from "./sisi";
 import { TAMAN_RENDERER } from "./taman";
@@ -95,6 +97,8 @@ const RENDERERS: Record<PortfolioTheme, ThemeRenderer> = {
 	rancang: RANCANG_RENDERER,
 	irama: IRAMA_RENDERER,
 	taman: TAMAN_RENDERER,
+	semilir: SEMILIR_RENDERER,
+	kilat: KILAT_RENDERER,
 	galeri: GALERI_RENDERER,
 	balok: BALOK_RENDERER,
 	kristal: KRISTAL_RENDERER,

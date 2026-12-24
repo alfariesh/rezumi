@@ -35,6 +35,8 @@ export const themeDescription = (theme: PortfolioTheme) =>
 		tenun: t`A living 3D cloth woven from your name, with bands of its pattern all the way down the page.`,
 		sablon: t`A screen-printed poster: your photo in giant dots of two inks, your name as large as the page.`,
 		taman: t`A painted garden surrounds your introduction, with arched frames for your work.`,
+		semilir: t`A hand-painted landscape in an anime mood: big clouds and tall grass by day, fireflies by night.`,
+		kilat: t`A dark action-anime opening: lightning over a rainy city, your name like a film title, works as comic panels.`,
 		irama: t`A vinyl record frames your portrait and your projects form a numbered track list.`,
 	})[theme];
 
@@ -59,6 +61,8 @@ export const themeAudience = (theme: PortfolioTheme) =>
 		tenun: t`For culture, craft, fashion and hospitality people, writers and photographers.`,
 		sablon: t`For designers, illustrators, musicians, marketers and anyone who wants to stand out.`,
 		taman: t`For illustrators, writers and floral designers.`,
+		semilir: t`For illustrators, writers, teachers and anyone with a warm story.`,
+		kilat: t`For animators, game makers, video editors and photographers.`,
 		irama: t`For musicians, producers and visual creators.`,
 	})[theme];
 

@@ -7,7 +7,45 @@ import { WorkMetric } from "../shared/metric";
 import { Buttons, Picture } from "../shared/parts";
 
 export type PageProps = { year: number; creditUrl: string };
-type Theme = "irama" | "taman";
+type Theme = "irama" | "taman" | "semilir";
+
+type SceneryProps = {
+	/** The painting's file in the theme art folder for each mode; the same one twice when it doesn't change. */
+	light: string;
+	dark: string;
+	className: string;
+	width: number;
+	height: number;
+	/** The page's first picture loads at once; the others wait until they come near the screen. */
+	eager?: boolean;
+};
+
+/**
+ * A theme's own painting, in the page's mode: a page that follows the device picks with `<picture>`, so only the
+ * painting it shows is downloaded. Decoration only, hence the empty alt text.
+ */
+export function Scenery({ light, dark, className, width, height, eager = false }: SceneryProps) {
+	const { view, themeArtBase } = useRender();
+	const { scheme } = view.design;
+	const image = (
+		<img
+			className={className}
+			src={themeArtBase + (scheme === "dark" ? dark : light)}
+			alt=""
+			width={width}
+			height={height}
+			decoding="async"
+			{...(eager ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+		/>
+	);
+	if (scheme !== "auto" || light === dark) return image;
+	return (
+		<picture>
+			<source media="(prefers-color-scheme: dark)" srcSet={themeArtBase + dark} />
+			{image}
+		</picture>
+	);
+}
 
 export function Introduction() {
 	const { view } = useRender();

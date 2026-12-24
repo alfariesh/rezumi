@@ -19,6 +19,8 @@ const BORROWED_ART: Partial<Record<PortfolioTheme, PortfolioTheme>> = {
 	tenun: "warta",
 	sablon: "mozaik",
 	taman: "warta",
+	semilir: "warta",
+	kilat: "kanvas",
 	irama: "mozaik",
 };
 

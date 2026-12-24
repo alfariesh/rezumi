@@ -58,7 +58,7 @@ describe("prerendered marketing pages", () => {
 		expect(html.match(/<h1\b/g)).toHaveLength(1);
 		expect(text).toContain("Rezumi is a free portfolio website builder");
 		for (const { name } of portfolioThemeLineup) expect(html).toContain(`alt="${name} portfolio theme preview"`);
-		expect(text).toMatch(/Portfolio themes\s+2\s+19/);
+		expect(text).toMatch(new RegExp(`Portfolio themes\\s+2\\s+${portfolioThemeLineup.length}`));
 		expect(text).toMatch(/Works\s+6\s+50/);
 		expect(text).toContain("$4.99");
 
