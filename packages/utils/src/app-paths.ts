@@ -16,6 +16,9 @@ export const RESERVED_SEGMENTS = [
 	// The portfolio builder's public page.
 	"portfolio",
 	"docs",
+	// Short addresses people and assistants guess; the server sends them on (apps/server/src/static/web.ts).
+	"pricing",
+	"blog",
 	// `/extension/removed`: where the browser sends someone who removes the Rezumi extension.
 	"extension",
 	// The marketing pages in another language: `/id`, `/de/resume-templates`, `/pt-br/ats-checker`.
@@ -55,6 +58,12 @@ export const RESERVED_PROFILE_SEGMENTS: ReadonlySet<string> = new Set<string>([
 	// Cloudflare's response headers for the static files; never served, but a file at the root all the same.
 	"_headers",
 ]);
+
+/**
+ * Reserved names that hold no page of the app, only a redirect on its own domain. On someone's custom domain they are
+ * ordinary addresses, such as their old site's `/blog/hello`, and must not lead to Rezumi.
+ */
+export const FORWARDED_SEGMENTS: ReadonlySet<string> = new Set<string>(["pricing", "blog"]);
 
 /** Whether `pathname` is in one of the signed-in app's sections. */
 export const isAppSectionPath = (pathname: string) =>

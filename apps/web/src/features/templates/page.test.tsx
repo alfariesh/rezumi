@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { templateCareerFields, templateLayouts, templateLineup } from "@rezumi/schema/templates";
+import { loadTemplateExamples } from "./examples";
 import { relatedTemplates } from "./page";
 import { renderPage } from "@/features/homepage/prerender";
 
@@ -23,5 +24,34 @@ describe("a template's own page", () => {
 		expect(page.title).toBe("Template CV Kirana | Rezumi");
 		expect(page.html).toContain('href="/templates/pdf/id/kirana.pdf"');
 		expect(page.html).toContain('href="/id/resume-templates"');
+	});
+
+	it("carries the sample's own words and what our ATS checker made of it", async () => {
+		const options = { billingEnabled: true, portfolioEnabled: true };
+		const [oneColumn, twoColumns, withoutSamples] = await Promise.all([
+			loadTemplateExamples("meridian"),
+			loadTemplateExamples("kirana"),
+			loadTemplateExamples("meridian"),
+		]);
+		const text = (html: string) => html.replaceAll("<!-- -->", "").replaceAll("&amp;", "&").replaceAll("&#x27;", "'");
+
+		const meridian = text((await renderPage("resume-templates/meridian", "id-ID", options)).html);
+		expect(meridian).toContain(`Contoh CV: ${oneColumn["id-ID"].headline}`);
+		expect(meridian).toContain(oneColumn["id-ID"].summary);
+		expect(oneColumn["id-ID"].reading.whole).toBe(oneColumn["id-ID"].reading.sentences);
+		expect(meridian).toContain("Setiap kalimatnya keluar utuh");
+
+		const { sentences, whole } = twoColumns["en-US"].reading;
+		expect(whole).toBeLessThan(sentences);
+		const kirana = text((await renderPage("resume-templates/kirana", "en-US", options)).html);
+		expect(kirana).toContain("the two columns mix when it reads straight across the page");
+		expect(kirana).toContain(`Sentences that stay whole when read straight across: ${whole} of ${sentences}`);
+
+		// Japanese has no samples of its own: the English example, marked as English, on a page that isn't listed.
+		const japanese = await renderPage("resume-templates/meridian", "ja-JP", options);
+		expect(japanese.indexed).toBe(false);
+		expect(text(japanese.html)).toContain(
+			`<p lang="en-US" dir="ltr" class="text-pretty">${withoutSamples["en-US"].summary}`,
+		);
 	});
 });

@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} ஓரளவு"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{total} இன் {passed}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "பெயர், மின்னஞ்சல், செய்தியைச் சரிபார்த்து மீண்டும் முயலுங்கள்."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "உங்கள் CV இன் ATS வாசிப்புத்திறனைச் சரிபார்க்கவும்"
 
@@ -7743,6 +7745,7 @@ msgstr "கல்வி"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "கல்வி"
@@ -8147,6 +8150,7 @@ msgstr "அனுபவம்"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "அனுபவம்"
@@ -9580,6 +9584,10 @@ msgstr "சந்தா எப்படிச் செயல்படுகி�
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "வேலை விண்ணப்பங்கள் எவ்வளவு தூரம் கிடைக்கும்"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "பணியமர்த்தல் மென்பொருள் இதை எப்படிப் படிக்கிறது"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "அமைதியான ஒற்றை நெடுவரிசை, �
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "ஒரு நெடுவரிசை"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "ஒரு நெடுவரிசையா அல்லது இரண்டா?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "படிக்கக்கூடிய தன்மை"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "வாசிப்புத்திறன் ஒரு நேர்காணலுக்கு அல்லது ஒரு குறிப்பிட்ட ATS முடிவுக்கு உத்தரவாதம் அளிக்காது."
 
@@ -16148,6 +16159,10 @@ msgstr "ரெஸ்யூம் உள்ளடக்கம்"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "ரெஸ்யூம் விவரங்கள்"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "CV எடுத்துக்காட்டு: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Lumen-க்கு அனுப்பப்பட்டது"
 msgid "Sent with your message"
 msgstr "உங்கள் செய்தியுடன் அனுப்பப்பட்டது"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "பக்கத்தின் குறுக்கே படிக்கும்போதும் முழுமையாக இருக்கும் வாக்கியங்கள்: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "செர்பியன்"
@@ -17869,6 +17888,7 @@ msgstr "திறன்கள்"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "திறன்கள்"
@@ -18589,6 +18609,7 @@ msgstr "உங்கள் திறந்த விண்ணப்பங்க�
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "சுருக்கம்"
@@ -19493,6 +19514,10 @@ msgstr "PDF சேர்க்கப்படவில்லை. அதைத்
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "இந்தக் காலம் புதிய பதிவுகளுக்குப் பொருந்தும் (WIB நேரப்படி நாட்கள்). செயல்பாட்டில் நடந்த உள்நுழைவுகள் கணக்கிடப்படும். சுமார் ஒரு நாளுக்கு ஒருமுறை புதுப்பிக்கப்படும்."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "நபரும் நிறுவனங்களும் கற்பனையானவை. இந்த ஒரு பக்க மாதிரியின் சொற்களின் எண்ணிக்கை: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "இரண்டு குறிப்புகள் இரண்டு 
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "இரண்டு நெடுவரிசைகள்"
 
@@ -21968,6 +21994,10 @@ msgstr "தொடர்ந்த பிறகு இங்கே சேர்த
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "நாங்கள் பக்கத்தைப் படித்து, சரிபார்ப்பு, உதவியாளர் மற்றும் உங்கள் கடிதத்திற்காக வேலை இடுகையைச் சேமிக்கிறோம்."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "சொந்த மாதிரிகள் உள்ள ஒவ்வொரு மொழியிலும் ஒவ்வொரு Rezumi டெம்ப்ளேட்டின் மாதிரி PDF ஐ, எங்கள் ATS சரிபார்ப்பு செய்வது போல, பக்கத்தின் குறுக்கே படித்தோம். இத்தனை வாக்கியங்கள் முழுமையாக இருந்தன."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "முகப்புப் பக்கத்தையும் பணிகளைப் பற்றிய பத்து பக்கங்கள் வரையிலும் படித்துக் கண்டவற்றைக் காட்டுவோம். நீங்கள் தேர்வுசெய்யும் வரை எதுவும் சேராது."
@@ -22000,6 +22030,14 @@ msgstr "{0} க்கு புதிய சரிபார்ப்பு இ�
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "{email} க்குப் புதிய சரிபார்ப்பு இணைப்பை அனுப்பியுள்ளோம்."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "இந்த மாதிரி PDF ஐச் சோதித்தோம். மென்பொருள் கோப்பின் சொந்த வரிசையைப் பின்பற்றும்போது ஒவ்வொரு வாக்கியமும் முழுமையாக வெளிவருகிறது, ஆனால் பக்கத்தின் குறுக்கே படிக்கும்போது இரண்டு நெடுவரிசைகளும் கலந்துவிடுகின்றன. ஆன்லைன் விண்ணப்பங்களுக்கு ஒரு-நெடுவரிசை டெம்ப்ளேட் பாதுகாப்பான தேர்வு."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "இந்த மாதிரி PDF ஐச் சோதித்தோம். மென்பொருள் பக்கத்தின் குறுக்கே படித்தாலும் ஒவ்வொரு வாக்கியமும் முழுமையாக வெளிவருகிறது."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."

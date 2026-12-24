@@ -90,7 +90,17 @@ describe("custom domain pages", () => {
 
 	it("never sends a visitor to the page of whoever has that username on the app", async () => {
 		mocks.customDomainDestination.mockResolvedValue(nadia);
-		for (const path of ["/about", "/work", "/work/", "/work/Not-A-Slug", "/blog/hello", "/a/b/c/d", "//evil.example"]) {
+		for (const path of [
+			"/about",
+			"/work",
+			"/work/",
+			"/work/Not-A-Slug",
+			"/blog",
+			"/blog/hello",
+			"/pricing",
+			"/a/b/c/d",
+			"//evil.example",
+		]) {
 			const response = await visit(path);
 			expect(response?.status).toBe(302);
 			expect(response?.headers.get("location")).toBe("/");

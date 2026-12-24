@@ -4,6 +4,7 @@ import {
 	getLocaleAlternates,
 	hreflangFor,
 	indexedLocales,
+	isIndexedLocale,
 	localeFromSlug,
 	localeSlug,
 	localeSlugs,
@@ -108,6 +109,19 @@ describe("locale URLs", () => {
 		])
 			expect(alternates).toContainEqual(alternate);
 		expect(alternates.at(-1)).toEqual({ hreflang: "x-default", href: "https://rezumi.app/resume-templates" });
+	});
+
+	it("lists a template's own page only in the primary languages, which have their own samples", () => {
+		const page = "https://rezumi.app/resume-templates/meridian";
+		const alternates = getLocaleAlternates(page);
+		expect(alternates.map(({ hreflang }) => hreflang).toSorted()).toEqual(
+			["de", "en", "en-GB", "es", "fr", "id", "ms", "pt-BR", "x-default"].toSorted(),
+		);
+		expect(getLocaleAlternates("https://rezumi.app/de/resume-templates/meridian")).toEqual(alternates);
+		for (const locale of publishedLocales) {
+			expect(isIndexedLocale(locale, "/resume-templates/meridian")).toBe(primaryLocales.includes(locale));
+			expect(isIndexedLocale(locale, "/resume-templates")).toBe(indexedLocales.includes(locale));
+		}
 	});
 
 	it("writes hreflang as the language, with the region only where it tells two apart", () => {

@@ -53,12 +53,20 @@
 	/* Inputs, selects and the other fields sit flat: no drop shadow (HeroUI's `shadow-field`). */
 	--field-shadow: 0 0 0 0 transparent;
 
+	/*
+	 * Secondary text, a shade darker than HeroUI's 0.5517: that one reads 4.43:1 on the page's gray, under the 4.5:1
+	 * WCAG AA asks of small text. This reads 5.1:1 there and 4.6:1 on the default fill.
+	 */
+	--muted: oklch(0.52 0.0138 285.94);
+
 	/* One scrollbar everywhere: a thin thumb in the default fill, a step darker while the pointer is over its area. */
 	--scrollbar-thumb: var(--default);
 }
 
 .dark {
 	--field-shadow: 0 0 0 0 transparent;
+	/* HeroUI's own; repeated because the light value above is set on `:root`. */
+	--muted: oklch(70.5% 0.015 286.067);
 	--scrollbar-thumb: var(--default);
 	--shadow-page: 0 1px 2px oklch(0 0 0 / 0.4), 0 12px 36px -12px oklch(0 0 0 / 0.6);
 }
@@ -615,6 +623,15 @@
 	button:not(:disabled),
 	[role="button"]:not(:disabled) {
 		cursor: pointer;
+	}
+
+	/*
+	 * The invisible native select React Aria keeps behind every picker. The browser measures all its options, so the
+	 * language menu's 54 names, each in its own script, downloaded fifteen font files (790 KB) on every page. Nobody sees
+	 * them, so the system's fonts measure them.
+	 */
+	[data-testid="hidden-select-container"] select {
+		font-family: system-ui, sans-serif;
 	}
 }
 

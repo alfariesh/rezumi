@@ -96,8 +96,21 @@ export const primaryLocales: readonly Locale[] = [
  */
 export const indexedLocales: readonly Locale[] = [...publishedLocales];
 
-export function isIndexedLocale(locale: Locale) {
-	return indexedLocales.includes(locale);
+/**
+ * The languages one marketing page is listed in. A template's own page is listed only in the primary languages, the
+ * ones with a sample resume of their own (`templateSampleLocales`): in any other it would wrap the English sample in
+ * translated labels, 36 near-identical pages per language, which search engines treat as scaled content. Those pages
+ * still open for visitors, marked noindex.
+ */
+export function indexedLocalesFor(path = "/"): readonly Locale[] {
+	return TEMPLATE_PAGE.test(withoutTrailingSlash(path))
+		? indexedLocales.filter((locale) => primaryLocales.includes(locale))
+		: indexedLocales;
+}
+
+/** Whether a marketing page (its plain path, without a language prefix) is listed to search engines in a locale. */
+export function isIndexedLocale(locale: Locale, path = "/") {
+	return indexedLocalesFor(path).includes(locale);
 }
 
 const languageOf = (locale: Locale) => locale.split("-")[0] ?? locale;
@@ -205,9 +218,10 @@ export function localizedUrl(pageUrl: string, locale: Locale = defaultLocale) {
 	return url.href;
 }
 
-/** hreflang alternates for a page: every indexed locale at its own address, plus x-default at the plain one. */
+/** hreflang alternates for a page: every locale it's listed in at its own address, plus x-default at the plain one. */
 export function getLocaleAlternates(pageUrl: string) {
-	const alternates = indexedLocales.map((locale) => ({
+	const { path } = splitLocalePath(new URL(pageUrl).pathname);
+	const alternates = indexedLocalesFor(path).map((locale) => ({
 		hreflang: hreflangFor(locale),
 		href: localizedUrl(pageUrl, locale),
 	}));

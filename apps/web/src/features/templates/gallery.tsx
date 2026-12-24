@@ -7,6 +7,7 @@ import { useState } from "react";
 import { suitsCareerField, templateSample } from "@rezumi/resume/design-presets";
 import { careerFields, templateLayouts, templateLineup } from "@rezumi/schema/templates";
 import { Icon } from "@rezumi/ui/components/icon";
+import { ColumnReadings } from "./reading";
 import { careerFieldNames, templates } from "@/dialogs/resume/template/data";
 import { freeTemplates } from "@/features/homepage/plans";
 
@@ -146,15 +147,18 @@ export function TemplateGallery() {
 	);
 }
 
-/** Which layout reads best for hiring software, with a link to the ATS checker; the gallery and each template's page. */
-export function LayoutAdvice() {
+/** Which layout reads best for hiring software, with our own readings of the samples and a link to the ATS checker. */
+function LayoutAdvice() {
 	return (
 		<section aria-labelledby="layout-advice" className="my-10 border-y border-separator py-6">
 			<Typography type="h2" id="layout-advice" className="text-3xl">{t`One column or two?`}</Typography>
 			<p className="mt-3 max-w-3xl text-body text-muted">
 				{t`One-column templates give hiring software a simple top-to-bottom reading order. Two-column templates put supporting details in a sidebar and leave more room for visual hierarchy. Choose for your content, then check the exported PDF.`}
 			</p>
-			<Link to="/ats-checker" className="mt-3 inline-block text-link underline underline-offset-4">
+			<div className="mt-6 max-w-3xl">
+				<ColumnReadings />
+			</div>
+			<Link to="/ats-checker" className="mt-6 inline-block text-link underline underline-offset-4">
 				{t`Check your resume’s ATS readability`}
 			</Link>
 			<p className="mt-2 text-body-sm text-muted">{t`Readability does not guarantee an interview or a particular ATS result.`}</p>

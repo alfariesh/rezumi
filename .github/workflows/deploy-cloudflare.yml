@@ -64,8 +64,8 @@ jobs:
 
       # The marketing pages' dates for the sitemap's <lastmod>, and the pages that changed, for IndexNow: each deploy
       # compares the web build's fingerprints with the record the last successful deploy saved (tooling/seo). The
-      # cache key is unique per run so the newest record restores; once it expires (7 days without a deploy) every
-      # page counts as changed today.
+      # cache key is unique per run so the newest record restores; once it expires (7 days without a deploy) the copy
+      # that deploy published on the site stands in, so a quiet week doesn't redate every page.
       - name: Restore page dates
         uses: actions/cache/restore@v6
         with:
@@ -78,7 +78,7 @@ jobs:
         run: |
           pnpm pdf:translations
           pnpm --filter web build
-          pnpm --filter @rezumi/tooling exec tsx seo/page-dates.ts --state "$GITHUB_WORKSPACE/.seo-state/pages.json" --changed "$GITHUB_WORKSPACE/.seo-state/changed.txt"
+          pnpm --filter @rezumi/tooling exec tsx seo/page-dates.ts --state "$GITHUB_WORKSPACE/.seo-state/pages.json" --live https://rezumi.app --changed "$GITHUB_WORKSPACE/.seo-state/changed.txt"
           node tooling/cloudflare/build.mjs
 
       # Cloudflare validates the Worker's startup CPU time on upload and the Worker sits close to the limit, so the

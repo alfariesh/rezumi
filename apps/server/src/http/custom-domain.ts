@@ -8,7 +8,7 @@ import {
 	traefikConfiguration,
 } from "@rezumi/api/features/custom-domain";
 import { env } from "@rezumi/env/server";
-import { RESERVED_PROFILE_SEGMENTS } from "@rezumi/utils/app-paths";
+import { FORWARDED_SEGMENTS, RESERVED_PROFILE_SEGMENTS } from "@rezumi/utils/app-paths";
 import {
 	customDomainWorkSlug,
 	portfolioRoutesEnabled,
@@ -50,7 +50,8 @@ const notConnected = () =>
 function isAppAddress(pathname: string, username: string): boolean {
 	const segments = pathname.split("/").filter(Boolean);
 	const first = segments[0]?.toLowerCase() ?? "";
-	if (first === username.toLowerCase() || RESERVED_PROFILE_SEGMENTS.has(first)) return true;
+	if (first === username.toLowerCase()) return true;
+	if (RESERVED_PROFILE_SEGMENTS.has(first) && !FORWARDED_SEGMENTS.has(first)) return true;
 	return segments.length > 1 && (segments.at(-1) ?? "").includes(".");
 }
 

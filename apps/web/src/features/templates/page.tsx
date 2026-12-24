@@ -1,3 +1,4 @@
+import type { TemplateExamples } from "@rezumi/resume/template-sample";
 import type { Template } from "@rezumi/schema/templates";
 import type { ReactNode } from "react";
 import { buttonVariants, Typography } from "@heroui/react";
@@ -5,10 +6,12 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Link } from "@tanstack/react-router";
 import { templateSample } from "@rezumi/resume/design-presets";
+import { templateExample } from "@rezumi/resume/template-sample";
 import { templateCareerFields, templateLayouts, templateLineup, templatePresets } from "@rezumi/schema/templates";
 import { Icon } from "@rezumi/ui/components/icon";
 import { formatList } from "@rezumi/utils/locale";
-import { LayoutAdvice } from "./gallery";
+import { ResumeExample } from "./example";
+import { SampleReadingNote } from "./reading";
 import { careerFieldNames, templates } from "@/dialogs/resume/template/data";
 import { freeTemplates } from "@/features/homepage/plans";
 
@@ -38,11 +41,12 @@ function Fact(props: FactProps) {
 	);
 }
 
-type TemplatePageProps = { template: Template };
+type TemplatePageProps = { template: Template; examples: TemplateExamples };
 
 /**
  * One template's own page (`/resume-templates/<id>`): its sample in the visitor's language, what it looks like, who it
- * suits, the plan that includes it, and close alternatives. The server sends it prerendered in every language.
+ * suits, the plan that includes it, how our ATS checker read the sample, the sample's words, and close alternatives.
+ * The server sends it prerendered in every language; search engines list it in the languages with their own samples.
  */
 export function TemplatePage(props: TemplatePageProps) {
 	const { i18n } = useLingui();
@@ -139,7 +143,9 @@ export function TemplatePage(props: TemplatePageProps) {
 					</div>
 				</div>
 
-				<LayoutAdvice />
+				<SampleReadingNote reading={templateExample(props.examples, i18n.locale).example.reading} />
+
+				<ResumeExample examples={props.examples} />
 
 				{related.length > 0 && (
 					<section aria-labelledby="related-templates" className="mt-16">

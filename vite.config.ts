@@ -234,6 +234,8 @@ export default defineConfig({
 			"plugins/rezumi/skills/resume-builder/references/schema.md",
 			// Theme sample pages written by `pnpm --filter @rezumi/tooling portfolio:samples`, kept byte for byte as rendered.
 			"apps/web/public/portfolio-themes/sample/**",
+			// Sample texts and readings written by `pnpm --filter @rezumi/tooling templates:examples`.
+			"apps/web/src/features/templates/examples/**",
 			// Third-party code kept as published (vendor/README.md).
 			"vendor/formepdf-core/**",
 			"packages/forme-native/rust/vendor/**",

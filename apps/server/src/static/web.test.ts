@@ -29,7 +29,10 @@ vi.mock("@rezumi/env/server", () => ({
 // Every language is complete today; Nepali stands in for a new one that isn't listed to search engines yet.
 vi.mock("@rezumi/utils/locale", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("@rezumi/utils/locale")>();
-	return { ...actual, isIndexedLocale: (locale: Locale) => locale !== "ne-NP" && actual.isIndexedLocale(locale) };
+	return {
+		...actual,
+		isIndexedLocale: (locale: Locale, path?: string) => locale !== "ne-NP" && actual.isIndexedLocale(locale, path),
+	};
 });
 
 const { handleWebApp, isProfilePath, isPublicResumePath, listDocsIndex, listDocsPaths, readPageDates } =
@@ -51,13 +54,8 @@ describe("web app fallback classification", () => {
 			const response = await handleWebApp(new Request(`https://rezumi.app${path}`));
 			const html = await response.text();
 			expect(html).toContain('<meta name="context7-site-verification" content="ask_b3fd9335a63f1b21b1a814ac"></head>');
-			expect(html).toContain('<body><blockquote data-context7-ask="true" aria-hidden="true" class="sr-only">');
-			expect(html).toContain("<h2>Search</h2><p>Page index: https://rezumi.app/llms.txt.</p>");
-			expect(html).toContain(
-				"https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac&amp;query=&lt;URL-encoded question&gt;",
-			);
-			expect(html).toContain('</blockquote><div id="app"></div>');
-			expect(html).not.toContain("Add .md");
+			// In the header and the meta tag only: no hidden text goes into the page itself.
+			expect(html).toContain('<body><div id="app"></div></body>');
 			expect(response.headers.get("Link")).toBe(searchLink);
 			const head = await handleWebApp(new Request(`https://rezumi.app${path}`, { method: "HEAD" }));
 			expect(head.headers.get("Link")).toBe(searchLink);
@@ -160,6 +158,22 @@ describe("web app fallback classification", () => {
 				expect(data["@graph"][2].itemListElement[0]).toMatchObject({
 					item: "https://rezumi.app/de/resume-templates",
 				});
+			});
+
+			it("serves the page in a language without its own samples, but keeps it out of search engines", async () => {
+				const response = await handleWebApp(new Request("https://rezumi.app/ja/resume-templates/kirana"));
+				const html = await response.text();
+				expect(response.status).toBe(200);
+				expect(response.headers.get("X-Robots-Tag")).toBe("noindex, follow");
+				expect(html).toContain('<meta name="robots" content="noindex, follow">');
+				expect(html).toContain('<link rel="canonical" href="https://rezumi.app/ja/resume-templates/kirana">');
+				expect(html).not.toContain("hreflang=");
+
+				const listed = await handleWebApp(new Request("https://rezumi.app/de/resume-templates/kirana"));
+				expect(listed.headers.get("X-Robots-Tag")).toBeNull();
+				expect((await listed.text()).match(/hreflang="/g)).toHaveLength(9);
+				const gallery = await handleWebApp(new Request("https://rezumi.app/ja/resume-templates"));
+				expect(gallery.headers.get("X-Robots-Tag")).toBeNull();
 			});
 
 			it("answers a name that isn't a template with the app shell, a 404 and noindex", async () => {
@@ -417,7 +431,19 @@ describe("web app fallback classification", () => {
 		},
 	);
 
-	it.each(["/templates", "/templates/azurill", "/templates/azurill.pdf"])(
+	it.each([
+		["/pricing", "/#pricing"],
+		["/pricing/", "/#pricing"],
+		["/templates", "/resume-templates"],
+		["/blog", "https://blog.rezumi.app/"],
+	])("sends the short address %s to %s", async (path, target) => {
+		const response = await handleWebApp(new Request(`https://rezumi.app${path}`));
+		expect(response.status).toBe(301);
+		expect(response.headers.get("Location")).toBe(target);
+		expect(isProfilePath(path)).toBe(false);
+	});
+
+	it.each(["/templates/azurill", "/templates/azurill.pdf"])(
 		"returns 404 for retired template preview %s",
 		async (pathname) => {
 			const response = await handleWebApp(new Request(`https://example.com${pathname}`));
@@ -511,6 +537,18 @@ describe("public docs", () => {
 		const html = await (await handleWebApp(new Request("https://rezumi.app/docs/guides/editor-overview"))).text();
 		const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
 		expect(data["@graph"][1].description).toBe("Panels & modes.");
+		expect(data["@graph"][1]).not.toHaveProperty("dateModified");
+	});
+
+	it("says when a docs page last changed, from the dates the deploy recorded", async () => {
+		const readFile = vi.mocked(fs.readFile).getMockImplementation();
+		vi.mocked(fs.readFile).mockImplementation((path, options) =>
+			String(path).endsWith("dist-prerender/seo/lastmod.json")
+				? Promise.resolve('{"/docs/guides/editor-overview":"2026-12-10"}')
+				: (readFile?.(path, options) ?? Promise.reject(new Error("ENOENT"))),
+		);
+		const html = await (await handleWebApp(new Request("https://rezumi.app/docs/guides/editor-overview"))).text();
+		expect(html).toContain('"dateModified":"2026-12-10"');
 	});
 
 	it.each(["/docs/guides/missing", "/docs/Guides/Editor-Overview", "/docs/guides/%2e%2e%2fsecret"])(

@@ -74,7 +74,8 @@ function FooterLinkItem({ link }: FooterLinkItemProps) {
 
 /**
  * The home page in every language, as plain links: the language menu is a script, so without these a crawler reaches
- * the other languages only through the sitemap and hreflang tags. Folded by default to keep the footer short.
+ * the other languages only through the sitemap and hreflang tags. Folded by default to keep the footer short, and not
+ * laid out until opened: some browsers measure a folded list, which downloads a font file for each of its scripts.
  */
 function FooterLanguages() {
 	const { i18n } = useLingui();
@@ -83,7 +84,7 @@ function FooterLanguages() {
 			<summary className="cursor-(--cursor-interactive) list-none hover:text-foreground">
 				{t`Language`}: {nativeLocaleName(i18n.locale as Locale)}
 			</summary>
-			<ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+			<ul className="mt-3 hidden flex-wrap gap-x-4 gap-y-2 group-open:flex">
 				{sortedLocales().map((locale) => (
 					<li key={locale}>
 						<a

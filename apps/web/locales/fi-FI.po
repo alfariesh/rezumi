@@ -1248,6 +1248,7 @@ msgid "{partial} partly"
 msgstr "{partial} osittain"
 
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/templates/reading.tsx
 msgid "{passed} of {total}"
 msgstr "{passed} tai {total}"
 
@@ -4600,6 +4601,7 @@ msgid "Check your name, email and message, then try again."
 msgstr "Tarkista nimesi, sähköpostiosoitteesi ja viestisi ja yritä uudelleen."
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Tarkista CV:si ATS-luetettavuus"
 
@@ -7743,6 +7745,7 @@ msgstr "koulutus"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "Koulutus"
@@ -8147,6 +8150,7 @@ msgstr "työkokemus"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Työkokemus"
@@ -9580,6 +9584,10 @@ msgstr "Miten tilaus toimii?"
 #: src/features/applications/components/insights-view.tsx
 msgid "How far applications get"
 msgstr "Kuinka pitkälle työhakemukset pääsevät"
+
+#: src/features/templates/reading.tsx
+msgid "How hiring software reads it"
+msgstr "Näin rekrytointiohjelmisto lukee sen"
 
 #: src/features/portfolio/editor/section-forms.tsx
 msgid "How I work"
@@ -13170,9 +13178,11 @@ msgstr "Yksi rauhallinen palsta, suuri nimi ja projektit selkeänä luettelona."
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "One column"
 msgstr "Yksi sarake"
 
+#: src/features/ats-checker/guide.tsx
 #: src/features/templates/gallery.tsx
 msgid "One column or two?"
 msgstr "Yksi sarake vai kaksi?"
@@ -15198,6 +15208,7 @@ msgid "Readability"
 msgstr "Luettavuus"
 
 #: src/features/templates/gallery.tsx
+#: src/features/templates/reading.tsx
 msgid "Readability does not guarantee an interview or a particular ATS result."
 msgstr "Luettavuus ei takaa haastattelua tai tiettyä ATS-tulosta."
 
@@ -16148,6 +16159,10 @@ msgstr "Ansioluettelon sisältö"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
 msgstr "ansioluettelon tiedot"
+
+#: src/features/templates/example.tsx
+msgid "Resume example: {headline}"
+msgstr "CV-esimerkki: {headline}"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 #: src/features/profile/sources/messages.ts
@@ -17290,6 +17305,10 @@ msgstr "Lähetetty Lumenille"
 msgid "Sent with your message"
 msgstr "Lähetetty viestisi mukana"
 
+#: src/features/templates/reading.tsx
+msgid "Sentences that stay whole when read straight across: {whole}"
+msgstr "Virkkeet, jotka säilyvät ehjinä sivun poikki luettaessa: {whole}"
+
 #: src/libs/locale.ts
 msgid "Serbian"
 msgstr "serbia"
@@ -17869,6 +17888,7 @@ msgstr "taidot"
 #: src/features/homepage/resume.tsx
 #: src/features/jobs/listing-sheet.tsx
 #: src/features/portfolio/page-text.ts
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Taidot"
@@ -18589,6 +18609,7 @@ msgstr "Yhteenvedot avoimista hakemuksistasi"
 #: src/features/homepage/resume.tsx
 #: src/features/portfolio/works/work-document.tsx
 #: src/features/resume/editor/write/summary-editor.tsx
+#: src/features/templates/example.tsx
 #: src/libs/resume/section.tsx
 msgid "Summary"
 msgstr "Yhteenveto"
@@ -19493,6 +19514,10 @@ msgstr "PDF-tiedostoa ei lisätty. Pudota se yksinään."
 #: src/features/billing/admin/accounts.tsx
 msgid "The period applies to new sign-ups (days in WIB). Activity counts sign-ins used, refreshed about once a day."
 msgstr "Jakso koskee uusia rekisteröitymisiä (päivät WIB-ajassa). Aktiivisuus lasketaan kirjautumisista ja tiedot päivittyvät noin kerran päivässä."
+
+#: src/features/templates/example.tsx
+msgid "The person and employers are made up. Word count of this one-page sample: {words}."
+msgstr "Henkilö ja työnantajat ovat keksittyjä. Tämän yksisivuisen esimerkin sanamäärä: {words}."
 
 #: src/features/portfolio/assistant/labels.ts
 #: src/features/portfolio/editor/intro-form.tsx
@@ -20917,6 +20942,7 @@ msgstr "Kaksi kohtaa vie yli kaksi riviä"
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/templates/page.tsx
+#: src/features/templates/reading.tsx
 msgid "Two columns"
 msgstr "Kaksi saraketta"
 
@@ -21968,6 +21994,10 @@ msgstr "Kun jatkat, luemme vain tähän lisäämäsi aineiston. Tarkistat tiedot
 msgid "We read the page and save the posting for Check, the assistant and your letter."
 msgstr "Luemme sivun ja tallennamme Checkin, assistentin ja kirjeesi työpaikkailmoituksen."
 
+#: src/features/templates/reading.tsx
+msgid "We read the sample PDF of every Rezumi template straight across the page, as our ATS checker does, in each language that has its own samples. This is how many sentences stayed whole."
+msgstr "Luimme jokaisen Rezumi-mallin esimerkki-PDF:n suoraan sivun poikki, kuten oma ATS-tarkistuksemme tekee, jokaisella kielellä, jolla on omat esimerkkinsä. Näin moni virke säilyi ehjänä."
+
 #: src/features/portfolio/works/add-work/from-site.tsx
 msgid "We read your home page and up to ten pages about your work, then show what we found. Nothing is added until you choose."
 msgstr "Luemme etusivusi ja enintään kymmenen projektisivua ja näytämme, mitä löysimme. Valitset itse lisättävät tiedot."
@@ -22000,6 +22030,14 @@ msgstr "Lähetimme uuden vahvistuslinkin numeroon {0}."
 #: src/features/billing/buy-plans.tsx
 msgid "We sent a new verification link to {email}."
 msgstr "Lähetimme uuden vahvistuslinkin osoitteeseen {email}."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole when software follows the file’s own order, but the two columns mix when it reads straight across the page. For online applications, a one-column template is the safer choice."
+msgstr "Testasimme tämän esimerkki-PDF:n. Jokainen virke tulee ulos ehjänä, kun ohjelmisto noudattaa tiedoston omaa järjestystä, mutta kaksi saraketta sekoittuvat, kun se lukee suoraan sivun poikki. Verkkohakemuksiin yhden sarakkeen malli on varmempi valinta."
+
+#: src/features/templates/reading.tsx
+msgid "We tested this sample PDF. Every sentence comes out whole, even when software reads straight across the page."
+msgstr "Testasimme tämän esimerkki-PDF:n. Jokainen virke tulee ulos ehjänä, vaikka ohjelmisto lukisi suoraan sivun poikki."
 
 #: src/features/billing/payment-return.tsx
 msgid "We've emailed you the receipt. We'll remind you 3 days before the plan ends."
