@@ -5,6 +5,7 @@ export type { DialogProps };
 
 interface DialogStoreState {
 	open: boolean;
+	/** The open dialog, or the last one: it stays after closing, and the overlay unmounts it once its exit has finished. */
 	activeDialog: DialogSchema | null;
 	/** Changes on every open, so a dialog opened again right after closing starts fresh. */
 	openCount: number;
@@ -43,14 +44,8 @@ export const useDialogStore = create<DialogStore>((set) => ({
 			openCount: state.openCount + 1,
 			onBeforeClose: null,
 		})),
-	closeDialog: () => {
-		const closingDialog = useDialogStore.getState().activeDialog;
-		set({ open: false });
-		setTimeout(() => {
-			const state = useDialogStore.getState();
-			if (state.open || state.activeDialog !== closingDialog) return;
-			set({ activeDialog: null, onBeforeClose: null });
-		}, 300);
-	},
+	// Never clear activeDialog here, on a timer or not. Removing the dialog mid-exit cancels its animation, React Aria
+	// then waits for that exit forever, and the invisible backdrop keeps taking every click on the page.
+	closeDialog: () => set({ open: false }),
 	setOnBeforeClose: (handler) => set({ onBeforeClose: handler }),
 }));

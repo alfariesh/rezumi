@@ -13,7 +13,15 @@ describe("useDialogStore", () => {
 	});
 
 	describe("closeDialog", () => {
-		it.each([false, true])("preserves a replacement dialog and its own closing delay (closing=%s)", (closing) => {
+		it("keeps the closing dialog, however long its exit takes", () => {
+			useDialogStore.getState().openDialog("auth.change-password", undefined);
+			useDialogStore.getState().closeDialog();
+			vi.advanceTimersByTime(60_000);
+
+			expect(useDialogStore.getState()).toMatchObject({ open: false, activeDialog: { type: "auth.change-password" } });
+		});
+
+		it("leaves a dialog opened during the exit alone", () => {
 			useDialogStore.getState().openDialog("auth.change-password", undefined);
 			useDialogStore.getState().closeDialog();
 			vi.advanceTimersByTime(100);
@@ -21,19 +29,13 @@ describe("useDialogStore", () => {
 			useDialogStore.getState().openDialog("document.new", undefined);
 			const onBeforeClose = () => false;
 			useDialogStore.getState().setOnBeforeClose(onBeforeClose);
-			if (closing) useDialogStore.getState().closeDialog();
-			vi.advanceTimersByTime(200);
+			vi.advanceTimersByTime(60_000);
 
 			expect(useDialogStore.getState()).toMatchObject({
-				open: !closing,
+				open: true,
 				activeDialog: { type: "document.new" },
 				onBeforeClose,
 			});
-
-			if (!closing) useDialogStore.getState().closeDialog();
-			vi.advanceTimersByTime(300);
-			expect(useDialogStore.getState().activeDialog).toBeNull();
-			expect(useDialogStore.getState().onBeforeClose).toBeNull();
 		});
 	});
 

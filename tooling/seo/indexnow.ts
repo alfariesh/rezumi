@@ -6,8 +6,8 @@
  *   tsx seo/indexnow.ts --changed <changed.txt> [--site https://rezumi.app] [--dry-run]
  *
  * `--changed` is `seo/page-dates.ts`'s list of paths. It is emptied once IndexNow accepts them; after a failure it keeps
- * them, so the next deploy sends them again. Only the ones the live pages sitemap lists are sent (a page that
- * isn't indexed shouldn't be announced). The key is public by design: search engines read it back from
+ * them, so the next deploy sends them again. Only the ones the site's live sitemaps list are sent (a page that isn't
+ * indexed shouldn't be announced). The key is public by design: search engines read it back from
  * `<site>/<key>.txt` (apps/web/public) to check the request comes from the site.
  */
 import { readFile, writeFile } from "node:fs/promises";
@@ -19,15 +19,30 @@ const ENDPOINT = "https://api.indexnow.org/indexnow";
 // The protocol's limit per request.
 const BATCH = 10_000;
 
-/** The changed pages to announce: those of `changed` (paths) that the sitemap lists, as full addresses. */
-export function urlsToSubmit(changed: readonly string[], sitemapXml: string, site: string) {
-	const listed = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+const locations = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1] ?? "");
+
+/**
+ * The sitemaps of the site's own pages, from the sitemap index, so a new one is followed without a change here. Members'
+ * resumes and portfolios are left out: this build doesn't date them, and their lists can be long.
+ */
+export const ownSitemaps = (indexXml: string) =>
+	locations(indexXml).filter((url) => !/\/sitemaps\/(?:resumes|portfolios)-\d+\.xml$/.test(url));
+
+/** The changed pages to announce: those of `changed` (paths) that a sitemap lists, as full addresses. */
+export function urlsToSubmit(changed: readonly string[], sitemaps: readonly string[], site: string) {
+	const listed = new Set(sitemaps.flatMap(locations));
 	return [...new Set(changed.map((path) => `${site}${path}`))].filter((url) => listed.has(url));
 }
 
 export function indexNowBody(urls: readonly string[], site: string) {
 	const host = new URL(site).host;
 	return { host, key: INDEXNOW_KEY, keyLocation: `${site}/${INDEXNOW_KEY}.txt`, urlList: urls };
+}
+
+async function readSitemap(url: string) {
+	const response = await fetch(url);
+	if (!response.ok) throw new Error(`${url} answered ${response.status}.`);
+	return response.text();
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
@@ -49,9 +64,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
 	const key = await fetch(`${site}/${INDEXNOW_KEY}.txt`);
 	if (!key.ok || (await key.text()).trim() !== INDEXNOW_KEY)
 		throw new Error(`${site}/${INDEXNOW_KEY}.txt doesn't serve the key: IndexNow would reject the request.`);
-	const sitemap = await fetch(`${site}/sitemaps/pages.xml`);
-	if (!sitemap.ok) throw new Error(`The pages sitemap answered ${sitemap.status}.`);
-	const urls = urlsToSubmit(changed, await sitemap.text(), site);
+	const sitemapUrls = ownSitemaps(await readSitemap(`${site}/sitemap.xml`));
+	if (!sitemapUrls.length) throw new Error(`${site}/sitemap.xml lists no sitemap of the site's own pages.`);
+	const urls = urlsToSubmit(changed, await Promise.all(sitemapUrls.map(readSitemap)), site);
 
 	for (let start = 0; start < urls.length; start += BATCH) {
 		const batch = urls.slice(start, start + BATCH);
@@ -69,6 +84,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
 			throw new Error(`IndexNow answered ${response.status}: ${await response.text()}`);
 		console.log(`IndexNow accepted ${batch.length} pages (${response.status}).`);
 	}
-	if (!urls.length) console.log(`${changed.length} pages changed, none of them in the sitemap.`);
+	if (!urls.length) console.log(`${changed.length} pages changed, none of them in a sitemap.`);
 	if (!values["dry-run"]) await writeFile(values.changed, "");
 }
