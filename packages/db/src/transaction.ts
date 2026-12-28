@@ -53,6 +53,7 @@ const RETRYABLE = new Set([
 	"ECONNRESET",
 	"EPIPE",
 	"CONNECTION_TERMINATED",
+	"CONNECTION_LOST",
 ]);
 
 /**
@@ -74,6 +75,12 @@ export async function transactionWithDeadline<T>(
 		let committing = false;
 		let abandoned = false;
 		let timer: ReturnType<typeof setTimeout> | undefined;
+		// Drizzle rolls back when the work fails. On a lost connection that fails too, and its error hides the first one.
+		let lost = false;
+		const onLost = () => {
+			lost = true;
+		};
+		client.on("error", onLost);
 
 		try {
 			const work = drizzle({ client, relations: authRelations }).transaction(async (tx) => {
@@ -98,6 +105,7 @@ export async function transactionWithDeadline<T>(
 			return await Promise.race([work, deadline]);
 		} catch (error) {
 			const info = describeDatabaseError(error);
+			if (lost && info.code === "UNKNOWN") info.code = "CONNECTION_LOST";
 			if (!RETRYABLE.has(info.code)) throw error;
 
 			abandoned = true;
@@ -112,6 +120,7 @@ export async function transactionWithDeadline<T>(
 			if (!retrying) throw error;
 		} finally {
 			clearTimeout(timer);
+			client.off("error", onLost);
 			// `true` closes the connection instead of returning it to the pool.
 			client.release(abandoned);
 		}

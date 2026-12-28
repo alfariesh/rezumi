@@ -1,4 +1,5 @@
 import type { ProviderListing } from "./providers/shared";
+import type { DbOrTx } from "@rezumi/db/client";
 import type { JobListing, JobProvider } from "@rezumi/schema/jobs/listing";
 import type { JobListingCard } from "@rezumi/schema/jobs/search";
 import { eq, sql } from "drizzle-orm";
@@ -118,9 +119,14 @@ const updatedColumns = (withClosedAt: boolean) => ({
 
 /**
  * Saves listings and returns them stored, in the order given (a repeated provider job appears once, at its last
- * place). Idempotent: saving the same answer twice changes nothing but the seen times.
+ * place). Idempotent: saving the same answer twice changes nothing but the seen times. Pass a transaction to save them
+ * as part of it.
  */
-export async function upsertListings(listings: ProviderListing[], now = new Date()): Promise<JobListing[]> {
+export async function upsertListings(
+	listings: ProviderListing[],
+	now = new Date(),
+	database: DbOrTx = db,
+): Promise<JobListing[]> {
 	const unique = new Map<string, ProviderListing>();
 	for (const listing of listings) {
 		const key = `${listing.provider}:${listing.externalId}`;
@@ -135,7 +141,7 @@ export async function upsertListings(listings: ProviderListing[], now = new Date
 		{ rows: items.filter((item) => item.closedAt === undefined), withClosedAt: false },
 	].filter((group) => group.rows.length > 0);
 	const stored = new Map<string, JobListing>();
-	await db.transaction(async (tx) => {
+	await database.transaction(async (tx) => {
 		for (const group of groups) {
 			const rows = await tx
 				.insert(schema.jobListing)

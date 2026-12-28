@@ -1,15 +1,14 @@
 import type { ResumeData } from "@rezumi/schema/resume/data";
-import type { AddressInfo, Socket } from "node:net";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
-import { connect, createServer } from "node:net";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as tables from "@rezumi/db/schema";
 import { defaultResumeData } from "@rezumi/schema/resume/default";
+import { stallingProxy } from "../../testing/stalling-proxy";
 
 const DEADLINE_MS = 1_000;
 
@@ -29,79 +28,6 @@ vi.mock("@rezumi/db/transaction", async (original) => {
 });
 
 const databaseUrl = process.env.INTEGRATIONS_TEST_DATABASE_URL ?? process.env.COVER_LETTER_TEST_DATABASE_URL;
-
-/**
- * PostgreSQL behind a connection that can stop halfway through a message. With `keepsServerSide`, the server's side of
- * a stalled connection stays open when the client leaves, as it can behind a pooler or a tunnel.
- */
-async function stallingProxy(target: URL, keepsServerSide: boolean) {
-	let pattern: string | undefined;
-	let onStall: (() => void) | undefined;
-	const held: { upstream: Socket; rest: Buffer[] }[] = [];
-	const sockets = new Set<Socket>();
-
-	const server = createServer((client) => {
-		const upstream = connect(Number(target.port || 5432), target.hostname);
-		let stalled: { upstream: Socket; rest: Buffer[] } | undefined;
-		for (const socket of [client, upstream]) {
-			sockets.add(socket);
-			socket.on("error", () => undefined);
-		}
-		client.on("data", (chunk: Buffer) => {
-			if (stalled) {
-				stalled.rest.push(chunk);
-				return;
-			}
-			const at = pattern === undefined ? -1 : chunk.indexOf(pattern);
-			if (at === -1) {
-				upstream.write(chunk);
-				return;
-			}
-			pattern = undefined;
-			// The message's last byte is missing, so PostgreSQL waits for it.
-			const cut = chunk.length - 1;
-			stalled = { upstream, rest: [chunk.subarray(cut)] };
-			held.push(stalled);
-			upstream.write(chunk.subarray(0, cut));
-			onStall?.();
-		});
-		upstream.on("data", (chunk: Buffer) => client.write(chunk));
-		client.on("close", () => {
-			if (!stalled || !keepsServerSide) upstream.destroy();
-		});
-		upstream.on("close", () => client.destroy());
-	});
-	await new Promise<void>((resolve) => {
-		server.listen(0, "127.0.0.1", resolve);
-	});
-
-	const url = new URL(target);
-	url.hostname = "127.0.0.1";
-	url.port = String((server.address() as AddressInfo).port);
-	return {
-		url: url.toString(),
-		/** Stops the next connection that sends `text`. Resolves when it has. */
-		stallOn: (text: string) => {
-			pattern = text;
-			return new Promise<void>((resolve) => {
-				onStall = resolve;
-			});
-		},
-		stalledCount: () => held.length,
-		/** The stalled bytes arrive after all. */
-		deliver: () => {
-			for (const { upstream, rest } of held) if (!upstream.destroyed) upstream.write(Buffer.concat(rest));
-		},
-		reset: () => {
-			pattern = undefined;
-			for (const { upstream } of held.splice(0)) upstream.destroy();
-		},
-		close: () => {
-			for (const socket of sockets) socket.destroy();
-			server.close();
-		},
-	};
-}
 
 const named = (name: string): ResumeData => {
 	const data = structuredClone(defaultResumeData);
