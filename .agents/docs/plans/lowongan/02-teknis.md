@@ -389,7 +389,7 @@ Kode: `packages/api/src/features/jobs/maintenance.ts` (`runJobListingJobs`), `jo
 
 Keputusan teknis:
 
-- **Jalan harian = tick cron yang ada, bukan pesan Queue baru.** `runJobListingJobs` dipanggil setiap menit oleh `scheduled` Workers dan penjadwal Node, setelah pekerjaan lain. Sebelum 19:00 UTC tidak melakukan apa-apa. Satu baris `job_maintenance` per hari UTC menyimpan halaman feed berikutnya, jumlah yang ditutup, `lease_until` (2 menit; tick lain melewatinya) dan `completed_at`. Tiap tick membaca feed paling lama 20 detik lalu menyimpan halamannya, jadi ±95 halaman selesai dalam beberapa menit tanpa satu panggilan panjang. Galat sementara (sibuk/timeout/5xx) → tick berikutnya lanjut dari halaman yang sama; galat 4xx (`since` ditolak) → feed dilewati hari itu. Hari yang tidak selesai ditinggal; hari berikutnya mulai feed dari hari jalan terakhir yang selesai (maks 13 hari ke belakang).
+- **Jalan harian = tick cron yang ada, bukan pesan Queue baru.** `runJobListingJobs` dipanggil setiap menit oleh `scheduled` Workers dan penjadwal Node, setelah pekerjaan lain. Sebelum 19:00 UTC tidak melakukan apa-apa. Satu baris `job_maintenance` per hari UTC menyimpan halaman feed berikutnya, jumlah yang ditutup, `lease_until` (10 menit; tick lain melewatinya) dan `completed_at`. Tiap tick membaca feed paling lama 20 detik lalu menyimpan halamannya, jadi ±95 halaman selesai dalam beberapa menit tanpa satu panggilan panjang. Galat sementara (sibuk/timeout/5xx) → tick berikutnya lanjut dari halaman yang sama; galat 4xx (`since` ditolak) → feed dilewati hari itu. Hari yang tidak selesai ditinggal; hari berikutnya mulai feed dari hari jalan terakhir yang selesai (maks 13 hari ke belakang).
 - **Urutan langkah:** (1) feed Hirebase → `closed_at` untuk `job_listing` Hirebase yang cocok; (2) JobsPipe `jobs.detail` untuk lowongan JobsPipe terbuka yang dipakai (lamaran belum `closed` dengan `job_listing_id`, atau peluang belum di-dismiss) dan `last_verified_at` > 3 hari, maks 200 per hari, berhenti bila anggaran K7 habis; hasil di-upsert (status dari penyedia); (3) lamaran yang lowongannya tutup diberi `posting_closed_at` (tanpa mengubah `updated_at`), dan yang masih **Saved** dapat notice `posting-closed` sekali (kunci `posting-closed:<id>`; tanpa email, karena email karier hanya untuk notice jadwal); (4) peluang dengan lowongan tutup di-dismiss, **lowongan tutup dihapus** (aturan Hirebase §4), cache yang kedaluwarsa > 1 hari dihapus, lowongan dengan `last_seen_at` > 30 hari yang tidak dipakai dihapus (K3). Hapus per 2.000 baris, maks 10 putaran per jalan.
 - **Notice hanya untuk Saved:** setelah melamar, posting yang tutup itu wajar (rekrutmen sedang berjalan) dan tidak perlu diberitahukan; penandanya tetap tampil di semua tahap. Tahap lamaran tidak diubah otomatis.
 - **`application.job_listing_id` dipilih** (bukan `source_key`, catatan 17): `jobs.track` mengisinya; melacak lowongan yang sudah disimpan lewat extension/link mengisi lamaran lama itu (`applicationService.linkJobListing`) tanpa mengubah `updated_at`. `posting_closed_at` tetap ada setelah lowongannya dihapus.
@@ -483,3 +483,22 @@ Pemilik ingin mengubah anggaran harian tanpa deploy. Sebelumnya hanya `JOB_SEARC
 - oRPC admin `jobs.admin.setBudget` (`PUT /jobs/admin/budget`): `usd` 0–50 (batas `JOB_SEARCH_BUDGET_MAX_USD` di kode, supaya salah ketik tidak menghabiskan saldo treg), atau `null` untuk kembali ke bawaan; alasan wajib. Dicatat di `billing_audit_log` (`jobs.budget.set` / `jobs.budget.cleared`, `fromMicro`/`toMicro`). $0 menghentikan pencarian berbayar (hanya hasil simpanan).
 - Dasbor biaya (Settings → Job search costs): kartu **Daily budget** dengan anggaran yang berlaku, terpakai hari ini, bawaan server, siapa/kapan/alasan, tombol **Change** dan **Use server default**. Dicek di browser lokal: ubah ke $7,50 lalu kembali ke bawaan, dua baris audit tercatat.
 - Batas belanja di treg sendiri tetap disarankan sebagai pengaman kedua.
+
+## 24. Koneksi database yang macet saat pemeliharaan malam (2026-12-28)
+
+**Gejala:** email peringatan Cloudflare hampir tiap malam antara 19:00 dan 20:00 UTC ("Database connection failed", `DrizzleQueryError` pada `update "job_listing"`). Satu query menggantung sekitar 10 menit sampai koneksinya putus, dan lease menahan tick lain selama itu. Hari tetap selesai, tetapi 25–80 menit setelah mulai.
+
+**Temuan (log Worker dan PostgreSQL, 29 Nov–27 Des):**
+
+- 24 dari 29 `statement timeout` di VPS terjadi pukul 19:00–21:00 UTC, tanpa baris `STATEMENT`, dan tidak ada query lambat: pesannya berhenti di tengah jalan sebelum PostgreSQL menerimanya utuh. Lompatan mana yang berhenti (Hyperdrive, Workers VPC atau tunnel) belum diketahui.
+- Tiap halaman feed mengirim 1.000 id ke database (±95 halaman semalam), padahal Rezumi hanya menyimpan puluhan sampai ratusan lowongan Hirebase.
+- Query kecil juga bisa macet (`claimRun`, 25 dan 26 Des), jadi memperkecil kiriman saja tidak cukup.
+
+**Keputusan:**
+
+- Id lowongan Hirebase yang masih terbuka dibaca sekali per tick; halaman feed dicocokkan di memori dan hanya id yang cocok yang dikirim. Penutupan lowongan dan halaman berikutnya disimpan dalam satu transaksi, jadi percobaan ulang tidak menghitung dua kali.
+- Setiap langkah pemeliharaan memakai `transactionWithDeadline` (`packages/db/src/transaction.ts`): macet 10 detik → koneksinya dibuang dan langkah itu diulang sekali di koneksi baru. Bila macet lagi, tick gagal, lease dilepas, dan tick menit berikutnya melanjutkan dari halaman yang sama.
+- `transactionWithDeadline` kini juga mengulang bila koneksi **putus** di tengah kerja. Sebelumnya `rollback` Drizzle ikut gagal dan galatnya menutupi galat asli, sehingga tidak diulang. Berlaku juga untuk simpan resume. Setelah `commit` terkirim, kerja tetap tidak diulang.
+- Pekerjaan lain dalam tick yang sama (tagihan, portofolio, domain) belum memakai batas ini.
+
+Tes: `jobs/maintenance-stall.integration.test.ts` (9), dengan proxy yang memotong pesan, menelan jawaban, atau memutus koneksi (`packages/api/src/testing/stalling-proxy.ts`, dipakai juga oleh `resume/save-stall.integration.test.ts`).

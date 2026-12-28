@@ -1,9 +1,11 @@
 import type { JobCounters } from "./counters";
 import type { TregDependencies } from "./treg";
+import type { DbOrTx } from "@rezumi/db/client";
 import type { JobProvider } from "@rezumi/schema/jobs/listing";
 import { and, asc, desc, eq, exists, inArray, isNotNull, isNull, lt, ne, notExists, or, sql } from "drizzle-orm";
 import { db } from "@rezumi/db/client";
 import * as schema from "@rezumi/db/schema";
+import { transactionWithDeadline } from "@rezumi/db/transaction";
 import { budgetLeft, recordSpend } from "./allowance";
 import { jobCounters } from "./counters";
 import { recordJobEvent } from "./events";
@@ -25,6 +27,9 @@ import { callTreg, isTregConfigured, TregError } from "./treg";
  *
  * Each step is safe to run twice. A lease keeps two ticks from running the day at once. New roles nobody saw for 30
  * days are dismissed, so the listings behind them can go too.
+ *
+ * The connection to the database sometimes stops halfway through a message (section 24). Each step therefore runs in
+ * `inTransaction`, which gives a stalled one up after ten seconds, and only ids Rezumi holds are sent, not the feed's.
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -75,6 +80,10 @@ export type JobMaintenanceResult = {
 	removed: { closedListings: number; searches: number; unusedListings: number };
 };
 
+/** One step's queries, given up and run again on a new connection when theirs stalls. `work` only uses its `tx`. */
+const inTransaction = <T>(step: string, work: (tx: DbOrTx) => Promise<T>): Promise<T> =>
+	transactionWithDeadline(db.$client, work, { label: `job listing upkeep (${step})` });
+
 const utcDay = (date: Date) => date.toISOString().slice(0, 10);
 
 const idle = (ran: boolean): JobMaintenanceResult => ({
@@ -87,8 +96,8 @@ const idle = (ran: boolean): JobMaintenanceResult => ({
 });
 
 /** Where today's feed starts: the day of the last finished run (the feed answers whole days), else yesterday. */
-async function feedSince(now: Date): Promise<string> {
-	const [last] = await db
+async function feedSince(tx: DbOrTx, now: Date): Promise<string> {
+	const [last] = await tx
 		.select({ day: schema.jobMaintenance.day })
 		.from(schema.jobMaintenance)
 		.where(isNotNull(schema.jobMaintenance.completedAt))
@@ -99,36 +108,59 @@ async function feedSince(now: Date): Promise<string> {
 	return since < earliest ? earliest : since;
 }
 
-/** Today's run, leased to this tick; undefined when it is done or another tick holds it. */
-async function claimRun(now: Date) {
+/** Today's run, leased to this tick until `leaseUntil`; undefined when it is done or another tick holds it. */
+function claimRun(now: Date, leaseUntil: Date) {
 	const day = utcDay(now);
-	const [existing] = await db
-		.select({ day: schema.jobMaintenance.day })
-		.from(schema.jobMaintenance)
-		.where(eq(schema.jobMaintenance.day, day));
-	if (!existing)
-		await db
-			.insert(schema.jobMaintenance)
-			.values({ day, since: await feedSince(now), startedAt: now })
-			.onConflictDoNothing();
-	const [run] = await db
-		.update(schema.jobMaintenance)
-		.set({ leaseUntil: new Date(now.getTime() + LEASE_MS) })
-		.where(
-			and(
-				eq(schema.jobMaintenance.day, day),
-				isNull(schema.jobMaintenance.completedAt),
-				or(isNull(schema.jobMaintenance.leaseUntil), lt(schema.jobMaintenance.leaseUntil, now)),
-			),
-		)
-		.returning();
-	return run;
+	return inTransaction("claim", async (tx) => {
+		const [existing] = await tx
+			.select({ day: schema.jobMaintenance.day })
+			.from(schema.jobMaintenance)
+			.where(eq(schema.jobMaintenance.day, day));
+		if (!existing)
+			await tx
+				.insert(schema.jobMaintenance)
+				.values({ day, since: await feedSince(tx, now), startedAt: now })
+				.onConflictDoNothing();
+		const [run] = await tx
+			.update(schema.jobMaintenance)
+			.set({ leaseUntil })
+			.where(
+				and(
+					eq(schema.jobMaintenance.day, day),
+					isNull(schema.jobMaintenance.completedAt),
+					or(isNull(schema.jobMaintenance.leaseUntil), lt(schema.jobMaintenance.leaseUntil, now)),
+				),
+			)
+			.returning();
+		return run;
+	});
+}
+
+/** Lets the next tick go on. Only this tick's lease: one that ran out may already belong to another tick. */
+async function releaseRun(now: Date, leaseUntil: Date): Promise<void> {
+	await inTransaction("release", (tx) =>
+		tx
+			.update(schema.jobMaintenance)
+			.set({ leaseUntil: null })
+			.where(and(eq(schema.jobMaintenance.day, utcDay(now)), eq(schema.jobMaintenance.leaseUntil, leaseUntil))),
+	).catch(() => undefined);
+}
+
+/** The provider's ids of the listings Rezumi still holds as open. */
+async function openListingIds(provider: JobProvider): Promise<Set<string>> {
+	const rows = await inTransaction("open listings", (tx) =>
+		tx
+			.select({ externalId: schema.jobListing.externalId })
+			.from(schema.jobListing)
+			.where(and(eq(schema.jobListing.provider, provider), isNull(schema.jobListing.closedAt))),
+	);
+	return new Set(rows.map((row) => row.externalId));
 }
 
 /** Marks these provider jobs closed; answers how many open listings that closed. */
-async function closeListings(provider: JobProvider, externalIds: string[], now: Date): Promise<number> {
+async function closeListings(tx: DbOrTx, provider: JobProvider, externalIds: string[], now: Date): Promise<number> {
 	if (externalIds.length === 0) return 0;
-	const rows = await db
+	const rows = await tx
 		.update(schema.jobListing)
 		.set({ closedAt: now })
 		.where(
@@ -145,10 +177,11 @@ async function closeListings(provider: JobProvider, externalIds: string[], now: 
 type FeedAnswer = { jobs?: unknown; total_pages?: unknown };
 
 /**
- * Reads Hirebase's closed-jobs feed from the run's page until it ends or the tick's time is up, saving the page after
- * each one. Answers where to go on (null at the end). A busy or failing feed stops here and is tried again next tick;
- * a refused request (a bad `since`) ends the feed for the day, since asking again can't help. `closed` counts the
- * listings this tick marked.
+ * Reads Hirebase's closed-jobs feed from the run's page until it ends or the tick's time is up, saving each page's
+ * closed listings together with where to go on. A page holds a thousand ids and Rezumi knows hardly any of them, so
+ * they are matched here and only the matches go to the database. Answers where to go on (null at the end). A busy or
+ * failing feed stops here and is tried again next tick; a refused request (a bad `since`) ends the feed for the day,
+ * since asking again can't help. `closed` counts the listings this tick marked.
  */
 async function readClosedFeed(
 	run: { day: string; since: string; nextPage: number },
@@ -156,6 +189,7 @@ async function readClosedFeed(
 	deadline: number,
 	options: Required<Pick<JobMaintenanceOptions, "clock">> & JobMaintenanceOptions,
 ): Promise<{ nextPage: number | null; closed: number }> {
+	const open = await openListingIds("hirebase");
 	let page: number | null = run.nextPage;
 	let total = 0;
 	while (page !== null && options.clock() < deadline) {
@@ -192,8 +226,6 @@ async function readClosedFeed(
 		}
 		const jobs = Array.isArray(answer.data.jobs) ? answer.data.jobs.filter(isRecord) : [];
 		const ids = jobs.flatMap((job) => str(job._id, 64) ?? []);
-		const closed = await closeListings("hirebase", ids, now);
-		total += closed;
 		recordJobEvent({
 			provider: "hirebase",
 			tool: EXPIRED_TOOL,
@@ -204,11 +236,18 @@ async function readClosedFeed(
 			resultCount: ids.length,
 		});
 		const totalPages = num(answer.data.total_pages);
-		page = jobs.length < EXPIRED_PAGE_SIZE || (totalPages !== undefined && page >= totalPages) ? null : page + 1;
-		await db
-			.update(schema.jobMaintenance)
-			.set({ nextPage: page, closed: sql`${schema.jobMaintenance.closed} + ${closed}` })
-			.where(eq(schema.jobMaintenance.day, run.day));
+		const nextPage: number | null =
+			jobs.length < EXPIRED_PAGE_SIZE || (totalPages !== undefined && page >= totalPages) ? null : page + 1;
+		total += await inTransaction("closed-jobs page", async (tx) => {
+			const ours = ids.filter((id) => open.has(id));
+			const closed = await closeListings(tx, "hirebase", ours, now);
+			await tx
+				.update(schema.jobMaintenance)
+				.set({ nextPage, closed: sql`${schema.jobMaintenance.closed} + ${closed}` })
+				.where(eq(schema.jobMaintenance.day, run.day));
+			return closed;
+		});
+		page = nextPage;
 	}
 	return { nextPage: page, closed: total };
 }
@@ -244,19 +283,21 @@ type DetailAnswer = { data?: unknown };
  */
 async function checkJobspipeListings(now: Date, options: JobMaintenanceOptions): Promise<number> {
 	const counters = options.counters ?? jobCounters;
-	const due = await db
-		.select({ externalId: schema.jobListing.externalId })
-		.from(schema.jobListing)
-		.where(
-			and(
-				eq(schema.jobListing.provider, "jobspipe"),
-				isNull(schema.jobListing.closedAt),
-				lt(schema.jobListing.lastVerifiedAt, new Date(now.getTime() - JOBSPIPE_RECHECK_MS)),
-				listingInUse(),
-			),
-		)
-		.orderBy(asc(schema.jobListing.lastVerifiedAt))
-		.limit(JOBSPIPE_MAX_PER_RUN);
+	const due = await inTransaction("listings to check", (tx) =>
+		tx
+			.select({ externalId: schema.jobListing.externalId })
+			.from(schema.jobListing)
+			.where(
+				and(
+					eq(schema.jobListing.provider, "jobspipe"),
+					isNull(schema.jobListing.closedAt),
+					lt(schema.jobListing.lastVerifiedAt, new Date(now.getTime() - JOBSPIPE_RECHECK_MS)),
+					listingInUse(),
+				),
+			)
+			.orderBy(asc(schema.jobListing.lastVerifiedAt))
+			.limit(JOBSPIPE_MAX_PER_RUN),
+	);
 	let checked = 0;
 	for (let start = 0; start < due.length; start += JOBSPIPE_BATCH) {
 		if (!(await budgetLeft(counters, now))) break;
@@ -277,12 +318,14 @@ async function checkJobspipeListings(now: Date, options: JobMaintenanceOptions):
 			await recordSpend(counters, answer.costMicro, now);
 			const jobs = Array.isArray(answer.data.data) ? answer.data.data.filter(isRecord) : [];
 			const { listings } = validListings(jobs.map(mapJobspipeJob));
-			await upsertListings(listings, now);
-			// Ids JobsPipe didn't answer wait their turn again, so they can't hold the front of the queue every day.
-			await db
-				.update(schema.jobListing)
-				.set({ lastVerifiedAt: now })
-				.where(and(eq(schema.jobListing.provider, "jobspipe"), inArray(schema.jobListing.externalId, ids)));
+			await inTransaction("checked listings", async (tx) => {
+				await upsertListings(listings, now, tx);
+				// Ids JobsPipe didn't answer wait their turn again, so they can't hold the front of the queue every day.
+				await tx
+					.update(schema.jobListing)
+					.set({ lastVerifiedAt: now })
+					.where(and(eq(schema.jobListing.provider, "jobspipe"), inArray(schema.jobListing.externalId, ids)));
+			});
 			checked += listings.length;
 			recordJobEvent({
 				provider: "jobspipe",
@@ -318,7 +361,7 @@ const workspaceUrl = (applicationId: string) => `/dashboard/applications/${encod
  * applied to yet) get a notice, once per application; after applying, a closed posting is normal and says nothing new.
  */
 function markClosedApplications(): Promise<number> {
-	return db.transaction(async (tx) => {
+	return inTransaction("mark applications", async (tx) => {
 		const marked = await tx
 			.update(schema.application)
 			.set({
@@ -364,10 +407,9 @@ async function deleteListingsWhere(where: ReturnType<typeof and>): Promise<numbe
 	let removed = 0;
 	for (let round = 0; round < DELETE_ROUNDS; round++) {
 		const batch = db.select({ id: schema.jobListing.id }).from(schema.jobListing).where(where).limit(DELETE_BATCH);
-		const rows = await db
-			.delete(schema.jobListing)
-			.where(inArray(schema.jobListing.id, batch))
-			.returning({ id: schema.jobListing.id });
+		const rows = await inTransaction("delete listings", (tx) =>
+			tx.delete(schema.jobListing).where(inArray(schema.jobListing.id, batch)).returning({ id: schema.jobListing.id }),
+		);
 		removed += rows.length;
 		if (rows.length < DELETE_BATCH) break;
 	}
@@ -393,24 +435,28 @@ async function removeOldListings(now: Date): Promise<JobMaintenanceResult["remov
 		),
 	);
 	const closedIds = db.select({ id: schema.jobListing.id }).from(schema.jobListing).where(closed);
-	await db
-		.update(schema.careerOpportunity)
-		.set({ dismissedAt: now, updatedAt: sql`${schema.careerOpportunity.updatedAt}` })
-		.where(
-			and(
-				isNull(schema.careerOpportunity.dismissedAt),
-				or(
-					inArray(schema.careerOpportunity.listingId, closedIds),
-					lt(schema.careerOpportunity.lastSeenAt, new Date(now.getTime() - UNUSED_LISTING_MS)),
+	await inTransaction("dismiss roles", (tx) =>
+		tx
+			.update(schema.careerOpportunity)
+			.set({ dismissedAt: now, updatedAt: sql`${schema.careerOpportunity.updatedAt}` })
+			.where(
+				and(
+					isNull(schema.careerOpportunity.dismissedAt),
+					or(
+						inArray(schema.careerOpportunity.listingId, closedIds),
+						lt(schema.careerOpportunity.lastSeenAt, new Date(now.getTime() - UNUSED_LISTING_MS)),
+					),
 				),
 			),
-		);
+	);
 	const closedListings = await deleteListingsWhere(closed);
 	const searches = (
-		await db
-			.delete(schema.jobSearchCache)
-			.where(lt(schema.jobSearchCache.expiresAt, new Date(now.getTime() - CACHE_GRACE_MS)))
-			.returning({ key: schema.jobSearchCache.key })
+		await inTransaction("delete search answers", (tx) =>
+			tx
+				.delete(schema.jobSearchCache)
+				.where(lt(schema.jobSearchCache.expiresAt, new Date(now.getTime() - CACHE_GRACE_MS)))
+				.returning({ key: schema.jobSearchCache.key }),
+		)
 	).length;
 	const unusedListings = await deleteListingsWhere(
 		and(lt(schema.jobListing.lastSeenAt, new Date(now.getTime() - UNUSED_LISTING_MS)), sql`not ${listingInUse()}`),
@@ -425,7 +471,12 @@ async function removeOldListings(now: Date): Promise<JobMaintenanceResult["remov
 export async function runJobListingJobs(options: JobMaintenanceOptions = {}): Promise<JobMaintenanceResult> {
 	const now = options.now ?? new Date();
 	if (now.getUTCHours() < MAINTENANCE_HOUR_UTC) return idle(false);
-	const run = await claimRun(now);
+	const leaseUntil = new Date(now.getTime() + LEASE_MS);
+	const run = await claimRun(now, leaseUntil).catch(async (error: unknown) => {
+		// The claim may have been saved without its answer reaching us.
+		await releaseRun(now, leaseUntil);
+		throw error;
+	});
 	if (!run) return idle(false);
 	const clock = options.clock ?? Date.now;
 	const configured = (options.configured ?? isTregConfigured)();
@@ -447,20 +498,16 @@ export async function runJobListingJobs(options: JobMaintenanceOptions = {}): Pr
 		if (configured) result.checked = await checkJobspipeListings(now, options);
 		result.marked = await markClosedApplications();
 		result.removed = await removeOldListings(now);
-		await db
-			.update(schema.jobMaintenance)
-			.set({ nextPage: null, completedAt: new Date() })
-			.where(eq(schema.jobMaintenance.day, run.day));
+		await inTransaction("finish", (tx) =>
+			tx
+				.update(schema.jobMaintenance)
+				.set({ nextPage: null, completedAt: new Date() })
+				.where(eq(schema.jobMaintenance.day, run.day)),
+		);
 		result.completed = true;
 		console.info(`[jobs] Daily listing upkeep done: ${JSON.stringify({ ...result, day: run.day })}`);
 		return result;
 	} finally {
-		// Only this tick's lease: one that ran out may already belong to another tick.
-		if (run.leaseUntil)
-			await db
-				.update(schema.jobMaintenance)
-				.set({ leaseUntil: null })
-				.where(and(eq(schema.jobMaintenance.day, run.day), eq(schema.jobMaintenance.leaseUntil, run.leaseUntil)))
-				.catch(() => undefined);
+		await releaseRun(now, leaseUntil);
 	}
 }
