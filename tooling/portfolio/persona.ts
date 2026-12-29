@@ -173,6 +173,8 @@ export const THEME_PERSONAS: Record<PortfolioTheme, PersonaId> = {
 	tenun: "laras",
 	sablon: "citra",
 	taman: "laras",
+	semilir: "laras",
+	kilat: "bayu",
 	irama: "citra",
 };
 
@@ -262,6 +264,8 @@ const COVER_STYLES: Record<PortfolioTheme, CoverStyle> = {
 	tenun: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
 	sablon: { font: SANS, weight: 700, glyph: 0.56, art: 359 },
 	taman: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
+	semilir: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
+	kilat: { font: SERIF, weight: 700, glyph: 0.55, art: 367 },
 	irama: { font: SANS, weight: 700, glyph: 0.56, art: 359 },
 };
 

@@ -37,3 +37,16 @@ export const ILLUSTRATED_CSS = String.raw`
 .art-section--contact .pf-loc{max-width:440px}
 .art-main.pf-workpage{max-width:820px;margin-inline:auto}
 `;
+
+/**
+ * A client's logo is usually dark on nothing: in dark mode the grey ones are turned over so they stay readable, and the
+ * ones in their own colours sit on a light plate.
+ */
+export function logosOnDark(scope: string): string {
+	const rules = (mode: string) => {
+		const gray = `:root[data-pf-scheme="${mode}"] ${scope} .pf-logos[data-variant="grayscale"] .pf-logo`;
+		return `${gray} img{filter:grayscale(1) invert(1);opacity:.78}${gray}:is(:hover,:focus-visible) img{filter:grayscale(1) invert(1);opacity:1}:root[data-pf-scheme="${mode}"] ${scope} .pf-logos[data-variant="color"] .pf-logo img{padding:6px 10px;border-radius:var(--pf-radius-xs);background:rgb(255 255 255/.92)}`;
+	};
+	return `@media screen{${rules("dark")}}
+@media screen and (prefers-color-scheme:dark){${rules("auto")}}`;
+}

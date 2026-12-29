@@ -3,7 +3,7 @@
  * (the whole matrix is `matrix.ts`):
  *
  *   pnpm --filter @rezumi/tooling portfolio:shoot --theme <theme> --out <dir> [--persona <id>] [--lang en|id|…]
- *     [--variant full|minimal|long|rtl] [--scheme light|dark] [--accent <#rrggbb>] [--effect <id>]
+ *     [--variant full|minimal|long|rtl] [--scheme light|dark] [--accent <#rrggbb>] [--effect <id>] [--fonts <pair>]
  *     [--set work=grid-2] [--design radius=16] [--design navigation=dock] [--design menu=drawer] [--design tone=warm]
  *     [--background soft-gradient|pattern|image] [--width 1440,390] [--work] [--menu] [--scroll <px>] [--name <label>]
  *
@@ -19,7 +19,7 @@ import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
-import { PORTFOLIO_THEME_INFO, PORTFOLIO_THEMES } from "@rezumi/schema/portfolio/themes";
+import { PORTFOLIO_FONT_PAIR_IDS, PORTFOLIO_THEME_INFO, PORTFOLIO_THEMES } from "@rezumi/schema/portfolio/themes";
 import { Camera, closePage, fullPageShot, horizontalOverflow, loadPictures, playEffects, stillScene } from "./browser";
 import { isPersonaId, PERSONA_LANGS, PERSONA_VARIANTS, THEME_PERSONAS } from "./persona";
 import { writePersonaPage } from "./render";
@@ -34,6 +34,7 @@ const { values } = parseArgs({
 		scheme: { type: "string" },
 		accent: { type: "string" },
 		effect: { type: "string" },
+		fonts: { type: "string" },
 		set: { type: "string", multiple: true, default: [] },
 		design: { type: "string", multiple: true, default: [] },
 		background: { type: "string" },
@@ -69,6 +70,7 @@ const options = {
 	variant: oneOf("variant", values.variant, PERSONA_VARIANTS),
 	...(accent ? { accent } : {}),
 	...(values.effect ? { effect: values.effect as PortfolioHeroEffect } : {}),
+	...(values.fonts ? { fonts: oneOf("font pair", values.fonts, PORTFOLIO_FONT_PAIR_IDS) } : {}),
 	...(values.background ? { background: values.background as "soft-gradient" | "pattern" | "image" } : {}),
 	variants: Object.fromEntries(pairs(values.set)),
 	// Whole numbers are stored as numbers (the radius); everything else as given.

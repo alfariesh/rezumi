@@ -38,6 +38,8 @@ describe("portfolio themes", () => {
 			"sablon",
 			"irama",
 			"taman",
+			"semilir",
+			"kilat",
 		]);
 		expect(PORTFOLIO_THEMES.filter(isFreePortfolioTheme)).toEqual(["lugas", "prima"]);
 		expect(defaultPortfolioTheme).toBe("lugas");
@@ -70,6 +72,8 @@ describe("portfolio themes", () => {
 			sablon: ["light", "none", "big", "sofia-instrument"],
 			irama: ["dark", "fade-up", "big", "bricolage-dm"],
 			taman: ["light", "fade-up", "big", "fraunces-inter"],
+			semilir: ["light", "fade-up", "big", "averia-figtree"],
+			kilat: ["dark", "fade-up", "big", "barlow"],
 		});
 	});
 

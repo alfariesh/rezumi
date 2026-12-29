@@ -52,6 +52,10 @@ export const PORTFOLIO_THEME_CHARACTER: Record<PortfolioTheme, string> = {
 		"A vinyl record frames your portrait and your projects form a numbered track list. For musicians, producers and visual creators.",
 	taman:
 		"A painted garden surrounds your introduction, with arched frames for your work. For illustrators, writers and floral designers.",
+	semilir:
+		"A hand-painted anime-like landscape behind the intro, summer sky by day and fireflies by night, works mounted as painted cels, dusk at the contact section; warm and gentle: illustrators, writers, teachers, community and nature work.",
+	kilat:
+		"A dark action-anime opening: a rainy city under lightning, the name as a slanted film title, works as comic panels with slanted gutters, loud accent bands, dark by default: animators, game makers, video editors, photographers.",
 };
 
 const RESUME_SECTIONS = new Set<string>(PORTFOLIO_RESUME_SECTIONS);

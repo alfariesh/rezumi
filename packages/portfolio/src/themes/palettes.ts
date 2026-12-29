@@ -6,10 +6,12 @@ import { AURORA_PALETTE } from "./aurora/palette";
 import { BALOK_PALETTE } from "./balok/palette";
 import { GALERI_PALETTE } from "./galeri/palette";
 import { IRAMA_PALETTE } from "./irama/palette";
+import { KILAT_PALETTE } from "./kilat/palette";
 import { KONTUR_PALETTE } from "./kontur/palette";
 import { KRISTAL_PALETTE } from "./kristal/palette";
 import { RANCANG_PALETTE } from "./rancang/palette";
 import { SABLON_PALETTE } from "./sablon/palette";
+import { SEMILIR_PALETTE } from "./semilir/palette";
 import { SINTAKS_PALETTE } from "./sintaks/palette";
 import { SISI_PALETTE } from "./sisi/palette";
 import { TAMAN_PALETTE } from "./taman/palette";
@@ -79,6 +81,8 @@ export const THEME_PALETTES: Record<PortfolioTheme, ThemePalette> = {
 	rancang: RANCANG_PALETTE,
 	irama: IRAMA_PALETTE,
 	taman: TAMAN_PALETTE,
+	semilir: SEMILIR_PALETTE,
+	kilat: KILAT_PALETTE,
 	galeri: GALERI_PALETTE,
 	balok: BALOK_PALETTE,
 	kristal: KRISTAL_PALETTE,

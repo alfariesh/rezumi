@@ -12,6 +12,7 @@ Rencana fitur **portfolio**: selain membuat CV, setiap akun bisa menerbitkan web
 - Asisten AI portfolio + MCP portfolio (Phase 14, 2026-11-14): [phase-14-asisten-ai.md](phase-14-asisten-ai.md); laporan sesi: [laporan-phase-14/](laporan-phase-14/)
 - Tiga tema 3D: Balok, Kristal, Kontur (Phase 16, 2026-12-21): [phase-16-tema-3d.md](phase-16-tema-3d.md)
 - Tema Tenun dan Sablon (Phase 17, 2026-12-22): [phase-17-tema-tenun-sablon.md](phase-17-tema-tenun-sablon.md)
+- Tema Semilir dan Kilat (Phase 18, 2026-12-24): [phase-18-tema-semilir-kilat.md](phase-18-tema-semilir-kilat.md)
 
 ## Cara memakai (untuk pemilik)
 
