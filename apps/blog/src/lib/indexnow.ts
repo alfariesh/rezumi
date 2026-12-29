@@ -11,7 +11,28 @@ import { SITE_URL } from "./site";
  * key as the app's (tooling/seo/indexnow.ts); IndexNow checks it per host.
  */
 export const INDEXNOW_KEY = "a3d5cb3ad4e725d124750090a43281b5";
-export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+
+/**
+ * Where announcements go: the first try to IndexNow's own address, each retry to the next one. Any of them passes the
+ * pages on to every other search engine, so one is enough. They differ in who they turn away: `api.indexnow.org` has
+ * answered 429 to the blog's Worker, which shares its outgoing addresses with other sites, while taking the same pages
+ * from elsewhere.
+ */
+export const INDEXNOW_ENDPOINTS = [
+	"https://api.indexnow.org/indexnow",
+	"https://yandex.com/indexnow",
+	"https://www.bing.com/indexnow",
+] as const;
+
+/** Minutes to wait before each retry: five of them, the last about 41 hours after the article changed. */
+export const INDEXNOW_RETRY_MINUTES = [15, 60, 4 * 60, 12 * 60, 24 * 60] as const;
+
+/** The address for a try, counting from 0. */
+export const indexNowEndpoint = (attempt: number) =>
+	INDEXNOW_ENDPOINTS[attempt % INDEXNOW_ENDPOINTS.length] ?? INDEXNOW_ENDPOINTS[0];
+
+/** The answers that mean the request itself is wrong (its format, key or addresses), so every search engine says no. */
+export const isFinalRefusal = (status: number) => status === 400 || status === 403 || status === 422;
 
 /** The pages a published or unpublished article changes, or none when the record is not a routable article. */
 export function changedUrls(content: Record<string, unknown>): string[] {
